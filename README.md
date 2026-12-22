@@ -18,6 +18,10 @@ This companion to Christopher D. Pang’s SLEEP v0.2 uses illustrative rates. It
 
 ## 02 · [Graphene reactor](graphene-reactor/)
 
+[**Illustrated design guide**](graphene-reactor/design/README.md) · [Open engineering questions](graphene-reactor/design/README.md#open-questions)
+
+Follow one spot on a rotating copper collector from one exposure to the next. Does arriving carbon close the gap between two islands or add another layer?
+
 **Can we lower the hottest reading while giving every patch the same dose?** For a 150° plume and a cooling half-life of three pulse intervals, changing the advance from 30° to 150° lowers the peak heat index by 29.22%. Patch J gets five hits in both runs.
 
 [![The same dose on patch J gives a peak heat index of 0.6641 at 30 degrees per pulse and 0.4700 at 150 degrees per pulse.](graphene-reactor/analysis/patch-j.svg)](graphene-reactor/analysis/PROOF.md)

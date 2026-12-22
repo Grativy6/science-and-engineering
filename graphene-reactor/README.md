@@ -1,5 +1,7 @@
 # Graphene Forge · Rotating collector
 
+[**Illustrated design guide**](design/README.md) · [Open questions](design/README.md#open-questions) · [Guide to the calculations](design/MAP.md)
+
 How should a copper drum rotate between carbon pulses to keep the hottest patch as cool as possible while giving every patch the same dose?
 
 Download or clone the repository, extract the folder, then open [reactor-lab/index.html](reactor-lab/index.html) in a current browser. Keep the folders together. The lab runs locally with no build, server or network. GitHub displays HTML as source.

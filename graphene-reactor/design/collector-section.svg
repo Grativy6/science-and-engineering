@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">A stationary carbon source inside a rotating collector</title>
+  <desc id="desc">End view of the proposed drum and an enlarged wall section. Carbon may cross the gap toward the inner copper surface. Heat must pass through the collector and its backing to the cooling system. The enclosure stays still.</desc>
+  <defs>
+    <marker id="travel" markerWidth="7" markerHeight="7" refX="5.7" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a64922"/></marker>
+    <marker id="heat" markerWidth="7" markerHeight="7" refX="5.7" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006b64"/></marker>
+    <pattern id="support" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#eae7dd"/><path d="M0 8L8 0" stroke="#c7c1b6" stroke-width="1.5"/>
+    </pattern>
+    <g id="carbon">
+      <path d="M0 -50V-101" stroke="#a64922" stroke-width="2.6" stroke-dasharray="4 5" marker-end="url(#travel)"/>
+    </g>
+  </defs>
+  <rect width="1000" height="520" rx="16" fill="#f8f6f0"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#242630">
+    <path d="M500 30V490" stroke="#d4d1c7" stroke-width="1.5"/>
+    <g font-weight="700" font-size="16" letter-spacing="1.8" fill="#93451f">
+      <text x="32" y="40">01   /   END VIEW</text>
+      <text x="538" y="40">02   /   AT THE WALL</text>
+    </g>
+    <g font-family="Georgia,serif" font-size="30">
+      <text x="32" y="82">The collector turns</text>
+      <text x="538" y="82">The face meets the carbon</text>
+    </g>
+    <g transform="translate(232 278)">
+      <circle r="165" fill="#efece2" stroke="#344450" stroke-width="9"/>
+      <circle r="143" fill="#fdfbf5" stroke="#a3d7d1" stroke-width="19"/>
+      <circle r="128" fill="none" stroke="#bfa98e" stroke-width="10"/>
+      <circle r="118" fill="none" stroke="#c26a37" stroke-width="11"/>
+      <path d="M83 62 A104 104 0 0 1 -83 62" stroke="#a64922" stroke-width="3.6" fill="none" marker-end="url(#travel)"/>
+      <path d="M-50 -12H-10L-5 -5V5L-10 12H-50ZM50 -12H10L5 -5V5L10 12H50Z" fill="#344450"/>
+      <path d="M-4 -9L2 -2L-2 2L4 9" stroke="#bb6029" stroke-width="3.7" fill="none"/>
+      <use href="#carbon"/><use href="#carbon" transform="rotate(55)"/><use href="#carbon" transform="rotate(-55)"/>
+      <circle r="6" cx="118" fill="#fff7e6" stroke="#703111" stroke-width="3"/>
+      <path d="M124 0H187" fill="none" stroke="#703111" stroke-width="2"/>
+      <g font-size="18" text-anchor="middle" font-weight="700">
+        <text y="41">Fixed source</text>
+        <text y="82" font-size="16" font-weight="400" fill="#93451f">Rotation</text>
+        <text y="-23" font-weight="400" fill="#93451f">Gap</text>
+      </g>
+    </g>
+    <text x="422" y="273" fill="#93451f" font-size="16" font-weight="700">Wall</text>
+    <path d="M353 159L399 125H464" fill="none" stroke="#344450" stroke-width="1.5"/>
+    <text x="464" y="115" text-anchor="end" font-size="16">Fixed enclosure</text>
+    <g font-size="17">
+      <path d="M43 480H87" fill="none" stroke="#a64922" stroke-width="2.5" stroke-dasharray="4 5" marker-end="url(#travel)"/>
+      <text x="101" y="486">Possible carbon paths across the gap</text>
+    </g>
+    <g transform="translate(540 121)">
+      <g stroke="#a64922" stroke-width="2.6" stroke-dasharray="5 6" marker-end="url(#travel)">
+        <path d="M12 0V64"/><path d="M56 0V64"/><path d="M100 0V64"/><path d="M144 0V64"/><path d="M188 0V64"/>
+      </g>
+      <g fill="#344450">
+        <circle cx="30" cy="34" r="3"/><circle cx="77" cy="11" r="4"/><circle cx="128" cy="45" r="4"/><circle cx="169" cy="27" r="3"/>
+        <path d="M0 96L25 91H60L76 96M88 96L126 89H172L200 96Z" stroke="#344450" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+      <rect x="0" y="98" width="200" height="44" fill="#d58048"/>
+      <rect x="0" y="142" width="200" height="48" fill="url(#support)"/>
+      <rect x="0" y="190" width="200" height="66" fill="#bfe2dc"/>
+      <rect x="0" y="256" width="200" height="21" fill="#344450"/>
+      <g fill="none" stroke="#006b64" stroke-width="3.4" marker-end="url(#heat)">
+        <path d="M33 110V221"/><path d="M98 110V221"/><path d="M163 110V221"/>
+      </g>
+      <g stroke="#69716d" stroke-width="1.5" fill="none">
+        <path d="M200 34H224M200 95H224M200 120H224M200 166H224M200 223H224M200 266H224"/>
+      </g>
+      <g font-size="18">
+        <text x="236" y="40" fill="#93451f">Arriving carbon</text>
+        <text x="236" y="92">Deposit</text>
+        <text x="236" y="126" font-weight="700">Copper face</text>
+        <text x="236" y="172">Backing</text>
+        <text x="236" y="229" fill="#006b64" font-weight="700">Cooling region</text>
+        <text x="236" y="272">Enclosure</text>
+      </g>
+    </g>
+    <path d="M541 439H580" stroke="#006b64" stroke-width="3" marker-end="url(#heat)"/>
+    <text x="594" y="445" font-size="17">Heat flows through the wall</text>
+    <text x="540" y="486" font-size="16" fill="#625d5a">Conceptual section · Dimensions remain open</text>
+  </g>
+</svg>

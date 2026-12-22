@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 335" width="1000" height="335" role="img" aria-labelledby="title desc">
+  <title id="title">What did the next pass add?</title>
+  <desc id="desc">Two separated regions of carbon on copper receive the same extra amount of carbon. In one idealized outcome it closes the gap. In the other it thickens the existing regions while leaving the gap open. A real deposit can do both.</desc>
+  <defs>
+    <g id="start">
+      <rect width="292" height="24" rx="3" fill="#d58048"/>
+      <path d="M0 1H292" stroke="#99491f" stroke-width="2"/>
+      <path d="M0 -8H118 M174 -8H292" stroke="#344450" stroke-width="16"/>
+    </g>
+  </defs>
+  <rect width="1000" height="335" rx="16" fill="#f8f6f0"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#242630">
+    <text x="32" y="40" font-size="16" font-weight="700" fill="#93451f" letter-spacing="1.6">ONE PASS LATER   /   TWO POSSIBILITIES</text>
+    <text x="960" y="40" font-size="16" text-anchor="end" fill="#625d5a">Conceptual side views · Same added amount</text>
+    <text x="36" y="108" font-family="Georgia,serif" font-size="26">Two islands on copper</text>
+    <use href="#start" transform="translate(36 178)"/>
+    <path d="M154 131H210M154 125V137M210 125V137" fill="none" stroke="#625d5a" stroke-width="1.5"/>
+    <text x="182" y="154" font-size="16" text-anchor="middle">Gap</text>
+    <path d="M347 176H385Q405 176 405 156V124Q405 108 422 108H459M385 176Q405 176 405 196V228Q405 244 422 244H459" stroke="#81938e" fill="none" stroke-width="2.5"/>
+    <path d="M454 102L466 108L454 114ZM454 238L466 244L454 250Z" fill="#59716d"/>
+    <use href="#start" transform="translate(482 111)"/>
+    <rect x="600" y="95" width="56" height="16" fill="#007b6c"/>
+    <use href="#start" transform="translate(482 251)"/>
+    <g fill="#007b6c">
+      <rect x="544" y="219" width="28" height="16"/>
+      <rect x="685" y="219" width="28" height="16"/>
+    </g>
+    <g font-size="22" font-weight="700">
+      <text x="800" y="95">Gap closes</text>
+      <text x="800" y="235">Gap remains</text>
+    </g>
+    <g font-size="17" fill="#42565a">
+      <text x="800" y="122">Edges meet.</text>
+      <text x="800" y="262">Islands thicken.</text>
+      <rect x="36" y="249" width="26" height="13" rx="2" fill="#344450"/>
+      <text x="73" y="262">Earlier carbon</text>
+      <rect x="36" y="282" width="26" height="13" rx="2" fill="#007b6c"/>
+      <text x="73" y="295">Added carbon</text>
+    </g>
+  </g>
+</svg>
