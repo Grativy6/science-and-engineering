@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Graphene Forge · Rotation optimizer</title>
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="optimize.css">
+  <script defer src="physics.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="drum.js"></script>
+  <script defer src="runs.js"></script>
+  <script defer src="optimize.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 2 36 11V29L20 38 4 29V11Z M4 11 20 20 36 11 M20 20V38" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M4 29 20 20 36 29 M20 2V20" stroke="currentColor" stroke-width="1.5" opacity=".45"/>
+          <circle cx="20" cy="20" r="4" fill="currentColor"/>
+        </svg>
+        <div>Graphene Forge<small>HEARTHLINE ENGINEERING</small></div>
+      </div>
+      <nav aria-label="Instruments">
+        <button data-tab="reactor" aria-current="page">Reactor</button>
+        <button data-tab="optimal">Optimize</button>
+        <button data-tab="runs">Compare <span id="badge">0</span></button>
+      </nav>
+      <button class="quiet" id="help"><span aria-hidden="true">ⓘ</span> Lab notes</button>
+    </div>
+  </header>
+  <main>
+    <section id="reactor">
+      <div class="title">
+        <div><h1>Rotating collector</h1><p>Follow a copper patch through twelve pulses of carbon.</p></div>
+        <button id="saveRun" class="primary">＋ Save run</button>
+      </div>
+      <div class="workspace">
+        <div class="panel">
+          <div class="viewTop"><span class="status">Illustrative model</span><span class="mono" id="pulseLabel"></span></div>
+          <div id="chamber" class="field">
+            <canvas id="drum" aria-label="Cross-section of a fixed source inside twelve copper sectors. Select a sector on the ring or use the patch selector."></canvas>
+          </div>
+          <div class="legend centered"><span class="key copper">Copper</span><span class="key mint">Carbon dose</span><span class="key amber">Residual heat</span></div>
+          <div class="transport">
+            <button id="drumPlay" class="play">▶ Play</button>
+            <label class="sr" for="pulse">Current pulse</label>
+            <input id="pulse" type="range" min="1" max="12" value="12" step="1">
+            <button id="next" class="secondary" aria-label="Advance by one pulse">Step ›</button>
+          </div>
+        </div>
+        <aside class="stack">
+          <div class="panel pad">
+            <div class="between"><h2>Drum settings</h2><button class="text-btn" id="reset">Reset</button></div>
+            <div id="drumKnobs"></div>
+            <div class="readings">
+              <div><small>Patches reached</small><strong id="touched"></strong></div>
+              <div><small>Hottest patch</small><strong id="peak"></strong></div>
+            </div>
+          </div>
+          <div class="panel pad">
+            <div class="between"><h2>Patch history</h2><select id="patch" aria-label="Tracked copper patch"></select></div>
+            <canvas id="history" class="plot" role="img" aria-label="Dose per pulse and residual heat across pulses at the selected patch"></canvas>
+            <div class="between tiny"><span class="key mint" id="patchDose"></span><span class="key amber" id="patchHeat"></span></div>
+          </div>
+        </aside>
+      </div>
+      <div class="foot"><span>Each pulse delivers one unit. Heat is a relative index.</span><button data-jump="runs" class="text-btn">Compare runs →</button></div>
+    </section>
+
+    <section id="optimal" hidden>
+      <div class="title">
+        <div><h1>Find the coolest rotation</h1><p>Minimize the hottest moment across 12 pulses. Give every copper patch exactly one unit of carbon.</p></div>
+        <button id="useBest" class="primary">Open winner in Reactor →</button>
+      </div>
+      <div class="solverGrid">
+        <aside class="panel pad" id="conditions">
+          <div class="between"><h2>Test conditions</h2><button class="text-btn" id="fromDrum">Use drum settings</button></div>
+          <div id="optKnobs"></div>
+          <div class="opair">
+            <label for="baseStep">Compare against</label><select id="baseStep"></select>
+            <label for="optPatch">Track patch</label><select id="optPatch"></select>
+          </div>
+          <div class="opresets">
+            <button class="secondary" id="tryJ">Patch J</button><button class="secondary" id="try300">300° puzzle</button>
+          </div>
+          <p class="hint" id="mapNote">The first pulse is centered on A. Every test starts cold. Heat is a relative index.</p>
+        </aside>
+        <div class="panel pad" id="solution">
+          <div class="between"><span class="status" data-type="replay">Best advance per pulse</span><span class="mono" id="feasible"></span></div>
+          <div id="bestAngles" aria-live="polite"></div>
+          <div class="scoreRow"><div><small>Winning peak</small><b id="bestValue"></b></div><div><small id="baseName"></small><b id="baseValue"></b></div><div><small id="changeName">Peak reduction</small><b id="gain"></b></div></div>
+          <p id="explain"></p>
+          <div class="between"><h2 id="pulseHead">Patch history</h2><span class="smallkey">Dose by pulse</span></div>
+          <div id="strips"></div>
+          <div class="between optFooter"><button class="text-btn" id="downloadPair">↓ Run pair · JSON</button><button id="pairSave" class="text-btn">Save both &amp; compare →</button></div>
+        </div>
+      </div>
+      <div class="panel pad" id="speedPanel">
+        <div class="between"><h2>All 12 advance settings</h2><button class="text-btn" id="optExport">↓ Sweep CSV</button></div>
+        <p>Choose an angle to use it as the comparison. The bars show the highest heat on any patch at any pulse.</p>
+        <div id="speeds"></div>
+      </div>
+      <details class="panel pad" id="why"><summary>Why the result holds between slider stops</summary>
+        <p>Write the plume width as 30w degrees. Below a full plume, equal dose requires a step of 30k degrees with gcd(k, 12) dividing w. The proof checks all intervals between angular edge crossings using exact arithmetic. At 360°, every real advance works.</p>
+        <p>At a fixed position relative to the plume, each later pulse extends the same heat history by one nonnegative term. Thus the hottest reading at pulse 12 is also the highest over the whole run. This holds for whole-patch advances and a uniform full plume.</p>
+        <p>With half-life h in pulse intervals, each pulse retains q = 2<sup>−1/h</sup> of the previous heat before adding dose. At these twelve widths the same angles win for every finite h &gt; 0. The proof in <a href="../analysis/PROOF.md">analysis/PROOF.md</a> compares the resulting polynomials without sampling h.</p>
+        <p>For a pulse rate f in hertz, the forward speed is (advance in degrees) × f / 6 RPM, plus any whole turns between pulses. Opposite directions give reflected patterns. The model samples positions at pulse times and ignores motion during a pulse, conduction and chemistry.</p>
+      </details>
+    </section>
+    <section id="runs" hidden>
+      <div class="title"><div><h1>Compare runs</h1><p id="saveInfo"></p></div><button id="exportRuns" class="secondary">↓ Export runs</button></div>
+      <div id="empty" class="panel pad">
+        <h2>Try two drum speeds</h2>
+        <p>Save a run at 120° per pulse. Change the advance to 150°, keep the plume narrow and save again.</p>
+        <button class="primary" id="pairDemo">Compare example runs</button>
+      </div>
+      <div class="compare" id="columns"></div>
+      <p id="difference"></p>
+      <div class="panel pad" id="runShelf">
+        <div class="between"><h2>Run notebook</h2><label class="secondary file">↑ Open JSON<input id="openRuns" type="file" accept="application/json,.json"></label></div>
+        <div id="runList"></div>
+      </div>
+    </section>
+    <aside class="panel studies" aria-label="Related studies">
+      <b>Explore the 300° plume</b>
+      <a href="../patch-g/Patch-G.html">Split the thermometer ↗</a>
+      <a href="../half-a-patch/Half-a-Patch.html">Move the first pulse ↗</a>
+    </aside>
+    <footer><span>Graphene Forge · Rotating collector</span><span>Christopher D. Pang &amp; Hearthline</span></footer>
+  </main>
+  <dialog id="notes">
+    <div class="between"><h2>Lab notes</h2><button class="secondary" id="dismiss">Close</button></div>
+    <h3>Reactor · a timing experiment</h3>
+    <p>Christopher D. Pang’s v0.4 drawing puts a fixed source inside a rotating collector. Here we model one cross-section with twelve patches, one fixed plume and one unit per pulse. The beam and sparks illustrate direction. They carry no prediction of the arriving species.</p>
+    <p>Each sector receives the fraction of a uniform angular plume it overlaps. Heat decays by half over the chosen number of pulse intervals. Each new dose adds the same numerical amount to the local heat index. The model ignores conduction between patches, temperature-dependent chemistry, arc drift and gas drag.</p>
+    <p>At a 30° footprint, try 30° and 150° per pulse. Both visit twelve patches. Compare the heat left in neighbors when their turns come. A 360° footprint removes this timing effect. The drum does not model the deposited film, atomic structure or yield.</p>
+    <h3>Optimize · 12 equal doses</h3><p>The solver tries all twelve advance settings from cold, using the same drum function. It compares the highest heat at any patch and pulse among runs that deliver one unit to every patch. The interval and polynomial proof is in analysis/PROOF.md. All optimum ties are listed. Open and export use the first winning angle. Use drum settings copies the current controls and always simulates twelve pulses.</p>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <noscript>Enable JavaScript to run the lab offline.</noscript>
+</body>
+</html>

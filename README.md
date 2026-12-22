@@ -1,0 +1,33 @@
+# Science and Engineering
+
+How much does timing matter? A chain can change shape to survive a shift in its surroundings. A rotating collector can spread five identical hits across twelve pulses. Both models let you change the timing and watch the outcome.
+
+[**Download both labs**](https://github.com/Grativy6/science-and-engineering/archive/refs/heads/main.zip) · [SLEEP](SLEEP/) · [Graphene reactor](graphene-reactor/)
+
+Extract the ZIP and open either entry file below in your browser. Both labs work offline. The calculations, data tables and independent checks live beside each experiment.
+
+## 01 · [SLEEP](SLEEP/)
+
+**When does changing shape cost more than it saves?** A chain can switch to the safer shape, but each attempt carries a risk. In this example, short phases favor staying fixed. Longer phases give the chain time to benefit from switching.
+
+[![An illustrative two-state calculation crosses from a fixed-shape advantage to a switching advantage at 2.5561 time units per phase.](SLEEP/boundary.svg)](SLEEP/derivation.md)
+
+Open [SLEEP/SLEEP-Crossover.html](SLEEP/SLEEP-Crossover.html). Start at the default settings, step from five cycles to six, then select **Settled mix**. The early lead disappears. The [derivation](SLEEP/derivation.md) explains why a fresh 50/50 sample can change the verdict once.
+
+This companion to Christopher D. Pang’s SLEEP v0.2 uses illustrative rates. It measures survival in a mathematical model. An actual material and its recovered chemical capabilities remain open questions.
+
+## 02 · [Graphene reactor](graphene-reactor/)
+
+**Can we lower the hottest reading while giving every patch the same dose?** For a 150° plume and a cooling half-life of three pulse intervals, changing the advance from 30° to 150° lowers the peak heat index by 29.22%. Patch J gets five hits in both runs.
+
+[![The same dose on patch J gives a peak heat index of 0.6641 at 30 degrees per pulse and 0.4700 at 150 degrees per pulse.](graphene-reactor/analysis/patch-j.svg)](graphene-reactor/analysis/PROOF.md)
+
+Open [graphene-reactor/reactor-lab/index.html](graphene-reactor/reactor-lab/index.html) with its companion files in place. Select **Optimize** and try **Patch J**. Then follow the [300° plume](graphene-reactor/half-a-patch/the-middle.md) to see how shifting the first pulse changes the winner.
+
+The collector calculation tracks relative heat and dose. It makes no prediction of absolute temperature, graphene growth or film quality.
+
+## Credits
+
+Christopher D. Pang developed the SLEEP proposal and the rotating collector concept. Hearthline provided AI assistance with modeling, computation, software and exposition. Each folder records its assumptions and how to reproduce its results.
+
+[Apache License 2.0](LICENSE) · Embedded fonts carry their own license notices.

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 216" width="940" height="216" role="img"><title>Five equal hits on patch J. The peak heat index drops from 0.6641 to 0.4700 when hits are spread over twelve pulses.</title>
+<rect width="940" height="216" rx="15" fill="#f8f6f0"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#242630">
+<text x="32" y="37" fill="#9a4e2d" text-anchor="start" font-size="15" font-weight="700" >GRAPHENE REACTOR    /    02</text>
+<text x="32" y="91" fill="#006b64" text-anchor="start" font-size="48" font-weight="700" font-family="Georgia,serif">29.22% </text>
+<text x="32" y="119" fill="#625d5a" text-anchor="start" font-size="16" font-weight="400" >lower peak heat at the same dose</text>
+<text x="32" y="159" fill="#272931" text-anchor="start" font-size="16" font-weight="700" >150° plume  ·  12 pulses</text>
+<text x="32" y="184" fill="#625d5a" text-anchor="start" font-size="14" font-weight="400" >Half-life of three pulse intervals</text>
+<path d="M344 25L344 191" stroke="#dfdbd2" stroke-width="1" stroke-dasharray="none"/>
+<text x="375" y="34" fill="#625d5a" text-anchor="start" font-size="14" font-weight="700" >Advance</text>
+<text x="470" y="34" fill="#625d5a" text-anchor="start" font-size="14" font-weight="700" >Hits on patch J</text>
+<text x="906" y="34" fill="#625d5a" text-anchor="end" font-size="14" font-weight="700" >Peak index</text>
+<text x="375" y="82" fill="#b14750" text-anchor="start" font-size="20" font-weight="700" >30°</text>
+<rect x="470" y="62" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<rect x="498" y="62" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<rect x="526" y="62" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<rect x="554" y="62" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<rect x="582" y="62" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<rect x="610" y="62" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<rect x="638" y="62" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<rect x="666" y="62" width="23" height="28" rx="4" fill="#b14750"/>
+<rect x="694" y="62" width="23" height="28" rx="4" fill="#b14750"/>
+<rect x="722" y="62" width="23" height="28" rx="4" fill="#b14750"/>
+<rect x="750" y="62" width="23" height="28" rx="4" fill="#b14750"/>
+<rect x="778" y="62" width="23" height="28" rx="4" fill="#b14750"/>
+<text x="906" y="82" fill="#b14750" text-anchor="end" font-size="19" font-weight="700" >0.6641</text>
+<text x="375" y="146" fill="#006b64" text-anchor="start" font-size="20" font-weight="700" >150°</text>
+<rect x="470" y="126" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<text x="481.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >1</text>
+<rect x="498" y="126" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<text x="509.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >2</text>
+<rect x="526" y="126" width="23" height="28" rx="4" fill="#006b64"/>
+<text x="537.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >3</text>
+<rect x="554" y="126" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<text x="565.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >4</text>
+<rect x="582" y="126" width="23" height="28" rx="4" fill="#006b64"/>
+<text x="593.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >5</text>
+<rect x="610" y="126" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<text x="621.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >6</text>
+<rect x="638" y="126" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<text x="649.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >7</text>
+<rect x="666" y="126" width="23" height="28" rx="4" fill="#006b64"/>
+<text x="677.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >8</text>
+<rect x="694" y="126" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<text x="705.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >9</text>
+<rect x="722" y="126" width="23" height="28" rx="4" fill="#006b64"/>
+<text x="733.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >10</text>
+<rect x="750" y="126" width="23" height="28" rx="4" fill="#e5e1d9"/>
+<text x="761.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >11</text>
+<rect x="778" y="126" width="23" height="28" rx="4" fill="#006b64"/>
+<text x="789.5" y="180" fill="#625d5a" text-anchor="middle" font-size="13" font-weight="400" >12</text>
+<text x="906" y="146" fill="#006b64" text-anchor="end" font-size="19" font-weight="700" >0.4700</text>
+<text x="636" y="204" fill="#625d5a" text-anchor="middle" font-size="14" font-weight="400" >Pulse number</text>
+</g></svg>

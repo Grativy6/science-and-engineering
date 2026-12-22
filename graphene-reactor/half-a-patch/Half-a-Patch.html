@@ -1,0 +1,274 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Half a patch · The missing middle</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1519;--band:#122126;--dim:#acc1c5;--ink:#f0f5ef;--rule:#31464d;--g:#79e6d0;--h:#ff9fb2;--r:#ffca78;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:992px;margin:auto;padding:24px}header,.spread,.keys,.options,.outer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,.kicker{font:600 12px/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--dim)}header{border-bottom:1px solid var(--rule);padding-bottom:15px}header span{color:var(--g)}
+h1{font-size:clamp(31px,5vw,51px);line-height:1.1;letter-spacing:-.05em;margin:24px 0 8px}p{margin:7px 0 13px;color:var(--dim)}h2{font-size:21px;margin:25px 0 8px;letter-spacing:-.03em}
+button{background:#18292f;color:var(--ink);font:600 14px system-ui;border:1px solid var(--rule);padding:9px 12px;border-radius:9px;cursor:pointer}button:hover{border-color:var(--dim)}button[aria-pressed=true]{background:var(--g);color:#122126;border-color:var(--g)}input,svg{width:100%;display:block;margin:0;cursor:pointer}input{accent-color:var(--g);height:28px}button:focus-visible,input:focus-visible{outline:2px solid var(--h);outline-offset:2px}
+.options,.keys{justify-content:start;gap:7px}.outer{align-items:start;margin:21px 0 14px}.outer label{width:32%;font-size:14px;color:var(--dim)}output{color:var(--ink);font:600 15px var(--mono)}
+.panel{border-radius:17px;background:var(--band);border:1px solid var(--rule);padding:18px}#lead{font-size:19px;letter-spacing:-.025em}#lead b{color:var(--r)}#nums{font:14px/1.6 var(--mono);color:var(--dim);display:flex;flex-wrap:wrap;column-gap:20px;margin-top:7px}#nums b{color:var(--ink)}
+#plot{touch-action:pan-y}#plot text{font:12px var(--mono);fill:var(--dim)}#plot .badge{fill:var(--ink);font-weight:bold}
+.keys{margin-top:6px}.keys button{font-size:13px;background:var(--bg);flex:auto;white-space:nowrap}.keys b{display:inline-block;margin-left:5px;font-family:var(--mono);color:var(--g)}.keys button:nth-last-child(2) b{color:var(--r)}
+#story{color:var(--ink);font-size:15px;min-height:1.5em;margin:14px 0 0}
+.small{font-size:14px}#finer{margin:16px 0 22px;padding-left:14px;border-left:2px solid var(--g)}details{border-block:1px solid var(--rule);padding:13px 0}summary{font-weight:600;cursor:pointer}article{max-width:760px;margin:25px auto 30px;overflow-x:auto}article p{color:#d5e1df}article h1{font-size:27px}pre{background:#14252b;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--g);font:14px/1.65 var(--mono);border-radius:8px}table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow:auto}td,th{padding:8px 13px;border-bottom:1px solid var(--rule)}footer{margin:24px 0 8px;text-transform:none;letter-spacing:0;font-weight:400}a{color:var(--g)}[hidden]{display:none!important}
+@media(max-width:760px){.outer label{width:100%}.outer{gap:7px}.panel{padding:12px}main{padding:15px}.keys button{flex:1 0 42%}.outer .options{margin-bottom:6px}header{gap:4px}#lead{font-size:17px}#nums{font-size:13px}#story{min-height:3em}article table{font-size:12px}td,th{padding:6px}}
+</style><main>
+<header><span>Graphene Forge · First pulse</span>300° plume &nbsp;·&nbsp; 12 pulses</header>
+<h1>The middle of half a patch</h1>
+<p>Shift the first pulse from the center of A toward B. Watch which sector gets hottest and which rotation keeps that peak lower. Each of the twelve sectors gets the same total dose.</p>
+<div class="outer">
+<div class="options" role="group" aria-label="Advance to compare with 60 degrees"><button id="plus" aria-pressed="true">+150°</button><button id="minus" aria-pressed="false">−150° / 210°</button></div>
+<label><span class="spread">First pulse <output id="pv" for="phase"></output></span><input type="range" id="phase" min="0" max="15" value="0" step="any"></label>
+<label><span class="spread">Half-life in pulses <output id="hv" for="life"></output></span><input type="range" id="life" min=".5" max="10" step=".01" value="3"></label>
+</div>
+<div class="panel">
+<div id="lead" aria-live="polite"></div>
+<div id="nums"></div>
+<svg id="plot" role="img" aria-label="Peak heat versus starting shift. Click or drag to choose a shift."></svg>
+<div class="keys"><button id="center">Center <b>0°</b></button><button id="best">G meets H <b id="opt"></b></button><button id="tie">Speeds tie <b id="eq"></b></button><button id="edge">Edge <b>15°</b></button></div>
+<p id="story"></p>
+</div>
+<p class="small" id="reverse"></p>
+<p id="finer" class="small"></p>
+<details><summary>Read the proof and the cooling results</summary><article><h1 id="the-middle-of-half-a-patch">The middle of half a patch</h1>
+<p>The initial shift φ runs from 0° to 15° toward B. Use the Forge
+convention, first center φ, next center φ + advance. Each of twelve
+pulses deposits a unit uniformly over 300° on a cold drum. Each sector
+keeps a fraction q = 2^(−1/h) of its previous heat, with h the half-life
+in pulse intervals. There is no heat flow between sectors. The objective
+is the largest sector reading after any pulse under equal cumulative
+dose. All values are relative.</p>
+<h2 id="the-two-events">The two events</h2>
+<p>At h = 3 and a positive 150° advance, G cools as the first center
+moves toward B. H warms. First they tie, then H catches the peak of the
+60° run.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">First shift</th>
+<th style="text-align: center;">Hottest at +150°</th>
+<th style="text-align: right;">Peak at +150°</th>
+<th style="text-align: right;">Peak at +60°</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0°</td>
+<td style="text-align: center;">G</td>
+<td style="text-align: right;">0.414219427</td>
+<td style="text-align: right;">0.415063914</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9.888050°</td>
+<td style="text-align: center;">G and H</td>
+<td style="text-align: right;">0.409379218</td>
+<td style="text-align: right;">0.415063914</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">12.273386°</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: right;">0.415063914</td>
+<td style="text-align: right;">0.415063914</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15°</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: right;">0.421561940</td>
+<td style="text-align: right;">0.415063914</td>
+</tr>
+</tbody>
+</table>
+<p>The middle two rows are evaluated at the exact angles below. The
+first is the minimum peak for the positive 150° advance. The second is
+the unique tie of the two advances on this half-patch.</p>
+<h2 id="follow-the-60-shadow">Follow the 60° shadow</h2>
+<p>Write b = 1/2 − φ/30° and a = 1 − b. Each pulse misses one sector
+completely. It also misses fraction b of the preceding sector and a of
+the following sector. A full hit adds 1/10. With twelve equally spaced
+sectors the heat field shifts by an integer number of sectors each pulse
+for the advances considered here. In the frame of the plume, each new
+reading contains every term of the preceding reading and one extra
+nonnegative term. The maximum is therefore attained at pulse 12.</p>
+<p>Measure the age of pulse 12 as zero, pulse 11 as one, and so on.
+Write D for the sum of the missed fractions weighted by q to the power
+of age. The terminal heat at a sector is</p>
+<pre><code>(1 + q + … + q¹¹ − D) / 10.</code></pre>
+<p><strong>Smaller D means hotter.</strong> For ±60° each central miss
+repeats after six pulses. The smallest possible missing sum is D₆₀ = q¹¹
++ q⁵. G attains it. The sectors with fractional misses take convex
+combinations of pairs of full-miss histories, so none gets hotter.</p>
+<p>For +150°, the step is five sectors, and 5 × 5 = 1 modulo 12. Moving
+one sector around the drum advances the central-miss time by five pulses
+modulo 12. When its own full miss has age j, the sector's total missing
+sum is</p>
+<pre><code>D(j) = q^j + a q^((j+5) mod 12) + b q^((j−5) mod 12).</code></pre>
+<p>Within each of 0…4, 5…6 and 7…11 the exponents all increase with j.
+Only the last j in each range can minimize D. Eliminate 4 because D(4) −
+D(11) = b(q⁴−q⁶) + a(q⁹−q¹¹) &gt; 0. Two candidates remain.</p>
+<pre><code>G  ·  D(11) = q¹¹ + a q⁴  + b q⁶
+H  ·  D(6)  = q⁶  + a q¹¹ + b q</code></pre>
+<p>Thus G's heat falls and H's rises linearly with φ. Their maximum has
+a corner where they meet. Put A = q⁴ − q⁶ and B = q − q¹¹. Then D(11) −
+D(6) = aA − bB and B &gt; A &gt; 0. The minimizing angle follows from aA
+= bB.</p>
+<pre><code>φ_best = 15° × (B−A)/(B+A)</code></pre>
+<p>G's missing sum exceeds D₆₀ throughout the interval because their
+difference is q⁴(1−q)(a−bq) &gt; 0. Only H can cross the 60° peak.
+Subtracting its missing sum from D₆₀ gives</p>
+<pre><code>10 × (heat of H at +150° − peak at 60°)
+    = q⁵(1−q) − b q(1−q¹⁰).</code></pre>
+<p>Set this to zero. For S = 1 + q + … + q⁹,</p>
+<pre><code>φ_cross = 15° − 30° × q⁴/S.</code></pre>
+<p>This lies strictly between the best angle and 15°. In particular the
+150° reading starts below the 60° peak, falls, and only then rises past
+it. Straight interpolation between the two endpoint peaks misses the
+change of sector.</p>
+<h2 id="the-cooling-dial">The cooling dial</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Half-life</th>
+<th style="text-align: right;">Best shift for +150°</th>
+<th style="text-align: right;">+150° ties 60°</th>
+<th style="text-align: right;">−150° ties 60°</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">14.566891°</td>
+<td style="text-align: right;">14.912109°</td>
+<td style="text-align: right;">9.000000°</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">12.426273°</td>
+<td style="text-align: right;">14.061584°</td>
+<td style="text-align: right;">5.000000°</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10.370426°</td>
+<td style="text-align: right;">12.732440°</td>
+<td style="text-align: right;">2.573593°</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9.888050°</td>
+<td style="text-align: right;">12.273386°</td>
+<td style="text-align: right;">1.725200°</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9.731962°</td>
+<td style="text-align: right;">12.026033°</td>
+<td style="text-align: right;">1.038059°</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9.787422°</td>
+<td style="text-align: right;">11.954910°</td>
+<td style="text-align: right;">0.519652°</td>
+</tr>
+</tbody>
+</table>
+<p>The positive crossing decreases throughout Forge's 0.5–10 dial.
+Beyond it, the crossing reaches a shallow minimum near 11.954056° at h ≈
+11.365956, then approaches 12° from below. As h tends to zero, it
+approaches 15°. These are limits. At q = 1 all equal-dose runs finish at
+the same heat.</p>
+<p>To check the turn, differentiate q⁴/S with respect to log q. Its
+derivative has the sign of 4 − μ, where μ is the mean of j = 0…9 with
+weights proportional to q^j. The derivative of μ with respect to log q
+equals the strictly positive variance of j. Thus μ rises from zero to
+4.5 and passes 4 exactly once.</p>
+<h2 id="reverse-just-the-rotation">Reverse just the rotation</h2>
+<p>Keep the positive shift, but change the advance from +150° to −150°
+(210°). Reflection swaps a and b in the minimum calculation. Now G stays
+hottest because bA − aB &lt; 0. Its missing sum is q¹¹ + b q⁴ + a q⁶.
+Equating this to D₆₀ gives</p>
+<pre><code>φ_reverse = 15° × (1−q)/(1+q).</code></pre>
+<p>At h = 3, positive and negative rotation yield opposite advice all
+the way from 1.725200° to 12.273386°, excluding the ties. Reflection
+preserves the answer when both the initial shift and advance
+reverse.</p>
+<p><strong>All twelve grid advances.</strong> If k is the advance in 30°
+units, the full misses repeat gcd(k,12) times on each visited sector. A
+value of three or more rules out equal dose, which requires two full
+misses' worth on each sector. Values one and two both work since a+b =
+1. This leaves ±30°, ±60° and ±150°. At ±30°, the sector whose central
+miss has age 10 has D ≤ q¹⁰ + q⁹ &lt; D₆₀, so these advances lose. For
+interior shifts the positive 150° peak is lower than the reverse one.
+Its G missing sum exceeds the reverse G sum by (a−b)A, and its H sum
+exceeds the reverse G sum by b(B−A). Hence for 0° &lt; φ &lt; φ_cross
+the positive 150° step wins outright, with ±60° taking over past the
+tie. At zero the two 150° directions tie. This grid comparison makes no
+claim about other real-valued advances.</p>
+<h2 id="why-a-finer-reading-erases-this-switch">Why a finer reading
+erases this switch</h2>
+<p>At +150° the hottest continuous region extends 30° between two
+neighboring shadow centers. It misses pulses 1 and 6. At ±60° the
+hottest region extends 60° and misses 1 and 7. These plateaus follow
+from the same missing sums at sector boundaries, where each open 30°
+interval has one history. Any uniform partition with sector width at
+most 15° has at least one whole sector inside each hottest plateau at
+every phase. With heat normalized per 30° of surface, the finer readings
+therefore give 60° the advantage for every shift. This describes the
+model's spatial averaging. How much of a physical drum shares heat
+between pulses is still an experimental question.</p>
+</article></details>
+<footer>Christopher D. Pang &amp; Hearthline · <a href="../reactor-lab/index.html#optimal">Back to Graphene Forge</a> · 22 December 2026<br>Offline model of equal sectors with independent cooling. Heat uses relative units. Physical temperature and yield require measurements.</footer></main>
+<script>
+const $=id=>document.getElementById(id),fix=(v,n=6)=>v.toFixed(n),angle=x=>fix(x,4)+'°',sum=(q,n)=>Array.from({length:n},(_,i)=>q**i).reduce((a,b)=>a+b,0);
+let sign=1,lock='best',pos=0,geom;
+function solve(h){
+ const q=2**(-1/h),A=q**4-q**6,B=q-q**11,U=sum(q,12),base=(U-q**11-q**5)/10;
+ const best=15*(B-A)/(A+B),cross=15-30*q**4/sum(q,10),rev=15*(1-q)/(1+q);
+ function heat(x,s){let a=.5+s*x/30,b=1-a;
+  let g=(U-q**11-a*q**4-b*q**6)/10,hh=(U-q**6-a*q**11-b*q)/10;return {g,hh,peak:Math.max(g,hh)}}
+ return {q,base,best,cross,rev,heat}
+}
+function draw(f,tie,cur){
+ const svg=$('plot'),w=svg.clientWidth,h=w<500?242:272,L=74,R=w-15,T=34,D=h-36;
+ const col='#79e6d0',rose='#ff9fb2',gold='#ffca78',dim='#465e64';
+ const a=f.heat(0,sign),b=f.heat(15,sign),v=f.heat(f.best,1),bot=sign===1?v.peak:a.peak,top=b.peak,diff=top-bot;
+ const x=t=>L+(R-L)*t/15,y=z=>T+(D-T)*(top-z)/diff;
+ geom={L,R};let code='';
+ const line=(u,v,i,j,c,width=1,dash='')=>code+='<line x1="'+u+'" y1="'+v+'" x2="'+i+'" y2="'+j+'" stroke="'+c+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" stroke-linecap="round"/>';
+ const label=(u,v,s,k='middle',cl='')=>code+='<text x="'+u+'" y="'+v+'" text-anchor="'+k+'" class="'+cl+'">'+s+'</text>';
+ const dot=(u,v,r,c)=>code+='<circle cx="'+u+'" cy="'+v+'" r="'+r+'" fill="'+c+'" stroke="#122126" stroke-width="2"/>';
+ label(0,17,'Peak heat','start');
+ for(let i=0;i<=15;i+=3){line(x(i),T,x(i),D,dim,1,'2 6');label(x(i),D+23,i+'°')}
+ for(let i=0;i<4;i++){let t=top-diff*i/3;line(L,y(t),R,y(t),'#2b4148');label(L-8,y(t)+4,fix(t,6),'end')}
+ line(L,y(f.base),R,y(f.base),gold,2,'6 5');
+ const bestX=x(f.best);
+ if(sign>0){
+  line(L,y(a.g),bestX,y(v.peak),col,3.5);line(bestX,y(v.peak),R,y(b.hh),rose,3.5);dot(bestX,y(v.peak),5,col)
+ }else line(L,y(a.g),R,y(b.peak),col,3.5);
+ dot(x(tie),y(f.base),5.3,gold);
+ const z=x(pos);line(z,T-7,z,D+4,'#effafa',1.2,'3 4');dot(z,y(cur.peak),6,'#ffffff');
+ label(Math.max(L+36,Math.min(R-30,z)),17,angle(pos),'middle','badge');
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';svg.innerHTML=code;
+}
+function update(){
+ const h=+$('life').value,f=solve(h),tie=sign===1?f.cross:f.rev,step=sign===1?'+150°':'−150°';
+ if(lock==='best'&&sign<0)lock='center';
+ if(lock)pos={best:f.best,tie:tie,center:0,edge:15}[lock];
+ $('phase').value=pos;$('pv').textContent=angle(pos);$('hv').textContent=fix(h,2);
+ $('plus').setAttribute('aria-pressed',sign>0);$('minus').setAttribute('aria-pressed',sign<0);
+ $('best').hidden=sign<0;$('opt').textContent=angle(f.best);$('eq').textContent=angle(tie);
+ const t=f.heat(pos,sign),delta=t.peak-f.base,istie=Math.abs(delta)<1e-12,sector=Math.abs(t.g-t.hh)<1e-12?'G and H':t.g>t.hh?'G':'H';
+ $('lead').innerHTML=istie?'<b>The advances tie.</b> Both peaks reach '+fix(f.base,8)+'.':'<b>'+(delta<0?step:'60°')+' wins.</b> Its peak is lower by '+fix(Math.abs(delta),8)+'.';
+ $('nums').innerHTML='<span style="color:#ffca78">┄ 60° &nbsp;<b>'+fix(f.base,8)+'</b></span><span><span style="color:#79e6d0">━ G</span>'+(sign>0?' <span style="color:#ff9fb2">━ H</span>':'')+' &nbsp;'+step+' &nbsp;<b>'+fix(t.peak,8)+'</b></span>';
+ $('story').textContent=sign<0?'G stays hottest for −150°. Shifting toward B heats G from the start.':sector==='G and H'?'G and H are equally hot. This is the lowest peak for +150°. Keep shifting and H takes over.':sector==='G'?'G is hottest at +150°. Moving toward B cools G while H warms up.':'H is hottest at +150°. '+(istie?'This is where 60° catches up.':delta>0?'The 60° advance now keeps the lower peak.':'The peak is rising, but 150° still wins.');
+ $('reverse').textContent='At this half-life, +150° and −150° give opposite answers against 60° between '+angle(f.rev)+' and '+angle(f.cross)+'. Try reversing at the same shift.';
+ $('finer').innerHTML='<b>24 sectors, same twelve pulses.</b> At any shift, 60° peaks at '+fix(f.base,7)+' and either 150° direction peaks at '+fix(f.heat(15,1).peak,7)+'. A 15° sector fits entirely inside the hottest 30° strip. All values use the same surface area for comparison.';
+ draw(f,tie,t)
+}
+for(const id of ['center','best','tie','edge'])$(id).onclick=()=>{lock=id;update()};
+for(const id of ['plus','minus'])$(id).onclick=()=>{sign=id==='plus'?1:-1;lock=null;update()};
+$('phase').oninput=e=>{lock=null;pos=+e.target.value;update()};$('life').oninput=update;
+function mouse(e){let t=(e.clientX-$('plot').getBoundingClientRect().left-geom.L)/(geom.R-geom.L);pos=Math.min(15,Math.max(0,15*t));lock=null;update()}
+$('plot').onpointerdown=e=>{$('plot').setPointerCapture(e.pointerId);mouse(e)};$('plot').onpointermove=e=>{if($('plot').hasPointerCapture(e.pointerId))mouse(e)};
+window.addEventListener('resize',update);update()
+</script></html>

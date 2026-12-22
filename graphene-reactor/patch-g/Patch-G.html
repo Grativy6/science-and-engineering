@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What patch G hides · Graphene Forge</title>
+<style>
+:root{color-scheme:dark;--ink:#f1f5f1;--muted:#afc1c6;--p:#111e24;--line:#2c4148;--mint:#73ecd1;--gold:#ffc06b;--bg:#0a1318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1100px;margin:auto;padding:24px 3% 35px}header,.bar,.control,.subhead,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,.mono,small{font:12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+header b{color:var(--mint);display:flex;align-items:center;gap:12px}
+h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.05em;line-height:1.12;margin:24px 0 9px}p{color:var(--muted);margin:5px 0 16px}h2{margin:0;font-size:21px;letter-spacing:-.03em}a{color:var(--mint)}
+button{background:transparent;color:var(--muted);font:600 14px system-ui;cursor:pointer;padding:10px 14px;border:0;border-radius:7px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{background:var(--mint);color:#0a2924}button:hover{box-shadow:inset 0 0 0 1px var(--mint)}
+.switch{display:flex;gap:4px;border-radius:12px;background:#071014;padding:4px}
+.control{padding:12px 16px;background:var(--p);border-radius:14px;border:1px solid var(--line);margin-top:20px}
+.cool{display:grid;grid-template-columns:1fr auto;gap:0 12px;min-width:275px;font-size:13px;color:var(--muted)}
+#life{font:bold 15px monospace;color:var(--mint)}
+input{width:100%;grid-column:1/3;accent-color:var(--mint);cursor:pointer;margin:6px 0 0}
+.summary{margin:21px 1px 14px;font-size:clamp(17px,2vw,22px);letter-spacing:-.02em}
+.summary strong{color:var(--mint)}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--p);padding:18px 21px;margin:12px 0}
+.track{display:grid;grid-template-columns:90px minmax(0,1fr) 112px;gap:14px;align-items:center}
+.label{font-size:15px}.result{text-align:right;font:500 17px monospace}
+.row{display:grid;grid-template-columns:repeat(12,1fr);text-align:center;gap:5px;align-items:center}
+.row span{display:grid;place-items:center;border:1px solid #46565d;height:34px;border-radius:5px;color:#42616e;font-size:13px}
+.row .full{border-color:var(--c);background:var(--c)}.row .half{background:linear-gradient(to top,var(--c) 50%,transparent 50%);border-color:var(--c)}
+.row .num{font:12px monospace;color:var(--muted);border:none;height:19px}
+.row .miss{border-style:dashed;color:#9aadb4}
+.panel .track+.track{margin-top:6px}.subhead{margin:0 0 12px}.label,.subhead small{color:var(--muted)}.subhead b{color:var(--c);font-size:21px;font-weight:600}
+.live{color:var(--c);font-weight:700}.off{opacity:.68}
+.keys{justify-content:flex-start;color:var(--muted);font-size:13px;gap:8px 18px;margin:14px 0 10px}.keys span{display:inline-flex;align-items:center;gap:6px}.keys i{width:14px;height:14px;background:#8fa8ae;border:1px solid #8fa8ae;border-radius:3px}.keys .hf{background:linear-gradient(to top,#8fa8ae 50%,transparent 50%)}.keys .no{background:transparent;border-style:dashed}
+.panel .bar{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:14px}
+.bar output{font-family:monospace;font-size:16px;color:var(--ink)}
+.call{font-size:15px;color:#d5e5ea;margin-top:13px}
+.bits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.bits div{padding:16px;border-left:3px solid var(--gold);background:#182127}.bits div+div{border-color:var(--mint)}.bits b{font:500 18px monospace}
+.bits p{font-size:14px;margin:6px 0 0}
+#extra{margin:26px 0 20px;padding:20px 0;border-block:1px solid var(--line)}
+#extra p{font-size:15px;margin:9px 0}
+#extra button{border:1px solid #3b535a;color:var(--mint);padding:7px 10px}
+details{margin:14px 0;padding:12px 2px}summary{cursor:pointer;color:var(--mint);font-weight:600}
+#proof{max-width:880px;margin:25px auto}#proof h2{margin:28px 0 12px}#proof p{color:#d1dfe1;line-height:1.7}
+code,pre{background:var(--p);padding:4px 7px;border-radius:5px;font-size:14px}
+pre{padding:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:12px 0 16px;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:10px 6px}
+td:last-child,th:last-child{text-align:right}
+footer{padding:14px 0 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:750px){.cool{width:100%}.panel{padding:12px}.track{grid-template-columns:68px minmax(0,1fr) 84px;gap:8px}.row{gap:3px}.label{font-size:13px}.result{font-size:14px}button{font-size:13px;padding:9px}.bits{grid-template-columns:1fr}}
+@media(max-width:545px){.track{grid-template-columns:1fr 1fr;gap:5px}.row{grid-column:1/3;grid-row:2}.row span{height:20px}.numberhead{display:flex;gap:0}.numberhead .row{width:100%}.numberhead small{display:none}.subhead{margin-bottom:6px}.subhead b{font-size:18px}.subhead small{font-size:10px}.panel .track+.track{margin-top:7px}.control{padding:10px}.switch{width:100%}.switch button{flex:1;padding:9px 5px}.cool{min-width:0}.bits{gap:9px}header{font-size:11px}p{font-size:15px}td,th{padding:8px 4px;font-size:13px}}
+</style>
+<main>
+<header><b><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><circle cx="17" cy="17" r="14" stroke="#324b51"/><path d="M10 29.124a14 14 0 1 1 14 0L17 17Z" fill="#73ecd12b"/><path d="M17 17v14" stroke="#ffc06b"/></svg>Graphene Forge &nbsp; / &nbsp; Patch G</b><span>300° plume &nbsp; · &nbsp; 12 pulses</span></header>
+<h1>What patch G hides</h1>
+<p>Same drum. Same twelve pulses. Each half of G gets ten full hits. Switch between averaging the halves and taking the hotter reading.</p>
+<div class="control">
+<div class="switch"><button id="coarse" aria-pressed="true">12 patch means</button><button id="fine" aria-pressed="false">24 half-patches</button></div>
+<label class="cool">Cooling half-life <output id="life"></output><input id="h" type="range" min=".5" max="10" step=".01" value="3"></label>
+</div>
+<div class="summary" id="claim" aria-live="polite"></div>
+<div class="keys"><span><i></i>Full hit</span><span><i class="hf"></i>Half hit</span><span><i class="no"></i>Miss</span><span>Read pulses 1–12 from left to right.</span></div>
+<div id="runs"></div>
+<p class="call" id="recap"></p>
+<p style="font-size:13px">The two halves span 165°–180° and 180°–195°. Heat is normalized to the same area in both views. A full hit adds 0.1. Each score is a model index. No measured temperature is implied.</p>
+<details><summary>See all eligible advances and the exact heat differences</summary>
+<table><thead><tr><th>Step</th><th>Hottest mean</th><th>Hottest half</th></tr></thead><tbody id="more"></tbody></table>
+<p>Every half receives one unit in total. The clockwise and counterclockwise runs are mirror images. The whole drum is checked at every pulse.</p>
+<div class="bits"><div><b>q⁴(1−q)² / 20</b><p>Advantage of 150° on the original patch averages.</p></div><div><b>q⁵(1−q) / 10</b><p>Advantage of 60° when each half is read separately.</p></div></div>
+<p>Here q = 2<sup>−1/h</sup> is the fraction of heat retained after one interval. Both expressions are positive for every finite h &gt; 0.</p></details>
+<section id="extra"><small>Different experiment &nbsp; / &nbsp; 24 pulses</small>
+<h2>What if we also double the pulse count?</h2>
+<p>Here the drum starts centered on one of 24 equal patches. Each pulse advances a whole number of 15° steps. The 300° plume now spans 20 patches. Use the same half-life dial or try either example.</p>
+<div class="bar"><div><button id="fast">1 interval</button> <button id="slow">3 intervals</button></div><b id="v24"></b></div>
+<p id="e24"></p><p>The switch occurs at about 1.095351 intervals. In this separate 24-pulse experiment, a full hit adds 0.05. Compare advances within the experiment.</p></section>
+<details><summary>General rule, proof and the two-patch gap family</summary><article id="proof"><h1 id="what-patch-g-hides">What patch G hides</h1>
+<p>A companion to Graphene Forge. The calculation uses
+the Forge drum's linear heat index with independent cooling. The first
+pulse is centered on patch A. After each equally spaced pulse the new
+reading is the previous reading times q, plus that pulse's dose, where q
+= 2^(−1/h) and h is the positive finite half-life in pulse intervals.
+All initial readings are zero. The objective is the maximum over all
+patches and pulses under equal cumulative dose.</p>
+<h2 id="1-same-drum-same-pulses-two-thermometers">1. Same drum, same
+pulses, two thermometers</h2>
+<p>Keep 12 pulses, a uniform 300° plume and the original 30° patch
+boundaries. The unexposed arc spans 60°. For the grid steps below, each
+15° half is either fully illuminated or entirely skipped. For both
+resolutions report heat per original patch area. A lit half receives
+1/20 of a pulse on half the area, giving a local increment of 1/10 in
+those units. Every half gets exactly ten full hits.</p>
+<p>At 60° the first and seventh pulses miss both halves of G. At 150°
+the first pulse still misses all of G. Pulse 6 misses its upper-angle
+half and pulse 8 misses its lower-angle half. Write a pulse's age as the
+number of pulse intervals since that pulse, counted at the end.
+Define</p>
+<pre><code>S = (1 + q + ... + q^11)/10.</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Reading</th>
+<th>Peak at 60°</th>
+<th>Peak at 150°</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original 30° patch mean</td>
+<td>S − (q^11 + q^5)/10</td>
+<td>S − (q^11 + (q^4+q^6)/2)/10</td>
+</tr>
+<tr class="even">
+<td>Hottest 15° half</td>
+<td>S − (q^11 + q^5)/10</td>
+<td>S − (q^11 + q^6)/10</td>
+</tr>
+</tbody>
+</table>
+<p>G attains each peak. For 150° the two halves have distinct readings.
+One half has six consecutive hits at the end, the other has four. For
+60° they each have five. Comparing 60° and 150° on the whole patch
+gives</p>
+<pre><code>P60 − P150 = q^4 (1−q)^2 / 20 &gt; 0.</code></pre>
+<p>Splitting each patch, with every pulse unchanged, reverses the
+ordering</p>
+<pre><code>P150 − P60 = q^5 (1−q) / 10 &gt; 0.</code></pre>
+<p>At 150°, the two hottest half-patches meet at the G/H boundary. A 15°
+shift of all the original patch boundaries would expose the same hot
+region in one 30° measurement. No reaction model is needed for this
+effect.</p>
+<p>The equal-dose Forge settings are ±30°, ±60° and ±150°. To see this,
+let k be the integer step in 30° units and g = gcd(k,12). Each center in
+a residue class gets g visits. The shadow weights are ½, 1, ½. For g=1
+and 2 the sum per patch is 2. For g≥3 the center alone contributes at
+least 3. Reflection pairs the two signs.</p>
+<p>The checker verifies the peak formulas against every eligible grid
+row and excludes ±30°. In a frame moving with a whole-patch advance,
+each pulse adds one more nonnegative term to each relative position's
+heat history, so the maximum cannot decrease. This also holds on the
+refined grid. Thus the terminal peaks are the peaks over the whole
+run.</p>
+<h2 id="2-a-general-optimum-for-the-hottest-point">2. A general optimum
+for the hottest point</h2>
+<p>Let a circle receive P instantaneous uniform pulses of angular width
+W, where 0 &lt; W &lt; 360°. Advance by the same angle after each pulse.
+Demand equal integrated dose at every angular location, ignoring
+measure-zero boundary conventions. Use half-open arcs to resolve ties.
+Then m = PW/360° must be an integer. Whenever this holds, an advance of
+W or −W minimizes the hottest local reading for every 0 &lt; q &lt; 1.
+Other advances may tie.</p>
+<p><strong>Proof.</strong> Equal coverage implies the first angular
+Fourier coefficient of the sum of the arc indicators is zero. A single
+proper arc has nonzero first coefficient (in radians, its magnitude
+before normalization is 2 sin(W/2)). Hence the geometric sum of the P
+rotations vanishes. The advance is nonzero modulo one turn, and P
+advances make a whole number of turns. Thus all cyclic shifts of any
+location's binary exposure record occur at locations on the circle.</p>
+<p>Read a location's P hits and misses from newest to oldest. Subtract
+m/P from each entry. The sum is zero. Begin just after a minimum of the
+cumulative sum, wrapping around. Each prefix of this cyclic shift has
+nonnegative adjusted sum. It follows that some location has at least
+ceil(jm/P) hits in its most recent j pulses, simultaneously for every j
+from 1 through P.</p>
+<p>If A_j counts the hits in the most recent j pulses, heat in units of
+one full local hit is</p>
+<pre><code>(1−q) Σ_{j=1}^{P−1} q^(j−1) A_j + q^(P−1) A_P.</code></pre>
+<p>All weights are positive. Replacing A_j by ceil(jm/P) therefore
+lower-bounds the worst reading of any feasible advance. At advance ±W
+the j most recent arcs lay end to end around the circle. Every point
+gets either floor(jm/P) or ceil(jm/P) hits. This attains the bound,
+including for the maximum over earlier pulses by the same moving-frame
+argument. The argument works with any nonincreasing, nonnegative weights
+by age.</p>
+<p>For W=300° and P=12 the two directions give ±60°. The 15° cells in
+part 1 already resolve all boundaries of the eligible 12-pulse runs.
+With separate 15° readings, the bound is attained. The theorem also
+applies directly to whole-patch steps when the footprint consists of
+whole patches. For a plume centered on a patch, this happens when the
+width is an odd number of patches.</p>
+<h2 id="3-keep-a-gap-of-two-patches-and-change-the-patch-count">3. Keep
+a gap of two patches and change the patch count</h2>
+<p>Take N patches, N pulses, and a centered plume N−2 patches wide. Here
+the <strong>angular width changes</strong> with N. The following results
+concern integer strides modulo N. When N is odd the footprint covers
+only whole patches and the proof in part 2 gives ±2 as an optimum. For
+even N ≥ 8 some feasible stride always beats ±2.</p>
+<p>To see the even case, write N = 2n. A shadow centered at a patch has
+missing doses ½, 1 and ½ on three consecutive patches, in units of a
+full hit. More discounted missing dose means less heat. Each history's
+heat is the sum of all possible hits minus its discounted missing dose,
+divided by N−2. Feasibility requires gcd(k,N) in {1,2} by the same
+residue argument as part 1.</p>
+<p>For any stride with gcd 2, the smallest discounted missing dose is D
+= q^(n−1) + q^(2n−1). The central skips repeat n pulses apart. Histories
+with two pairs of partial skips average two full-skip histories and
+cannot be hotter.</p>
+<p>For a coprime stride k let t be the smaller of its two signed inverse
+residues mod N, so 0 &lt; t &lt; n and kt ≡ ±1 mod N. If the central
+skip has age j, the half-skips have ages j−t and j+t modulo N. Within
+each range without wrapping, the discounted sum decreases with j. Check
+j = t−1, N−t−1 and N−1. The first is greater than the last because t
+&lt; n. The other two give</p>
+<pre><code>B(t) = q^(N−t−1) + (q^(N−2t−1) + q^(N−1))/2
+C(t) = q^(N−1) + (q^(t−1) + q^(N−t−1))/2.</code></pre>
+<p>The smallest missing dose is min(B,C). This gives a general solver.
+Choose the largest of D and these minima. When 3t ≥ N, B ≥ C and</p>
+<pre><code>C(t) − D = q^(t−1) (1−q^(n−t))² / 2 &gt; 0.</code></pre>
+<p>For even n ≥ 4 take t = n−1. For odd n ≥ 7 take t = n−2. Both choices
+are coprime to 2n and meet 3t ≥ N. In the remaining case N=10, t=3 gives
+C &gt; D and</p>
+<pre><code>2(B−D) = q³(1−q)[(1−q)(1−q²)+q⁴+q⁵] &gt; 0.</code></pre>
+<p>In particular, for N divisible by four, N ≥ 8, the stride k=n−1 is
+its own inverse. It beats the two-patch stride by q^(n−2)(1−q)²/[2(N−2)]
+in peak heat. Other strides may improve on n−1. At N=12 it gives exactly
+the gap in part 1.</p>
+<h2 id="4-keep-300-and-change-both-the-patches-and-pulses-to-24">4. Keep
+300° and change both the patches and pulses to 24</h2>
+<p>With 24 equal patches, 24 pulses, a centered plume and whole-patch
+advances, only ±60° and ±75° can be optimal. Their hottest histories
+have the following skipped dose by age, measured in full-hit units.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Advance</th>
+<th>Whole skips</th>
+<th>Half skips</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>60°</td>
+<td>5, 11, 17, 23</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>75°</td>
+<td>13, 18, 23</td>
+<td>4, 8</td>
+</tr>
+</tbody>
+</table>
+<p>The crossover occurs at q ≈ 0.5310982641 or h ≈ 1.095351101 pulse
+intervals. Below this half-life ±75° wins. Above it ±60° wins. They tie
+exactly at the root. This comparison involves twice as many pulses as
+part 1.</p>
+<p><strong>Verification.</strong> Run
+<code>python check_rotation.py</code> with Python 3.9 or later. The
+script compares polynomials by substituting q=x/(1+x) and multiplying by
+(1+x)^d for a polynomial of degree at most d. Nonnegative coefficients
+certify nonnegativity on 0&lt;q&lt;1. A nonzero polynomial with those
+coefficients is strictly positive there. The script verifies all
+proposed peak rows, all losing strides against 60° apart from 75°, and
+exactly one sign change for the transformed difference of the two
+finalists. Descartes' rule of signs and a rational sign bracket give
+exactly one crossover. The decimal display comes from bisection.</p>
+<p>These are statements about spatial averaging and the assumed cooling
+rule. The model omits conduction between cells, finite pulse duration,
+adhesion and growth. A physical sensor or thermal diffusion length would
+determine which averaging scale fits an experiment.</p>
+</article></details>
+<footer>Christopher D. Pang &amp; Hearthline · <a href="../reactor-lab/index.html#optimal">Back to Graphene Forge</a> · Offline calculation based on the original Forge cooling rule.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i),fmt=x=>x.toFixed(6);
+let fine=false;
+function spin(k,q){
+ const half=range(24).map(i=>range(12).map(t=>Math.abs(((i-.5-2*k*t+252)%24)-12)<10?1:0));
+ const mean=range(12).map(i=>range(12).map(t=>(half[2*i][t]+half[2*i+1][t])/2));
+ function heat(u){let v=0;return u.map(x=>v=q*v+x/10)}
+ function peak(us){return Math.max(...us.flatMap(heat))}
+ const series=[mean[6],half[12],half[13]],z=series.map(u=>heat(u).at(-1));
+ return {series,z,coarse:peak(mean),local:peak(half),valid:mean.every(u=>u.reduce((a,b)=>a+b)===10)}
+}
+function sweep24(q){
+ let data=[];
+ for(let k=0;k<=12;k++){
+  let heat=range(24).fill(0),dose=range(24).fill(0),peak=0;
+  for(let t=0;t<24;t++)for(let i=0;i<24;i++){
+   let d=Math.abs((i-t*k+588)%24-12),u=Math.min(2,Math.max(0,21-2*d))/40;
+   dose[i]+=u;heat[i]=heat[i]*q+u;peak=Math.max(peak,heat[i])
+  }
+  if(dose.every(v=>Math.abs(v-1)<1e-11))data.push({k:k*15,p:peak})
+ }
+ return data.sort((a,b)=>a.p-b.p);
+}
+function update(){
+ const h=+$('h').value,q=2**(-1/h);
+ $('life').textContent=h.toFixed(2)+(h===1?' interval':' intervals');
+ $('coarse').setAttribute('aria-pressed',!fine);$('fine').setAttribute('aria-pressed',fine);
+ const data=range(12).map(k=>spin(k,q)),steps=range(12).filter(k=>data[k].valid);
+ const key=fine?'local':'coarse',best=Math.min(...steps.map(k=>data[k][key]));
+ const wins=steps.filter(k=>Math.abs(data[k][key]-best)<1e-11);
+ $('claim').innerHTML='<strong>'+wins.map(k=>(k*30)+'°').join(' and ')+' win.</strong> The hottest '+(fine?'half-patch':'patch average')+' reaches '+fmt(best)+'.';
+ const names=['G mean','165°–180°','180°–195°'];
+ const piece=k=>{
+  const u=data[k],v=u[key],tone=k===2?'#ffc06b':'#73ecd1';
+  return '<section class="panel" style="--c:'+tone+'"><div class="subhead"><b>'+k*30+'° per pulse</b><small>'+(wins.includes(k)?'Lower peak':'Higher peak')+'</small></div>'+
+   '<div class="track numberhead"><small>Patch G</small><div class="row">'+range(12).map(i=>'<span class="num">'+(i+1)+'</span>').join('')+'</div><small style="text-align:right">Final heat</small></div>'+
+   u.series.map((r,i)=>'<div class="track '+((i===0)===fine?'off':'')+'"><div class="label">'+names[i]+'</div><div class="row">'+r.map((d,t)=>'<span class="'+(d===1?'full':d===0?'miss':'half')+'" title="Pulse '+(t+1)+' · '+(d===1?'Full hit':d===0?'Miss':'Half hit')+'" aria-label="Pulse '+(t+1)+', dose '+d/10+'">'+(d===0?'×':'')+'</span>').join('')+'</div><div class="result '+(Math.abs(u.z[i]-v)<1e-11&&(i===0)!==fine?'live':'')+'">'+fmt(u.z[i])+'</div></div>').join('')+'</section>'
+ };
+ $('runs').innerHTML=piece(2)+piece(5);
+ $('recap').textContent=fine?'At 150°, one half finishes with six straight hits. At 60°, each half finishes with five. Splitting the reading uncovers a hotter spot.':'At 150°, G misses half a hit on pulse 6 and half on pulse 8. The later half-miss reduces the final average just enough to win. Try the 24 half-patches button.';
+ $('more').innerHTML=steps.map(k=>'<tr><td>'+30*k+'°</td><td>'+fmt(data[k].coarse)+'</td><td>'+fmt(data[k].local)+'</td></tr>').join('');
+ const s=sweep24(q);
+ $('v24').textContent='Best advance ±'+s[0].k+'°';
+ $('e24').textContent=[60,75].map(k=>k+'° peak '+s.find(a=>a.k===k).p.toFixed(8)).join('     ·     ');
+}
+$('h').oninput=update;$('coarse').onclick=()=>{fine=false;update()};$('fine').onclick=()=>{fine=true;update()};
+$('fast').onclick=()=>{$('h').value=1;update()};$('slow').onclick=()=>{$('h').value=3;update()};update();
+</script></html>

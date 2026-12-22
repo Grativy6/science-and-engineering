@@ -1,0 +1,12 @@
+486 matrix checks passed. Maximum absolute edge error 6.94e-16.
+Long-run break-even phase h = 2.5560677201, period = 5.1121354403.
+cycles    h    responsive      fixed     finite edge   long-run edge
+     1  12.0    63.304077%  23.692776%   +0.040949148   +0.037783096
+     4   3.0    28.543094%  23.692776%   +0.007760201   +0.005102231
+     5   2.4    23.888654%  23.692776%   +0.000343059   -0.001922384
+     6   2.0    20.926825%  23.692776%   -0.005172431   -0.007065110
+   120   0.1    13.024360%  23.692776%   -0.024931198   -0.024939193
+h = 2.4, settled matched fraction 0.0747865591, long-run c* = 4.4723331170%
+Cycle 5 responsive 23.8886536%, fixed 23.6927759%, c* 5.0982554%
+Cycle 6 responsive 17.7462843%, fixed 17.7639334%, c* 4.9901857%
+120 matched-duration comparisons and 120 fixed-phase checks passed.

@@ -1,0 +1,32 @@
+.solverGrid{display:grid;grid-template-columns:minmax(290px,29%) 1fr;gap:16px}
+#optimal .between,.opresets,.optFooter{flex-wrap:wrap}
+.opair{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:18px}
+.opresets{display:flex;gap:8px;margin-top:18px}
+.opresets button{font-size:13px;padding:8px;flex:1}
+#solution{background:radial-gradient(ellipse at 10% -25%,#163d3d,transparent 64%),var(--panel);display:flex;flex-direction:column}
+#solution .status:before{background:var(--mint)}
+#bestAngles{color:var(--mint);font-size:clamp(30px,3vw,42px);font-weight:580;letter-spacing:-1px;line-height:1.14;margin:12px 0 16px}
+.scoreRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.scoreRow b{font:clamp(17px,1.7vw,23px) var(--mono);display:block;margin-top:6px}
+#explain{font-size:14px;margin:15px 0 19px;color:#d3e5e5}
+#pulseHead{font-size:16px}
+.smallkey{font:12px var(--mono);color:var(--quiet)}
+#strips{display:grid;grid-template-columns:48px repeat(12,minmax(0,1fr));align-items:center;gap:5px;text-align:center;margin:10px 0 12px;font:12px var(--mono)}
+#strips .tile{border-radius:4px;height:25px;background:var(--inset);display:grid;place-items:center;color:#09242a;font-size:10px}
+#strips label{font:12px var(--mono);text-align:left;color:var(--tone)}
+#strips span{color:var(--quiet)}
+.optFooter{border-top:1px solid var(--hair);padding-top:14px;margin-top:auto}
+#speedPanel,#why{margin-top:16px}
+#speeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:3px;margin-top:14px}
+#speeds button{width:100%;text-align:left;border-radius:6px;display:grid;grid-template-columns:44px 1fr 74px 90px;padding:7px 8px;font:13px var(--mono);color:var(--tone);gap:10px;align-items:center;border:1px solid transparent}
+#speeds button:hover,#speeds button:focus{background:#223138}
+#speeds button[aria-pressed="true"]{border-color:#769199}
+#speeds i{background:#24363f;border-radius:4px;overflow:hidden}
+#speeds em{height:9px;display:block;background:var(--tone);border-radius:4px}
+#speeds small{text-align:right;color:var(--tone)}
+#why summary{cursor:pointer;color:var(--mint);font-size:15px;font-weight:550}
+#why p{margin-top:12px;max-width:100ch}
+@media(max-width:1100px){.bar{gap:10px}nav{gap:12px}}
+@media(max-width:940px){.solverGrid{grid-template-columns:1fr}#conditions{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}#conditions .between,#mapNote{grid-column:1/-1}#optKnobs{grid-row:2/4}#speeds{grid-template-columns:1fr}.bar{flex-wrap:wrap}}
+@media(max-width:640px){nav{gap:0}#conditions{display:block}#strips{grid-template-columns:31px repeat(12,minmax(0,1fr));gap:3px}#strips .tile{height:23px;font-size:0}#strips label,#strips span{font-size:10px}#speeds button{grid-template-columns:36px 1fr 64px 76px;padding:8px 4px;gap:5px;font-size:12px}#speeds small{font-size:11px}.scoreRow b{font-size:clamp(12px,3.8vw,18px)}.scoreRow small{font-size:11px}#solution .between{gap:7px}#solution .mono{font-size:11px}.optFooter button{font-size:12px}.scoreRow{gap:6px}#optimal .pad{padding:15px 12px}#speedPanel h2{font-size:16px}}
+@media(max-width:385px){nav button{font-size:11px;padding-inline:0}#badge{font-size:10px}#speeds button{font-size:11px}}

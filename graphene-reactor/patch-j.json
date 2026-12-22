@@ -1,0 +1,19 @@
+{
+  "format": "graphene-forge-1",
+  "runs": [
+    {
+      "advance": 30,
+      "width": 150,
+      "halfLife": 3,
+      "pulse": 12,
+      "patch": 9
+    },
+    {
+      "advance": 150,
+      "width": 150,
+      "halfLife": 3,
+      "pulse": 12,
+      "patch": 9
+    }
+  ]
+}
