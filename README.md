@@ -20,6 +20,8 @@ This companion to Christopher D. Pang’s SLEEP v0.2 uses illustrative rates. It
 
 [**Illustrated design guide**](graphene-reactor/design/README.md) · [Open engineering questions](graphene-reactor/design/README.md#open-questions)
 
+[**The Second Pass**](graphene-reactor/second-pass/README.md) · Can the shape of a carbon pulse change which rotation keeps the surface cooler? [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/second-pass/Second-Pass.html) · [Read the duration proof](graphene-reactor/second-pass/duration.md)
+
 Follow one spot on a rotating copper collector from one exposure to the next. Does arriving carbon close the gap between two islands or add another layer?
 
 **Can we lower the hottest reading while giving every patch the same dose?** For a 150° plume and a cooling half-life of three pulse intervals, changing the advance from 30° to 150° lowers the peak heat index by 29.22%. Patch J gets five hits in both runs.

@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>The Second Pass · Graphene Forge</title>
+  <style>
+:root{color-scheme:dark;--ink:#e7f1f3;--muted:#a0b5bd;--tint:#819da8;--inset:#0d161b;--panel:#132027;--edge:#293e46;--mint:#73ebce;--peach:#ffb16f;--lilac:#bcacff;--mono:Consolas,ui-monospace,monospace;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#0b1318}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2,h3{margin:0}
+body{background:radial-gradient(ellipse at 40% 0,#18303744,transparent 60%)}
+main,.bar{width:min(1330px,94vw);margin:auto}
+header{border-bottom:1px solid var(--edge);background:#0f1a20}
+.bar,.headline,.between,.switch,.split,.presets,.brand,.footline,.scrub{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar{padding:14px 0}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--mint)}
+button,select{background:#1b2c34;border:1px solid #39505a;border-radius:8px;font-size:14px;padding:9px 13px;font-weight:550}
+a,.mint{color:var(--mint)}
+.peach{color:var(--peach)}
+.lilac{color:var(--lilac)}
+.brand{gap:11px;text-decoration:none;font-size:18px;letter-spacing:-.4px;font-weight:650;color:var(--ink)}
+.brand small{display:block;color:var(--mint);font-size:12px;font-weight:500;letter-spacing:.1px}
+.brand svg{width:37px;height:37px;color:var(--mint)}
+button:hover,select:hover{border-color:var(--mint);color:var(--mint)}
+a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+button:disabled,select:disabled{opacity:.56;cursor:auto}
+button[aria-pressed=true]{border-color:#518d82;background:#25443f;color:var(--mint)}
+.switch{gap:3px;padding:4px;background:var(--inset);border:1px solid var(--edge);border-radius:11px}
+.switch button{border:1px solid transparent;background:none;padding:7px 13px;font-size:13px;color:var(--muted);white-space:nowrap}
+.switch button[aria-pressed=true]{color:#07221f;background:var(--mint)}
+.switch button:hover{border-color:var(--mint)}
+.headline{margin-top:24px;align-items:flex-end;flex-wrap:wrap}
+.tag{font:12px/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mint)}
+h1{font-weight:600;font-size:clamp(30px,3vw,43px);line-height:1.2;letter-spacing:-.055em;margin-top:4px}
+h2{font-size:18px;line-height:1.2;font-weight:610;letter-spacing:-.4px}
+h3{font-size:15px;font-weight:600}
+.presets{gap:7px;flex-wrap:wrap}
+.presets button{font-size:13px}
+.prompt{margin:11px 0 21px;font-size:16px;color:#c5d6dc}
+.workspace{display:grid;grid-template-columns:minmax(295px,27%) minmax(0,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--edge);padding:clamp(16px,1.8vw,25px);border-radius:16px;min-width:0}
+.display{background:linear-gradient(170deg,#183139 0,var(--panel) 42%)}
+.span{grid-column:1/-1}
+.footline{padding-block:17px;background:#14262b}
+.footline p{font-size:14px;color:#b3c7d0;margin-top:6px;max-width:96ch}
+.action{background:var(--mint);color:#0a211e;border-color:var(--mint);white-space:nowrap}
+.action:hover{color:#052622;background:#a5f3df}
+.split,.block{font-size:14px;margin-top:15px;color:var(--muted)}
+.split{gap:4px}
+.block,.block select,.controls input[type=range]{display:block;width:100%}
+.controls select{font-size:13px;padding:7px 9px;font-weight:550;color:var(--ink);max-width:100%}
+.block select{margin-top:8px}
+.controls .action{margin-top:17px;width:100%}
+.controls output,.controls b{font:14px var(--mono)}
+.controls output{color:var(--ink)}
+input[type=range]{height:22px;padding:0;margin:5px 0 0}
+hr{border:0;border-top:1px solid var(--edge);margin:19px 0}
+.scores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:18px 0 12px}
+.scores small{font-size:13px;color:var(--muted)}
+.scores strong{display:block;font:550 clamp(18px,2.05vw,28px)/1.3 var(--mono);letter-spacing:-.04em;margin-top:4px}
+canvas{display:block;width:100%;height:100%}
+.chart{height:clamp(160px,23vh,250px);background:var(--inset);border-radius:9px}
+.surface{height:98px;margin-top:10px}
+.chartNote,.note,.key{font-size:13px;line-height:1.5;color:var(--muted);margin-top:10px}
+.chartNote input{vertical-align:middle;margin:0 6px 2px 0}
+.chartNote label{cursor:pointer}
+#verdict,#conclusion,#shapeGap{margin-top:13px;border-left:3px solid var(--mint);color:#d7e8e8;padding:5px 12px;font-size:14px}
+.profileButtons{display:grid;gap:10px;grid-column:1/-1;margin-top:20px}
+.profileButtons button{text-align:left}
+.pulseBars{height:190px;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0;align-items:end;border-bottom:1px solid var(--muted);border-radius:10px 10px 0 0;background:var(--inset)}
+.pulseBars div{padding-top:12px;border-radius:6px 6px 0 0;font:650 18px var(--mono);text-align:center;background:linear-gradient(#98f4dc,#348e83);color:#0b2827}
+.controls .note{margin-top:15px}
+.scrub{gap:11px}
+.scrub input{flex:1;min-width:0;margin:0}
+.scrub button{font-size:13px;padding:5px 11px}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;margin:20px 0}
+.maps canvas{background:var(--inset);border-radius:7px;aspect-ratio:2/1;height:auto;margin-top:8px}
+.maps .between span{font:13px var(--mono);color:var(--mint)}
+.maps .between span.break{color:var(--peach)}
+.notes{margin-top:16px;background:#101b20;padding-block:16px}
+.notes summary{cursor:pointer;color:var(--mint)}
+.notes h3{margin-top:15px}
+.notes p{font-size:14px;color:var(--muted);max-width:105ch;margin-top:7px}
+footer{font:12px var(--mono);color:var(--muted);margin:24px 0 30px}
+@media(max-width:1050px){.workspace{grid-template-columns:minmax(270px,32%) minmax(0,1fr)}.panel{padding:16px}.headline{align-items:center}.switch button{padding:8px}.between{flex-wrap:wrap;gap:7px}}
+@media(max-width:840px){.workspace{display:flex;flex-direction:column;gap:12px}.panel{width:100%}.controls{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-items:center}.controls h2,.controls hr,.controls p{grid-column:1/-1}.controls #timing,.controls #spreading,.controls #camera{display:contents}.controls hr{margin:14px 0}.footline{flex-wrap:wrap}.controls select{max-width:64%}.controls .block select{max-width:100%}.headline{margin-top:17px}.tag{font-size:11px}.maps .between{gap:3px}}
+@media(max-width:640px){.bar{flex-wrap:wrap;padding:10px 0;gap:9px}.bar .switch{order:3;width:100%}.bar .switch button{flex:1}.presets{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}.presets button{padding:8px 3px;font-size:12px}.prompt{font-size:14px;margin:10px 0 16px}.controls{display:block}.controls select{max-width:100%}.panel{padding:14px}.switch button{font-size:12px;padding:7px}.display .switch{width:100%;margin-top:5px}.display .switch button{flex:1;padding-inline:4px}.scores{gap:5px}.scores strong{font-size:clamp(14px,4.4vw,22px)}.scores small{font-size:12px}.footline .action{width:100%}.maps{grid-template-columns:1fr;gap:14px}.brand{font-size:16px;gap:7px}.brand svg{width:30px}.plain{padding:9px;font-size:12px}.chartNote{font-size:12px}h2{font-size:17px}.note{font-size:12px}.surface{height:92px}.key{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a href="https://github.com/Grativy6/science-and-engineering/tree/main/graphene-reactor" target="_blank" rel="noopener noreferrer" class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="13" stroke-dasharray="5.6 1.21"/><path d="M15 20h10m-5-5v10" stroke="#ffbb81"/></svg><span>Graphene Forge<small>Project on GitHub ↗</small></span></a>
+  <div class="switch" id="pageTabs" role="group" aria-label="Select experiment">
+    <button data-page="wall" aria-pressed="true">Wall &amp; heat</button><button data-page="shapes" aria-pressed="false">Pulse shape</button><button data-page="film" aria-pressed="false">Transfer</button>
+  </div>
+  <button id="getJSON" class="plain">↓ Save results</button>
+</div></header>
+<main>
+  <div class="headline">
+    <div><span class="tag">Graphene Forge &nbsp; / &nbsp; The rotating collector</span><h1>The Second Pass</h1></div>
+    <div class="presets" aria-label="Replay a question">
+      <button data-preset="turn">01 · Extra turn</button>
+      <button data-preset="time">02 · Arrival window</button>
+      <button data-preset="lag">03 · Slow sensor</button>
+      <button data-preset="cut">04 · Hidden break</button>
+    </div>
+  </div>
+  <p class="prompt" id="prompt"></p>
+  <section id="wall" class="workspace">
+    <aside class="panel controls">
+      <h2>At the wall</h2>
+      <div class="split"><span>Run A</span><b class="peach">+60° per interval</b></div>
+      <label class="split" for="advance">Run B
+        <select id="advance"><option value="420">+420°</option><option value="150">+150°</option><option value="-150">−150°</option></select>
+      </label>
+      <div id="timing"></div>
+      <hr><h2>Across the surface</h2>
+      <div id="spreading"></div>
+      <label for="seam" class="split">Heat flow
+        <select id="seam"><option value="1">Continuous ring</option><option value="0">Isolated plates</option></select>
+      </label>
+      <label for="grid" class="split">Angular cells
+        <select id="grid"><option value="120">120 · 3°</option><option value="240">240 · 1.5°</option><option value="480">480 · 0.75°</option></select>
+      </label>
+      <p class="note">Each run starts cold. Twelve unit pulses cross a 300° footprint. All heat readings use the same 30° reference area.</p>
+    </aside>
+    <div class="panel display">
+      <div class="between">
+        <h2>Highest reading</h2>
+        <div id="meter" class="switch" role="group" aria-label="Readout">
+          <button data-meter="1" aria-pressed="true">Fine face</button><button data-meter="2">30° mean</button><button data-meter="4">Slow sensor</button>
+        </div>
+      </div>
+      <div class="scores">
+        <div><small id="nameA" class="peach">A · 60°</small><strong class="peach" id="peakA"></strong></div>
+        <div><small class="mint" id="nameB"></small><strong class="mint" id="peakB"></strong></div>
+        <div><small>Lower reading</small><strong id="winner"></strong></div>
+      </div>
+      <div class="chart"><canvas id="trace" role="img" aria-label="Peak over the surface at each instant. Copper line for run A, mint for B."></canvas></div>
+      <div class="between chartNote">
+        <span id="clock">Time in pulse intervals</span>
+        <label><input id="tail" type="checkbox"> Observe 6 intervals longer</label>
+      </div>
+      <div id="verdict" aria-live="polite"></div>
+      <hr>
+      <div class="between"><h2>Unrolled copper</h2><span class="tag" id="shot"></span></div>
+      <div class="surface"><canvas id="bands" role="img" aria-label="Face heat after the selected arrival on both unrolled collector surfaces."></canvas></div>
+      <div class="scrub"><button id="play" aria-label="Play the twelve arrivals">▶</button><input id="frame" type="range" min="1" max="12" value="12" aria-label="Arrival to inspect"><button id="step" aria-label="Next arrival">Step ›</button></div>
+      <p class="note" id="mass"></p>
+    </div>
+    <div class="panel span footline">
+      <div><h2 id="query">What survives?</h2><p id="testDetail"></p></div>
+      <button class="action" id="tryChange">Try a different reading</button>
+    </div>
+  </section>
+  <section id="shapes" class="workspace" hidden>
+    <aside class="panel controls">
+      <h2>Hold the clock fixed</h2>
+      <p class="note">Twelve pulses. Every one delivers a unit over the first 35% of an interval. Its mean arrival time stays at 17.5%. Only the rate inside the window changes.</p>
+      <div class="profileButtons" role="group" aria-label="Shape of each arrival">
+        <button data-shape="flat" aria-pressed="true">Flat arrival</button>
+        <button data-shape="middle" aria-pressed="false">More in the middle</button>
+        <button data-shape="ends" aria-pressed="false">More at the ends</button>
+      </div>
+      <p class="note">This separate point calculation keeps the 300° plume, centered start and three-interval heat half-life fixed. Each location cools independently.</p>
+    </aside>
+    <div class="panel display">
+      <div class="between"><h2>When does the carbon arrive?</h2><span class="tag">4 equal time slices</span></div>
+      <div class="pulseBars" id="pulseBars"></div>
+      <div class="between chartNote"><span>Start · 0%</span><span>Mean · 17.5%</span><span>End · 35%</span></div>
+      <div class="scores">
+        <div><small>A · +60°</small><strong class="peach" id="shapeA"></strong></div>
+        <div><small>B · +150°</small><strong class="mint" id="shapeB"></strong></div>
+        <div><small>Lower peak</small><strong id="shapeLower"></strong></div>
+      </div>
+      <div id="shapeGap" aria-live="polite"></div>
+      <p class="note">The bars give each slice’s share of the pulse. Both runs give every point one unit in total. The difference in the peak is small. This tests how much a single duration can tell us.</p>
+    </div>
+    <div class="panel span footline">
+      <div><h2>The measurement to take home</h2><p>Two pulses can agree in total, width and mean time and still favor opposite speeds. Record the shape of the arrival signal at the wall, including how quickly the sensor responds.</p></div>
+      <button class="action" id="flip">Swap middle and ends</button>
+    </div>
+  </section>
+  <section id="film" class="workspace" hidden>
+    <aside class="panel controls">
+      <h2>Same incoming dose</h2>
+      <p id="feed" class="note"></p>
+      <label class="split" for="growth">Arrival <output id="growthRead" for="growth">12 / 12</output></label>
+      <input type="range" id="growth" min="1" max="12" step="1" value="12">
+      <label class="block">Placement rule
+        <select id="rule"><option value="edge">Extend the edges</option><option value="stack">Stack on the islands</option><option value="scatter">Scatter fragments</option></select>
+      </label>
+      <label class="block">After the final pass
+        <select id="damage"><option value="none">Keep the deposit</option><option value="cut">Remove a column</option><option value="move">Redistribute within blocks</option></select>
+      </label>
+      <p class="note" id="ruleNote"></p>
+      <hr><h2>Change the observer</h2>
+      <label class="split" for="block">Block width<select id="block"><option value="1">1 × 1</option><option value="2">2 × 2</option><option value="4" selected>4 × 4</option><option value="8">8 × 8</option></select></label>
+      <div id="camera"></div>
+      <button class="action" id="reveal">Resolve the break</button>
+      <p class="note">Synthetic squares represent area. Touching along an edge connects two occupied squares. The ends of the unrolled support are separate.</p>
+    </aside>
+    <div class="panel display">
+      <div class="between"><h2>Can you cross the sheet?</h2><span class="tag">Invented placement rules</span></div>
+      <div class="scores">
+        <div><small>Mass · units</small><strong id="units"></strong></div>
+        <div><small>Sites covered</small><strong id="coverage"></strong></div>
+        <div><small>Largest region</small><strong id="largest"></strong></div>
+      </div>
+      <div class="maps">
+        <div><div class="between"><h3>Before</h3><span id="pre"></span></div><canvas id="prior" aria-label="Fine grid before transfer"></canvas></div>
+        <div><div class="between"><h3>After</h3><span id="post"></span></div><canvas id="after" aria-label="Fine grid after transfer"></canvas></div>
+        <div><div class="between"><h3>Block means</h3><span id="same"></span></div><canvas id="signal" aria-label="Block means of mass after transfer"></canvas></div>
+        <div><div class="between"><h3>Sensor mask</h3><span id="observed"></span></div><canvas id="mask" aria-label="Coarse coverage threshold after transfer"></canvas></div>
+      </div>
+      <div class="between key"><span class="mint">■ One unit</span><span class="peach">■ Stacked</span><span class="lilac">■ Above threshold</span></div>
+      <div id="conclusion" aria-live="polite"></div>
+      <p class="note" id="account"></p>
+    </div>
+    <div class="panel span footline">
+      <div><h2>Two stories, one measurement</h2><p>Compare 4 × 4 mass averages before and after moving six units. Only the fine map sees the missing bridge. This tests what a measurement can reveal.</p></div>
+      <button id="sameStory" class="action">Load equal mass</button>
+    </div>
+  </section>
+  <details class="panel notes"><summary>What is calculated? What is assumed?</summary>
+    <h3>Arrival, motion and cooling</h3>
+    <p>The same unit of carbon reaches the wall per pulse. Arrival lasts a selected fraction of one interval. During that window the footprint moves with the chosen advance. A full extra turn is invisible for instantaneous pulses. The local heat increment is assumed proportional to arriving dose. The half-life is in pulse intervals.</p>
+    <p>Spread σ is the assumed angular smoothing distance over one interval on an uninterrupted ring. The model uses nearest-neighbor heat exchange with diffusivity σ² / 2. In the isolated case, it blocks exchange across every original 30° joint. It resolves angular averages on a finite grid. Increase the cell count to check a small difference. A zero spread allows a separate moving-edge calculation at points.</p>
+    <p>The chart tracks the hottest location at each time, which can move. The strips show face heat at the end of the selected arrival. The sensor is an ideal first-order filter with time constant one interval. It has no feedback. It cannot predict an actual backing temperature.</p>
+    <p>The point calculation below the chart assumes a uniform continuous ring with no exchange between points. For +60° and ±150°, a 300° footprint and windows up to 40%, the ideal point tie occurs when the two missed portions of the 150° run balance the missing full exposure at 60°. The finite cells above perform a different measurement.</p>
+    <h3>The tie for a flat pulse</h3>
+    <p>Let h be the heat half-life in pulse intervals, λ = ln(2) / h and q = exp(−λ). Compare 60° and 150° using the hottest point at any time. For a uniform 300° footprint and independent cooling, the two rotations tie at duration d<sub>*</sub> = ln[1 + (1 + q)(exp(λ/5) − 1)] / λ. This compares rectangular arrivals lasting more than zero and at most 40% of one interval.</p>
+    <p>At h = 3 the tie is near 35.2413%. In <strong>Pulse shape</strong>, switch between equal quarters and the two uneven profiles. They have identical duration, total dose and mean arrival time. The thermal ranking can still change.</p>
+    <h3>Transfer and measurement</h3>
+    <p>Run B’s cumulative dose sets the budget for each of 12 seed islands. Multiply each sector’s dose by 16 and round to the nearest whole unit. Each island already holds eight units. Placement rules deliberately give different outcomes for the same input. The 48 × 24 grid describes hypothetical areas. The mask uses the occupied fraction in each block. Equal mass can hide unequal coverage.</p>
+    <p>No heat or timing value selects the placement rule. This experiment has no predictive chemistry, material identification or calibrated temperatures.</p>
+  </details>
+  <footer>Christopher D. Pang &amp; Hearthline &nbsp; / &nbsp; <a href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/second-pass/duration.md" target="_blank" rel="noopener noreferrer">Duration proof on GitHub ↗</a></footer>
+</main>
+<script id="second-pass-models">
+// wall.js
+/* Local dimensionless thought experiment. One interval is the time between pulse starts.
+   Expose the same implementation to the offline page and the Node audit. */
+(function(scope){
+  'use strict';
+  const defaults=Object.freeze({advance:60,phase:0,delay:0,width:300,window:0,halo:0,
+    halfLife:3,sigma:0,seam:1,sensor:1,n:120,steps:64,frozen:false});
+  function settings(options){
+    const c={...defaults,...options};
+    for(const [name,lo,hi] of [['advance',-720,720],['phase',-360,360],['delay',0,2],
+      ['width',1,360],['window',0,1],['halo',0,1],['halfLife',.25,100],
+      ['sigma',0,20],['seam',0,1],['sensor',0,100],['n',12,1440],['steps',1,4096]]){
+      if(!Number.isFinite(c[name])||c[name]<lo||c[name]>hi)throw Error('Invalid '+name);
+    }
+    if(c.n%12!==0||!Number.isInteger(c.steps)||typeof c.frozen!=='boolean')throw Error('Check grid');
+    return c;
+  }
+  const wrap=x=>x-360*Math.floor((x+180)/360);
+  // CDF of the sum of independent centered uniforms of lengths a and b.
+  // Integrating a moving rectangle over one physical cell and one time slice
+  // avoids skipping narrow edges when the collector is moving quickly.
+  function cdf(x,a,b){
+    const left=(a+b)/2;
+    if(x<=-left)return 0;
+    if(x>=left)return 1;
+    const L=Math.max(a,b), s=Math.min(a,b), y=left-Math.abs(x);
+    const tail=y>=s?(y-s/2)/L:y*y/(2*L*s);
+    return x<0?tail:1-tail;
+  }
+  function fraction(delta,pitch,width,sweep){
+    if(width===360)return 1;
+    const d=Math.abs(wrap(delta)), R=(pitch+sweep)/2, w=width/2;
+    if(d+R<=w)return 1;
+    if(d>=w+R)return 0;
+    let a=cdf(w-d,pitch,sweep)-cdf(-w-d,pitch,sweep);
+    // The largest accepted sweep is two complete turns.
+    for(let k=360;k-d<w+R;k+=360){
+      a+=cdf(w-k+d,pitch,sweep)-cdf(-w-k+d,pitch,sweep);
+      if(k+d<w+R)a+=cdf(w-k-d,pitch,sweep)-cdf(-w-k-d,pitch,sweep);
+    }
+    return Math.max(0,Math.min(1,a));
+  }
+  function peakAtScale(field,count){
+    if(field.length%count)throw Error('Incommensurate reading width');
+    const stride=field.length/count;
+    let best=-Infinity,id=-1;
+    for(let i=0;i<count;i++){
+      let sum=0;
+      for(let j=0;j<stride;j++)sum+=field[i*stride+j];
+      const mean=sum/stride;
+      if(mean>=best){best=mean;id=i;}
+    }
+    return {value:best,index:id};
+  }
+  function seams(n,g){
+    const a=new Float64Array(n).fill(1);
+    for(let i=n/12-1;i<n;i+=n/12)a[i]=g;
+    return a;
+  }
+  // Each link contributes equal and opposite flux to its endpoints.
+  function exchange(v,output,links,r){
+    if(r<0||r>.450000001)throw Error('Unstable transfer step');
+    if(v===output)throw Error('Separate buffers required');
+    const n=v.length;
+    let last=r*links[n-1]*(v[0]-v[n-1]);
+    for(let i=0;i<n;i++){
+      const next=r*links[i]*(v[i===n-1?0:i+1]-v[i]);
+      output[i]=v[i]+next-last;
+      last=next;
+    }
+    return output;
+  }
+  function simulate(options={},capture=false){
+    const c=settings(options), {n,width,advance,window:duration,phase,delay,halo,sigma,seam,halfLife}=c;
+    const pitch=360/n, H=new Float64Array(n), dose=new Float64Array(n);
+    const links=seams(n,seam), U=new Float64Array(n), previous=new Float64Array(n), gain=new Float64Array(n);
+    const sensor=new Float64Array(n), lambda=Math.LN2/halfLife, D=sigma*sigma/2;
+    const slices=Math.max(c.steps,Math.ceil(D/(pitch*pitch*.45)));
+    const bins=n%24===0?24:12;
+    const summary={local:0,whole:0,half:0,back:0,energyError:0,massError:0,steps:0,
+      cell:0,peakTime:0,peakPulse:0,coldest:0,end:0};
+    const frames=[],timeline=[];
+    let analytic=0,delivered=0;
+    function advanceField(pulse,dt,fractionOfPulse,offset,t0){
+      const r=D*dt/(pitch*pitch);
+      const q=Math.exp(-lambda*dt);
+      const injection=dt===0?1:-Math.expm1(-lambda*dt)/(lambda*dt);
+      // A single pole tracks the face. It draws no heat from the wall.
+      const b=dt===0?1:c.sensor===0?0:Math.exp(-dt/c.sensor);
+      const sweep=c.frozen?0:Math.abs(advance)*dt;
+      const center=phase+advance*(pulse+delay+(c.frozen?0:offset+dt/2));
+      for(let i=0;i<n;i++){
+        const delta=-15+(i+.5)*pitch-center;
+        const area=fractionOfPulse ? fraction(delta,pitch,width,sweep) : 0;
+        const value=fractionOfPulse*(halo/12+(1-halo)*30/width*area);
+        gain[i]=value*injection;
+        dose[i]+=value;
+        U[i]=q*H[i]+.5*gain[i];
+      }
+      // Split the dose around the conservative exchange. Use the exact
+      // total for a constant-rate time slice with exponential cooling.
+      previous.set(H);
+      exchange(U,H,links,r);
+      let total=0,mass=0,max=-Infinity,idx=-1,backPeak=0;
+      for(let i=0;i<n;i++){
+        H[i]+=.5*gain[i];
+        const h=H[i];
+        sensor[i]=c.sensor===0?h:b*sensor[i]+(1-b)*.5*(previous[i]+h);
+        if(h>max){idx=i;max=h;}
+        if(h<summary.coldest)summary.coldest=h;
+        if(sensor[i]>backPeak)backPeak=sensor[i];
+        total+=h;mass+=dose[i];
+      }
+      const time=t0+dt;
+      analytic=q*analytic+injection*fractionOfPulse;
+      delivered+=fractionOfPulse;
+      summary.massError=Math.max(summary.massError,Math.abs(mass*12/n-delivered));
+      summary.energyError=Math.max(summary.energyError,Math.abs(total*12/n-analytic));
+      summary.steps++;
+      if(max>=summary.local){
+        summary.local=max;summary.cell=idx;summary.peakTime=time;summary.peakPulse=pulse+1;
+      }
+      const whole=peakAtScale(H,12).value, half=peakAtScale(H,bins).value;
+      summary.whole=Math.max(whole,summary.whole);summary.half=Math.max(half,summary.half);
+      summary.back=Math.max(backPeak,summary.back);
+      if(capture)timeline.push([time,max,whole,half,backPeak]);
+    }
+    // An impulse adds heat without advancing the cooling clock. Finite
+    // arrivals start at j+delay and are uniform in time until j+delay+duration.
+    const on=Math.max(1,Math.ceil(slices*duration)), off=Math.ceil(slices*(1-duration));
+    if(capture)timeline.push([delay,0,0,0,0]);
+    for(let j=0;j<12;j++){
+      const a=duration/on;
+      for(let i=0;i<on;i++)advanceField(j,a,1/on,i*a,j+delay+i*a);
+      if(capture)frames.push({face:Array.from(H),back:Array.from(sensor),dose:Array.from(dose),time:j+delay+duration});
+      if(j===11)break;
+      const rest=off?(1-duration)/off:0;
+      for(let i=0;i<off;i++)advanceField(j,rest,0,0,j+delay+duration+i*rest);
+    }
+    summary.end=11+delay+duration;
+    summary.doseMin=Math.min(...dose);summary.doseMax=Math.max(...dose);
+    summary.eligible=Math.max(1-summary.doseMin,summary.doseMax-1)<=1e-9;
+    summary.total=dose.reduce((a,b)=>a+b,0)*12/n;
+    summary.backAtEnd=Math.max(...sensor);
+    return {config:c,summary,frames,timeline,face:H,dose,back:sensor};
+  }
+  const api={defaults,settings,fraction,peakAtScale,seams,exchange,simulate};
+  if(typeof module==='object' && module.exports)module.exports=api;
+  else scope.ForgeWall=api;
+})(globalThis);
+// edges.js
+/* Stationary-point heat for a sweeping rectangular footprint. No lateral transfer.
+   Each lit interval has analytic entry/exit times in the lab's dimensionless clock. */
+(function(scope) {
+  'use strict';
+  function atAngle(angle,step,duration,h,phase=0,width=300) {
+    if(!(duration>0&&duration<=1&&h>0&&width>0&&width<=360&&Math.abs(step)>0&&Math.abs(step)<=720))
+      throw Error('Check the moving-window domain');
+    const lambda=Math.LN2/h, injection=30/(duration*width);
+    let value=0, t0=0, dose=0, peak=0, time=0;
+    const speed=Math.abs(step);
+    const theta=(step>0?1:-1)*(angle-phase);
+    for(let j=0;j<12;j++){
+      const turn=Math.floor((j*speed-theta)/360);
+      for(let m=turn-1;m<=turn+3;m++){
+        const middle=theta+360*m;
+        const a=Math.max(j,(middle-width/2)/speed);
+        const b=Math.min(j+duration,(middle+width/2)/speed);
+        if(b<=a)continue;
+        value=value*Math.exp(-lambda*(b-t0))+injection*(-Math.expm1(-lambda*(b-a)))/lambda;
+        dose+=injection*(b-a);
+        if(value>peak){peak=value;time=b;}
+        t0=b;
+      }
+    }
+    return {peak,time,dose,angle};
+  }
+  function envelope(step,duration,h,phase=0,width=300) {
+    let best={peak:-1},low=Infinity,high=-Infinity;
+    for(let j=0;j<12;j++)for(const offset of [0,duration])for(const side of [-1,1]){
+      const angle=((phase+step*(j+offset)+side*width/2)%360+360)%360;
+      const p=atAngle(angle,step,duration,h,phase,width);
+      if(p.peak>best.peak)best=p;
+      low=Math.min(low,p.dose);high=Math.max(high,p.dose);
+    }
+    return {...best,low,high};
+  }
+  function crossing(h,phase=0) {
+    const gap=w=>envelope(150,w,h,phase).peak-envelope(60,w,h,phase).peak;
+    let a=.2,b=.4;
+    if(!(gap(a)>0&&gap(b)<0))return null;
+    for(let i=0;i<37;i++){
+      const x=(a+b)/2;
+      if(gap(x)>0)a=x;else b=x;
+    }
+    return {left:a,right:b,mid:(a+b)/2,below:gap(a),above:gap(b)};
+  }
+  function tieDuration(h) {
+    if (!Number.isFinite(h) || h<.5 || h>20) throw Error('Half-life must be 0.5 to 20 intervals');
+    const l=Math.LN2/h;
+    return Math.log1p((1+Math.exp(-l))*Math.expm1(l/5))/l;
+  }
+  const api={atAngle,envelope,crossing,tieDuration};
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else scope.ForgeEdges=api;
+})(globalThis);
+// tail.js
+/* Read the observer for additional intervals after the last arrival. */
+(function(scope){
+  'use strict';
+  const wall=typeof module==='object' ? require('./wall.js') : scope.ForgeWall;
+  function extend(record,extra=6){
+    if(!(extra>=0&&extra<=12&&Number.isInteger(extra)))throw Error('Check observation length');
+    const {n,steps,seam,sigma,halfLife,sensor}=record.config;
+    const links=wall.seams(n,seam), rate=.5*(sigma*n/360)**2;
+    const per=Math.max(steps,Math.ceil(rate/.45));
+    const q=.5**(1/(per*halfLife)),retain=sensor===0?0:Math.exp(-1/(per*sensor));
+    let face=record.face.slice(), next=new Float64Array(n), lag=record.back.slice();
+    const timeline=[];
+    let peak=record.summary.back, peakTime=record.timeline.reduce((a,t)=>t[4]>a[4]?t:a,record.timeline[0])[0];
+    for(let i=1;i<=per*extra;i++){
+      wall.exchange(face,next,links,rate/per);
+      let local=0,back=0;
+      for(let j=0;j<n;j++){
+        next[j]*=q;
+        lag[j]=sensor===0?next[j]:retain*lag[j]+(1-retain)*.5*(next[j]+face[j]);
+        local=Math.max(local,next[j]);back=Math.max(back,lag[j]);
+      }
+      const t=record.summary.end+i/per;
+      if(back>peak){peak=back;peakTime=t;}
+      const whole=wall.peakAtScale(next,12).value,half=wall.peakAtScale(next,n%24?12:24).value;
+      timeline.push([t,local,whole,half,back]);
+      [next,face]=[face,next];
+    }
+    return {timeline,peak,peakTime};
+  }
+  if(typeof module==='object'&&module.exports)module.exports={extend};
+  else scope.ForgeTail={extend};
+})(globalThis);
+// film.js
+/* Counterfactual deposits. A site is a square of support, not an atom.
+   Growth rules and transfer damage here are invented, with no fitted rates. */
+(function(scope){
+  'use strict';
+  const width=48,height=24, area=width*height;
+  const where=(x,y)=>y*width+x;
+  function total(grid){return grid.reduce((a,b)=>a+b,0);}
+  function seed(){
+    const grid=new Uint16Array(area);
+    for(let i=0;i<12;i++)for(let y=10;y<14;y++){
+      grid[where(4*i+1,y)]=grid[where(4*i+2,y)]=1;
+    }
+    return grid;
+  }
+  function localSites(rule){
+    const list=[];
+    if(rule==='edge'){
+      for(const y of [11,12,10,13])list.push([0,y],[3,y]);
+      for(const y of [9,14])for(let x=0;x<4;x++)list.push([x,y]);
+    }else if(rule==='stack'){
+      for(let layer=0;layer<2;layer++)for(let y=10;y<14;y++)list.push([1,y],[2,y]);
+    }else if(rule==='scatter'){
+      for(const y of [2,21,4,19,6,17,8,15])list.push([0,y],[2,y]);
+    }else throw Error('Unknown placement');
+    return list;
+  }
+  // Quantize the cumulative dose, never each increment separately.
+  function deposit(frame,rule){
+    if(!frame||!frame.dose||!frame.dose.length||frame.dose.length%12)throw Error('Expected a wall frame');
+    const stride=frame.dose.length/12;
+    const grid=seed(),ledger=[],order=localSites(rule);
+    for(let s=0;s<12;s++){
+      let dose=0;
+      for(let i=0;i<stride;i++)dose+=frame.dose[s*stride+i]/stride;
+      if(!(dose>=0&&dose<=1+1e-8))throw Error('This illustration requires a dose of at most one per sector');
+      const units=Math.round(16*dose);
+      for(let i=0;i<units;i++){
+        const [x,y]=order[i];
+        grid[where(4*s+x,y)]++;
+      }
+      ledger.push({dose,units});
+    }
+    return {grid,ledger};
+  }
+  function tear(grid,x=24,rearrange=false) {
+    if(!Number.isInteger(x)||x<0||x>=width)throw Error('Cut outside support');
+    const out=grid.slice();
+    for(let y=0;y<height;y++)out[where(x,y)]=0;
+    if(rearrange){
+      // Construct the same 4 by 4 totals with a different arrangement.
+      const x0=4*Math.floor(x/4);
+      for(let y=0;y<height;y+=4){
+        let missing=0;
+        for(let k=0;k<4;k++)missing+=grid[where(x,y+k)];
+        for(let k=0;k<4;k++)for(let j=x0;j<x0+4;j++){
+          if(j!==x&&missing&&!out[where(j,y+k)]){out[where(j,y+k)]=1;missing--;}
+        }
+        if(missing)throw Error('No room in this observation block');
+      }
+    }
+    return out;
+  }
+  function blocks(grid,scale=1){
+    if(grid.length!==area||!Number.isInteger(scale)||scale<=0||width%scale||height%scale)throw Error('Invalid viewing scale');
+    const w=width/scale,h=height/scale;
+    const coverage=new Float64Array(w*h),mass=new Float64Array(w*h);
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const j=Math.floor(y/scale)*w+Math.floor(x/scale),m=grid[where(x,y)];
+      if(m>0)coverage[j]+=1/(scale*scale);
+      mass[j]+=m/(scale*scale);
+    }
+    return {width:w,height:h,coverage,mass};
+  }
+  // Non-periodic support after unrolling. Crossing must join x=0 and x=w-1.
+  function regions(v,w,h,diagonal=false){
+    if(v.length!==w*h)throw Error('Incorrect region dimensions');
+    let count=0,largest=0,span=false;
+    const visited=new Uint8Array(v.length);
+    for(let j=0;j<v.length;j++){
+      if(visited[j]||!v[j])continue;
+      const queue=[j];visited[j]=1;count++;
+      let left=false,right=false;
+      for(let k=0;k<queue.length;k++){
+        const x=queue[k]%w,y=Math.floor(queue[k]/w);
+        if(!x)left=true;if(x===w-1)right=true;
+        for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+          if((dx===0&&dy===0)||(!diagonal&&dx*dy!==0))continue;
+          if(x+dx<0||x+dx>=w||y+dy<0||y+dy>=h)continue;
+          const next=(y+dy)*w+x+dx;
+          if(!visited[next]&&v[next]){visited[next]=1;queue.push(next);}
+        }
+      }
+      largest=Math.max(largest,queue.length);
+      if(left&&right)span=true;
+    }
+    return {count,largest,span};
+  }
+  function inspect(grid,scale=1,threshold=.5,diagonal=false){
+    if(!(threshold>0&&threshold<=1))throw Error('Invalid coverage threshold');
+    const b=blocks(grid,scale),mask=Uint8Array.from(b.coverage,x=>x+1e-12>=threshold?1:0);
+    const mass=total(grid),covered=grid.filter(x=>x>0).length;
+    return {mass,covered,single:grid.filter(x=>x===1).length,excess:mass-covered,
+      real:regions(grid,width,height,diagonal),observed:regions(mask,b.width,b.height,diagonal),blocks:b,mask};
+  }
+  const api={width,height,seed,deposit,tear,blocks,regions,inspect};
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else scope.ForgeFilm=api;
+})(globalThis);
+// pulse-shapes.js
+/* Isolated challenge. Four equal time slices in a 35% arrival window.
+   Evaluate each rate interval at a fixed angle. No lateral heat flow. */
+(function(scope){
+  'use strict';
+  const weights={flat:[.25,.25,.25,.25],middle:[.2,.3,.3,.2],ends:[.3,.2,.2,.3]};
+  const duration=.35, dt=duration/4, lambda=Math.LN2/3;
+  function point(angle,step,shares){
+    const period=360/step, radius=150/step;
+    let peak=0, dose=0, time=0, heat=0, previous=0;
+    // Each arrival can intersect at most two illuminated arcs.
+    for(let j=0;j<12;j++){
+      const center=(angle/step-j);
+      const turn=Math.floor(-center/period);
+      for(let k=0;k<4;k++){
+        const rate=shares[k]/(10*dt);
+        for(let m=turn;m<=turn+2;m++){
+          const c=center+m*period;
+          const start=Math.max(k*dt,c-radius);
+          const end=Math.min((k+1)*dt,c+radius);
+          if(end<=start)continue;
+          const t=j+end;
+          heat=heat*Math.exp(-lambda*(t-previous))+rate*(-Math.expm1(-lambda*(end-start)))/lambda;
+          previous=t;
+          dose+=rate*(end-start);
+          if(heat>peak){peak=heat;time=t;}
+        }
+      }
+    }
+    return {angle,step,dose,peak,time};
+  }
+  function trials(name){
+    const shares=weights[name];
+    return [60,150].map(step=>{
+      let best={peak:-1};
+      const angles=new Set();
+      for(let j=0;j<12;j++)for(let k=0;k<=4;k++)for(const side of [-150,150]){
+        angles.add(Math.round((step*(j+k*dt)+side+360)%360*8)/8);
+      }
+      for(const angle of angles){
+        const row=point(angle,step,shares);
+        if(row.peak>best.peak)best=row;
+      }
+      return {...best,events:angles.size};
+    });
+  }
+  const api={weights,duration,trials,point};
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else scope.ForgeShapes=api;
+})(globalThis);
+</script>
+<script>
+(() => {
+  'use strict';
+  const el=id=>document.getElementById(id);
+  const say=(id,message)=>{el(id).textContent=message};
+  const all=selector=>Array.from(document.querySelectorAll(selector));
+  const fmt=(x,n=6)=>x.toFixed(n);
+  const colors=['#ffb16f','#73ebce'];
+  const names={1:'face cells',2:'30° means',4:'slow sensors'};
+  const controls=[];
+  let state={},tab='wall',meter=1,shot=12,tail=false,run=[],timer=null,queued=false;
+  let rule='edge',damage='none',scale=4,threshold=.5,lastFilm=null,presetName='',shape='flat',shapeRecord;
+  const prompts={
+    turn:'Both runs meet the same twelve marks. Can you make the extra full turn visible?',
+    time:'One interval separates pulse starts. How long can carbon keep arriving before the lower peak changes sides?',
+    lag:'Can a slow sensor pick the opposite advance from the face it is watching?',
+    cut:'Can two deposits give the same reading in every block while only one connects the two ends?'
+  };
+  const advanceLabel=k=>(k<0?'−':'+')+Math.abs(k)+'°';
+  function switchOn(selector,field,value){
+    all(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[field]===String(value))));
+  }
+  function knob(box,id,title,min,max,step,read,write,format){
+    const label=document.createElement('label');label.className='split';label.htmlFor=id;
+    label.textContent=title;
+    const out=document.createElement('output');out.setAttribute('for',id);label.append(out);
+    const input=document.createElement('input');Object.assign(input,{type:'range',id,min,max,step});
+    el(box).append(label,input);
+    const sync=()=>{input.value=read();out.textContent=format(read())};
+    input.oninput=()=>{write(input.valueAsNumber);sync()};
+    controls.push(sync);
+  }
+  function invalidate(){
+    presetName='';switchOn('[data-preset]','preset','');
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(()=>{if(!queued)return;queued=false;calculate()});
+  }
+  const input=(box,id,title,min,max,step,format)=>knob(box,id,title,min,max,step,
+    ()=>state[id],v=>{state[id]=v;invalidate()},format);
+  input('timing','window','Arrival window',0,1,.005,v=>v===0?'Instant':fmt(v*100,1)+'%');
+  input('timing','phase','Starting angle',0,15,.25,v=>fmt(v,2)+'°');
+  input('timing','halfLife','Heat half-life',.5,10,.25,v=>fmt(v,2)+' intervals');
+  input('spreading','sigma','Spread σ',0,15,.5,v=>fmt(v,1)+'°');
+  knob('camera','threshold','Min. occupied',.05,1,.05,()=>threshold,v=>{threshold=v;renderFilm()},v=>Math.round(v*100)+'%');
+  for(const [id,field] of [['advance','advance'],['seam','seam'],['grid','n']]){
+    el(id).onchange=()=>{state[field]=Number(el(id).value);invalidate()};
+  }
+  function stop(){
+    clearInterval(timer);timer=null;say('play','▶');
+  }
+  function sync(){
+    for(const f of controls)f();
+    el('advance').value=state.advance;el('seam').value=state.seam;el('grid').value=state.n;
+    el('frame').value=shot;el('tail').checked=tail;
+    el('rule').value=rule;el('block').value=scale;el('damage').value=damage;
+    switchOn('[data-preset]','preset',presetName);
+    switchOn('[data-meter]','meter',meter);
+  }
+  function page(where){
+    tab=where;stop();
+    switchOn('[data-page]','page',where);
+    el('film').hidden=where!=='film';el('wall').hidden=where!=='wall';
+    el('shapes').hidden=where!=='shapes';
+    switchOn('[data-preset]','preset',where==='shapes'?'':presetName);
+    if(queued){queued=false;calculate()}else render();
+  }
+  function preset(name){
+    stop();queued=false;
+    state={advance:name==='turn'?420:150,phase:0,window:name==='time' ? .25 : 0,
+      halfLife:3,sigma:name==='lag'?10:0,seam:1,n:120,steps:96};
+    presetName=name;meter=name==='lag'?4:1;tail=false;shot=12;
+    rule='edge';damage=name==='cut'?'move':'none';scale=4;threshold=.5;
+    tab=name==='cut'?'film':'wall';
+    switchOn('[data-page]','page',tab);
+    el('film').hidden=tab!=='film';el('wall').hidden=tab!=='wall';
+    el('shapes').hidden=true;
+    sync();calculate();
+  }
+  function calculate(){
+    run=[60,state.advance].map(advance=>{
+      const result=ForgeWall.simulate({...state,advance},true);
+      const extra=ForgeTail.extend(result);
+      return {...result,extra,longTrace:result.timeline.concat(extra.timeline)};
+    });
+    render();
+  }
+  function selected(r){
+    return meter===4 ? (tail?r.extra.peak:r.summary.back) : (meter===2?r.summary.whole:r.summary.local);
+  }
+  function render(){
+    if(!run.length)return;
+    if(tab==='shapes'){renderShapes();return;}
+    say('prompt',tab==='film'?prompts.cut:prompts[presetName==='cut'?'time':presetName]||
+      'Keep dose fixed. Change the motion, the thermal boundary or the observer.');
+    if(tab==='film'){renderFilm();return;}
+    const [a,b]=run, sa=selected(a),sb=selected(b), gap=sb-sa;
+    const equal=a.summary.eligible&&b.summary.eligible;
+    say('nameB','B · '+advanceLabel(state.advance));say('peakA',fmt(sa));say('peakB',fmt(sb));
+    const close=Math.abs(gap)<.0000005;
+    say('winner',!equal?'Unequal':close?'Tie':gap>0?'A · 60°':'B · '+advanceLabel(state.advance));
+    el('winner').style.color=close||!equal?'#eef6f5':colors[gap>0?0:1];
+    const delta=close?'Same peak to the displayed precision.':'Gap '+fmt(Math.abs(gap))+'.';
+    const differs=meter!==1&&gap*(b.summary.local-a.summary.local)<0;
+    say('verdict',!equal?'Unequal final dose. Compare the histories separately.':
+      delta+' '+(differs?'The fine face favors the other run. Switch readings to see the reversal.':
+      meter===4?'This one-interval sensor responds late. Compare the peak with the fine face.':
+      meter===2?'Each reading averages a full 30° patch before finding the hottest one.':
+      'These are finite cell readings. Try a smaller cell width before trusting a small gap.'));
+    say('clock','Intervals · 0 to '+fmt(a.summary.end+(tail?6:0),3));
+    const maxError=Math.max(...run.map(x=>x.summary.massError));
+    say('mass','End of arrival '+shot+' · Fine face heat on a shared scale. '+(equal?
+      'Both deliver 12 units in total, one per 30° by the end.':'Unequal dose.')+' Maximum mass error '+maxError.toExponential(1)+'.');
+    say('shot','Arrival '+shot+' / 12');
+    const speed=Math.abs(state.advance);
+    if(meter===4||state.sigma>0){
+      say('query','Where did you stop recording?');
+      say('testDetail','The last pulse ends at '+fmt(a.summary.end,3)+'. In the longer record the sensor peaks at '+
+        fmt(a.extra.peakTime,3)+' for A and '+fmt(b.extra.peakTime,3)+' for B. Compare the continuous ring and isolated plates.');
+      say('tryChange',meter!==4?'Read slow sensors':tail?'Stop at last pulse':'Include the late peak');
+    }else if(speed===150){
+      const tie=ForgeEdges.tieDuration(state.halfLife);
+      const pts=state.window>0?run.map(r=>ForgeEdges.envelope(r.config.advance,state.window,state.halfLife,state.phase).peak):null;
+      say('query','A point on the wall · No heat sharing');
+      say('testDetail','Point tie at '+fmt(tie*100,3)+'% of one interval. '+
+          (pts?'Moving-edge estimates at this setting give A '+fmt(pts[0])+' and B '+fmt(pts[1])+'. ':'')+
+          'The cell averages above can cross earlier. The point result concerns windows up to 40% with a 300° plume.');
+      say('tryChange',state.window<tie?'Try a half interval':'Try a short window');
+    }else{
+      say('query','Where did the extra turn go?');
+      say('testDetail','At the instant each arrival begins, +60° and +420° line up. During the window they sweep '+
+        fmt(60*state.window,2)+'° and '+fmt(420*state.window,2)+'°. A finite sweep can change the local history even when both peaks agree.');
+      say('tryChange',state.window?'Make it instant':'Stretch to ¼ interval');
+    }
+    chart();bands();
+  }
+  function surface(id){
+    const c=el(id), w=c.clientWidth,h=c.clientHeight, d=Math.min(2,window.devicePixelRatio||1);
+    c.width=Math.round(w*d);c.height=Math.round(h*d);
+    const ctx=c.getContext('2d');ctx.scale(d,d);
+    ctx.font='12px Consolas, monospace';ctx.textBaseline='middle';
+    return {ctx,w,h};
+  }
+  function chart(){
+    const {ctx,w,h}=surface('trace'), left=45,top=16,bottom=h-24;
+    const histories=run.map(r=>tail?r.longTrace:r.timeline);
+    const end=histories[0].at(-1)[0];
+    const ymax=Math.max(.05,Math.ceil(Math.max(...run.map(selected))*20)/20);
+    const X=t=>left+t/end*(w-left-17),Y=v=>bottom-(bottom-top)*v/ymax;
+    ctx.lineWidth=1;
+    for(let k=0;k<=4;k++){
+      const v=ymax*k/4;
+      ctx.fillStyle='#9fb4bd';ctx.textAlign='right';
+      ctx.fillText(fmt(v,2),left-8,Y(v));
+      ctx.fillStyle='#243740';ctx.fillRect(left,Y(v),w-left-16,1);
+    }
+    for(let i=0;i<=Math.floor(end);i+=w<480?3:2){
+      ctx.textAlign='center';ctx.fillStyle='#9fb4bd';ctx.fillText(i,X(i),h-11);
+    }
+    if(tail){
+      const x=X(run[0].summary.end);
+      ctx.fillStyle='#bca7ff12';ctx.fillRect(x,top,X(end)-x,bottom-top);
+      ctx.fillStyle='#bcacff';ctx.textAlign='center';ctx.fillText('cooling',(X(end)+x)/2,top+8);
+    }
+    ctx.fillStyle='#f1f8fc80';ctx.fillRect(X(run[0].frames[shot-1].time),top,1,bottom-top);
+    histories.forEach((points,i)=>{
+      ctx.beginPath();ctx.strokeStyle=colors[i];ctx.lineWidth=i?2.1:3;
+      ctx.setLineDash(i?[7,3]:[]);
+      points.forEach(([t,...values],j)=>{
+        const v=values[meter-1];
+        if(j===0)ctx.moveTo(X(t),Y(v));else ctx.lineTo(X(t),Y(v));
+      });
+      ctx.stroke();
+    });
+  }
+  function bands(){
+    const {ctx,w}=surface('bands');
+    const x0=25, span=w-x0-4,peak=Math.max(...run.map(r=>r.summary.local));
+    run.forEach((r,i)=>{
+      const face=r.frames[shot-1].face;
+      ctx.fillStyle=colors[i];ctx.fillText(i?'B':'A',3,36+i*34);
+      ctx.fillStyle='#080f14';ctx.fillRect(x0,22+i*34,span,27);
+      face.forEach((value,k)=>{
+        ctx.globalAlpha=.05+.95*value/peak;
+        ctx.fillStyle=colors[i];
+        const begin=Math.floor(span*k/face.length);
+        ctx.fillRect(x0+begin,22+i*34,Math.floor(span*(k+1)/face.length)-begin,27);
+      });
+      ctx.globalAlpha=1;
+    });
+    ctx.textAlign='center';ctx.fillStyle='#adbdc8';
+    for(let k=0;k<12;k++){
+      ctx.fillText('ABCDEFGHIJKL'[k],x0+span*(k+.5)/12,10);
+      if(k)ctx.fillRect(x0+Math.floor(span*k/12),21,state.seam?1:2,63);
+    }
+  }
+  function map(id,v,w,h,type){
+    const canvas=surface(id),{ctx}=canvas;
+    const dx=canvas.w/w,dy=canvas.h/h;
+    const pad=Math.min(1,dx*.13);
+    v.forEach((z,i)=>{
+      const x=i%w,y=Math.floor(i/w);
+      ctx.fillStyle=z?type==='mask'?'#bcacff':z>1?'#ffb16f':'#73ebce':'#20313a';
+      ctx.globalAlpha=z&&type==='mean'?Math.min(1,.12+.88*z):1;
+      ctx.fillRect(x*dx+pad/2,y*dy+pad/2,dx-pad,dy-pad);
+    });
+    ctx.globalAlpha=1;
+  }
+  function renderShapes(){
+    say('prompt','Can the same amount of carbon arriving over the same time favor two different speeds?');
+    switchOn('[data-shape]','shape',shape);
+    const shares=ForgeShapes.weights[shape];
+    const [a,b]=ForgeShapes.trials(shape);
+    const gap=b.peak-a.peak;
+    shapeRecord={shape,shares,window:ForgeShapes.duration,halfLife:3,phase:0,width:300,sigma:0,pulses:12,mean:.175,runs:[a,b]};
+    el('pulseBars').replaceChildren(...shares.map((v,i)=>{
+      const div=document.createElement('div');
+      div.style.height=(v/.35*100)+'%';div.textContent=Math.round(100*v)+'%';
+      div.title='Slice '+(i+1)+' · '+div.textContent+' of each pulse';
+      return div;
+    }));
+    say('shapeA',fmt(a.peak));say('shapeB',fmt(b.peak));
+    say('shapeLower',gap>0?'A · 60°':'B · 150°');
+    el('shapeLower').style.color=colors[gap>0?0:1];
+    say('shapeGap','Gap '+fmt(Math.abs(gap),7)+'. '+(shape==='flat'?
+        'This sits just below the flat pulse tie. Try moving some of the dose to the ends.':
+        'Swap the middle and end weights. The lower peak changes sides.'));
+    say('flip',shape==='middle'?'Move dose to the ends':'Move dose to the middle');
+  }
+  all('[data-shape]').forEach(b=>b.onclick=()=>{shape=b.dataset.shape;renderShapes()});
+  el('flip').onclick=()=>{shape=shape==='middle'?'ends':'middle';renderShapes()};
+  function report(id,span){
+    say(id,span?'Connected':'Broken');el(id).className=span?'':'break';
+  }
+  function renderFilm(){
+    const b=run[1],source=ForgeFilm.deposit(b.frames[shot-1],rule);
+    const before=source.grid;
+    if(rule!=='edge'||shot!==12)damage='none';
+    el('growth').value=shot;say('growthRead',shot+' / 12');
+    el('damage').value=damage;el('damage').disabled=rule!=='edge'||shot!==12;
+    const after=damage==='none'?before:ForgeFilm.tear(before,24,damage==='move');
+    const pre=ForgeFilm.inspect(before,scale,threshold),post=ForgeFilm.inspect(after,scale,threshold);
+    const same=pre.blocks.mass.every((z,i)=>Math.abs(z-post.blocks.mass[i])<1e-10);
+    lastFilm={rule,damage,scale,threshold,ledger:source.ledger,before:Array.from(before),after:Array.from(after),
+      width:48,height:24,mass:post.mass,covered:post.covered,single:post.single,excess:post.excess,
+      fine:post.real,observed:post.observed,sameBlockMass:same,mask:Array.from(post.mask)};
+    say('feed','Run B · '+advanceLabel(b.config.advance)+' · Twelve islands start with 96 units. So far they received '+(pre.mass-96)+' of 192 added units after rounding.');
+    say('ruleNote',shot!==12?'Continue to arrival 12 to test transfer damage.':rule==='edge'?'The two damage options start from the complete strip. Choose how six units move.':
+      'Choose Extend the edges to explore damage to a complete strip.');
+    say('units',post.mass);say('coverage',post.covered);say('largest',post.real.largest);
+    report('pre',pre.real.span);report('post',post.real.span);report('observed',post.observed.span);
+    say('same',same?'Same as before':'Changed');
+    map('prior',before,48,24,'fine');map('after',after,48,24,'fine');
+    map('signal',post.blocks.mass,post.blocks.width,post.blocks.height,'mean');
+    map('mask',post.mask,post.blocks.width,post.blocks.height,'mask');
+    const verdict=post.observed.span===post.real.span?
+      (post.real.span?'Both maps show a path across the support.':'Both maps lack a path across the support.'):
+      (post.observed.span?'False bridge. The sensor reports a crossing, but the fine map is broken.':
+      'Missed bridge. The fine map connects, but the sensor reports a break.');
+    say('conclusion',verdict+(damage==='move'&&same?' Every block has exactly its old mass.':''));
+    say('account',pre.mass+' units before · '+(pre.mass-post.mass)+' lost · '+post.single+' single sites · '+
+      post.excess+' extra units in stacks · '+post.real.count+' connected regions.');
+    say('reveal',scale===1?'Average 4 × 4 blocks':'Resolve single sites');
+  }
+  el('tryChange').onclick=()=>{
+    if(meter===4)tail=!tail;
+    else if(state.sigma>0)meter=4;
+    else if(state.advance===420)state.window=state.window?0:.25;
+    else{
+      state.window=state.window<ForgeEdges.tieDuration(state.halfLife) ? .5 : .125;
+    }
+    sync();calculate();
+  };
+  el('tail').onchange=()=>{tail=el('tail').checked;render()};
+  el('growth').oninput=()=>{shot=el('growth').valueAsNumber;el('frame').value=shot;renderFilm()};
+  el('damage').onchange=()=>{damage=el('damage').value;renderFilm()};
+  el('rule').onchange=()=>{rule=el('rule').value;renderFilm()};
+  el('block').onchange=()=>{scale=Number(el('block').value);renderFilm()};
+  el('reveal').onclick=()=>{scale=scale===1?4:1;threshold=.5;sync();renderFilm()};
+  el('sameStory').onclick=()=>{shot=12;rule='edge';scale=4;threshold=.5;damage='move';sync();renderFilm()};
+  all('[data-preset]').forEach(b=>b.onclick=()=>preset(b.dataset.preset));
+  all('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+  all('[data-meter]').forEach(b=>b.onclick=()=>{meter=Number(b.dataset.meter);sync();render()});
+  function setShot(i){shot=i;el('frame').value=i;render()}
+  el('frame').oninput=()=>{stop();setShot(el('frame').valueAsNumber)};
+  el('step').onclick=()=>{stop();setShot(shot%12+1)};
+  el('play').onclick=()=>{
+    if(timer){stop();return;}
+    if(shot===12)setShot(1);
+    say('play','Ⅱ');
+    timer=setInterval(()=>{setShot(shot+1);if(shot===12)stop()},520);
+  };
+  el('getJSON').onclick=()=>{
+    if(queued){queued=false;calculate();}
+    const data=tab==='shapes'?{format:'forge-pulse-shape-1',illustrative:true,tab,...shapeRecord}:
+      {format:'forge-second-pass-1',illustrative:true,tab,
+      reading:names[meter],arrival:shot,extraIntervals:tail?6:0,
+      runs:run.map(r=>({config:r.config,summary:r.summary,reading:selected(r),extendedSensorPeak:r.extra.peak,
+        extendedPeakTime:r.extra.peakTime,frames:r.frames})),
+      synthetic:tab==='film'?lastFilm:null};
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+    link.download='second-pass-'+tab+'.json';
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  function openStory(){
+    const name=location.hash.slice(1);
+    if(name==='shapes'){
+      preset('time');shape='middle';page('shapes');
+    }else preset(Object.hasOwn(prompts,name)?name:'turn');
+  }
+  openStory();
+  window.addEventListener('hashchange',openStory);
+  new ResizeObserver(()=>{if(tab==='wall'){chart();bands()}else if(tab==='film')renderFilm()}).observe(document.querySelector('main'));
+})();
+</script>
+</body>
+</html>

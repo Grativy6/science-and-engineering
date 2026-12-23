@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 328" width="960" height="328" role="img" aria-labelledby="title desc">
+  <title id="title">The same pulse length can favor two different speeds</title>
+  <desc id="desc">A larger share of each pulse in the middle favors a 60 degree advance. A larger share at both ends favors a 150 degree advance. The duration, mean arrival time and total dose are identical.</desc>
+  <rect width="960" height="328" rx="16" fill="#f8f6f0"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#242630">
+    <g font-size="16">
+      <text x="30" y="35" letter-spacing="1.8" font-weight="700" fill="#93451f">THE SECOND PASS</text>
+      <text x="930" y="35" text-anchor="end" fill="#625d5a">300° footprint  ·  12 pulses  ·  Heat half-life of 3 intervals</text>
+    </g>
+    <text x="30" y="78" font-family="Georgia,serif" font-size="30">Same total dose, same duration, different winner</text>
+    <line x1="480" x2="480" y1="100" y2="277" stroke="#cbc8be"/>
+    <g transform="translate(30 0)">
+      <text y="121" font-size="18" font-weight="700">More in the middle</text>
+      <g fill="#207c73">
+        <rect y="170" width="52" height="56" rx="4"/><rect x="58" y="142" width="52" height="84" rx="4"/>
+        <rect x="116" y="142" width="52" height="84" rx="4"/><rect x="174" y="170" width="52" height="56" rx="4"/>
+      </g>
+      <g text-anchor="middle" font-size="16" font-weight="700" fill="#fff">
+        <text x="26" y="203">20%</text><text x="84" y="189">30%</text><text x="142" y="189">30%</text><text x="200" y="203">20%</text>
+      </g>
+      <text x="254" y="180" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#006b64">60°</text>
+      <text x="254" y="208" font-size="17">lower peak</text>
+      <text y="264" font-size="16" fill="#43545a">60° · 0.398708</text>
+      <text x="254" y="264" font-size="16" fill="#43545a">150° · 0.398981</text>
+    </g>
+    <g transform="translate(515 0)">
+      <text y="121" font-size="18" font-weight="700">More at the ends</text>
+      <g fill="#ad532a">
+        <rect y="142" width="52" height="84" rx="4"/><rect x="58" y="170" width="52" height="56" rx="4"/>
+        <rect x="116" y="170" width="52" height="56" rx="4"/><rect x="174" y="142" width="52" height="84" rx="4"/>
+      </g>
+      <g text-anchor="middle" font-size="16" font-weight="700" fill="#fff">
+        <text x="26" y="189">30%</text><text x="84" y="203">20%</text><text x="142" y="203">20%</text><text x="200" y="189">30%</text>
+      </g>
+      <text x="254" y="180" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#93451f">150°</text>
+      <text x="254" y="208" font-size="17">lower peak</text>
+      <text y="264" font-size="16" fill="#43545a">60° · 0.398741</text>
+      <text x="254" y="264" font-size="16" fill="#43545a">150° · 0.398581</text>
+    </g>
+    <text x="30" y="306" font-size="16" fill="#625d5a">Bars show the dose in four equal time slices. Each arrival lasts 35% of one pulse interval.</text>
+  </g>
+</svg>
