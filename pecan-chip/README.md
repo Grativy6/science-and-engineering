@@ -1,5 +1,9 @@
 # PECAN · What is a machine allowed to do?
 
+[**One Blink Between Two**](one-blink-between-two/README.md) · [Download the offline race](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/one-blink-between-two/One-Blink-Between-Two.html) · [See the circuit](one-blink-between-two/pecan_owner.sv)
+
+Which Cinder gets the blink? Offer two simultaneous requests. Cut power during a write, restart and try again. Then give both gates a copy of the same grant.
+
 [**Still Cinder?**](still-cinder/README.md) · [Download the learning lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/still-cinder/Still-Cinder.html) · [Watch the weights change](still-cinder/evidence/self-selected.json)
 
 Let Cinder choose her lessons. Compare A then B with B then A, and try spending one grant from the two resulting histories.

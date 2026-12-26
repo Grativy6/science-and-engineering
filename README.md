@@ -56,6 +56,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 03 · [PECAN](pecan-chip/README.md)
 
+[**One Blink Between Two**](pecan-chip/one-blink-between-two/README.md) · Two equal models request one blink. Compare a shared journal with two copies and interrupt a write. [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/one-blink-between-two/One-Blink-Between-Two.html) · [Inside the chip](pecan-chip/one-blink-between-two/design.md)
+
 [**Still Cinder?**](pecan-chip/still-cinder/README.md) · Two lesson orders produce identical weights. Which history may spend the grant? [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/still-cinder/Still-Cinder.html) · [Check the learning steps](pecan-chip/still-cinder/design.md)
 
 [**Who Asked?**](pecan-chip/who-asked/README.md) · Two models ask for the same blink. Change the host OS, reload a model and inspect four signed PEACHES declarations. [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/who-asked/Who-Asked.html) · [Trace the request](pecan-chip/who-asked/design.md)

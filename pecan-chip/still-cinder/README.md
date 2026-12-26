@@ -48,4 +48,6 @@ To persist your own automatic run, use `python -B lineage.py --learn my-trial.sq
 
 ## Unresolved
 
+[One Blink Between Two](../one-blink-between-two/README.md) takes the selected history and its grant into a simulated chip and tests what happens when both histories ask at once.
+
 A unique current branch depends on a shared trusted selector. Two valid paths can continue independently. Should a later version have to ask again after every lesson, or can a person specify a narrow class of updates in advance? This trial retires the old grant on every update.

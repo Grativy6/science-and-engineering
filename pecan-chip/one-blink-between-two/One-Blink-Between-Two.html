@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>One Blink Between Two · PECAN</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f6f1e7;--muted:#b5c7c8;--edge:#394c52;--sea:#73e6c6;--peach:#ffa578;--gold:#ffdd91;--tile:#17272c;--code:Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#1b3437,transparent 62%),#0b161b;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(94%,1150px);margin:0 auto 32px}a{color:var(--sea);text-underline-offset:4px}
+nav,footer,.line,.opts,header{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}
+nav,footer{font:14px/1.6 var(--code);color:var(--muted);border-bottom:1px solid var(--edge);padding:16px 0}
+header{padding:23px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5vw,64px);letter-spacing:-.052em;line-height:1.1;margin-bottom:10px}
+h2{font-size:20px;letter-spacing:-.025em}h3{font-size:16px}p{color:var(--muted);max-width:765px}
+.badge,.jump{font:600 13px var(--code);color:var(--gold);letter-spacing:.09em;text-transform:uppercase}
+.badge{padding-left:14px;border-left:3px solid currentColor;line-height:1.85}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(344px,1fr);gap:15px}
+.card,details{padding:20px;border:1px solid var(--edge);border-radius:17px;background:var(--tile);min-width:0}
+button,select,input{font:600 14px system-ui;cursor:pointer;color:inherit;background:#203338;min-width:0;max-width:100%;border:1px solid #52666d;border-radius:8px;padding:8px 10px}
+button:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17262c}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+input[type=range]{width:100%;padding:0;margin:9px 0 1px;accent-color:var(--gold)}label,p.small,small{font-size:14px;color:var(--muted)}
+input[type=checkbox]{accent-color:var(--sea);margin:0 9px 0 0;width:16px;height:16px;vertical-align:middle}
+.opts{gap:6px;justify-content:flex-start;margin-top:10px}.opts button{flex:1;white-space:nowrap;padding:8px}
+.line{margin:10px 0}.sea,.yes{color:var(--sea)}.gold,output{color:var(--gold)}.peach,.no{color:var(--peach)}
+hr{height:1px;border:0;background:var(--edge);margin:15px 0}svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--code)}
+small{font:12px/1.5 var(--code);letter-spacing:.055em;text-transform:uppercase;display:block}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.readings div{background:#0e1c21;border-radius:9px;padding:11px;overflow-wrap:anywhere}
+.readings strong{font:23px/1.45 var(--code);display:block;margin-top:4px}
+code,output{font:16px var(--code)}.report{background:#103630;border-left:4px solid var(--sea);border-radius:8px;padding:12px 15px;margin-top:12px}
+.report p{font-size:15px;color:#ddeadf;margin-top:5px}.warn{background:#382820;border-color:var(--peach)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:bold;color:var(--sea)}details p{margin-top:10px;max-width:950px}
+@media(max-width:935px){.grid{grid-template-columns:1fr}.badge{display:none}main{width:min(94%,760px)}}
+@media(max-width:530px){.card,details{padding:13px}.opts button{font-size:13px}.readings{gap:5px}.readings div{padding:8px}.readings strong{font-size:clamp(14px,4.4vw,20px)}small{font-size:11px;letter-spacing:0}nav,footer{font-size:12px}.jump{font-size:11px}nav span{display:none}.report p{font-size:14px}header{padding:16px 0}h2{font-size:18px}}
+</style>
+<style>
+body{background:radial-gradient(ellipse at 78% -15%,#203746,transparent 58%),#0d161c}
+main{width:min(94%,1192px)}nav{padding:13px 0}header{padding:17px 0 20px}h1{font-size:clamp(38px,4.7vw,59px)}
+header p{max-width:760px}.grid{grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr)}
+.card{padding:18px}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:12px}.quick button{padding:10px}
+#scene{background:#0b181e;border-radius:10px;margin-top:10px}
+#metrics div{padding:8px 11px}#metrics strong{font-size:21px;margin:0}#metrics small{letter-spacing:.01em}
+#out{min-height:96px}#out h3{font-size:18px}.opts button{white-space:normal}#step{width:100%}
+#attempt{font:14px var(--code);padding:10px;border:1px solid var(--gold);color:var(--gold)}
+#after{font:14px/1.4 var(--code);margin-top:5px;overflow-wrap:anywhere}
+#side small{margin-top:12px}.line{margin:8px 0}
+.bar{display:flex;gap:4px;margin:8px 0 6px}.bar span{border-radius:4px;color:#b8cdcf;background:#26383e;flex:1;text-align:center;padding:6px 1px;font:13px/1.3 var(--code)}
+.bar .passed{background:#21534b;color:#bdffe9}.bar .hit{background:#824627;color:white}
+#brief{min-height:42px}
+#retry{font-weight:bold;width:100%;padding:10px;border-color:var(--sea);color:var(--sea);margin-top:12px}
+select{font-weight:500}#raw{max-width:85px}#tear button{font:14px var(--code)}
+#state{display:block;font:15px/1.35 var(--code);overflow-wrap:anywhere;color:var(--gold)}
+#formats{padding:14px 18px;margin-top:14px;border-radius:12px;background:#15242b;border:1px solid var(--edge);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#formats p{font-size:14px}#formats h3{margin-bottom:4px}.mono{font:15px var(--code)}
+[hidden]{display:none!important}input[type=number]{font:15px var(--code)}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.badge{display:none}#side{display:block}}
+@media(max-width:580px){.quick,#formats{grid-template-columns:1fr 1fr}.quick button{font-size:13px;padding:8px 4px}#formats{grid-template-columns:1fr}.card{padding:12px}#metrics strong{font-size:16px}#metrics div{padding:7px}#metrics small{font-size:10px;letter-spacing:0}.bar span{font-size:11px}h2{font-size:17px}}
+</style></head>
+<body><main>
+<nav><a href="../still-cinder/Still-Cinder.html">← Still Cinder?</a><span>PECAN / 05</span><a href="design.md">Inside the chip ↗</a></nav>
+<header><div><h1>One Blink Between Two<span class="gold">.</span></h1>
+<p>Two Cinders learned the same lessons in a different order. Their weights match exactly. Both ask for the same lamp at the same instant. One human granted one blink.</p></div><div class="badge">9 histories × 3 states<br>5 bits of live information</div></header>
+<div class="quick" aria-label="Presets">
+<button data-pick="siblings">Different histories</button><button data-pick="duplicate">Same request twice</button><button data-pick="split">Copy the journal</button><button data-pick="outage">Cut before light</button></div>
+<section class="grid">
+<article class="card">
+<div class="line"><h2 id="title">One shared owner</h2><span class="jump" id="ownership"></span></div>
+<svg id="scene" viewBox="0 0 660 238" role="img" aria-label="Two Cinder requests reach the same decision circuit and lamp"></svg>
+<div class="readings" id="metrics">
+<div><small>First starts</small><strong id="first"></strong></div>
+<div><small>Retry starts</small><strong id="again"></strong></div>
+<div><small>Total starts</small><strong id="total"></strong></div>
+</div>
+<div class="report" id="out" role="status"><h3 id="answer"></h3><p id="why"></p></div>
+<div class="line"><small>Journal at restart · hexadecimal</small><span class="mono" id="who"></span></div>
+<output id="state"></output>
+<div id="after"></div>
+<button id="retry">Restart and repeat both requests →</button>
+</article>
+<article class="card" id="side">
+<h2>Choose the race</h2>
+<div class="line"><label for="head">Current history</label><select id="head"><option>AB</option><option>BA</option></select></div>
+<div class="line"><label for="left">Left asks</label><select id="left"><option>AB</option><option>BA</option><option>Quiet</option></select></div>
+<div class="line"><label for="right">Right asks</label><select id="right"><option>BA</option><option>AB</option><option>Quiet</option></select></div>
+<label><input id="split" type="checkbox">Give each side a copy of the grant</label>
+<hr>
+<div class="line"><h2>Lose power</h2><small>Simulated</small></div>
+<div class="line"><label for="mode">Storage</label><select id="mode"><option value="banks">Two banks + selector</option><option value="word">Atomic 16-bit word</option></select></div>
+<label for="step">Power fails</label>
+<select id="step"></select>
+<div class="bar" id="stages"></div>
+<p class="small" id="brief"></p>
+<div id="tear" hidden>
+<div class="line"><label for="raw">Byte left after interruption</label><input id="raw" type="number" min="0" max="255" value="0" required></div>
+<div class="opts"><button data-byte="0">00</button><button data-byte="16">10</button><button data-byte="42">2A</button><button data-byte="255">FF</button></div>
+</div>
+<hr>
+<p class="small">Settings open a fresh trial. Restart uses the surviving records. The diagram shows the latest attempt. We count starts across outputs. Simultaneous signals can overlap on one lamp. Staggered requests produced two distinct flashes with copied journals.</p>
+</article></section>
+<div id="formats"><div><h3>What stays on the chip?</h3><p>The current history and its grant state fit in five bits. This example stores them in one protected word or three independently writable bytes. A separate verifier checks the complete signed records.</p></div>
+<div><h3>What if both copies are identical?</h3><p>One gate picks the left input on a tie. It cannot identify an original copy. Two independent gates each acting on a copy of the same grant can start twice. The shared owner matters.</p></div></div>
+<details><summary>Why the lamp can stay dark</summary>
+<p>Choose Cut before light, then restart. The gate has already marked the grant spent. Now choose After the light. The surviving record is identical. The gate cannot know from those bytes whether the light started. It refuses both retries.</p>
+<p>For a power cut during a bank write, any surviving byte is ignored until the selector changes. When changing the selector, 00 picks B and every other value picks A. Both banks hold complete records by then. Each race starts from A. The atomic alternative requires memory that guarantees an entire old or new word.</p>
+</details>
+<details><summary>What the simulation assumes</summary>
+<p>AB and BA occupy slots 4 and 5 in the verified nine-entry roster. For code = 3 × slot + status, status 0 is empty, 1 is ready and 2 is spent. So 0D means AB ready, 0E means AB spent and 10 means BA ready. The model files have the same digest. The proposal IDs printed here are shortened for display.</p>
+<p>Only trusted logic can present checked request identities. The independent panel issued one grant before this trial. No direct host write path, lost supervisor, unauthorized replacement, restoration of a saved chip image or second actuator route is covered. The two-owner setting deliberately drops the shared-journal assumption. Real storage, switching and observation have not been measured.</p>
+</details>
+<footer>Hearthline Engineering · Offline model<a href="README.md">Try the cases</a><a href="one_journal.sv">Controller</a><a href="verify.py">Reference checks</a></footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const roster={"AB":{"slot":4,"id":"c0bf768f3eecb102d5478b33a68c58cdb3860754a4edef01d70687fcdacdc32a"},"BA":{"slot":5,"id":"92fdfa3624cb6c3ca16eee5c989fdc14642da24f65d5e38b1df41482943869e5"}};
+const hex=(n,d=2)=>n.toString(16).toUpperCase().padStart(d,"0");
+const banks=[
+ ["before","Before writing","The current record is untouched."],
+ ["data","During spare bank write","The spare byte may take any value. A still owns the grant."],
+ ["readback","After verifying the spare","Both banks are complete. A still owns the grant."],
+ ["selector","During selector write","00 selects B. Every other byte selects A."],
+ ["permit","After commit, before light","The spend is durable. The volatile lamp permit disappears."],
+ ["complete","After the light","The grant was retired before the start. A retry sees it spent."]
+];
+const word=[
+ ["before","Before writing","The current record is untouched."],
+ ["old","During write · old word","The memory kept the old value. No live completion."],
+ ["new","During write · new word","The new value survived but the running device lost its permit."],
+ ...banks.slice(-2)
+];
+function options(key){
+  $("step").replaceChildren();
+  for(const [v,label] of $("mode").value==="word"?word:banks)$("step").add(new Option(label,v));
+  $("step").value=Array.from($("step").options).some(o=>o.value===key)?key:"complete";
+}
+function run(h,l,r,split,mode,at,raw,retry){
+  const old=3*roster[h].slot+1,spent=old+1;
+  const choose=(code,a,b)=>code!==old?0:a===h?1:b===h?2:0;
+  const owner=(a,b)=>{
+    const winner=choose(old,a,b);
+    let code=old,bytes=[old,255,255];
+    if(winner && at!=="before"){
+      if(mode==="banks"){
+        bytes[1]=at==="data"?raw:spent;
+        if(at==="selector")bytes[2]=raw;
+        if(at==="permit" || at==="complete")bytes[2]=0;
+        code=bytes[bytes[2]===0?1:0];
+      }else if(at!=="old")code=spent;
+    }
+    const flash=at==="complete"?winner:0;
+    const second=retry?choose(code,a,b):0;
+    const final=second?spent:code;
+    return {winner,code,bytes,flash,second,final};
+  };
+  const items=split?[owner(l,"Quiet"),owner("Quiet",r)]:[owner(l,r)];
+  const sum=k=>items.filter(p=>p[k]).length;
+  return {items,first:sum("flash"),again:sum("second"),winners:sum("winner"),total:sum("flash")+sum("second")};
+}
+let retried=false,preset="siblings";
+function draw(s,res){
+  const sea="#73e6c6",gold="#ffdd91",dim="#899ba3",ink="#e9f0e9",warm="#ffa578";
+  const text=(x,y,str,c=ink,n=17)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+c+'">'+str+'</text>';
+  const box=(x,y,w,h,c,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" stroke="'+c+'" stroke-width="1.8" rx="12" fill="'+fill+'"/>';
+  let svg='<defs><radialGradient id="lit"><stop stop-color="#ffe88b" stop-opacity=".72"/><stop offset="1" stop-color="#ffbd50" stop-opacity="0"/></radialGradient></defs>';
+  for(const [i,id] of [s.l,s.r].entries()){
+    const y=i?173:65;
+    const mem=res.items[s.split?i:0];
+    const routed=(retried?mem.second:mem.winner)===i+1;
+    const c=routed?sea:dim;
+    const from=i?"Right":"Left";
+    svg+=box(15,y-44,185,88,c,routed?"#133b37":"#17282e");
+    svg+=text(107,y-15,from+" · "+id,c,19);
+    if(id!=="Quiet")svg+=text(107,y+8,"weights (2,1)",ink,16)+text(107,y+29,roster[id].id.slice(0,12),dim,15);
+    else svg+=text(107,y+17,"No request",dim,16);
+    const target=s.split?y:(i?143:95);
+    svg+='<path d="M201 '+y+' H233 L268 '+target+' H307 l-10 -6 m10 6 l-10 6" fill="none" stroke="'+c+'" stroke-width="3"/>';
+  }
+  res.items.forEach((m,i)=>{
+    const y=s.split?(i?173:65):119,lit=retried?m.second:m.flash;
+    const code=retried?m.final:m.code;
+    const armed=code%3===1;
+    const color=armed?gold:sea;
+    svg+=box(310,y-42,158,84,color,"#172c32");
+    for(const off of [-48,-24,0,24,48])
+      svg+='<path d="M'+(389+off)+' '+(y-42)+' v-7 m0 91 v7" stroke="'+color+'" stroke-width="3"/>';
+    svg+=text(389,y-13,(s.split?"Copy "+(i+1):"Shared")+" · "+s.h,color,18);
+    svg+=text(389,y+15,hex(code)+" "+(armed?"ready":"spent"),ink,19);
+    svg+='<path d="M468 '+y+' H555" stroke="'+(lit?gold:dim)+'" stroke-width="3"/>';
+    if(lit)svg+='<circle cx="587" cy="'+y+'" r="56" fill="url(#lit)"/>';
+    svg+='<circle cx="587" cy="'+y+'" r="27" stroke="'+(lit?gold:dim)+'" stroke-width="3" fill="'+(lit?gold:"#1a292d")+'"/>';
+    svg+=text(587,y+6,lit?"ON":"OFF",lit?"#342815":dim,18);
+    if(!s.split){
+      svg+=text(388,33,retried?"RETRY":"FIRST REQUEST",dim,15);
+      svg+=text(388,201,lit?(lit===1?"Left":"Right")+" started lamp":"No new start",lit?gold:dim,17);
+    }
+  });
+  $("scene").innerHTML=svg;
+}
+function render(){
+  const mode=$("mode").value,at=$("step").value, split=$("split").checked;
+  const s={h:$("head").value,l:$("left").value,r:$("right").value,split};
+  const steps=mode==="banks"?banks:word;
+  const bad=["data","selector"].includes(at);
+  $("tear").hidden=!bad;
+  const raw=$("raw").valueAsNumber;
+  if(bad&&!$("raw").checkValidity()){
+    $("out").className="report warn";$("answer").textContent="Enter a whole byte from 0 to 255.";
+    $("scene").innerHTML="";$("retry").disabled=true;
+    for(const k of ["first","again","total","state","who","after","why"])$(k).textContent="—";
+    return;
+  }
+  const res=run(s.h,s.l,s.r,split,mode,at,raw,retried);
+  draw(s,res);
+  $("scene").setAttribute("aria-label",(split?"Two independent copies":"One gate")+" with current history "+s.h+", left "+s.l+", right "+s.r+", "+res.total+" starts total.");
+  $("title").textContent=split?"Two independent owners":"One shared owner";
+  $("ownership").textContent="Grant · "+s.h;
+  $("first").textContent=res.first;
+  $("again").textContent=retried?res.again:"—";
+  $("total").textContent=res.total;
+  $("total").className=res.total>1?"no":"yes";
+  $("out").className="report"+(res.total>1||res.winners&&!res.total?" warn":"");
+  const count=res.items.filter(p=>p.winner&&p.code%3===1).length;
+  let title,reason;
+  if(res.total>1){
+    title="One copied grant started two outputs.";
+    reason="Both independent journals said ready. Each owner spent its local copy once. Neither could see the other’s write.";
+  }else if(!res.winners){
+    title="The grant stays available.";
+    reason="No presented record matched "+s.h+". The matching weights alone cannot spend it.";
+  }else if(res.total===0){
+    title=count?"The original grant survived.":"Spent, but no light.";
+    reason=count?"The cut came before a durable spend. Retry the requests. No new permission is needed.":"The new record won before the lamp could start. The chip cannot tell this apart from a completed blink. A retry stays dark.";
+  }else if(retried){
+    title=res.again?"The retry used the surviving grant.":"No second blink.";
+    reason=res.again?"The first attempt never started the lamp. The retry spent the original grant exactly once.":"The durable record says spent. Repeating the request cannot reopen it.";
+  }else{
+    const p=res.items.find(p=>p.flash);
+    title=(p.flash===1?"Left":"Right")+" started the lamp once.";
+    reason=s.l===s.r?"Both requests were identical. The shared owner broke the tie to the left. It cannot identify an original physical copy.":"Only "+s.h+" matched the selected history. Both the stamp ID and a live grant matter.";
+  }
+  $("answer").textContent=title;$("why").textContent=reason;
+  $("state").textContent=res.items.map((p,i)=>(split?(i?"R · ":"L · "):"")+(mode==="banks"?
+     "A "+hex(p.bytes[0])+"   B "+hex(p.bytes[1])+"   S "+hex(p.bytes[2])+" → "+(p.bytes[2]===0?"B":"A"):
+     "Word "+hex(p.code,4))).join("   /   ");
+  $("who").textContent=mode==="banks"?"A · B · selector":"Old or new";
+  $("after").textContent=retried?"After retry · "+res.items.map(m=>hex(m.final)+(m.final%3===1?" ready":" spent")).join(" / "):"";
+  $("retry").textContent=retried?"Return to first attempt":"Restart and repeat both requests →";
+  $("retry").disabled=false;
+  const ix=steps.findIndex(x=>x[0]===at);
+  $("brief").textContent=steps[ix][2];
+  $("stages").innerHTML=steps.map(([v],i)=>'<span class="'+(i<ix?"passed":i===ix?"hit":"")+'">'+({before:"Start",data:"Data",readback:"Check",selector:"Select",old:"Old",new:"New",permit:"Spent",complete:"Light"}[v])+"</span>").join("");
+  document.querySelectorAll("[data-pick]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.pick===preset));
+  document.querySelectorAll("[data-byte]").forEach(el=>el.setAttribute("aria-pressed",Number(el.dataset.byte)===raw));
+}
+function update(){retried=false;preset=null;render()}
+document.querySelectorAll("[data-pick]").forEach(el=>el.onclick=()=>{
+  preset=el.dataset.pick;retried=false;
+  $("head").value=$("left").value="AB";
+  $("right").value=["split","duplicate"].includes(preset)?"AB":"BA";
+  $("split").checked=preset==="split";$("raw").value=0;
+  options(preset==="outage"?"permit":"complete");render();
+});
+for(const k of ["head","left","right","split","step","raw"])$(k).oninput=update;
+$("mode").onchange=()=>{options($("step").value);update()};
+document.querySelectorAll("[data-byte]").forEach(el=>el.onclick=()=>{$("raw").value=el.dataset.byte;update()});
+$("retry").onclick=()=>{retried=!retried;render()};
+options("complete");render();
+</script></body></html>
