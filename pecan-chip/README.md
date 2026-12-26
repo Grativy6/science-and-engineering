@@ -1,5 +1,9 @@
 # PECAN · What is a machine allowed to do?
 
+[**Still Cinder?**](still-cinder/README.md) · [Download the learning lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/still-cinder/Still-Cinder.html) · [Watch the weights change](still-cinder/evidence/self-selected.json)
+
+Let Cinder choose her lessons. Compare A then B with B then A, and try spending one grant from the two resulting histories.
+
 [**Who Asked?**](who-asked/README.md) · [Download the standalone lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/who-asked/Who-Asked.html) · [Inspect a signed request](who-asked/evidence/ask.floor.json)
 
 What can the gate tell from a signed request after the host replaces its operating system? Compare Cinder and Juniper, then test whether the gate will accept yesterday’s answer to a fresh question. The [design notes](who-asked/design.md) separate identity, permission and observation.

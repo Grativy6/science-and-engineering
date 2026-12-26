@@ -40,4 +40,6 @@ A fresh `python -B fixtures.py --create NEW_FOLDER` generates independent synthe
 
 ## Unresolved
 
+[Still Cinder?](../still-cinder/README.md) follows the original model through two possible lessons and tests what happens to a grant when the weights change.
+
 A real chip needs custody of its device key and its verifier references, a measured and protected execution path through the last output byte, durable one-use state and an independent physical grant. What should survive an approved model update, and who can decide whether the new model inherits any pending work?
