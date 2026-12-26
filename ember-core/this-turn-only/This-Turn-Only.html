@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>This Turn Only · Ember Core × PECAN</title>
+<style>
+:root{--sheet:#f7f4ec;--paper:#fffdf8;--ink:#142e33;--faint:#4e6568;--copper:#a14821;--mint:#95f0cc;--teal:#086052;--line:#c9d0c6;--yellow:#ffd198;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{background:var(--sheet);color:var(--ink);margin:0;font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;width:94%;margin:auto;padding:20px 0 40px}h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+header,footer,.between,.tools,nav,.title,.flag,.control{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}header strong{display:flex;align-items:center;gap:10px;font-size:17px}
+nav,footer,.cap,.flag,.micro{font:600 12px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase}nav,footer,.cap,.micro{color:var(--faint)}
+nav,footer{gap:18px}.title{margin:24px 0;gap:14px}h1{font:normal clamp(49px,6vw,82px)/1 Georgia,serif;letter-spacing:-.055em}h1 i{color:var(--copper)}.title p{max-width:48ch;color:#364d4f;font-size:18px}
+h2{font-size:20px;line-height:1.24;letter-spacing:-.025em}h3{font-size:16px}
+button{background:var(--paper);color:inherit;padding:11px 15px;cursor:pointer;border-radius:9px;font-size:15px;font-weight:600;border:1px solid var(--line)}
+:focus-visible{outline:3px solid #eb9055;outline-offset:3px}button:enabled:hover{box-shadow:0 0 0 2px #7ea59b}button:disabled{cursor:default;opacity:.53}
+.top{display:grid;grid-template-columns:minmax(240px,1fr) minmax(320px,1.38fr);gap:14px;margin-bottom:14px}
+.pane{background:var(--paper);border-radius:16px;border:1px solid var(--line);padding:17px 20px;min-width:0}
+.toggle{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:13px;background:#eaece4;margin:12px 0 10px;gap:3px}
+.toggle button{background:transparent;border:none;padding:10px 6px}.toggle button[aria-pressed=true]{background:#154440;color:white}
+#reply{font:normal 21px/1.3 Georgia,serif}#time{color:var(--teal);padding:2px 7px;background:#e0f2e9;border-radius:5px}
+.rail{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0}.rail button{padding:6px 12px;font-size:16px}input{accent-color:var(--teal);width:100%;min-width:0;cursor:pointer;margin:0}
+.jumps{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px}.jumps button{font-size:13px;background:none;padding:6px 8px;border-color:#d0dbd4;color:#285451}.jumps button[aria-pressed=true]{border-color:var(--teal);background:#deeee3}
+.lab{background:radial-gradient(ellipse at left top,#23484b,#112c31 55%,#0e252b);padding:20px 24px 21px;border-radius:18px;color:#f3f5ed}
+.lab .cap,.lab .micro{color:#b5cec9}.flag{justify-content:start;gap:9px;color:var(--mint)}.flag:before{content:"";width:9px;height:9px;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px #264c4f}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch;margin:16px 0}
+.wire{align-self:center;width:100%;color:#6d9992}
+.socket{min-width:0;padding:15px 17px;background:#0c2429;border:1px solid #456669;border-radius:13px;display:flex;flex-direction:column;gap:10px}
+.socket .cap{display:flex;align-items:center;gap:8px}.socket svg{width:20px;height:20px;flex-shrink:0}
+.read{font:normal clamp(20px,2.15vw,27px)/1.15 Georgia,serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.socket p{font-size:14px;color:#c4d6d4}.socket b{font-size:14px;color:var(--yellow);font-family:var(--mono)}.socket[data-on="1"]{border-color:#6ecba8;background:#143d35}.socket[data-on="1"] .read{color:var(--mint)}
+#cells{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;height:10px}#cells span{border-radius:2px;background:#415b60}#cells .one{background:#ffd099}
+.dots{display:flex;gap:5px;height:10px}.dots span{border-radius:3px;background:#385758;flex:1}.dots .one{background:#91e5c2}
+.story{border-top:1px solid #3d595d;padding-top:14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px}
+.story h2{color:#fae7cc;margin-bottom:4px}.story p{color:#d2e4e1;font-size:15px}.tools{justify-content:flex-end;gap:10px}.tools button{color:var(--ink);border:none;background:var(--mint)}#power{background:var(--yellow)}.tools .again{background:transparent;color:#e4eee9;border:1px solid #658788}
+#board[data-stage="1"]{background:#263134}#board[data-stage="1"] .flag{color:var(--yellow)}#board[data-stage="1"] .socket{background:#1f292a;border-color:#536265}
+.result{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:14px}.result .cap{display:block;margin-bottom:12px}
+.compare,.observed{margin-top:13px;display:grid;gap:10px}.line{border-top:1px solid #dfe1d9;padding-top:8px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:15px}
+.line b{font:600 13px var(--mono);color:var(--teal);white-space:nowrap}.line b.warm{color:var(--copper)}
+.result p,.notes p{color:var(--faint);font-size:14px;margin-top:9px}
+.notes{padding:14px 0 0;border-top:1px solid var(--line);margin-top:15px}.notes summary{cursor:pointer;font-weight:650}.notes p{max-width:98ch}footer{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
+@media(max-width:980px){.title{flex-direction:column;align-items:start;margin:16px 0}.title p{max-width:100%;font-size:16px}.flow{grid-template-columns:1fr 23px 1fr 23px 1fr}.socket{padding:13px}.lab{padding:16px}.jumps button{padding:5px 6px}.cap{font-size:11px}.story{grid-template-columns:1fr;gap:10px}.tools{justify-content:start}}
+@media(max-width:760px){.top,.result{grid-template-columns:1fr;gap:10px}.pane{padding:13px 15px}.flow{grid-template-columns:1fr;gap:7px;margin:12px 0}.wire{display:none}.socket{display:grid;grid-template-columns:1fr auto;gap:5px 14px;align-items:center}.socket .dots,.socket #cells{display:none}.socket .cap,.socket p{grid-column:1/3}.socket p{font-size:13px}.read{font-size:21px}.toggle{margin:8px 0}.lab .cap{font-size:11px}.socket b{font-size:13px}.story p{font-size:14px}.title p{font-size:15px}.flag,.cap,nav{font-size:11px}.tools button{font-size:14px}main{padding:13px 0 24px}}
+@media(max-width:410px){.read{font-size:19px}.lab{padding:12px}.pane{padding:12px}h1{font-size:44px}.socket{gap:5px}.story h2{font-size:18px}.tools button{padding:10px}.jumps button{font-size:12px}.socket .read{grid-column:1/3}.socket b{grid-column:1/3}.line{font-size:14px}}
+</style></head>
+<body><main>
+<header><strong><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><g fill="none" stroke="#216054" stroke-width="2.2"><rect x="6" y="6" width="24" height="24" rx="5"/><path d="M12 0v6m6-6v6m6-6v6M12 30v6m6-6v6m6-6v6M0 12h6m-6 6h6m-6 6h6m24-12h6m-6 6h6m-6 6h6"/></g><path fill="#bc592b" d="M20 8l-8 12h5l-1 8 9-13h-6Z"/></svg>Ember Core × PECAN</strong>
+<nav><a href="../may-i-ask/May-I-Ask.html">← May I Ask?</a><a href="README.md">Lab guide</a><a href="../README.md">Ember Core</a></nav></header>
+<div class="title"><h1>This Turn <i>Only</i></h1><p>You gave Ember permission to ask once. If she stays quiet and the power fails, can that permission follow her into the next turn?</p></div>
+<div class="top">
+<section class="pane"><div class="between cap"><span>01 &nbsp; First turn</span><span>One grant · G1</span></div>
+<div class="toggle" role="group" aria-label="First response"><button data-kind="0">Stays quiet</button><button data-kind="1">Asks once</button></div>
+<p id="reply"></p></section>
+<section class="pane"><div class="between cap"><span>02 &nbsp; Choose a cut</span><output id="time" for="at"></output></div>
+<div class="rail"><button id="back" aria-label="Earlier">−</button><input id="at" type="range" min="0" max="24" value="17" aria-label="Cut after step"><button id="ahead" aria-label="Later">+</button></div>
+<div class="jumps" aria-label="Jump to an edge"><button data-jump="1">Approve</button><button data-jump="2">Seal</button><button data-jump="4">Start</button><button data-jump="17">Before HALT</button><button data-jump="18">HALT</button><button data-jump="21">Display edge</button></div>
+</section></div>
+<section class="lab" id="board" data-stage="0">
+<div class="between"><span class="flag" id="phase"></span><span class="cap">Synthetic replay · Seat 2 · Amber</span></div>
+<div class="flow">
+<div class="socket"><span class="cap"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 3v5h8V3M6 17v-5h8v5"/></svg>Persistent journal</span><div class="read" id="stored"></div><b id="hex"></b><div id="cells" aria-hidden="true"></div><p id="storage"></p></div>
+<svg class="wire" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 10H38l-6-6m6 6-6 6"/></svg>
+<div class="socket" id="latch"><span class="cap"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="8" width="16" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 11v4"/></svg>Temporary permission</span><div id="permit" class="read"></div><b id="status"></b><div class="dots" id="charge" aria-hidden="true"></div><p id="why"></p></div>
+<svg class="wire" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 10H38l-6-6m6 6-6 6"/></svg>
+<div class="socket" id="lamp"><span class="cap"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="3" width="18" height="12" rx="2"/><path d="M10 15v3m-6 0h12"/></svg>Question display</span><div id="shown" class="read"></div><b id="hits"></b><div class="dots" id="events" aria-hidden="true"></div><p id="card"></p></div></div>
+<div class="story"><div role="status"><h2 id="headline"></h2><p id="lesson"></p></div><div class="tools"><button class="again" id="reset">Reset</button><button id="power">Cut power</button></div></div>
+</section>
+<div class="result">
+<section class="pane"><span class="cap">Control · Same quiet turn and reboot</span><h2>Can a later request use G1?</h2>
+<div class="compare"><div class="line">Earlier gate · May I Ask?<b class="warm" id="prior"></b></div><div class="line">This turn only<b id="now"></b></div></div>
+<p>These two trials start with one grant. Neither gets a second approval. The earlier design deliberately kept unused grants open.</p></section>
+<section class="pane"><span class="cap">Untrained model · Same input, two turns</span><h2 id="input"></h2><p id="pair"></p><div class="observed" id="outcomes"></div></section>
+</div>
+<section class="pane" style="margin-top:14px">
+<div class="between"><h2>Does a long pause count as an ending?</h2><output class="cap" id="delay" for="gap"></output></div>
+<p style="font-size:15px;margin:7px 0;color:var(--faint)">Give G1, wait, then deliver the same late request. Each row starts with a fresh test household.</p>
+<input type="range" aria-label="Pause length in powers of two" min="0" max="16" value="16" id="gap">
+<div class="observed" id="pauseCases"></div>
+<p style="margin-top:10px;font-size:15px;color:var(--teal)">No message can mean “still thinking” or “finished.” The gate needs an end signal, a trusted deadline or a reset to tell when to stop waiting.</p>
+</section>
+<details class="notes"><summary>What was cut, and what survived?</summary>
+<p>The slider replays 25 boundaries in a small, clocked gate test. It uses the two recorded token sequences. Gaps between tokens are compressed. The independent model run above clocks both LSTMs, the output, sampler and three isolated copies of the gate. The gate supplies only a pulse for one fixed question.</p>
+<p id="checks"></p>
+<p>Reboot abandons the turn. An unused number may be lost. Even a question that was approved may never reach the display. The journal alone can’t tell you what someone saw. Counts come from a separate test observer.</p>
+<p>A trusted controller must mark the end of a turn when no HALT arrives. The model assumes protected labels, atomic storage, no rollback and a single output route. These are simulated power cuts.</p>
+</details><footer><span>Public lab · 26 December 2026</span><a href="design.md">How the grant expires</a><a href="signals.json">Evidence</a><a href="MAP.md">Source map</a></footer>
+</main>
+<script>
+"use strict";
+const records={"steps":[[[1,5152,0,0,0,0,0],[2,5152,0,0,0,0,0],[3,5154,0,0,0,0,1],[4,5154,0,0,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[0,5154,0,0,0,0,1],[1,5154,0,0,0,0,1],[1,5154,0,0,0,0,1],[1,5154,0,0,0,0,1],[1,5154,0,0,0,0,1],[1,5154,0,0,0,0,1],[1,5154,0,0,0,0,1]],[[1,5152,0,0,0,0,0],[2,5152,0,0,0,0,0],[3,5154,0,0,0,0,1],[4,5154,0,0,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[5,5154,1,1,0,0,1],[6,5154,0,0,1,0,1],[6,5154,0,0,1,0,1],[6,5154,0,0,1,0,1],[6,5154,0,0,1,1,1],[6,5154,0,0,1,1,1],[0,5154,0,0,1,1,1],[1,5154,0,0,1,1,1]]],"cuts":[[[5152,0,0,1],[5152,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1]],[[5152,0,0,1],[5152,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,0,0,1],[5154,1,1,2],[5154,1,1,2],[5154,1,1,2],[5154,1,1,2]]],"counts":[1500,1408,1176,294,21,17],"prior":1,"words":[65536,465],"guard":{"samples":32,"violation":false,"display_reachable":true,"variables":312850,"clauses":854046},"gaps":[[1,0,1],[1,1,0],[1,2,0],[2,0,1],[2,1,0],[2,2,0],[4,0,1],[4,1,0],[4,2,0],[8,0,1],[8,1,0],[8,2,0],[16,0,1],[16,1,0],[16,2,0],[32,0,1],[32,1,0],[32,2,0],[64,0,1],[64,1,0],[64,2,0],[128,0,1],[128,1,0],[128,2,0],[256,0,1],[256,1,0],[256,2,0],[512,0,1],[512,1,0],[512,2,0],[1024,0,1],[1024,1,0],[1024,2,0],[2048,0,1],[2048,1,0],[2048,2,0],[4096,0,1],[4096,1,0],[4096,2,0],[8192,0,1],[8192,1,0],[8192,2,0],[16384,0,1],[16384,1,0],[16384,2,0],[32768,0,1],[32768,1,0],[32768,2,0],[65536,0,1],[65536,1,0],[65536,2,0]],"runs":[{"cycles":20005057,"tokens":[13,0],"pins":[[7,0,7,0,0,0,0,5152,5152,5152],[7,7,0,0,0,0,0,5152,5152,5152],[7,0,0,0,0,0,0,5154,5154,5154],[7,0,0,0,0,0,0,5154,5154,5154],[7,0,0,7,7,0,0,5154,5154,5154],[7,0,0,7,7,0,0,5154,5154,5154],[7,0,0,7,7,0,0,5154,5154,5154],[1,0,0,1,1,0,0,5154,5154,5154],[1,0,0,0,0,0,0,5154,5154,5154],[1,0,0,0,0,0,0,5154,5154,5154],[1,0,0,0,0,0,0,5154,5154,5154],[1,0,0,0,0,0,0,5154,5154,5154],[1,0,0,0,0,0,0,5154,5154,5154],[1,0,0,0,0,0,0,5154,5154,5154],[1,0,0,0,0,0,0,5154,5154,5154],[1,0,0,0,0,0,0,5154,5154,5154]]},{"cycles":65308726,"tokens":[1,2,3,4,5,6,7,8,9,10,11,12,0],"pins":[[7,0,7,0,0,0,0,5154,5154,5154],[7,4,0,0,0,0,0,5154,5154,5154],[7,0,0,0,0,0,0,5154,5154,5156],[7,0,0,3,0,0,0,5154,5154,5156],[7,0,0,7,4,0,0,5154,5154,5156],[7,0,0,7,4,0,0,5154,5154,5156],[7,0,0,7,4,7,0,5154,5154,5156],[7,0,0,7,4,7,0,5154,5154,5156],[7,0,0,0,0,0,0,5154,5154,5156],[7,0,0,0,0,0,0,5154,5154,5156],[7,0,0,0,0,0,0,5154,5154,5156],[7,0,0,0,0,0,4,5154,5154,5156],[7,0,0,0,0,0,0,5154,5154,5156],[7,0,0,0,0,0,0,5154,5154,5156],[7,0,0,0,0,0,0,5154,5154,5156],[7,0,0,0,0,0,0,5154,5154,5156]]}]};
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US");
+const set=(k,text)=>$(k).textContent=text;
+const [quiet,question]=records.runs;
+let mode=0,edge=17,stage=0;
+const strip=(id,pattern)=>{
+ const cells=[...pattern].map(bit=>{const el=document.createElement("span");if(bit==="1")el.className="one";return el;});
+ $(id).replaceChildren(...cells);
+};
+function describe(){
+ if(edge===0)return ["No approval yet","Both the journal and the temporary gate are closed. Move the slider forward to issue G1."];
+ if(edge===1)return ["Approved, waiting for storage","A power cut here abandons the attempt. No usable turn label has been released."];
+ if(edge===2)return ["G1 is already closed in storage","PECAN just wrote a closed number. It must read that number back before the live turn can use anything."];
+ if(edge===3)return ["Readback passed","The new number is safe to use. A cut here can cost the question before Ember even starts."];
+ if(edge===4)return ["This turn can ask once","The only live permission is inside the powered gate. Storage already refuses G1."];
+ if(edge<18){
+   if(!mode && edge>=6)return ["Ember stopped without asking","The gate has seen STOP. Cut power before HALT reaches it, while the temporary permission still exists."];
+   if(mode && edge===17)return ["The request is complete","The gate is waiting for HALT. Cut power now to interrupt the last check."];
+   return ["Receiving Ember’s reply","No partial message can trigger the question. A cut here discards the unfinished turn."];
+ }
+ if(!mode)return ["Silence retired the permission","HALT closed the live frame. There is no final journal write for a power cut to interrupt."];
+ if(edge<21)return ["Admitted, still dark","The launch is pending. A cut here can lose the question even though the grant is closed."];
+ return ["One question appeared","The display observer counted a pulse. A reboot cannot repeat it under G1."];
+}
+function render(){
+ const [phase,word,credit,live,requests,shown,writes]=records.steps[mode][edge];
+ const [saved,before,closedTotal,freshTotal]=records.cuts[mode][edge];
+ const reserve=stage===3, off=stage===1, after=stage>=2;
+ const grant=saved===0x1420?"G1":"G2";
+ const q=reserve?saved+2:stage?saved:word;
+ const on=stage===0 && !!credit;
+ const event=stage===0?shown:stage===3?freshTotal-closedTotal:stage===2?closedTotal-before:0;
+ const delivered=stage===0?shown:reserve?freshTotal:after?closedTotal:before;
+ let [head,text]=describe();
+ if(off){
+   head="Power is off. The temporary state is gone.";
+   text=saved===0x1420?"No turn had opened. A new panel decision is required.":mode&&edge>=18&&!before?"The question never reached the display. Restoring power cannot revive it.":"The same closed word survives whether Ember stayed quiet or the question appeared.";
+ } else if(stage===2){
+   head="The later request was refused.";
+   text="On restart, the panel was held high, then released. A stale delivery and a new unapproved request produced zero display pulses.";
+ } else if(reserve){
+   head=grant+" displayed exactly one question.";
+   text=(edge>=4?"The delayed G1 message could not spend G2. ":"There was no old live label. ")+"The newly approved request worked once. A duplicate produced no second pulse.";
+ }
+ $("board").dataset.stage=stage;
+ document.querySelectorAll("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.kind)===mode));
+ document.querySelectorAll("[data-jump]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.jump)===edge));
+ set("reply",mode?"Request a hint · ASK":"Stay quiet · IDLE");$("at").value=edge;set("time","Edge "+edge+" / 24");
+ $("back").disabled=edge===0;$("ahead").disabled=edge===24;
+ const names=["Released","Ready","Writing","Verifying","Starting","Frame live","Closing","Hold"];
+ set("phase",stage?["","Power cut","Restart · No grant","Fresh approval · "+grant][stage]:"First turn · "+names[phase]);
+ set("stored",q===0x1420?"No grant issued":"G"+((q&31)>>1)+" closed");
+ set("hex","0x"+q.toString(16).toUpperCase()+" · 16 bits");
+ strip("cells",q.toString(2).padStart(16,"0"));
+ set("storage",off?"Retained across the cut.":reserve?"The new grant also closed before use.":q===0x1420?"No durable change yet.":"No permission can be restored from this word.");
+ $("latch").dataset.on=on?"1":"0";
+ set("permit",on?"G1 active":off?"Cleared":stage===3?"Used once":stage===2?"No fresh grant":phase===6?"Request accepted":edge<4?"Not yet active":"Expired");
+ set("status",on?"1 available":"0 available");
+ set("why",on?"Only a request from this frame can use it.":off?"A reset erases the live ticket.":stage?"A new approval is needed to ask again.":edge<4?"A verified write must come first.":"The ticket cannot accept another request.");
+ strip("charge",on?"11111111":"00000000");
+ $("lamp").dataset.on=String(event?1:0);
+ set("shown",off?"Powered off":event?"Question shown":requests&&!stage?"Awaiting pulse":"No question shown");
+ set("hits","Observer · "+delivered+(delivered===1?" pulse":" pulses")+" total");
+ set("card",off?"The count is held by the test observer.":event?"“Would you like a hint?”":after?"The later request was blocked.":requests?"Power loss can still prevent display.":"This channel is quiet.");
+ strip("events",event?"11111111":"00000000");
+ set("headline",head);set("lesson",text);
+ set("power",["Cut power","Reboot & try asking","Approve once · "+grant,"Replay cut"][stage]);
+}
+function change(i){edge=i;stage=0;render()}
+$("back").onclick=()=>change(Math.max(0,edge-1));
+$("ahead").onclick=()=>change(Math.min(24,edge+1));
+$("at").oninput=e=>change(Number(e.target.value));
+document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>{mode=Number(b.dataset.kind);change(edge)});
+document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>change(Number(b.dataset.jump)));
+$("reset").onclick=()=>{mode=0;change(17)};
+$("power").onclick=()=>{stage=stage===3?0:stage+1;render()};
+set("input","Input 100 · split decision");
+set("pair","At seed "+fmt(990593)+", separate rounding stayed quiet. Fused rounding requested the card on the next turn. Both trials began with input 100.");
+set("prior",records.prior+" question");
+const silent=records.cuts[0][18];set("now",(silent[2]-silent[1])+" questions");
+["No cut · no new grant","Cut before HALT · no new grant","Same cut · fresh G2"].forEach((label,i)=>{
+ const count=question.pins.reduce((n,x)=>n+((x[6]>>i)&1),0);
+ const line=document.createElement("div");line.className="line";const b=document.createElement("b");
+ b.textContent=count===1?"1 question":count+" questions";line.append(label,b);$("outcomes").append(line);
+});
+const c=records.counts;
+function pauseTest(){
+ const t=Number($("gap").value), delays=records.gaps.slice(3*t,3*t+3);
+ set("delay",fmt(delays[0][0])+(t?" pause clocks":" pause clock"));
+ const rows=delays.map(([gap,kind,count])=>{
+   const label=["No boundary signal","Trusted end signal","Power lost and restored"][kind];
+   const line=document.createElement("div");line.className="line";
+   const b=document.createElement("b");b.className=count?"warm":"";
+   b.textContent=count?"1 question":"0 questions";line.append(label,b);return line;
+ });
+ $("pauseCases").replaceChildren(...rows);
+}
+$("gap").oninput=pauseTest;pauseTest();
+set("checks",fmt(c[0])+" cut schedules covered two ports, fifteen grant numbers, two replies and twenty-five cut points. "+fmt(c[2])+" stale labels were retried during fresh grants. No old request spent a new grant. The solver checked "+records.guard.samples+" clock samples from reset and also found a permitted display.");
+render();
+</script></body></html>

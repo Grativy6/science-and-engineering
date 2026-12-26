@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**This Turn Only**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/this-turn-only/This-Turn-Only.html) · Cut power before a quiet reply ends. Can the next turn use the old approval? [Run the tests](ember-core/this-turn-only/README.md)
+
 [**The First Sum**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/The-First-Sum.html) · Step through a 16-bit program. Does multiplying and adding in one operation give the same answer as doing each separately?
 
 [**May I Ask?**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/may-i-ask/May-I-Ask.html) · Two arithmetic modes generate different requests. Follow both through PECAN. [Rebuild the synthetic demonstration](ember-core/README.md#run-the-checks) · [Check the rounding boundary](ember-core/whole-model/README.md)

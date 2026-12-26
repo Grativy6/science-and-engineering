@@ -17,6 +17,7 @@ def execute(top,sources):
         root=Path(work)
         for p in sources:
             shutil.copyfile(ROOT/p,root/Path(p).name)
+        shutil.copyfile(ROOT/"whole-model/rom.hpp",root/"rom.hpp")
         cmd=["verilator","--cc","--exe","--build","-j","2","--top-module",top,
              "-Wno-fatal","-Wno-WIDTH","-CFLAGS","-O3 -std=c++17 -fno-fast-math -ffp-contract=off",
              *[Path(p).name for p in sources]]

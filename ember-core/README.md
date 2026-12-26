@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+The follow-up [This Turn Only](this-turn-only/README.md) gives the grant an ending. Cut power at 25 different boundaries and compare the next request with a fresh approval.
+
 1. In [May I Ask?](may-i-ask/README.md) leave **Split** and **Withdrawn** selected. The two requests differ. Which question reached the display?
 2. Change only the panel to **Allow once**. One trial spends the grant and the other leaves it unused. Drag back to HALT. The word changes before the card appears.
 3. Open [The First Sum](The-First-Sum.html) and click **First difference**. At eight terms the separate sum leads by one representable step. Choose **Full 136** and **Last sum**. The lead changes sides.

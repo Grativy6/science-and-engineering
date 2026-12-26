@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · For Christopher D. Pang, Hearthline Engineering shared [This Turn Only](../ember-core/this-turn-only/MAP.md). One grant expires on a quiet end or a gate reset.
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering connected the reader and dock to [Ember Core](../ember-core/README.md). [May I Ask?](../ember-core/may-i-ask/README.md) · [Tests and assumptions](../ember-core/MAP.md)
 
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering shared [The Last Word](the-last-word/README.md). [Controller, checks and handoff records](the-last-word/MAP.md)
