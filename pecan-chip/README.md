@@ -1,5 +1,9 @@
 # PECAN · What is a machine allowed to do?
 
+[**Save My Seat**](save-my-seat/README.md) · [Download the offline household](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/save-my-seat/Save-My-Seat.html) · [Renewal and module replacement](save-my-seat/design.md)
+
+Juniper has a new chip and the same seat at home. Can an old message use a new permission? Swap modules, move the bookmark with the owner's approval, and try an interrupted write.
+
 [**Under One Roof**](under-one-roof/README.md) · [Download the offline household](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/under-one-roof/Under-One-Roof.html) · [The 16-bit proof](under-one-roof/design.md#why-fifteen-bits-fall-short)
 
 Juniper may use blue. Cinder may use amber. Can Juniper spend the amber grant? Try all eight requests together, then interrupt power between turns.

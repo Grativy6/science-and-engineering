@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering shared [Save My Seat](save-my-seat/README.md). [Reader design, tests and replay](save-my-seat/MAP.md)
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering shared [Under One Roof](under-one-roof/README.md). [Household chip and checks](under-one-roof/MAP.md)
 
 26 December 2026 · Christopher D. Pang asked to share [One Blink Between Two](one-blink-between-two/README.md). Hearthline Engineering modeled the shared journal and two storage contracts. [Checks and limits](one-blink-between-two/MAP.md)

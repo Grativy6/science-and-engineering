@@ -39,4 +39,6 @@ The policy and width checks in household.py and count.py need only the standard 
 
 ## Unresolved
 
+[Save My Seat](../save-my-seat/README.md) explores renewal, a request held across grants and a change of module at the same address.
+
 What is the smallest safe renewal mechanism when a person wants to give the same AI a second grant to the same lamp? This study has one grant per enrolled identity and output. Reopening an exhausted position under an old ticket is deliberately unavailable.

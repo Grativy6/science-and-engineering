@@ -1,0 +1,7 @@
+# Save My Seat · Application rubric 1
+
+A separate human-controlled panel can assign a pre-enrolled module to a stable household seat, remove it, renew one lamp grant or retire it. A slot indexes a fixed module key and measured model. Reusing a module requires a different binding epoch. Seat, slot, binding epoch, grant number and lamp are separate fields. Neither counter wraps.
+
+A trusted reader issues a signed post-commit challenge for a ready grant. The intended module may answer only after a protected low sample followed by a new high sample under that challenge. A reply must identify the exact request context and challenge, show the expected module issuer and bind the same action. The transport can delay, copy, reorder, lose or misroute packets. It cannot issue grants or relabel them. A verifier supplies the exact authenticated tag to the owner. The owner checks the trusted destination, current binding and current ready grant again at the serialized commit. A durable spend precedes the only output path.
+
+These are synthetic public fixtures with disposable keys and a fixed household. The illustrative continuity pointer is independent of device and lamp grants. No memory entitlement transfers. The reader, physical controls, request sampler, pin provisioning, isolated signing path, storage atomicity, nonrollback, quiescent reset and exclusive effect route are assumptions. This is not authentication of an actual household member.

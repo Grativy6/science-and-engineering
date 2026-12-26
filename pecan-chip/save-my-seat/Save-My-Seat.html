@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Save My Seat · PECAN</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f6f1e7;--muted:#b5c7c8;--edge:#394c52;--sea:#73e6c6;--peach:#ffa578;--gold:#ffdd91;--tile:#17272c;--code:Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#1b3437,transparent 62%),#0b161b;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(94%,1150px);margin:0 auto 32px}a{color:var(--sea);text-underline-offset:4px}
+nav,footer,.line,.opts,header{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}
+nav,footer{font:14px/1.6 var(--code);color:var(--muted);border-bottom:1px solid var(--edge);padding:16px 0}
+header{padding:23px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5vw,64px);letter-spacing:-.052em;line-height:1.1;margin-bottom:10px}
+h2{font-size:20px;letter-spacing:-.025em}h3{font-size:16px}p{color:var(--muted);max-width:765px}
+.badge,.jump{font:600 13px var(--code);color:var(--gold);letter-spacing:.09em;text-transform:uppercase}
+.badge{padding-left:14px;border-left:3px solid currentColor;line-height:1.85}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(344px,1fr);gap:15px}
+.card,details{padding:20px;border:1px solid var(--edge);border-radius:17px;background:var(--tile);min-width:0}
+button,select,input{font:600 14px system-ui;cursor:pointer;color:inherit;background:#203338;min-width:0;max-width:100%;border:1px solid #52666d;border-radius:8px;padding:8px 10px}
+button:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17262c}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+input[type=range]{width:100%;padding:0;margin:9px 0 1px;accent-color:var(--gold)}label,p.small,small{font-size:14px;color:var(--muted)}
+input[type=checkbox]{accent-color:var(--sea);margin:0 9px 0 0;width:16px;height:16px;vertical-align:middle}
+.opts{gap:6px;justify-content:flex-start;margin-top:10px}.opts button{flex:1;white-space:nowrap;padding:8px}
+.line{margin:10px 0}.sea,.yes{color:var(--sea)}.gold,output{color:var(--gold)}.peach,.no{color:var(--peach)}
+hr{height:1px;border:0;background:var(--edge);margin:15px 0}svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--code)}
+small{font:12px/1.5 var(--code);letter-spacing:.055em;text-transform:uppercase;display:block}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.readings div{background:#0e1c21;border-radius:9px;padding:11px;overflow-wrap:anywhere}
+.readings strong{font:23px/1.45 var(--code);display:block;margin-top:4px}
+code,output{font:16px var(--code)}.report{background:#103630;border-left:4px solid var(--sea);border-radius:8px;padding:12px 15px;margin-top:12px}
+.report p{font-size:15px;color:#ddeadf;margin-top:5px}.warn{background:#382820;border-color:var(--peach)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:bold;color:var(--sea)}details p{margin-top:10px;max-width:950px}
+@media(max-width:935px){.grid{grid-template-columns:1fr}.badge{display:none}main{width:min(94%,760px)}}
+@media(max-width:530px){.card,details{padding:13px}.opts button{font-size:13px}.readings{gap:5px}.readings div{padding:8px}.readings strong{font-size:clamp(14px,4.4vw,20px)}small{font-size:11px;letter-spacing:0}nav,footer{font-size:12px}.jump{font-size:11px}nav span{display:none}.report p{font-size:14px}header{padding:16px 0}h2{font-size:18px}}
+</style>
+<style>
+body{background:radial-gradient(ellipse at 75% -18%,#33334a,transparent 58%),#0c161b}
+main{width:min(94%,1190px)}nav{padding:13px 0}header{padding:18px 0}
+h1{font-size:clamp(43px,4.8vw,59px)}.badge{color:#a3dcff;border-color:#a3dcff}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:13px}.presets button{padding:11px 5px}
+.grid{grid-template-columns:minmax(0,1.65fr) minmax(380px,1fr)}.card{padding:18px}
+#board{border-radius:13px;background:#0b191e;margin:10px 0}
+.line{margin:6px 0 10px}.opts button{white-space:normal}
+#slotTitle{font-size:17px}.mono{font:15px var(--code);color:var(--gold)}
+#bookmark{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#112129;padding:11px 14px;border:1px solid #3f565d;border-radius:10px;margin:14px 0}
+#resume{border-color:#83c2de;color:#bce9fa}
+button:disabled{cursor:default;opacity:.54}
+#book{margin-top:3px;color:#cce1ea}#book small{font-size:12px}
+#report{min-height:105px}#report p{font-size:15px}
+.readings{gap:6px;margin:8px 0}.readings div{padding:9px 10px}.readings strong{font-size:20px}
+#tray{margin:10px 0;padding:11px 12px;background:#312d24;border:1px solid #726345;border-radius:11px}
+#tray .line{margin:0 0 6px}
+#envelope{font:18px var(--code);color:var(--gold)}
+#deliver{background:var(--gold);border-color:var(--gold);color:#332414;width:100%;margin-top:10px}
+#ticket{font:16px/1.4 var(--code);color:var(--sea)}
+#signal{color:var(--gold);font:14px var(--code)}
+#rule{font-size:14px;margin:7px 0 0}
+#cut{width:100%;margin-top:6px}
+#log{padding:13px 18px;margin-top:13px}
+#events{display:flex;gap:6px;flex-wrap:wrap}
+#events span{background:#0e1b20;border-radius:7px;padding:7px 10px;font:14px/1.35 var(--code)}
+#tip{font-size:13px;color:var(--muted)}
+#renew{border-color:#73e6c6}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.badge{display:none}}
+@media(max-width:580px){.presets{grid-template-columns:1fr 1fr}.card{padding:13px}.readings strong{font-size:17px}.readings small{font-size:10px}.opts button{font-size:13px}#modules{display:grid;grid-template-columns:1fr 1fr}#events span{font-size:12px}#board{border-radius:8px}}
+</style></head><body><main>
+<nav><a href="../under-one-roof/Under-One-Roof.html">← Under One Roof</a><span>PECAN / 07</span><a href="design.md">Reader design ↗</a></nav>
+<header><div><h1>Save My Seat<span class="gold">.</span></h1><p>Juniper sent a request yesterday. The motherboard delivers it today, after River has renewed permission. Does the lamp light?</p></div><div class="badge">4 family seats<br>16 bits per seat</div></header>
+<div class="presets">
+<button data-demo="late">Yesterday’s message</button><button data-demo="held">Request held high</button><button data-demo="swap">Swap the chip</button><button data-demo="cut">Power cut</button>
+</div>
+<section class="grid"><article class="card">
+<div class="line"><h2>The family motherboard</h2><small>Message transport only</small></div>
+<svg id="board" viewBox="0 0 650 287" role="img" aria-label="Four plug-in modules route messages to a separate reader and an amber lamp"></svg>
+<div class="line"><h3 id="slotTitle">River’s module</h3><span class="mono">H1 / seat 2</span></div>
+<div class="opts" id="modules"><button data-slot="1">Original J1</button><button data-slot="2">Spare J2</button><button data-slot="3">Iris</button><button data-slot="0">Unplug</button></div>
+<div id="bookmark"><div><small>River’s notebook · at the reader</small><div id="book"></div></div><button id="resume">Approve restore</button></div>
+<div class="report warn" id="report" aria-live="polite"><h3 id="headline"></h3><p id="reason"></p></div>
+</article>
+<article class="card">
+<div class="line"><h2>Protected reader</h2><span class="mono" id="word"></span></div>
+<div class="readings"><div><small>Binding</small><strong id="binding"></strong></div><div><small>Amber</small><strong id="grant"></strong></div><div><small>Starts</small><strong id="starts"></strong></div></div>
+<div id="ticket"></div>
+<div class="opts"><button id="renew">Renew</button><button id="retire">Retire</button><button id="reset">Restart</button></div>
+<hr>
+<div class="line"><h3 id="portTitle">Juniper’s request port</h3><span id="signal"></span></div>
+<div class="opts"><button id="low">Release</button><button id="high">Press</button><button id="tap">Fresh tap</button></div>
+<p id="rule"></p>
+<hr>
+<div id="tray">
+<div class="line"><h3>Message in transit</h3><span id="tip">1 copy</span></div>
+<div id="envelope"></div>
+<button id="deliver">Deliver this message →</button></div>
+<label for="cut">Power during the next accepted spend</label>
+<select id="cut"><option value="stable">Stable power</option><option value="old">Cut during write · old word survives</option><option value="new">Cut after save · before light</option><option value="after">Cut after light · before reply</option></select>
+</article></section>
+<article class="card" id="log"><div class="line"><h3>Reader events</h3><small>Independent test view</small></div><div id="events"></div></article>
+<details><summary>What should I try?</summary>
+<p><b>Yesterday’s message.</b> Deliver the G1 message. Today’s G2 stays ready. Choose Fresh tap and deliver the new one twice. The transport retains a copy for replay.</p>
+<p><b>Request held high.</b> A signal left on across renewal cannot emit a request for the new ticket. Press while it is high. Then Release and Press again. A fresh tap is a shortcut for those last two actions.</p>
+<p><b>Swap the chip.</b> Fit the spare, approve restoring the example bookmark, and grant a new blink. Deliver the old message. The grant numbers match but the bindings differ. Try reinserting the original chip, then try Iris. The address stays River’s.</p>
+<p><b>Power cut.</b> Compare the old word surviving with a completed save before light. Restart retains committed state. Only one outcome allows retry. The controls simulate power failure on delivery. The digital test also cuts enrollment, removal, renewal and retirement.</p>
+</details>
+<details><summary>What stays with the person?</summary>
+<p>The protected reader knows the address and a tiny synthetic notebook reference. Moving between the paired Juniper modules can restore the bookmark only on a separate approval. Iris cannot read it. No private conversation or actual personal data is stored here. The address is independent of the hardware and of the lamp grant.</p>
+<p>Each preset is a new trial. Pairing consumes a binding number. Replacing a module closes both lamps. Renewing one lamp leaves the other alone. After 15 grants per lamp or 15 pairings the corresponding counter stops. The reader never recycles a number in that enrollment. The lab starts a new trial on reload.</p>
+<p>The browser demonstrates checked messages. The Python fixture separately verifies Book of PEACHES declarations. This example cannot decide whether new software chose to repeat an old idea. It rejects old packets and continuous old signals under a trusted request sampler.</p>
+</details>
+<footer>Hearthline Engineering · Offline experiment<a href="README.md">Guide</a><a href="reader.py">Reference</a><a href="seat_reader.sv">Circuit</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const slotName=["Empty","Juniper J1","Juniper J2","Iris"];
+const sea="#73e6c6",gold="#ffdd91",ink="#f6f1e7",dim="#a4bcc2",warn="#ffa578";
+let w,pending,lit,held,sent,lowSeen,restored,history,number,starts,demo;
+const epoch=x=>x>>12,slot=x=>(x>>10)&3,digit=x=>x&31,g=x=>Math.ceil(digit(x)/2);
+const open=x=>!!(digit(x)&1);
+const hex=x=>"0x"+x.toString(16).padStart(4,"0").toUpperCase();
+function step(x,op,card=0,msg=null){
+  const d=digit(x),e=epoch(x);
+  if(op==="remove")return [e*4096,false];
+  if(op==="pair")return [card<1||card>3?x:e<15?(e+1)*4096+card*1024:61440,false];
+  if(!slot(x))return [x,false];
+  if(op==="renew")return [x-d+Math.min(30,2*g(x)+1),false];
+  if(op==="retire")return [x+(d&1),false];
+  if(op==="deliver" && msg && open(x) && msg.seat===1&&msg.slot===slot(x)&&
+     msg.epoch===e&&msg.grant===g(x)&&msg.lamp===0)return [x+1,true];
+  return [x,false];
+}
+const packet=x=>({seat:1,slot:slot(x),epoch:epoch(x),grant:g(x),lamp:0});
+const code=m=>"B"+m.epoch+" · G"+m.grant;
+function eventLog(text){
+  history.push((++number)+" · "+text);
+  if(history.length>7)history.shift();
+}
+function say(head,reason,alert=false){
+  $("headline").textContent=head;$("reason").textContent=reason;
+  $("report").className=alert?"report warn":"report";
+}
+function text(x,y,s,c=ink,n=17){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+n+'">'+s+'</text>'}
+function rect(x,y,a,b,fill,stroke,r=9){return '<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2" rx="'+r+'"/>'}
+function board(){
+  const owners=["Sam","River","Lee","Jo"],agents=["Cinder",slotName[slot(w)],"Hazel","Pip"];
+  let svg='<defs><radialGradient id="halo"><stop stop-color="#ffd662" stop-opacity=".82"/><stop offset="1" stop-color="#ffb552" stop-opacity="0"/></radialGradient></defs>';
+  svg+='<path d="M85 150H570 M85 157H570 M325 150V186" stroke="#6c858e" fill="none" stroke-width="2"/>';
+  for(let i=0;i<4;i++){
+    const x=18+i*158,focus=i===1,col=focus?sea:dim;
+    svg+=text(x+68,25,owners[i],col,19);
+    svg+='<path d="M'+(x+68)+' 114v36" stroke="'+col+'" stroke-width="3"/>';
+    svg+=rect(x,37,136,82,focus?"#19413f":"#1e333c",col);
+    for(let j=0;j<8;j++)svg+=rect(x+16+14*j,111,6,12,"#c9a963","#c9a963",1);
+    if(focus&&!slot(w)){
+      svg+=text(x+68,85,"Empty",dim,18);
+    }else{
+      svg+=rect(x+38,46,60,29,"#101e23","#667b81",4)+text(x+68,66,"AI "+(i+1),gold,16);
+      svg+=text(x+68,98,agents[i],ink,17);
+    }
+  }
+  svg+=text(116,181,"Relay only",dim,16);
+  svg+=rect(14,194,204,72,"#372e20","#967542")+text(116,219,"In transit",gold,16)+text(116,249,pending?code(pending):"Empty",ink,19);
+  svg+='<path d="M218 230H273L262 222M273 230L262 238 M450 230H529" stroke="'+(lit?gold:dim)+'" stroke-width="3" fill="none"/>';
+  svg+=rect(275,184,175,90,"#143336",sea)+text(362,207,"READER · H1",sea,15)+text(362,235,"River · seat 2",ink,18)+text(362,259,"B"+epoch(w)+" · "+(open(w)?"G"+g(w):"closed"),gold,16);
+  if(lit)svg+='<circle cx="559" cy="227" r="54" fill="url(#halo)"/>';
+  svg+='<circle cx="559" cy="225" r="28" fill="'+(lit?gold:"#252f36")+'" stroke="'+gold+'" stroke-width="2"/>';
+  svg+=text(559,232,lit?"ON":"OFF",lit?"#1e2021":ink,19)+text(559,275,"Amber",dim,16);
+  $("board").innerHTML=svg;
+  $("board").setAttribute("aria-label","River's seat has "+slotName[slot(w)]+". In transit "+(pending?code(pending):"nothing")+". Reader "+hex(w)+". Lamp "+(lit?"on":"off"));
+}
+function render(){
+  const s=slot(w),e=epoch(w),d=digit(w);
+  $("word").textContent=hex(w);
+  $("slotTitle").textContent="River · "+slotName[s];
+  $("binding").textContent=s?"B"+e:"Empty";
+  $("grant").textContent=d===0?"None":"G"+g(w)+(open(w)?" ready":" shut");
+  $("starts").textContent=starts;
+  $("ticket").textContent=!s?(e===15?"Pairing limit reached":"No module installed"):d===30?"Grant limit reached":open(w)?"Live ticket · "+code(packet(w)):"No open amber ticket";
+  $("renew").textContent=!s||d>=30?"Unavailable":d===29?"Close final":"Issue G"+(g(w)+1);
+  $("renew").disabled=!s||d===30;
+  $("retire").disabled=!open(w);
+  $("resume").disabled=s===0||s===3||restored;
+  $("resume").textContent=restored?"Restored":"Approve restore";
+  $("book").textContent=restored?"Juniper · page 7 restored":s===3?"Juniper’s bookmark stays private":"Page 7 · kept at the reader";
+  $("signal").textContent=!s?"Offline":held?"High":"Low";
+  $("portTitle").textContent=s===3?"Iris’s request port":"Juniper’s request port";
+  $("low").disabled=$("high").disabled=$("tap").disabled=!s;
+  $("rule").textContent=!s?"Pair a module to use this input.":!open(w)?"A press without a grant cannot queue a valid request.":sent?"A request has already been made for this ticket.":lowSeen?"A new press may queue this ticket.":"A low signal is required after issue. Release, then press.";
+  $("envelope").textContent=pending?slotName[pending.slot]+" · "+code(pending):"No message";
+  $("tip").textContent=pending?"Copy retained":"Waiting";
+  $("deliver").disabled=!pending;
+  $("events").replaceChildren();
+  for(const ev of history){let el=document.createElement("span");el.textContent=ev;$("events").append(el)}
+  document.querySelectorAll("[data-demo]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.demo===demo));
+  document.querySelectorAll("[data-slot]").forEach(el=>{const m=Number(el.dataset.slot);el.setAttribute("aria-pressed",m===s);el.disabled=m===s});
+  board();
+}
+function begin(key){
+  demo=key;history=[];number=0;restored=false;starts=0;
+  w=0x1401;lit=false;held=true;lowSeen=false;sent=true;
+  pending=packet(w);
+  $("cut").value="stable";
+  eventLog("J1 paired · B1");
+  if(key==="swap"){
+    eventLog("G1 in transit");
+    say("Move Juniper to the spare.","Fit Spare J2. The address and reader’s bookmark stay put. Issue G1 on the new module, then deliver the old G1 message.");
+  }else if(key==="cut"){
+    $("cut").value="new";eventLog("G1 in transit");
+    say("The question is still current.","Deliver G1 and interrupt the save. Try this preset again with the old word surviving. Compare which trial allows retry.");
+  }else{
+    w=0x1403;sent=false;
+    if(key==="held"){
+      pending=null;eventLog("High held through renewal");
+      say("The old high is still there.","Press again while the signal is high. Then release it and press once more. Only a new low-to-high event can use G2.",true);
+    }else{
+      eventLog("G1 delayed");eventLog("G2 issued");
+      say("G1 is waiting. G2 is ready.","Deliver the old message first. Then choose Fresh tap and deliver the new request twice. Watch the journal.",true);
+    }
+  }
+  render();
+}
+function fit(s){
+  lit=false;restored=false;sent=false;lowSeen=false;held=false;
+  w=step(w,s?"pair":"remove",s)[0];
+  eventLog("B"+epoch(w)+" · "+slotName[slot(w)]);
+  if(!slot(w))say(epoch(w)===15?"Pairing limit reached.":"River’s seat is empty.","No grants remain. The reader keeps the seat address and bookmark. No old request can light the lamp.",true);
+  else say(slotName[s]+" paired. Both lamps closed.",s===3?"Iris can have her own new grants. She cannot read Juniper’s notebook.":"River may separately restore the bookmark and issue a fresh blink. The earlier message stays in transit.");
+  render();
+}
+function sample(high){
+  lit=false;held=high;
+  if(!open(w))say("No open grant.","The reader must issue a new ticket first.",true);
+  else if(sent)say("This ticket already has a request.","Deliver the pending message or change the grant. A continuous signal does not count twice.",true);
+  else if(!high){
+    lowSeen=true;
+    say("Release observed.","Now the chip can recognize a new press under this ticket.");
+  }else if(!lowSeen){
+    say("No new edge. No new message.","A held signal cannot become a fresh request. Release first.",true);
+    eventLog("Held high ignored");
+  }else{
+    sent=true;pending=packet(w);eventLog(code(pending)+" queued");
+    say("A new request is in transit.","This demo keeps the latest envelope in a one-message tray. The earlier copy, if any, has been replaced.");
+  }
+}
+function deliver(){
+  if(!pending)return;
+  lit=false;
+  const pre=w,[next,spend]=step(w,"deliver",0,pending);
+  if(!spend){
+    const cause=slot(w)!==pending.slot||epoch(w)!==pending.epoch?"Old binding":g(w)!==pending.grant?"Earlier grant":"Grant closed";
+    say(cause+". No blink.","The reader rejected "+code(pending)+" without changing "+hex(w)+". Delivery alone can never upgrade a message.",true);
+    eventLog(code(pending)+" refused");render();return;
+  }
+  const cut=$("cut").value;
+  w=cut==="old"?pre:next;
+  lit=cut==="stable"||cut==="after";
+  if(lit)starts++;
+  if(cut!=="stable"){sent=false;lowSeen=false;$("cut").value="stable"}
+  if(cut==="old")say("No save. No start.","The original grant survived. Its existing request is still eligible. Deliver it again after restart.",true);
+  else if(cut==="new")say("Saved before the light.","Power failed before the pulse. The grant is retired and the retry will be denied.",true);
+  else say("One blink. Ticket retired.",cut==="after"?"The reply was lost. Deliver the retained message again. It cannot spend the same grant twice.":"The relay has kept a copy. Try delivering it again.");
+  eventLog(code(pending)+(lit?" lit":cut==="new"?" retired":" still open"));
+  render();
+}
+$("deliver").onclick=deliver;
+$("low").onclick=()=>{sample(false);render()};
+$("high").onclick=()=>{sample(true);render()};
+$("tap").onclick=()=>{sample(false);sample(true);render()};
+$("renew").onclick=()=>{
+  w=step(w,"renew")[0];lit=false;lowSeen=false;sent=false;
+  if(open(w)){
+    say("G"+g(w)+" issued.","Every older message for this lamp is now stale. The spare lamp and the other three seats keep their permissions.");
+    eventLog("G"+g(w)+" issued");
+  }else{say("Last grant closed.","This enrollment cannot issue a sixteenth ticket. No number wraps back to G1.",true);eventLog("Limit reached")}
+  render();
+};
+$("retire").onclick=()=>{
+  w=step(w,"retire")[0];lit=false;sent=false;lowSeen=false;
+  say("Grant withdrawn.","Nothing in the tray can reopen a retired grant.");
+  eventLog("G"+g(w)+" retired");render();
+};
+$("reset").onclick=()=>{
+  lit=false;sent=false;lowSeen=false;restored=false;
+  say("Reader restarted at "+hex(w)+".","The address, notebook and committed word survived. The sampler needs a new low. Any queued message must still pass the reader’s check.");
+  eventLog("Restart · "+hex(w));render();
+};
+$("resume").onclick=()=>{
+  if(![1,2].includes(slot(w)))return;
+  lit=false;restored=true;
+  say("Juniper is back at page 7.","River explicitly approved the toy bookmark for this Juniper module. The lamp journal did not change.");
+  eventLog("Page 7 restored");render();
+};
+document.querySelectorAll("[data-demo]").forEach(el=>el.onclick=()=>begin(el.dataset.demo));
+document.querySelectorAll("[data-slot]").forEach(el=>el.onclick=()=>fit(+el.dataset.slot));
+begin("late");
+</script></body></html>
