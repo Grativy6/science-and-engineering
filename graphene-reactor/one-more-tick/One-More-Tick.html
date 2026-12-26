@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One More Tick · Graphene Forge</title>
+<style>
+:root{color-scheme:dark;--fg:#f8f3e9;--dim:#bac8c7;--gold:#ffdf87;--mint:#80e4cb;--warm:#ffac82;--bg:#0d171a;--panel:#17262a;--edge:#35484e;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% -20%,#243f43,transparent 54%),var(--bg);font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--fg)}
+main{width:min(1190px,94%);margin:15px auto 38px}
+nav,footer,.row,.buttons,.join,header,.key,.result{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+nav,footer,.row,header,.join{justify-content:space-between}
+nav,footer{padding:9px 0 14px;font:14px/1.4 var(--mono);color:var(--dim)}
+nav{border-bottom:1px solid var(--edge)}header{padding:22px 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,5.3vw,66px);letter-spacing:-.05em;line-height:1.05;margin-bottom:11px}
+h2{font-size:20px;letter-spacing:-.025em}h3{font-size:17px}p{color:var(--dim)}header p{max-width:710px}
+a,summary{color:var(--mint);text-underline-offset:4px}
+small,.cap{font:600 12px/1.45 var(--mono);letter-spacing:.075em;color:var(--dim);text-transform:uppercase}
+code,output{font:15px/1.45 var(--mono)}.gold{color:var(--gold)}.mint{color:var(--mint)}.orange{color:var(--warm)}
+button,input,select{font:600 14px "Segoe UI",system-ui,sans-serif;color:inherit;background:#1c2f34;border:1px solid #4b636a;padding:8px 12px;border-radius:8px;cursor:pointer;max-width:100%;min-width:0}
+button[aria-pressed=true]{background:var(--gold);border-color:transparent;color:#16272b}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+input:invalid{border:2px solid var(--warm)}button:hover{border-color:var(--mint)}
+button:disabled{opacity:.52;cursor:default}#zoom{padding:5px 10px;font-size:13px}.zoomrow{font-size:13px;color:var(--dim);margin-top:6px}
+label{font-size:14px;color:var(--dim)}input[type=number]{background:#101c21;font:17px var(--mono);width:106px;padding:7px 9px}
+input[type=range]{accent-color:var(--gold);width:100%;height:22px;margin:9px 0;padding:0}
+input[type=checkbox]{accent-color:var(--mint);margin:0 6px 0 0;width:16px;height:16px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(350px,1fr);gap:15px}
+.card,details{border:1px solid var(--edge);background:var(--panel);border-radius:16px;padding:20px;min-width:0}
+.tag{border-left:2px solid var(--mint);padding-left:16px}.tag b{font:29px var(--mono);display:block;color:var(--mint)}
+.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stage div{background:#112022;padding:10px 12px;border-radius:8px}.stage b,.stage small{display:block}.stage b{font-size:16px;margin-top:4px}
+.stage .ok{color:var(--mint)}.stage .bad{color:var(--warm)}
+#out{border-left:4px solid var(--mint);padding:12px 16px;background:#10342f;margin-top:12px;border-radius:8px}
+#out p{font-size:15px;color:#dbe6dc;margin-top:4px}#out.bad,#invalid{background:#382820;border-color:#fca47a}
+#invalid{padding:11px 14px;border-radius:8px;margin:12px 0;color:#ffe1c9}
+.keys{font-size:13px}
+.plot{margin:12px 0 0;height:267px;position:relative}
+canvas{height:100%;width:100%;display:block}
+.side h2{margin-bottom:12px}.buttons{gap:6px}.buttons button{flex:1;padding:9px 6px}
+.side .row{margin:9px 0}.side label.check{display:block;margin-top:12px}
+hr{border:0;background:var(--edge);height:1px;margin:16px 0}
+.note{font-size:14px;margin-top:10px}
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.cost div{padding:12px 9px;border:1px solid var(--edge);border-radius:8px}.cost small{font-size:11px;display:block}.cost output{font:clamp(16px,1.55vw,21px) var(--mono);display:block;margin-top:6px;overflow-wrap:anywhere}
+.route{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:9px;align-items:center;justify-items:center;margin:15px 0}
+.route svg{width:73px;height:54px;display:block;margin:auto}.route span{font-size:13px;display:block;text-align:center;margin-top:4px}
+.route b{font-size:22px;color:#758987}
+.route .part{color:var(--mint)}.route .off{color:var(--warm)}
+details{margin-top:14px}summary{font-weight:bold;cursor:pointer}
+details p{max-width:910px;margin-top:13px}
+.knobs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}.knobs label{display:flex;gap:9px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer{margin-top:15px}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:16px;font:14px/1.5 var(--mono);white-space:nowrap}
+th,td{padding:8px 6px;border-bottom:1px solid var(--edge);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--dim)}
+[hidden]{display:none!important}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.tag{display:none}.knobs{grid-template-columns:1fr 1fr}.plot{height:245px}}
+@media(max-width:580px){.card,details{padding:14px}.route{gap:4px}.route span{font-size:12px}.route svg{width:49px;height:42px}.route b{font-size:14px}nav span{display:none}.stage{gap:4px}.stage div{padding:9px 6px}.stage b{font-size:14px}.stage small{font-size:10px;letter-spacing:.01em}.cost output{font-size:16px}.plot{height:221px}.knobs{grid-template-columns:1fr}.buttons button{font-size:13px}.wide{display:none}input[type=number]{width:90px}.cap{font-size:11px}}
+</style></head>
+<body><main>
+<nav><a href="../reactor-lab/index.html">← Graphene Forge</a><span>14 / POWER RESERVE</span><a href="../the-handoff/The-Handoff.html">The Handoff ↗</a></nav>
+<header><div><h1>One more tick<span class="gold">.</span></h1><p>The first reading is due. Main power disappears. Can a charged capacitor keep the detector alive long enough to catch the second tick and finish the save?</p></div>
+<div class="tag"><small>Time between readings</small><b id="gap"></b><small>Slow clock · example only</small></div></header>
+<section class="grid">
+<div class="card">
+<div class="row"><h2>What keeps running?</h2><small>Isolated reserve · simulation</small></div>
+<div class="route">
+<div class="off"><svg viewBox="0 0 80 54" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 33H21M59 33H77M21 33L52 10"/><circle cx="21" cy="33" r="3"/><circle cx="59" cy="33" r="3"/></svg><span>Main off</span></div><b>→</b>
+<div class="gold"><svg viewBox="0 0 80 54" fill="none" stroke="currentColor" stroke-width="3"><path d="M40 2V19M16 19H64M16 30H64M40 30V52M15 7H27M21 1V13"/></svg><span id="capIcon">Reserve</span></div><b>→</b>
+<div id="sensor" class="part"><svg viewBox="0 0 80 54" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 42H12V13H20V42H42V13H50V42H75"/><circle cx="12" cy="13" r="4" fill="currentColor"/><circle cx="42" cy="13" r="4" fill="currentColor"/></svg><span>Sense + time</span></div><b>→</b>
+<div id="memory" class="part"><svg viewBox="0 0 80 54" fill="none" stroke="currentColor" stroke-width="3"><rect x="15" y="9" width="50" height="36" rx="4"/><path d="M26 2V9M40 2V9M54 2V9M26 45V52M40 45V52M54 45V52M27 29L35 36L53 18"/></svg><span>Save result</span></div>
+</div>
+<div class="row keys"><span class="mint">━━ Protected input</span><span class="gold">┄┄ Operating floor</span><span class="orange" id="cuttext"></span></div>
+<div class="plot"><canvas id="voltage" role="img" aria-label="Protected rail versus time. The curve stops at the first voltage failure."></canvas></div>
+<div class="row zoomrow"><span id="axis">Time from pulse start</span><button id="zoom" aria-pressed="false">Zoom in on tick 2</button></div>
+<div class="stage">
+<div><small>First save</small><b id="first"></b></div>
+<div><small>Tick 2 sample</small><b id="caught"></b></div>
+<div><small>Last save</small><b id="saved"></b></div>
+</div>
+<div id="out" role="status"><h3 id="verdict"></h3><p id="why"></p></div>
+</div>
+<div class="card side">
+<div class="row"><h2>Change the reserve</h2><button id="reset">Reset</button></div>
+<div class="buttons"><button data-cap="47">47 µF</button><button data-cap="100">100 µF</button><button data-cap="150">150 µF</button><button data-cap="220">220 µF</button></div>
+<div class="row"><label for="cap">Nominal capacitance · µF</label><input id="cap" type="number" value="100" min="1" max="1000000" step="any" required></div>
+<div class="row"><label for="period">Pulse interval · ms</label><input id="period" type="number" value="100" min="1" max="10000" step="any" required></div>
+<p class="note" id="ticktext"></p>
+<hr>
+<div class="row"><label for="cut">Power cut</label><output class="gold" id="cutat"></output></div>
+<input id="cut" type="range" min="0" max="200" step="1" value="100">
+<div class="buttons"><button data-t="0">Start</button><button data-t="100">Tick 1</button><button data-t="200">Tick 2</button></div>
+<div class="row"><label for="firstpass">Earliest passing slider mark</label><button id="firstpass"></button></div>
+<label class="check"><input id="extra" type="checkbox">Also power another 40 mA</label>
+<label class="check"><input id="signal" type="checkbox" checked>Signal and timing remain valid</label>
+<hr>
+<small>Nominal thresholds · exceed these</small>
+<div class="cost"><div><small>Catch tick 2</small><output id="req1"></output></div><div><small>Verify save</small><output class="mint" id="req2"></output></div></div>
+<p class="note" id="charge"></p>
+<div id="invalid" hidden></div>
+</div>
+</section>
+<details id="settings"><summary>Change the electrical assumptions</summary>
+<div class="knobs">
+<label>Starting voltage · V <input id="initial" type="number" value="3.3" min="0.1" max="12" step="any" required></label>
+<label>Operating floor · V <input id="floor" type="number" value="2.7" min="0.1" max="12" step="any" required></label>
+<label>Effective fraction · % <input id="fraction" type="number" value="80" min="1" max="100" step="any" required></label>
+<label>Series resistance · Ω <input id="resistance" type="number" value="0.30" min="0" max="100" step="any" required></label>
+<label>Sense and wait · mA <input id="wait" type="number" value="2" min="0.001" max="500" step="any" required></label>
+<label>Conversion · mA <input id="adc" type="number" value="6" min="0.001" max="500" step="any" required></label>
+<label>Logic and verify · mA <input id="logic" type="number" value="3" min="0.001" max="500" step="any" required></label>
+<label>Programming · mA <input id="write" type="number" value="10" min="0.001" max="500" step="any" required></label>
+<label>Per program · ms <input id="duration" type="number" value="0.8" min="0.001" max="20" step="any" required></label>
+<label>Extra allowance · µA <input id="leak" type="number" value="10" min="0" max="5000" step="any" required></label>
+</div>
+<p>These are hypothetical total currents drawn from the capacitor in each phase, plus the constant extra allowance and optional 40 mA. Include the sensor, its clock, reference, power supervisor and memory in the budget. This model assumes a precharged isolated supply. It excludes a switching converter’s changing input current, recharge and switching transients.</p>
+</details>
+<details><summary>Follow the charge through each stage</summary>
+<p>Each tick starts a 0.25 ms analog-to-digital conversion (ADC) and a 0.025 ms logic budget. The inactive bank and selector each get one program operation and 0.05 ms of readback. A 1 µs rearm interval is required before the second tick. Stages before the cut use main power.</p>
+<div class="scroll"><table><thead><tr><th>Stage after cut</th><th>Time · ms</th><th>Load · mA</th><th>Total · µC</th><th>End · V</th><th>Exceed · µF</th></tr></thead><tbody id="ledger"></tbody></table></div>
+<p id="limit"></p>
+<p>Later cuts leave the reserve with less work. The shortcut searches all possible slider positions by halving the range. Each step on this slider is 1% of one tick. For the exact boundary see the <a href="cut_window.py">inverse calculation</a>.</p>
+</details>
+<details><summary>What else has to survive?</summary>
+<p>Disconnect the failed rail. The capacitor must keep the acquisition path and the chip’s timing reference alive. Saving locally lets the receiver wait until power returns. A usable voltage does not prove the clock stayed in tolerance, the reference was stable or the carbon pulse continued unchanged.</p>
+<p>The Handoff allows a constant period of 0.1438844 to 0.1438886 pulse intervals. This example plots the longest period and checks the shortest one for scheduling. At 100 ms per pulse interval, the allowed period varies by just ±210 ns. Timing outside the original model needs a new test.</p>
+<p>At first-tick loss try 47, 100 and 150 µF. Then move the cut to the start of the pulse. Repeat with 220 µF. Finally, put the extra 40 mA back on the reserve. The results apply only to the example settings. This is not a component rating or a construction guide.</p>
+</details>
+<footer><span>Hearthline Engineering · Illustrative inputs</span><a href="hold-up.md">Math and sources</a><a href="hold_up.py">Exact replay</a></footer>
+</main>
+<script id="reserve-model">
+"use strict";
+function simulate(s) {
+  const gap = s.period * .1438886, job = .375 + 2*s.duration;
+  if(s.floor >= s.initial) return {error:"Set the charged voltage above the operating floor."};
+  if(s.period * .1438844 <= job + .001 + 1e-12)
+    return {error:"The first save and rearm take "+(job+.001).toFixed(3)+" ms. The fastest clock gives only "+(s.period*.1438844).toFixed(4)+" ms. No capacitor can fix this deadline."};
+  const cut = gap*s.cut/100, effective = s.cap*s.fraction/100;
+  const points = [], done = {};
+  let t=0, charge=0, need=0, limit, fail=null, min=s.initial;
+  function stage(key,dt,load){
+    const start=Math.max(cut,t), end=t+dt;
+    t=end;
+    if(end <= start) {done[key]=true; return;}
+    const i=load + s.leak/1000 + (s.extra ? 40 : 0);
+    const drop=i*s.resistance/1000, head=s.initial-s.floor-drop;
+    const vs=s.initial-drop-charge/effective;
+    charge+=i*(end-start);
+    const ve=s.initial-drop-charge/effective;
+    const here=head<=0 ? Infinity : charge/(head*s.fraction/100);
+    if(here>need){need=here;limit=key;}
+    const p={key,start,end,i,vs,ve,charge,need,limit};
+    if(!fail && ve<=s.floor+1e-12) {
+      const when=Math.min(end,start+Math.max(0,vs-s.floor)*effective/i);
+      fail={key,when,step:vs<=s.floor};
+    }
+    done[key]=!fail;
+    min=Math.min(min,ve);
+    points.push(p);
+  }
+  for(const n of [1,2]) {
+    stage("wait"+n,n*gap-t,s.wait);
+    stage("adc"+n,.25,s.adc);
+    stage("logic"+n,.025,s.logic);
+    stage("data"+n,s.duration,s.write);
+    stage("verify"+n,.05,s.logic);
+    stage("switch"+n,s.duration,s.write);
+    stage("confirm"+n,.05,s.logic);
+  }
+  const captureNeed=points.find(p=>p.key==="adc2").need;
+  return {gap,cut,effective,points,done,charge,need,captureNeed,limit,fail,min,end:t};
+}
+function earliest(s){
+  // Full initial charge and positive currents make success monotone in cut time.
+  let lo=-1,hi=201;
+  while(hi-lo>1){
+    const mid=Math.floor((lo+hi)/2);
+    if(simulate({...s,cut:mid}).done.confirm2)hi=mid;
+    else lo=mid;
+  }
+  return hi<=200?hi:null;
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let zoom=false;
+const controls=Array.from(document.querySelectorAll("input"));
+const label={wait:"Keep sensing",adc:"Convert",logic:"Compute",data:"Write bank",verify:"Check bank",switch:"Write selector",confirm:"Check selector"};
+const nameOf=key=>label[key.slice(0,-1)]+" · "+key.slice(-1);
+const fmt=(n,d=2)=>n.toLocaleString("en-US",{maximumFractionDigits:d});
+const uf=n=>Number.isFinite(n)?(n>=1e6?n.toExponential(2):n<.01?n.toPrecision(3):fmt(n,3))+" µF":"No finite C";
+function read(){return Object.fromEntries(controls.map(el=>[el.id,el.type==="checkbox"?el.checked:el.valueAsNumber]));}
+function draw(s,m){
+  const c=$("voltage"), w=c.clientWidth, h=c.clientHeight, scale=window.devicePixelRatio||1;
+  c.width=Math.round(scale*w); c.height=Math.round(scale*h);
+  const ctx=c.getContext("2d");
+  if(m.error) return;
+  ctx.scale(scale,scale);
+  const left=49,right=w-9,top=40,bottom=h-54;
+  const origin=zoom?2*m.gap:0;
+  const x=t=>left+(t-origin)/(m.end-origin)*(right-left);
+  const adc=m.points.find(p=>p.key==="adc2");
+  const hi=zoom?Math.min(s.initial,Math.max(adc.vs+adc.i*s.resistance/1000+.005,s.floor+.05)):s.initial;
+  const y=v=>top+(hi-v)/(hi-s.floor)*(bottom-top);
+  const dim="#b4c8c6",main="#80e4cb",orange="#ffac82",gold="#ffdf87";
+  function line(x1,y1,x2,y2,color,width=1,dash=[]){
+    ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;
+    ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  function text(value,x1,y1,clr=dim,align="center"){
+    ctx.fillStyle=clr;ctx.textAlign=align;ctx.font=(w<400?"11":"12")+"px Consolas, monospace";
+    ctx.fillText(value,x1,y1);
+  }
+  function dot(xx,yy,color){
+    ctx.beginPath();ctx.arc(xx,yy,4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+  }
+  ctx.fillStyle="#0d1c20";ctx.fillRect(left,top-9,right-left,bottom-top+9);
+  ctx.fillStyle="#3c2b24";ctx.fillRect(left,bottom,right-left,14);
+  for(let j=0;j<=3;j++){
+    const v=hi-(hi-s.floor)*j/3;
+    text(v.toFixed(2),left-7,y(v)+4,j===3?gold:dim,"right");
+    line(left,y(v),right,y(v),j===3?gold:"#35494a",1,j===3?[6,4]:[]);
+  }
+  text("V",left-8,17,dim,"right");
+  if(zoom){
+    for(const [key,title] of [["adc2","ADC"],["data2","Bank"],["switch2","Select"]]){
+      const q=m.points.find(p=>p.key===key);
+      const a=x(q.start),b=x(q.end);
+      ctx.fillStyle="#80e4cb17";ctx.fillRect(a,top-9,b-a,bottom-top+9);
+      line(a,top-10,a,bottom+15,"#89bfb8",1,[2,5]);
+      if(b-a>title.length*7)text(title,(a+b)/2,18);
+    }
+  }else for(const n of [1,2]){
+    const xi=x(n*m.gap);
+    ctx.fillStyle="#80e4cb17";
+    ctx.fillRect(xi,top-9,x(n*m.gap+m.end-2*m.gap)-xi,bottom-top+9);
+    line(xi,top-10,xi,bottom+15,"#89bfb8",1,[2,5]);
+    text(w<480?"T"+n:"Tick "+n,xi,18,dim,n===1?"center":"right");
+  }
+  text("0",left,h-4,dim,"left");
+  if(!zoom)text(fmt(m.gap,3),x(m.gap),h-4);
+  else if(x(adc.end)-left>38)text("0.25",x(adc.end),h-4);
+  text(fmt(m.end-origin,3)+" ms",right,h-4,dim,"right");
+  if(!zoom){
+    const xc=x(m.cut);
+    line(left,top,xc,top,dim,2);
+    line(xc,top-7,xc,bottom+16,orange,1.6,[4,3]);
+    text("CUT",Math.max(left+12,Math.min(right-11,xc)),bottom+29,orange);
+    dot(xc,top,orange);
+  }
+  let last=top;
+  for(const p of m.points){
+    if(zoom && p.end<=origin+1e-10)continue;
+    if(zoom && p.key==="adc2"){
+      last=y(p.vs);
+      dot(left,Math.min(last,bottom),main);
+    }
+    const failed=m.fail?.key===p.key;
+    const stop=failed?m.fail.when:p.end;
+    line(x(p.start),last,x(p.start),Math.min(bottom,y(p.vs)),main,2);
+    last=failed?bottom:y(p.ve);
+    line(x(p.start),Math.min(bottom,y(p.vs)),x(stop),last,main,2.6);
+    if(failed){
+      dot(x(stop),last,orange);
+      const anchor=x(stop)>(left+right)/2?"right":"left";
+      text("STOP",x(stop)+(anchor==="right"?-8:8),last+12,orange,anchor);
+      break;
+    }
+    if(["confirm1","adc2","confirm2"].includes(p.key))dot(x(stop),last,main);
+  }
+}
+function render(){
+  const s=read();
+  const m=controls.some(i=>!i.validity.valid)?{error:"Check the highlighted input. All numeric settings must be within their indicated ranges."}:simulate(s);
+  for(const el of document.querySelectorAll("[data-cap]"))el.setAttribute("aria-pressed",Number(el.dataset.cap)===s.cap);
+  for(const el of document.querySelectorAll("[data-t]"))el.setAttribute("aria-pressed",Number(el.dataset.t)===s.cut);
+  $("invalid").hidden=!m.error;
+  const mark=m.error||!s.signal?null:earliest(s);
+  $("firstpass").disabled=mark===null;
+  $("firstpass").textContent=mark===null?(m.error||!s.signal?"Unavailable":"None"):mark===0?"Start →":(mark/100).toFixed(2)+(mark===100?" tick →":" ticks →");
+  $("firstpass").onclick=()=>{if(mark!==null){$("cut").value=mark;render()}};
+  $("zoom").disabled=!!m.error||!m.done.wait2;
+  if($("zoom").disabled)zoom=false;
+  $("zoom").textContent=zoom?"Show full pulse":"Zoom in on tick 2";
+  $("zoom").setAttribute("aria-pressed",String(zoom));
+  $("axis").textContent=zoom?"Time from tick 2 · shaded ADC and writes":"Time from pulse start · shading marks work";
+  $("cutat").textContent=fmt(s.cut/100)+(s.cut===100?" tick":" ticks")+(m.error?"":" · "+fmt(m.cut,4)+" ms");
+  $("voltage").parentElement.hidden=!!m.error;
+  $("ledger").replaceChildren();
+  if(m.error){
+    $("invalid").textContent=m.error;
+    for(const key of ["gap","first","caught","saved","req1","req2","capIcon"])$(key).textContent="—";
+    for(const key of ["why","charge","limit","ticktext","cuttext"])$(key).textContent="";
+    $("out").className="bad";$("verdict").textContent=m.error;
+    $("sensor").className=$("memory").className="off";
+    return;
+  }
+  const {gap,done,fail}=m;
+  $("gap").textContent=fmt(gap,5)+" ms";
+  $("ticktext").textContent="Tick 1 at "+fmt(gap,5)+" ms. Tick 2 at "+fmt(2*gap,5)+" ms. Final check at "+fmt(m.end,5)+" ms.";
+  $("cuttext").textContent="Cut at "+fmt(m.cut,4)+" ms";
+  $("capIcon").textContent=fmt(s.cap)+" µF";
+  $("req1").textContent=uf(m.captureNeed); $("req2").textContent=uf(m.need);
+  $("charge").textContent=fmt(m.effective,3)+" µF effective. Finishing needs "+fmt(m.charge,3)+" µC after the cut. "+(isFinite(m.need)?"Tightest stage — ":"Series drop too large at ")+nameOf(m.limit)+".";
+  function badge(k,pass,yes,no){
+    $(k).className=pass?"ok":"bad";
+    $(k).textContent=pass?yes:no;
+  }
+  const valid=s.signal;
+  badge("first",done.confirm1 && (valid||m.cut>=gap+.25),"Verified",!valid?"Uncertain":done.switch1?"Recheck":fail?.key==="switch1"?"Inspect":"Incomplete");
+  badge("caught",done.adc2 && valid,"Caught",valid?"Missed":"Uncertain");
+  badge("saved",done.confirm2 && valid,"Verified",!valid?"Uncertain":done.switch2?"Recheck":fail?.key==="switch2"?"Inspect":"Incomplete");
+  $("sensor").className=valid&&done.adc2?"part":"off";
+  $("memory").className=valid&&done.confirm2?"part":"off";
+  $("out").className=valid&&!fail?"":"bad";
+  let title,explain;
+  if(!valid){
+    title="Enough voltage alone cannot certify a reading.";
+    explain="The curve only tests the power supply. If the pulse changes or the sampling clock slips, flag the attempt for review. A saved answer could be wrong.";
+  }else if(!fail){
+    title="Both readings made it home.";
+    const margin=(m.min-s.floor)*1000;
+    explain="The input stayed "+margin.toPrecision(4)+" mV above the floor at its lowest. "+(margin<1?"Less than 1 mV clears the calculation but leaves little room for real supply noise.":"The result can wait in memory until the receiver wakes up.");
+  }else{
+    const why="Voltage hit the floor "+fmt(fail.when-m.cut,5)+" ms after the cut ("+nameOf(fail.key)+"). ";
+    if(done.switch2){
+      title="The new bank won. Recheck it on boot.";
+      explain=why+"The selector finished before readback stopped. Inspect the selected record on restart.";
+    }else if(fail.key==="switch2"){
+      title="The selector write was interrupted.";
+      explain=why+"The old checkpoint or the new result could survive. Read the selector on restart.";
+    }else if(done.adc2){
+      title="Caught the second reading. Lost the result.";
+      explain=why+"The first checkpoint still owns the job. Without another copy of the second reading, this pulse cannot be finished.";
+    }else if(done.switch1){
+      title="The first checkpoint survives. The second reading is missing.";
+      explain=why+"The detector needs the original second observation. A fresh pulse must start a new attempt.";
+    }else if(fail.key==="switch1"){
+      title="The first selector write was interrupted.";
+      explain=why+"Restart will find the previous state or the first checkpoint. No second reading was saved.";
+    }else{
+      title="The first checkpoint never took over.";
+      explain=why+"Keep the previous record and start again on a new pulse.";
+    }
+  }
+  $("verdict").textContent=title; $("why").textContent=explain;
+  $("voltage").setAttribute("aria-label","Input voltage in volts against milliseconds since "+(zoom?"tick 2. ":"pulse start. ")+(fail?"Floor reached at "+fmt(fail.when-(zoom?2*gap:0),5)+" ms.":"Minimum in the run "+fmt(m.min,5)+" V.")+" "+title);
+  let stopped=false;
+  for(const p of m.points){
+    const tr=$("ledger").insertRow();
+    const bad=fail?.key===p.key;
+    const fields=[nameOf(p.key),fmt(p.end-p.start,5),fmt(p.i,4),fmt(p.charge,5),stopped?"—":bad?"STOP":p.ve.toFixed(5),uf(p.need)];
+    fields.forEach(value=>tr.insertCell().textContent=value);
+    if(bad)tr.className="orange";else if(!stopped)tr.className="mint";
+    stopped ||= bad;
+  }
+  $("limit").textContent="Time is the part of each stage after the cut. Total charge and nominal thresholds include every preceding stage since the cut. They describe the planned work, even past STOP. Thresholds are rounded. The rail must stay strictly above the floor.";
+  draw(s,m);
+}
+document.querySelectorAll("[data-cap]").forEach(b=>b.onclick=()=>{$("cap").value=b.dataset.cap;render()});
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{$("cut").value=b.dataset.t;render()});
+controls.forEach(el=>el.addEventListener("input",render));
+$("zoom").onclick=()=>{zoom=!zoom;render()};
+$("reset").onclick=()=>{
+  zoom=false;
+  for(const el of controls){if(el.type==="checkbox")el.checked=el.defaultChecked;else el.value=el.defaultValue;}
+  render();
+};
+window.addEventListener("resize",render);
+render();
+</script>
+</body></html>

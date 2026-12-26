@@ -2,9 +2,9 @@
 
 How much does timing matter? A chain can change shape to survive a shift in its surroundings. A rotating collector can spread five identical hits across twelve pulses. Both models let you change the timing and watch the outcome.
 
-[**Download both labs**](https://github.com/Grativy6/science-and-engineering/archive/refs/heads/main.zip) · [SLEEP](SLEEP/) · [Graphene reactor](graphene-reactor/)
+[**Download the labs**](https://github.com/Grativy6/science-and-engineering/archive/refs/heads/main.zip) · [SLEEP](SLEEP/) · [Graphene reactor](graphene-reactor/) · [PECAN](pecan-chip/)
 
-Extract the ZIP and open either entry file below in your browser. Both labs work offline. The calculations, data tables and independent checks live beside each experiment.
+Extract the ZIP and open an entry file below in your browser. The labs work offline. The calculations, data tables and independent checks live beside each experiment.
 
 ## 01 · [SLEEP](SLEEP/)
 
@@ -17,6 +17,8 @@ Open [SLEEP/SLEEP-Crossover.html](SLEEP/SLEEP-Crossover.html). Start at the defa
 This companion to Christopher D. Pang’s SLEEP v0.2 uses illustrative rates. It measures survival in a mathematical model. An actual material and its recovered chemical capabilities remain open questions.
 
 ## 02 · [Graphene reactor](graphene-reactor/)
+
+[**One More Tick**](graphene-reactor/one-more-tick/README.md) · Can a capacitor save the second reading? [**Drifting Tick**](graphene-reactor/drifting-tick/README.md) · Can the chip stay powered and save the wrong answer?
 
 [**Illustrated design guide**](graphene-reactor/design/README.md) · [Open engineering questions](graphene-reactor/design/README.md#open-questions)
 
@@ -51,6 +53,10 @@ Follow one spot on a rotating copper collector from one exposure to the next. Do
 Open [graphene-reactor/reactor-lab/index.html](graphene-reactor/reactor-lab/index.html) with its companion files in place. Select **Optimize** and try **Patch J**. Then follow the [300° plume](graphene-reactor/half-a-patch/the-middle.md) to see how shifting the first pulse changes the winner.
 
 The collector calculation tracks relative heat and dose. It makes no prediction of absolute temperature, graphene growth or film quality.
+
+## 03 · [PECAN](pecan-chip/README.md)
+
+[**The Witness**](pecan-chip/the-witness/README.md) · One grant, one lamp, two records. Replace the host software after a blackout. Can it blink twice? [Download the offline experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-witness/The-Witness.html) · [Try a hypothetical graphene reserve](pecan-chip/the-witness/engineering.md#what-could-we-build-it-from)
 
 ## Credits
 

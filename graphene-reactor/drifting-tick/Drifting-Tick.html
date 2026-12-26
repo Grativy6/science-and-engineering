@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drifting Tick · Graphene Forge</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f6f1e7;--muted:#b5c7c8;--edge:#394c52;--sea:#73e6c6;--peach:#ffa578;--gold:#ffdd91;--tile:#17272c;--code:Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#1b3437,transparent 62%),#0b161b;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(94%,1150px);margin:0 auto 32px}a{color:var(--sea);text-underline-offset:4px}
+nav,footer,.line,.opts,header{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}
+nav,footer{font:14px/1.6 var(--code);color:var(--muted);border-bottom:1px solid var(--edge);padding:16px 0}
+header{padding:23px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5vw,64px);letter-spacing:-.052em;line-height:1.1;margin-bottom:10px}
+h2{font-size:20px;letter-spacing:-.025em}h3{font-size:16px}p{color:var(--muted);max-width:765px}
+.badge,.jump{font:600 13px var(--code);color:var(--gold);letter-spacing:.09em;text-transform:uppercase}
+.badge{padding-left:14px;border-left:3px solid currentColor;line-height:1.85}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(344px,1fr);gap:15px}
+.card,details{padding:20px;border:1px solid var(--edge);border-radius:17px;background:var(--tile);min-width:0}
+button,select,input{font:600 14px system-ui;cursor:pointer;color:inherit;background:#203338;min-width:0;max-width:100%;border:1px solid #52666d;border-radius:8px;padding:8px 10px}
+button:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17262c}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+input[type=range]{width:100%;padding:0;margin:9px 0 1px;accent-color:var(--gold)}label,p.small,small{font-size:14px;color:var(--muted)}
+input[type=checkbox]{accent-color:var(--sea);margin:0 9px 0 0;width:16px;height:16px;vertical-align:middle}
+.opts{gap:6px;justify-content:flex-start;margin-top:10px}.opts button{flex:1;white-space:nowrap;padding:8px}
+.line{margin:10px 0}.sea,.yes{color:var(--sea)}.gold,output{color:var(--gold)}.peach,.no{color:var(--peach)}
+hr{height:1px;border:0;background:var(--edge);margin:15px 0}svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--code)}
+small{font:12px/1.5 var(--code);letter-spacing:.055em;text-transform:uppercase;display:block}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.readings div{background:#0e1c21;border-radius:9px;padding:11px;overflow-wrap:anywhere}
+.readings strong{font:23px/1.45 var(--code);display:block;margin-top:4px}
+code,output{font:16px var(--code)}.report{background:#103630;border-left:4px solid var(--sea);border-radius:8px;padding:12px 15px;margin-top:12px}
+.report p{font-size:15px;color:#ddeadf;margin-top:5px}.warn{background:#382820;border-color:var(--peach)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:bold;color:var(--sea)}details p{margin-top:10px;max-width:950px}
+@media(max-width:935px){.grid{grid-template-columns:1fr}.badge{display:none}main{width:min(94%,760px)}}
+@media(max-width:530px){.card,details{padding:13px}.opts button{font-size:13px}.readings{gap:5px}.readings div{padding:8px}.readings strong{font-size:clamp(14px,4.4vw,20px)}small{font-size:11px;letter-spacing:0}nav,footer{font-size:12px}.jump{font-size:11px}nav span{display:none}.report p{font-size:14px}header{padding:16px 0}h2{font-size:18px}}
+</style>
+<style>
+#plot{margin:8px 0}#presets{display:grid;grid-template-columns:1fr 1fr}#presets button{white-space:normal}
+#bands{display:grid;grid-template-columns:1fr auto;gap:7px 10px}#bands b{font:16px var(--code)}
+</style></head><body><main>
+<nav><a href="../reactor-lab/index.html">← Graphene Forge</a><span>15 / CLOCK DRIFT</span><a href="../one-more-tick/One-More-Tick.html">One More Tick ↗</a></nav>
+<header><div><h1>Drifting Tick<span class="gold">.</span></h1>
+<p>Power fails at tick one. The capacitor keeps the detector alive. Move tick two by a fraction of a nanosecond and watch the last digit change the verdict.</p></div>
+<div class="badge">Pulse interval · 100 ms<br>Second gap · ≈ 14.39 ms</div></header>
+<section class="grid">
+<div class="card">
+<div class="line"><h2 id="story">Middle-heavy pulse</h2><span class="jump" id="truth"></span></div>
+<svg id="plot" role="img" aria-label="A four-slice pulse and its smoothed detector response" viewBox="0 0 620 158"></svg>
+<p class="small">Gold shows the incident pulse. Green tracks the detector. The lower scale magnifies the second reading near the original cutoff.</p>
+<svg id="bins" role="img" aria-label="Noisy reading and integer rounding bins" viewBox="0 0 620 108"></svg>
+<div class="readings"><div><small>First code</small><strong id="fi"></strong></div><div><small>Second code</small><strong id="sj"></strong></div><div><small>Input min</small><strong id="vmin"></strong></div></div>
+<div id="bands"><span>Original · 21 groups</span><b id="old"></b><span>Revised · 21 groups</span><b id="new"></b></div>
+<div class="report" id="result" role="status"><h3 id="verdict"></h3><p id="why"></p></div>
+</div>
+<div class="card">
+<h2>Choose a pulse</h2>
+<div class="opts" id="presets"><button data-case="0">Early flip</button><button data-case="1">Revised limit</button><button data-case="2">Late flip · E</button><button data-case="3">Same pair · M</button></div>
+<p class="small" style="margin-top:9px" id="description"></p>
+<hr>
+<div class="line"><label for="shift">Move tick two</label><output id="time"></output></div>
+<input id="shift" type="range" min="-5500" max="5500" step="0.001" value="-73.268">
+<div class="line"><small>Earlier · faster</small><small>Later · slower</small></div>
+<div class="opts"><button id="inside">Just inside</button><button id="zero">On time</button><button id="outside">Just outside</button></div>
+<div class="line"><label>Mean rate change</label><output id="speed"></output></div>
+<hr>
+<h3>Let the falling voltage set the clock</h3>
+<div class="line"><label for="cap">Reserve · µF</label><select id="cap"><option>100</option><option selected>150</option><option>220</option></select></div>
+<div class="opts"><button data-s="-1">−1 ppm/V</button><button data-s="0">Ideal</button><button data-s="1">+1 ppm/V</button></div>
+<p class="small" style="margin-top:9px" id="mode"></p>
+<p class="small" style="margin-top:8px">The slope is hypothetical. A positive value speeds up the oscillator as the input falls. The first reading has already been sampled.</p>
+</div>
+</section>
+<details><summary>What the four examples test</summary>
+<p>Each choice fixes the pulse, first period, delay and signs of the maximum ±0.053 signal errors. First codes come from the exact replay. The second code and rail are calculated in the browser. The original and revised rules each retain five bits. A green verdict here only describes this one history.</p>
+<p>Try Early flip, then Just inside. Choose Late flip and Same pair in turn. Even though both channels are saved, two different pulses can present exactly the same codes. The receiver has no independent period or delay input. A real implementation would refuse a measurement outside its certified timing and signal envelope.</p>
+</details>
+<details><summary>Make room for a physical clock</summary>
+<p>At ±0.053, the old decoder passes all allowed histories from 73.267 ps early through 261.982 ps late. The revision reaches 485.747 ps early. The examples just outside prove that each limit is within 0.001 ps of failure.</p>
+<p>If the error bound can be tightened to ±0.05299, both rules work at least from 740 ns early through 420 ns late. A ±20 ppm rate bound plus 50 ns of extra timing error fits inside this example. The four pulse examples deliberately use the original, larger signal error.</p>
+</details>
+<footer>Hearthline Engineering · Simulated instruments<a href="drift.md">Read the derivation</a><a href="drift.py">Exact replay</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const cases=[
+ ["M",.1438844,.07883566582376553176,1153933,5432423,5432422,-73.268,"Group 4 is the first place the old rule breaks. The revision moves its cutoff down one count."],
+ ["M",.1438844,.07883599588252921063,1153929,5432416,5432416,-485.748,"Group 3 limits the revised rule. One more femtosecond crosses the bracket."],
+ ["E",.14388443751952431399,.08,1153926,5432410,5432410,261.983,"Both rules call this ends-heavy pulse M. Switch to Same pair to see the collision."],
+ ["M",.1438844,.07883624342,1153926,5432410,5432410,261.983,"Compare this middle-heavy pulse with Late flip. The first and second codes agree exactly."]
+];
+let k=0,beta=null;
+const line=(x,y,a,b,s,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+const txt=(x,y,t,c='#c4d4d4',size=17,align="middle")=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+align+'">'+t+'</text>';
+const sea='#73e6c6',gold='#ffdd91',peach='#ffa578';
+function value(t,d,shape){
+  let rem=t-d,y=0;
+  const a=shape==="M"?.8:1.2;
+  for(const [duration,rate] of [[.0875,a],[.175,2-a],[.0875,a],[1,0]]){
+    if(rem<=0)break;
+    y=rate+(y-rate)*Math.exp(-5*Math.min(duration,rem));rem-=duration;
+  }
+  return y;
+}
+function waveform(shape,P,d,h,y2,bound){
+  const x=t=>16+t*1275, y=v=>139-v*90;
+  let svg='',curve="",outer=shape==="M"?.8:1.2;
+  for(const [start,len,rate] of [[0,.0875,outer],[.0875,.175,2-outer],[.2625,.0875,outer]]){
+    svg+='<rect fill="#4a412c" stroke="'+gold+'" x="'+x(start+d)+'" y="'+y(rate)+'" width="'+(1275*len)+'" height="'+(rate*90)+'"/>';
+  }
+  svg+=line(16,139,604,139,"#65878c");
+  for(let n=0;n<=460;n++)curve+=x(n/1000)+","+y(value(n/1000,d,shape))+" ";
+  svg+='<polyline points="'+curve+'" fill="none" stroke="'+sea+'" stroke-width="4"/>';
+  for(const [i,t] of [P,2*P+h/1e11].entries()){
+    svg+=line(x(t),23,x(t),139,"#f4f0df",1.5)+txt(x(t),17,"T"+(i+1),undefined,18);
+    svg+='<circle cx="'+x(t)+'" cy="'+y(value(t,d,shape))+'" r="6" fill="'+sea+'"/>';
+  }
+  $("plot").innerHTML=svg;
+  const dx=y2-(bound-.5);
+  const width=Math.min(225,265/Math.max(1e-7,Math.abs(dx)));
+  const left=310+dx*width;
+  let bins=txt(158,21,"E · below "+bound,peach,19)+txt(464,21,"M · at least "+bound,sea,19);
+  bins+='<rect x="28" y="38" width="282" height="23" fill="#704532"/><rect x="310" y="38" width="282" height="23" fill="#235f52"/>';
+  bins+=line(310,32,310,74,gold,2)+line(left,30,left,70,"#fff",4)+txt(310,97,"Auto scale · "+dx.toFixed(9)+" counts from edge",gold,17);
+  $("bins").innerHTML=bins;
+}
+function rail(g,t,cap){
+  let q=0,area=0,min=3.3,phase="";
+  for(const n of [1,2]){
+    const jobs=[["ADC",.25,6],["logic",.025,3],["bank",.8,10],["check",.05,3],["selector",.8,10],["verify",.05,3]];
+    if(n===1)jobs.push(["wait",t-1.975,2]);
+    for(const [key,dt,base] of jobs){
+      const i=base+.01, drop=q/(cap*.8)+i*.00030, delta=dt*i/(cap*.8);
+      if(n===1)area+=dt*(drop+delta/2);
+      min=Math.min(min,3.3-drop-delta);q+=dt*i;
+      if(!phase && min<=2.7)phase=key;
+    }
+  }
+  return {min,phase,area};
+}
+function solve(g,cap,b){
+  let lo=-.1,hi=.1;
+  for(let i=0;i<52;i++){
+    const h=(lo+hi)/2;
+    if(h+b*1e-6*rail(g,g+h,cap).area<0)lo=h;else hi=h;
+  }
+  return b===0?0:hi*1e9;
+}
+function update(){
+  const [shape,P,d,I,K,R,edge,description]=cases[k], cap=+$("cap").value;
+  const g=100*P,h=beta===null?+$("shift").value:solve(g,cap,beta);
+  if(beta!==null)$("shift").value=h;
+  $("description").textContent=description;
+  const y2=(value(2*P+h/1e11,d,shape)+(shape==="M"?-.053:.053))*2**23;
+  const J=Math.round(y2),a=J>=K?"M":"E",b=J>=R?"M":"E";
+  const pow=rail(g,g+h/1e9,cap);
+  $("fi").textContent=I;$("sj").textContent=J;
+  $("vmin").textContent=pow.phase?"Trip":pow.min.toFixed(4)+" V";
+  $("time").textContent=h.toFixed(3)+" ps";
+  $("speed").textContent=(-h*1e9/(g*1e9+h)).toFixed(4)+" ppb";
+  $("mode").textContent=beta===null?"Manual aperture shift. Pick a slope to couple the two.":"Voltage controls tick two. Move the slider to disconnect it.";
+  $("story").textContent=shape==="M"?"Middle-heavy pulse":"Ends-heavy pulse";
+  $("truth").textContent="True shape · "+shape;
+  for(const [id,cut,label] of [["old",K,a],["new",R,b]]){
+    $(id).textContent=cut+" → "+label;$(id).className=label===shape?"yes":"no";
+  }
+  $("result").className="report"+(pow.phase||b!==shape?" warn":"");
+  $("verdict").textContent=pow.phase?"Sample caught, save interrupted":b!==shape?"The chip saved a wrong answer":a!==shape?"One changed cutoff fixes this case":"Both rules read this pulse correctly";
+  $("why").textContent=pow.phase?"Power fell below 2.7 V during the "+pow.phase+" stage. The labels show the volatile decisions.":"Each row shows its cutoff. The receiver gets M when the second code meets or exceeds that number. "+(b!==shape?"Both voltage and timing need separate checks.":"The result survived the final write.");
+  waveform(shape,P,d,h,y2,K);
+  document.querySelectorAll("[data-case]").forEach(el=>el.setAttribute("aria-pressed",+el.dataset.case===k));
+  document.querySelectorAll("[data-s]").forEach(el=>el.setAttribute("aria-pressed",beta===+el.dataset.s));
+}
+function move(h){beta=null;$("shift").value=h;update()}
+document.querySelectorAll("[data-case]").forEach(el=>el.onclick=()=>{k=+el.dataset.case;move(cases[k][6])});
+document.querySelectorAll("[data-s]").forEach(el=>el.onclick=()=>{beta=+el.dataset.s;update()});
+$("inside").onclick=()=>move(cases[k][6]-Math.sign(cases[k][6])*.001);
+$("outside").onclick=()=>move(cases[k][6]);
+$("zero").onclick=()=>move(0);
+$("shift").oninput=()=>{beta=null;update()};$("cap").onchange=update;
+update();
+</script></body></html>

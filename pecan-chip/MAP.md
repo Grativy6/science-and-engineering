@@ -1,0 +1,13 @@
+# PECAN map
+
+## Human notes
+
+26 December 2026 · Christopher D. Pang authorized publication of the new PECAN simulation. Hearthline Engineering prepared this standalone research example.
+
+## Routes
+
+[Overview](README.md) · [The Witness](the-witness/README.md) · [Logic, materials and replay](the-witness/MAP.md) · [Evidence requirements](the-witness/engineering.md#what-the-label-can-tell-you)
+
+## Unresolved
+
+The next prototype needs measured optical and electrical bounds and a verifiable link between the caller, the grant and the observed effect.

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Witness · PECAN</title><style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f6f1e7;--muted:#b5c7c8;--edge:#394c52;--sea:#73e6c6;--peach:#ffa578;--gold:#ffdd91;--tile:#17272c;--code:Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#1b3437,transparent 62%),#0b161b;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(94%,1150px);margin:0 auto 32px}a{color:var(--sea);text-underline-offset:4px}
+nav,footer,.line,.opts,header{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}
+nav,footer{font:14px/1.6 var(--code);color:var(--muted);border-bottom:1px solid var(--edge);padding:16px 0}
+header{padding:23px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5vw,64px);letter-spacing:-.052em;line-height:1.1;margin-bottom:10px}
+h2{font-size:20px;letter-spacing:-.025em}h3{font-size:16px}p{color:var(--muted);max-width:765px}
+.badge,.jump{font:600 13px var(--code);color:var(--gold);letter-spacing:.09em;text-transform:uppercase}
+.badge{padding-left:14px;border-left:3px solid currentColor;line-height:1.85}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(344px,1fr);gap:15px}
+.card,details{padding:20px;border:1px solid var(--edge);border-radius:17px;background:var(--tile);min-width:0}
+button,select,input{font:600 14px system-ui;cursor:pointer;color:inherit;background:#203338;min-width:0;max-width:100%;border:1px solid #52666d;border-radius:8px;padding:8px 10px}
+button:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17262c}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+input[type=range]{width:100%;padding:0;margin:9px 0 1px;accent-color:var(--gold)}label,p.small,small{font-size:14px;color:var(--muted)}
+input[type=checkbox]{accent-color:var(--sea);margin:0 9px 0 0;width:16px;height:16px;vertical-align:middle}
+.opts{gap:6px;justify-content:flex-start;margin-top:10px}.opts button{flex:1;white-space:nowrap;padding:8px}
+.line{margin:10px 0}.sea,.yes{color:var(--sea)}.gold,output{color:var(--gold)}.peach,.no{color:var(--peach)}
+hr{height:1px;border:0;background:var(--edge);margin:15px 0}svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--code)}
+small{font:12px/1.5 var(--code);letter-spacing:.055em;text-transform:uppercase;display:block}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.readings div{background:#0e1c21;border-radius:9px;padding:11px;overflow-wrap:anywhere}
+.readings strong{font:23px/1.45 var(--code);display:block;margin-top:4px}
+code,output{font:16px var(--code)}.report{background:#103630;border-left:4px solid var(--sea);border-radius:8px;padding:12px 15px;margin-top:12px}
+.report p{font-size:15px;color:#ddeadf;margin-top:5px}.warn{background:#382820;border-color:var(--peach)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:bold;color:var(--sea)}details p{margin-top:10px;max-width:950px}
+@media(max-width:935px){.grid{grid-template-columns:1fr}.badge{display:none}main{width:min(94%,760px)}}
+@media(max-width:530px){.card,details{padding:13px}.opts button{font-size:13px}.readings{gap:5px}.readings div{padding:8px}.readings strong{font-size:clamp(14px,4.4vw,20px)}small{font-size:11px;letter-spacing:0}nav,footer{font-size:12px}.jump{font-size:11px}nav span{display:none}.report p{font-size:14px}header{padding:16px 0}h2{font-size:18px}}
+</style>
+<style>
+body{background:radial-gradient(ellipse at 75% -30%,#453026,transparent 55%),#11191c}
+#scene{background:#0f1c20;margin:14px 0 4px;border-radius:10px}
+#actions{display:grid;grid-template-columns:1fr 1fr}#actions button{white-space:normal}
+.proof{display:flex;align-items:baseline;gap:6px 13px;flex-wrap:wrap;background:#0f1c20;border-radius:10px;padding:11px 14px}
+.proof b{font:21px var(--code);letter-spacing:.04em}#retry{width:100%;margin-top:12px}
+#stages{display:flex;gap:3px;margin:10px 0 8px}#stages span{text-align:center;padding:7px 0;font:13px var(--code);background:#254843;border-radius:5px;flex:1}
+#stages .fail{background:#723f29;color:#ffe6d8}#stages .off{background:#34444a;color:#ccdbdf}
+#bench{margin-top:8px}#power{margin-top:10px}#power p{margin:6px 0 0}#pairs{width:100%}
+</style></head><body><main>
+<nav><a href="README.md">← PECAN guide</a><span>ONE GRANT / TWO RECORDS</span><a href="engineering.md">Engineering notebook ↗</a></nav>
+<header><div><h1>The Witness<span class="gold">.</span></h1>
+<p>One person permits one blink. The lamp loses power. Give the observer its own capacitor and see which facts make it through the blackout.</p></div><div class="badge">Test fixture · D9<br>Grant G1 · Amber</div></header>
+<section class="grid"><div class="card">
+<div class="line"><h2>What actually happened?</h2><span class="jump">Independent observer</span></div>
+<svg id="scene" viewBox="0 0 620 232" role="img" aria-label="A one-way optical witness watches the lamp from a separate supply">
+<defs><radialGradient id="halo"><stop stop-color="#ffd35d" stop-opacity=".7"/><stop offset="1" stop-color="#e77b2d" stop-opacity="0"/></radialGradient></defs>
+<g stroke="#789a9e" fill="none" stroke-width="2.6"><path d="M105 58H164L154 52M164 58L154 64 M105 137H128V83H164L154 77M164 83L154 89M266 71H326L316 65M326 71L316 77"/>
+<path d="M460 176H498L488 170M498 176L488 182" stroke="#ffda87"/>
+<path id="ray" d="M403 78L509 137M503 125L509 137L495 138" stroke-dasharray="5 5" stroke="#ffce68"/></g>
+<g stroke-width="1.6" stroke="#637d84" fill="#1d3036"><rect x="12" y="34" width="93" height="48" rx="8"/><rect x="12" y="113" width="93" height="48" rx="8"/><rect x="168" y="29" width="98" height="84" rx="8"/><rect x="500" y="139" width="105" height="78" rx="8"/></g>
+<g font-size="18" fill="#e0eeed" text-anchor="middle">
+<text x="58" y="64">Host</text><text x="58" y="143">Panel</text><text x="217" y="58">Gate</text><text x="217" y="89" fill="#ffdc96" id="gate">Sealed</text>
+<text x="553" y="166">Sensor</text><text x="553" y="195" id="observed" fill="#73e6c6">Saw it</text>
+<text x="524" y="92" font-size="15" fill="#a4babd">Light only</text>
+<text x="370" y="131" id="lampText" fill="#ffda87">One start</text>
+<text x="388" y="218" font-size="16" fill="#ffda87" id="supply">22 µF</text>
+<text x="148" y="203" font-size="16" fill="#a4babd">No return wire to the gate</text></g>
+<circle id="glow" cx="369" cy="71" r="71" fill="url(#halo)"/>
+<circle id="lamp" cx="369" cy="71" r="29" stroke="#efc971" stroke-width="3" fill="#ffda87"/>
+<g stroke="#ffda87" stroke-width="3"><path d="M338 176H380M380 156V196M393 156V196M393 176H460M350 158H365M357 151V165"/></g>
+</svg>
+<p class="small">The drawing shows the history the test fixture saw. Only the two bytes below survive inside the device. The panel keeps its own position.</p>
+<div class="readings">
+<div><small>Starts</small><strong id="starts"></strong></div><div><small>Seal byte</small><strong id="seal"></strong></div><div><small>Light byte</small><strong id="seen"></strong></div>
+</div>
+<div class="proof"><small>Local trace</small><b id="trace"></b><small>Fixed label · unverified origin</small></div>
+<div class="report" id="report" role="status"><h3 id="headline"></h3><p id="reason"></p></div>
+<button id="retry">Replace host software and ask again →</button>
+<p class="small" id="reply" aria-live="polite"></p>
+</div>
+<div class="card"><h2>Interrupt the experiment</h2>
+<div class="opts" id="actions"><button data-event="0">Before light</button><button data-event="1">After light</button><button data-event="2">Stop first</button><button data-event="3">Miss the flash</button><button data-event="4">Both rails lost</button><button data-event="5">Bad clock</button></div>
+<p class="small" id="bench"></p>
+<hr>
+<h3>Power only the observer</h3>
+<div class="opts"><button data-c="10">10 µF</button><button data-c="22">22 µF</button><button data-c="stack">Graphene</button></div>
+<div id="layers" hidden>
+<div class="line"><label for="pairs">Parallel pairs</label><output id="count"></output></div>
+<input id="pairs" type="range" min="1" max="12" value="2">
+<div class="line"><label for="area">Cell footprint</label><select id="area"><option value=".125">12.5 mm²</option><option value=".25" selected>25 mm²</option><option value=".5">50 mm²</option></select></div>
+<p class="small">Two cells in series per pair. Each pair shares the same footprint in an imagined stack. Geometry, balancing and losses need testing.</p>
+</div>
+<div id="power"><div class="line"><small>Nominal C · path R</small><output id="spec"></output></div>
+<div id="stages"><span>Sense</span><span>Logic</span><span>Write</span><span>Check</span></div>
+<p class="small" id="cost"></p></div>
+<div class="line"><label for="tear">Interrupted byte</label><select id="tear"><option value="FF">FF · erased</option><option value="2A">2A · partial</option><option value="00">00 · complete</option></select></div>
+<hr>
+<p class="small">One synthetic grant. Each change restarts the scenario. The host only has a request pin. A stop contact or an invalid clock blocks a start even when the software says yes.</p>
+</div></section>
+<details><summary>What can a receipt prove?</summary><p>The fixture label D9 and grant G1 identify a route inside this example. The seal records retirement. A complete observation records that the trusted sensor reported a start. It gives no permission. No receipt authenticates a particular AI model, user or software build on its own.</p><p>Try Before light, then Both rails lost. The bytes agree and the start counts differ. Now try After light with 22 µF. A saved observation can settle that case. Finally choose Miss the flash. A larger capacitor cannot recover a signal the sensor never recognized.</p></details>
+<details><summary>What is hypothetical about the stack?</summary>
+<p>Both ordinary capacitors are hypothetical 80% effective parts with 0.30 Ω total path resistance. The stack assumes 80 µF/cm² per cell, 0.28 Ω·cm² per cell and a further 0.20 Ω shared path. The 3.30 V branch has a 2.70 V floor. The reserve covers only the observer. Its planned 1.125 ms of work starts at the light edge. See the engineering notebook for the paper, the area convention and missing measurements.</p></details>
+<footer>Hearthline Engineering · Simulation only<a href="witness.py">Reference model</a><a href="witness.sv">Logic blocks</a><a href="engineering.md">Material assumptions</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const messages=[
+ "The grant was sealed. Main power fell before the gate could start the lamp.",
+ "Main power fell just after the rising edge. The observer continues on its reserve.",
+ "The person withdrew consent after the seal. The panel remains stopped.",
+ "The lamp started but the sensor missed the pulse. More charge cannot create evidence.",
+ "Both supplies vanished after the light started and before any observation could be saved.",
+ "Timing qualification fell after the seal. The gate refused to start the lamp."
+];
+let scenario=1,kind="22",attempts=0;
+// Scenario player for the one-shot grant port. Its state has no optical input.
+let port;
+function gateEvent(s,e){
+  if(e==="replace")return s;
+  if(e==="stop")s.panel=2;
+  if(e==="grant"&&s.panel===0)s.panel=1;
+  if(e==="main"||e==="blackout"){s.phase=0;return s}
+  if(s.phase===1){
+    s.seal=0;s.phase=s.panel===1&&e!=="inhibit"?2:0;
+  }else if(s.phase===2){
+    if(s.panel===1&&s.seal===0&&e!=="inhibit")s.starts++;
+    s.phase=0;
+  }else if(e==="ask"&&s.panel===1&&s.seal===255)s.phase=1;
+  return s;
+}
+function budget(n,area,kind){
+  const stack=kind==="stack";
+  const c=stack?80*area*n/2:+kind;
+  const r=stack?.20+2*.28/(area*n):.30;
+  let q=0;
+  const volts=[[.25,6],[.025,3],[.8,10],[.05,3]].map(([ms,load])=>{
+    const i=load+.01;
+    q+=ms*i;
+    return 3.30-q/(.8*c)-i*r/1000;
+  });
+  return {c,r,q,volts,bad:volts.findIndex(v=>v<=2.7)};
+}
+function render(){
+  attempts=0;$("reply").textContent="";
+  const n=+$("pairs").value;
+  const {c,r,q,volts,bad}=budget(n,+$("area").value,kind);
+  const which=["main","idle","stop","miss","idle","inhibit"][scenario];
+  port=["grant","ask","idle",which,scenario===4?"blackout":"main"].reduce(gateEvent,
+    {panel:0,phase:0,seal:255,starts:0});
+  const lit=port.starts===1,active=lit&&which!=="miss"&&scenario!==4;
+  const byte=!active?"FF":bad===2?$("tear").value:bad===0||bad===1?"FF":"00";
+  const witnessed=byte==="00";
+  $("layers").hidden=kind!=="stack";
+  $("count").textContent=n+" pairs · "+(2*n)+" cells";
+  $("gate").textContent=scenario===2?"Stopped":scenario===5?"Inhibit":"Sealed";
+  $("bench").textContent=messages[scenario];
+  $("starts").textContent=+lit;
+  $("seal").textContent="00";$("seen").textContent=byte;
+  $("seen").className=witnessed?"yes":"no";
+  $("glow").style.opacity=lit?1:0;
+  $("ray").style.opacity=lit?1:0;
+  $("lamp").setAttribute("fill",lit?"#ffda87":"#293234");
+  $("lampText").textContent=lit?"One start":"No start";
+  $("observed").textContent=active?"Saw it":scenario===4?"Off":"No mark";
+  $("supply").textContent=c+" µF";
+  $("spec").textContent=c+" µF · "+r.toFixed(3)+" Ω";
+  $("trace").textContent="D9 / G1 / 00 "+byte;
+  $("tear").disabled=!active||bad!==2;
+  $("report").className="report"+(witnessed?"":" warn");
+  $("headline").textContent=witnessed?"G1 retired. Light observed.":"G1 retired. Light unknown.";
+  $("reason").textContent=witnessed?(bad===2?"The interrupted write still left a complete observation. The only writer had already seen light.":"The independent sensor left a durable positive mark. Nobody can spend G1 again."):"The seal blocks a retry. An erased or incomplete observation cannot tell the owner that the lamp stayed dark.";
+  Array.from($("stages").children).forEach((el,i)=>{
+    el.className=!active||bad>=0&&i>bad?"off":i===bad?"fail":"";
+    el.title=el.className==="off"?"No work":(i===bad?"Hit the operating floor":volts[i].toFixed(5)+" V");
+  });
+  $("cost").textContent=!active?"No reserve work in this history. Choose After light to test the capacitor.":bad>=0?
+    "The rail reached 2.70 V during "+["sensing","logic","the write","readback"][bad]+". Only a complete mark counts as positive.":
+    "The observer used "+q.toFixed(4)+" µC. Its lowest voltage was "+Math.min(...volts).toFixed(4)+" V.";
+  document.querySelectorAll("[data-event]").forEach(el=>el.setAttribute("aria-pressed",+el.dataset.event===scenario));
+  document.querySelectorAll("[data-c]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.c===kind));
+}
+$("retry").onclick=()=>{
+  const prior=port.starts;
+  port=["replace","ask","idle","idle"].reduce(gateEvent,port);
+  $("reply").textContent="Host replacement "+(++attempts)+" · "+(port.starts===prior?"G1 denied. Starts remain at ":"Unexpected new start. Total ")+port.starts+".";
+};
+document.querySelectorAll("[data-event]").forEach(el=>el.onclick=()=>{scenario=+el.dataset.event;render()});
+document.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>{kind=el.dataset.c;render()});
+$("pairs").oninput=render;$("area").onchange=render;$("tear").onchange=render;
+render();
+</script></body></html>

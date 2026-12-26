@@ -45,6 +45,8 @@ python -B handoff.py check
 
 ## The hold-up challenge
 
+[Try One More Tick](../one-more-tick/README.md) · [What if the clock changes rate?](../drifting-tick/README.md)
+
 **A peach for the next reader.** 🍑 Could a small energy reserve keep just the measurement path alive when the main supply fails?
 
 Give the model a time scale. Decide what must remain powered, including the source of the signal, the timing reference and the final write. At which point can the detector lose power and still recover the result? Find a case where it captures the second reading but the result disappears before publication.
