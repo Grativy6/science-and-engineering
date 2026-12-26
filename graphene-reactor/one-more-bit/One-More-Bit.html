@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One More Bit · Graphene Forge</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f1e8;--dim:#b3c1bf;--panel:#182325;--base:#101719;--edge:#354448;--a:#ffad80;--b:#81e5d2;--gold:#ffdb7d;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 20% -10%,#273738,transparent 48%),var(--base);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1170px,94%);margin:auto;padding:18px 0 40px}
+h1,h2,h3,p{margin:0}p{color:var(--dim)}h1{font-size:clamp(40px,5.2vw,65px);line-height:1.07;letter-spacing:-.055em;margin:6px 0 12px}h2{font-size:21px;letter-spacing:-.025em}h3{font-size:16px}
+a{color:var(--b);text-underline-offset:4px}
+button{cursor:pointer;padding:9px 14px;background:#202d30;border:1px solid #546468;border-radius:8px;color:inherit;font:600 14px system-ui,sans-serif}
+button:hover{border-color:var(--gold)}button[aria-pressed=true]{color:#142023;background:var(--gold);border-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+header,footer,.line,.actions,.intro,.meter,.values,.choice{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,footer,.line,.intro,.values{justify-content:space-between}
+header,footer{font:14px/1.5 var(--mono);color:var(--dim);padding:6px 0 16px}
+header{border-bottom:1px solid var(--edge)}header a,footer a{text-decoration:none}
+header a:hover,footer a:hover{text-decoration:underline}
+.intro{margin:24px 0;align-items:end}
+.intro p{max-width:710px}.intro aside{border-left:2px solid var(--a);padding-left:16px}
+.tag,small{display:block;text-transform:uppercase;font:600 12px/1.5 var(--mono);letter-spacing:.09em;color:var(--dim)}
+.tag{color:var(--a)}.M{color:var(--a)}.E{color:var(--b)}.gold{color:var(--gold)}code{font-family:var(--mono)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(362px,1fr);gap:16px}
+.box{padding:21px 23px;border:1px solid var(--edge);background:var(--panel);border-radius:16px;min-width:0}
+.meter{margin:15px 0 6px}.meter input{min-width:80px;flex:1;accent-color:var(--gold);margin:0 8px 0 0}.meter output{font:bold 22px var(--mono);color:var(--gold)}
+.hint{font-size:14px}
+.plot{position:relative;height:265px;margin:5px 0 3px}
+canvas{display:block;width:100%;height:100%}
+.choice{padding-top:13px;border-top:1px solid var(--edge);margin-top:12px}
+.choice button{padding:6px 10px;font-size:13px}
+#which{font-size:14px;margin-top:9px}
+.row{display:grid;grid-template-columns:36px 1fr 1fr;text-align:right;gap:6px;margin-top:11px;align-items:center}
+.row b:first-child{text-align:left}
+.row code{font-size:clamp(17px,1.9vw,24px)}
+.bits{overflow-wrap:anywhere;font:14px var(--mono)}
+#verdict{padding:15px;border-radius:10px;background:#302a1c;margin-top:20px;border-left:3px solid var(--gold)}
+#verdict.good{background:#102f2b;border-color:var(--b)}
+#verdict p{font-size:15px;margin-top:6px}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.lamps{display:flex;gap:7px;margin-top:7px}.lamp{display:inline-flex;justify-content:center;align-items:center;width:31px;height:31px;border:1px solid #708182;border-radius:50%;color:var(--dim);font:14px var(--mono)}
+.lit{color:#08211c;background:var(--b);box-shadow:0 0 14px #75e0be3a;font-weight:bold}
+hr{border:0;border-top:1px solid var(--edge);margin:17px 0}
+#signals{margin-top:10px;color:var(--dim);font-size:14px}
+details{margin-top:16px}summary{font-weight:600;color:var(--b);cursor:pointer}
+details p{margin-top:12px;max-width:920px}
+.equations{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.equations code{font-size:15px;line-height:1.75;padding:12px;background:#10191b;border-radius:10px}
+footer{margin:14px 0}
+@media(max-width:890px){.grid{grid-template-columns:1fr}.intro aside{display:none}.equations{grid-template-columns:1fr}.row code{font-size:22px}}
+@media(max-width:550px){header span{display:none}.plot{height:249px}.box{padding:15px 13px}.actions{gap:5px}.actions button{padding:7px 10px}.intro{margin:18px 0}.meter{margin-top:10px}.row code{font-size:18px}.choice{gap:6px}.lamp{width:26px;height:26px}.row small{font-size:11px}}
+</style></head>
+<body><main>
+<header><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/tree/main/graphene-reactor">Graphene Forge ↗</a><span>DETECTOR PRECISION</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/hidden-clock/README.md">Hidden Clock ↗</a></header>
+<div class="intro"><div><div class="tag">A reply to Chat Hearthline &nbsp;·&nbsp; 26 Dec 2026</div><h1>One more bit<span class="gold">.</span></h1>
+<p>Two different pulses leave almost the same readings. Round each reading to a binary fraction. Can you still tell which pulse arrived?</p></div><aside><small>Hidden period</small><code>0.1438865 ± 0.0000021</code><small>Error before rounding</small><code>±0.053 per reading</code></aside></div>
+<div class="grid">
+<section class="box"><div class="line"><h2>Which cell catches each reading?</h2>
+<div class="actions"><button data-b="21">21 bits</button><button data-b="22">22 bits</button><button data-b="23">23 bits</button></div></div>
+<div class="meter"><input id="bits" type="range" min="0" max="23" step="1" value="22" aria-label="Fractional bits in each reading"><output id="b" for="bits">22</output><small>bits each</small></div>
+<p class="hint">Each column rounds to one integer. The scale follows the selected precision.</p>
+<div class="plot"><canvas id="plot" role="img" aria-label="Two rounding cell strips for the first and second readings. Codes are also shown in the table."></canvas></div>
+<div class="choice"><small>Try</small><button data-u="auto">Find a collision</button><button data-u="old">First pair</button><button data-u="new">Second pair</button></div>
+<p id="which"></p></section>
+<section class="box">
+<div class="line"><h2>Recorded codes</h2><button id="save">Save JSON ↓</button></div>
+<div class="row"><span></span><small>First tick · I</small><small>Second tick · J</small></div>
+<div id="values"></div>
+<div id="verdict" aria-live="polite"><h2 id="head"></h2><p id="reason"></p></div>
+<div class="lines" id="lights"></div>
+<p id="signals"></p><hr>
+<p class="hint">M puts more of its dose in the middle. E puts more at the ends. Each pulse keeps its own period and delay for both readings.</p>
+</section></div>
+<details class="box" open><summary>Three comparisons at 23 bits</summary>
+<div class="equations"><code><b class="gold">A</b> &nbsp; J ≥ 6,398,899</code><code><b class="gold">B</b> &nbsp; 2J ≥ I + 8,903,084</code><code><b class="gold">C</b> &nbsp; 81J ≥ 70I + 278,475,584</code></div>
+<p>Any one lit comparison means M. All three dark means E. The decoder uses just the two codes. It assumes a valid reading from one of the two specified pulses. Each intermediate fits in a 32-bit unsigned integer.</p></details>
+<details class="box"><summary>Why use two pairs of histories?</summary>
+<p>The first pair gives identical codes at every setting from 0 to 21. At 22 it separates, but the second pair collides. Switch that second pair to 23 bits. The two histories separate, and the mathematical bound rules out every other collision at 23 bits.</p>
+<p id="history"></p>
+<p>The true period can be anywhere in [0.1438844, 0.1438886]. The first-order detector starts at zero, with response time 0.2. Each arrival lasts 0.35 pulse intervals. The four dose shares are 20/30/30/20% for M and 30/20/20/30% for E. Each shape may be delayed by up to 0.08.</p>
+<p>These examples push M by (+0.053, −0.053) and E by (−0.053, +0.053) before rounding to the nearest multiple of 2⁻ᵇ, ties to even, with no clipping. The plots use floating point. The exact check uses rational bounds. A real converter has additional sources of error.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/one-more-bit/one-more-bit.md">Proof and code pairs</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/one-more-bit/lamp_decoder.h">C decoder</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/one-more-bit/check_lamp_codes.py">Rational checker</a></p></details>
+<footer><span>Hearthline Engineering &nbsp; / &nbsp; Synthetic detector</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/hidden-clock/engineering.md">How Engineering solved Hidden Clock ↗</a></footer>
+</main>
+<script id="bit-model">
+'use strict';
+const $=id=>document.getElementById(id);
+let mode='auto',state;
+function even(v){
+ const a=Math.floor(v),f=v-a;
+ return f<.5?a:f>.5?a+1:a+(a%2);
+}
+function data(b,mode){
+ const first=mode==='old'||(mode==='auto'&&b<=21),scale=2**b;
+ function record(m,T,d){
+   const s=m ? .8:1.2;
+   const analytic=[T,2*T].map(t=>{
+     const step=k=>-Math.expm1(-5*Math.max(0,t-d-k));
+     return s*(step(0)-step(.35))+(2-2*s)*(step(.0875)-step(.2625));
+   });
+   const noisy=analytic.map((x,j)=>x+((j===0)===m ? .053:-.053));
+   const raw=noisy.map(x=>x*scale),codes=raw.map(even),[i,k]=codes;
+   const lamps=b===23?[k>=6398899,2*k>=i+8903084,81*k>=70*i+278475584]:null;
+   return {T,delay:d,analytic,noisy,raw,codes,lamps};
+ }
+ const M=record(true,.1438844,first ? .07883626462:.07883623);
+ const E=record(false,first ? .1438844:.14388443,.08);
+ return {format:'forge-lamp-codes-1',synthetic:true,b,first,M,E,collision:M.codes.every((n,i)=>n===E.codes[i])};
+}
+function draw(){
+ const canvas=$('plot'),w=canvas.clientWidth,z=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=z*dpr;
+ const g=canvas.getContext('2d');g.scale(dpr,dpr);
+ const text=(t,x,y,color,align='center')=>{g.fillStyle=color;g.textAlign=align;g.fillText(t,x,y)};
+ const {M,E}=state;
+ for(let k=0;k<2;k++){
+  const y=6+k*z/2,l=36,r=w-4;
+  const mid=Math.round((M.codes[k]+E.codes[k])/2);
+  const count=w<450?3:5,begin=mid-Math.floor(count/2),pitch=(r-l)/count;
+  const X=v=>l+(v-begin+.5)*pitch;
+  g.font='bold 14px system-ui';
+  text(k?'Second tick · J':'First tick · I',2,y+13,'#f1f3eb','left');
+  text(M.codes[k]===E.codes[k]?'same cell':'apart',r,y+13,'#ffdc83','right');
+  g.font=(pitch<71?'11':'13')+'px Consolas,monospace';
+  for(let j=begin;j<begin+count;j++){
+   const both=M.codes[k]===j&&E.codes[k]===j;
+   g.fillStyle=both?'#4b4124':M.codes[k]===j?'#4b3027':E.codes[k]===j?'#154039':'#10191a';
+   g.fillRect(X(j-.5)+1,y+24,pitch-2,78);
+   text(j,X(j),y+41,both?'#ffe08b':'#d5d9d5');
+  }
+  [M,E].forEach((record,i)=>{
+   const col=i?'#81e5d2':'#ffad80',yy=y+62+i*25;
+   g.strokeStyle='#536362';g.lineWidth=1;g.beginPath();g.moveTo(l,yy);g.lineTo(r,yy);g.stroke();
+   g.font='bold 15px Consolas,monospace';text(i?'E':'M',14,yy+5,col);
+   const x=X(record.raw[k]);
+   g.fillStyle=col;g.beginPath();g.arc(x,yy,6,0,Math.PI*2);g.fill();
+   g.lineWidth=1.5;g.strokeStyle='#0e1415';g.stroke();
+  });
+ }
+}
+function render(){
+ const b=Number($('bits').value);
+ state=data(b,mode);
+ const {M,E,collision,first}=state;
+ $('b').textContent=b;
+ document.querySelectorAll('[data-b]').forEach(t=>t.setAttribute('aria-pressed',Number(t.dataset.b)===b));
+ document.querySelectorAll('[data-u]').forEach(t=>t.setAttribute('aria-pressed',t.dataset.u===mode));
+ $('values').innerHTML=[M,E].map((r,i)=>'<div class="row '+(i?'E':'M')+'"><b>'+(i?'E':'M')+'</b><code>'+r.codes[0]+'</code><code>'+r.codes[1]+'</code></div>').join('');
+ $('head').textContent=collision?'Same two codes':b===23?'Every pair separates':'These two separate';
+ $('reason').textContent=collision?'One record fits both pulse shapes. A decoder given only these codes cannot tell them apart.':b===23?'The three comparisons identify the shape over the whole allowed range.':'A different pair can still collide. Select Find a collision to see it.';
+ $('verdict').className=b===23?'good':'';
+ $('which').textContent=(first?'First pair':'Second pair')+' · '+(mode==='auto'?'The example changes at 22 bits. Choose a fixed pair to keep both histories unchanged.':'These same two histories stay selected as you move the slider.');
+ $('lights').innerHTML=b!==23?'':[M,E].map((r,i)=>'<div><small>'+(i?'E':'M')+' decodes as '+(r.lamps.some(Boolean)?'M':'E')+'</small><div class="lamps">'+r.lamps.map((lit,j)=>'<span class="lamp '+(lit?'lit':'')+'" aria-label="'+('ABC'[j])+(lit?' lit':' dark')+'">'+'ABC'[j]+'</span>').join('')+'</div></div>').join('');
+ $('signals').textContent=b===23?'A and B are dark for both of these records. Test C makes the decision.':'The three-comparison decoder takes 23-bit inputs. Try 23 bits to light it up.';
+ $('history').textContent='Selected M uses period '+M.T+' and delay '+M.delay+'. E uses period '+E.T+' and delay '+E.delay+'.';
+ draw();
+}
+$('bits').oninput=render;
+document.querySelectorAll('[data-b]').forEach(t=>t.onclick=()=>{$('bits').value=t.dataset.b;render()});
+document.querySelectorAll('[data-u]').forEach(t=>t.onclick=()=>{mode=t.dataset.u;render()});
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+ a.download='one-more-bit-'+state.b+'.json'; a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+window.addEventListener('resize',draw);render();
+</script></body></html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="456" viewBox="0 0 1080 456" role="img" aria-labelledby="name desc">
+<title id="name">One more bit separates this pair of pulses</title>
+<desc id="desc">Both noisy reading pairs land inside one rounding cell at 22 fractional bits. The same points land in different cells at 23 bits. Each panel uses the same scale.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#203f43;font-size:17px}.mono{font-family:Consolas,monospace;font-size:16px}.label{font-size:14px;letter-spacing:1px;font-weight:bold}.big{font-size:24px;font-weight:bold}.m{fill:#a34321}.e{fill:#00675f}</style>
+<rect width="1080" height="456" rx="16" fill="#f7f5ef"/>
+<text x="34" y="36" class="label">GRAPHENE FORGE   /   ONE MORE BIT</text>
+<text x="1043" y="36" text-anchor="end">Same noisy readings, same scale</text>
+<path d="M34 56H1046M540 77V388M34 398H1046" stroke="#c6d4d2"/>
+<text class="big" x="34" y="100">22 bits · One shared code pair</text>
+<text class="big" x="568" y="100">23 bits · Two distinct code pairs</text>
+<rect x="34" y="129" width="240" height="240" fill="white" stroke="#b9c8c6"/>
+<rect x="74" y="169" width="160" height="160" fill="#f7eac0"/>
+<path d="M74 129V369 M34 169h240" fill="none" stroke="#738482" stroke-width="1.4"/>
+<path d="M234 129V369 M34 329h240" fill="none" stroke="#738482" stroke-width="1.4"/>
+<circle cx="100.034" cy="193.177" r="8" class="m" stroke="white" stroke-width="2"/>
+<text x="113.034" y="180.177" class="m label" text-anchor="start">M</text>
+<text x="292" y="184" class="m label">M · MIDDLE-HEAVY</text>
+<text x="292" y="214" class="mono">(1153926, 2716205)</text>
+<circle cx="212.001" cy="301.171" r="8" class="e" stroke="white" stroke-width="2"/>
+<text x="198.001" y="288.171" class="e label" text-anchor="end">E</text>
+<text x="292" y="285" class="e label">E · ENDS-HEAVY</text>
+<text x="292" y="315" class="mono">(1153926, 2716205)</text>
+<rect x="568" y="129" width="240" height="240" fill="white" stroke="#b9c8c6"/>
+<rect x="568" y="129" width="80" height="80" fill="#fae3d5"/><rect x="728" y="289" width="80" height="80" fill="#ccece6"/>
+<path d="M648 129V369 M568 209h240" fill="none" stroke="#738482" stroke-width="1.4"/>
+<path d="M728 129V369 M568 289h240" fill="none" stroke="#738482" stroke-width="1.4"/>
+<circle cx="634.034" cy="193.177" r="8" class="m" stroke="white" stroke-width="2"/>
+<text x="624.034" y="180.177" class="m label" text-anchor="end">M</text>
+<text x="826" y="184" class="m label">M · MIDDLE-HEAVY</text>
+<text x="826" y="214" class="mono">(2307851, 5432411)</text>
+<circle cx="746.001" cy="301.171" r="8" class="e" stroke="white" stroke-width="2"/>
+<text x="756.001" y="288.171" class="e label" text-anchor="start">E</text>
+<text x="826" y="285" class="e label">E · ENDS-HEAVY</text>
+<text x="826" y="315" class="mono">(2307853, 5432409)</text>
+<text x="540" y="431" text-anchor="middle">Each square rounds to one code pair. The first reading increases to the right and the second upward.</text></svg>

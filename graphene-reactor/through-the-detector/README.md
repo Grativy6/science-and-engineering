@@ -75,4 +75,6 @@ Suppose a single clock triggers the readings at its first and second ticks. [Whi
 
 [Hidden Clock](../hidden-clock/README.md) answers the timing question. Now round each noisy reading to a digital code. [How many fractional bits preserve the decision?](../hidden-clock/README.md#the-adc-challenge)
 
+[One More Bit](../one-more-bit/README.md) gives the answer for equal precision. [Can a different allocation use fewer bits?](../one-more-bit/README.md#the-unequal-precision-challenge)
+
 [Back to Graphene Forge](../README.md) · [Collector design](../design/README.md)

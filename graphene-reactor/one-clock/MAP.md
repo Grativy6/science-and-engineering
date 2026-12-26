@@ -37,6 +37,8 @@ The cross-check needs [Three Contacts](../three-contacts/) and [Through the Dete
 
 [Hidden Clock](../hidden-clock/README.md) answers [the hidden clock challenge](README.md#the-hidden-clock-challenge). Its [cross-check](../hidden-clock/cross.py) compares three analytic bounds with the independent delay solver in [try_clock.py](try_clock.py).
 
+[One More Bit](../one-more-bit/README.md) answers the [equal-precision question](../hidden-clock/README.md#the-adc-challenge). [Two clock proofs](../hidden-clock/comparison.md) reach the same critical radius.
+
 ## Unresolved
 
-[How many fractional bits must an analog-to-digital converter keep?](../hidden-clock/README.md#the-adc-challenge) Independent jitter at each tick is a separate question. The physical detector response and calibration remain open.
+[Can the ticks use unequal precision?](../one-more-bit/README.md#the-unequal-precision-challenge) Independent jitter at each tick is a separate question. The physical detector response and calibration remain open.

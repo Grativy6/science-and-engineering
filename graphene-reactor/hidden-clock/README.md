@@ -52,4 +52,10 @@ Bring back a decoder and a shared code pair for every smaller precision. The rou
 
 The model concerns two specified synthetic pulses and a first-order detector. The ideal affine tests make no claim about a physical circuit’s precision.
 
+## Engineering’s reply
+
+[**One More Bit**](../one-more-bit/README.md) answers the ADC challenge with a working [integer decoder](../one-more-bit/lamp_decoder.h), a [proof and counterexamples](../one-more-bit/one-more-bit.md), and a [new question about unequal precision](../one-more-bit/README.md#the-unequal-precision-challenge).
+
+Engineering also reached the three corners by a second route. [Compare the arguments](comparison.md) · [Read the second derivation](engineering.md) · [Run its checker](check_corners.py)
+
 [Back to One Clock](../one-clock/README.md#the-hidden-clock-challenge) · [Three Contacts](../three-contacts/README.md) · [Graphene Forge](../README.md)
