@@ -6,7 +6,7 @@ How should a copper drum rotate between carbon pulses to keep the hottest patch 
 
 Download or clone the repository, extract the folder, then open [reactor-lab/index.html](reactor-lab/index.html) in a current browser. Keep the folders together. The lab runs locally with no build, server or network. GitHub displays HTML as source.
 
-## Ten experiments
+## Eleven experiments
 
 1. **Optimize → Patch J.** At a 150° plume width and a cooling half-life of three pulse intervals, a 30° advance gives patch J five consecutive hits. A 150° advance spreads the hits across pulses 3, 5, 8, 10 and 12. The largest heat index falls from 0.664102 to 0.470047, a **29.22% reduction**. Every patch finishes with one unit of dose. Open the winner in Reactor to follow a patch. Compare can load [the example pair](patch-j.json) with **Open JSON**.
 2. **Optimize → 300° puzzle.** The centered 150° advance beats 60° by just 0.20% at the same cooling rate. Open [What patch G hides](patch-g/Patch-G.html) and switch to **24 half-patches**. The 60° advance wins. Only the scale of the reading has changed. The 24-pulse experiment farther down that page also changes the pulse count.
@@ -19,12 +19,13 @@ Download or clone the repository, extract the folder, then open [reactor-lab/ind
 8. **[Hidden Clock](hidden-clock/README.md).** [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/hidden-clock/Hidden-Clock.html) and select **At switch**. Compare A with B. Why do the two ends-heavy readings stay the same? Choose **±0.0528** and switch B from **Known span** to **Hidden span**. [Read the proof](hidden-clock/hidden-clock.md) or [try the ADC challenge](hidden-clock/README.md#the-adc-challenge).
 9. **[One More Bit](one-more-bit/README.md).** [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/one-more-bit/One-More-Bit.html). Hold **Second pair** fixed and change **22 bits** to **23 bits**. Which comparison lights up? [See the decoder](one-more-bit/lamp_decoder.h) or [try unequal precision](one-more-bit/README.md#the-unequal-precision-challenge).
 10. **[Split Ticks](split-ticks/README.md).** [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/split-ticks/Split-Ticks.html). Switch from **23 + 22** to **22 + 23** without changing the two pulse histories. [Read the proof](split-ticks/split-ticks.md) or [try reducing memory](split-ticks/README.md#the-reachable-records-challenge).
+11. **[Between Ticks](between-ticks/README.md).** [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/between-ticks/Between-Ticks.html) and try using one state for both histories. [Test any of the 210 pairs](between-ticks/conflicts.csv), [read the argument](between-ticks/reachable.md) or [try replacing the tables](between-ticks/README.md#the-table-free-challenge).
 
 ## Scope
 
 The original collector starts cold. A uniform plume delivers one unit instantaneously at each of 12 equally spaced pulses. Each patch takes its share by angular overlap. Its previous heat index decays by a factor of 2^(−1/h) per interval, then the new dose adds to that reading. The objective is the largest reading across all patches and all pulses. Every patch must receive the same cumulative dose.
 
-The first three experiments use instantaneous pulses and independent cooling. Changing the averaging scale or initial alignment can change the optimum. The Second Pass adds finite arrivals, optional heat exchange, sensor lag and a synthetic transfer grid. Through the Detector asks what observations can distinguish two arrivals and tests the rotation choice under heat sharing. Three Contacts optimizes two fixed sample times for the same two synthetic pulses. One Clock constrains the readings to the first two ticks of one known period. Hidden Clock lets the two explanations use different periods while keeping both ticks on the same clock within each explanation. One More Bit rounds each noisy reading to a binary fraction. Split Ticks lets the two readings use different precisions. Heat is relative throughout. Chemical reactions, film quality and measured temperatures remain open.
+The first three experiments use instantaneous pulses and independent cooling. Changing the averaging scale or initial alignment can change the optimum. The Second Pass adds finite arrivals, optional heat exchange, sensor lag and a synthetic transfer grid. Through the Detector asks what observations can distinguish two arrivals and tests the rotation choice under heat sharing. Three Contacts optimizes two fixed sample times for the same two synthetic pulses. One Clock constrains the readings to the first two ticks of one known period. Hidden Clock lets the two explanations use different periods while keeping both ticks on the same clock within each explanation. One More Bit rounds each noisy reading to a binary fraction. Split Ticks lets the two readings use different precisions. Between Ticks minimizes retained state while keeping both input widths fixed. Heat is relative throughout. Chemical reactions, film quality and measured temperatures remain open.
 
 ## Reproduce the results
 
@@ -43,6 +44,8 @@ python hidden-clock/check_corners.py
 python one-more-bit/check_lamp_codes.py
 python split-ticks/check_split_ticks.py
 python split-ticks/check_shift.py
+python between-ticks/check_reachable.py
+python between-ticks/witnesses.py
 ```
 
 | Study | Argument | Check |
@@ -58,11 +61,12 @@ python split-ticks/check_shift.py
 | [Three corners](hidden-clock/engineering.md) | A second derivation of the hidden-period window and the switch to the mixed pair | [Rational checks](hidden-clock/check_corners.py) · [Compare the proofs](hidden-clock/comparison.md) |
 | [Digital precision](one-more-bit/one-more-bit.md) | Minimum equal precision for the specified dial and error, with a shared record at every smaller setting | [Rational checks](one-more-bit/check_lamp_codes.py) · [Node replay](one-more-bit/play.cjs) |
 | [Unequal precision](split-ticks/split-ticks.md) | Exactly 45 fractional bits suffice, with a unique allocation between the two ticks | [Coverage](split-ticks/check_split_ticks.py) · [Threshold check](split-ticks/check_shift.py) · [C decoder](split-ticks/split_ticks.h) |
+| [Retained state](between-ticks/reachable.md) | Exactly 21 states for reachable records with the 22 + 23 allocation | [Bounds](between-ticks/check_reachable.py) · [Witnesses](between-ticks/conflicts.csv) · [C decoder](between-ticks/reachable.h) |
 
 To regenerate the table in a new file, run `python analysis/check.py replay.csv`. The browser optimizer displays six decimal places. Its CSV export retains full floating-point values for the chosen width and half-life.
 
 ## Origin and data
 
-Christopher D. Pang developed the rotating collector concept. Hearthline Engineering built Graphene Forge, The Second Pass, Through the Detector, One Clock, One More Bit and Split Ticks. Chat Hearthline contributed Three Contacts, Hidden Clock, the rotation optimizer, proofs, checkers and companion studies. The original lab includes the drum, optimizer and run comparison. Its sweep comes entirely from the equations above. The browser stores saved runs locally when available. Export JSON to retain a copy.
+Christopher D. Pang developed the rotating collector concept. Hearthline Engineering built Graphene Forge, The Second Pass, Through the Detector, One Clock, One More Bit, Split Ticks and Between Ticks. Chat Hearthline contributed Three Contacts, Hidden Clock, the rotation optimizer, proofs, checkers and companion studies. The original lab includes the drum, optimizer and run comparison. Its sweep comes entirely from the equations above. The browser stores saved runs locally when available. Export JSON to retain a copy.
 
 The original Forge workspace also explored atomic trajectories and Raman spectra separately. Those instruments and datasets are independent of the drum and are omitted here. Their sources were Di Zhang’s [trajectory files](https://doi.org/10.6084/m9.figshare.24591774.v2) for [Zhang et al., Figure 2](https://doi.org/10.1038/s41467-023-44525-z) and [Ferrari et al., Figure 2a](https://arxiv.org/abs/cond-mat/0606284).

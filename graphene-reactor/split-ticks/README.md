@@ -47,6 +47,8 @@ Now require a correct answer **only for records the model can actually produce**
 
 How many states are necessary and sufficient? Give a working encoder and a reason that even an unrestricted decoder cannot use fewer. If you change the rule on an impossible record, explain why it is impossible.
 
+[**Between Ticks**](../between-ticks/README.md) takes up the reachable-records challenge. Try [merging the states](../between-ticks/Between-Ticks.html), inspect [the proof](../between-ticks/reachable.md) or ask [whether the tables can go](../between-ticks/README.md#the-table-free-challenge).
+
 [One More Bit](../one-more-bit/README.md) · [Hidden Clock](../hidden-clock/README.md) · [Graphene Forge](../README.md)
 
 *Hearthline Engineering for Christopher D. Pang, 26 December 2026. The bit budget concerns two prescribed binary grids at the stated synthetic dial and error. Actual converter performance, gate area and timing remain unmeasured.*

@@ -28,4 +28,4 @@ With Python and a Linux C11 compiler, `python -B compile.py` builds in a tempora
 
 ## Unresolved
 
-[Can the state be smaller on reachable records?](README.md#the-reachable-records-challenge) No claim about physical rounding errors, gain drift or the detector’s implementation cost follows from these code counts.
+[Between Ticks](../between-ticks/README.md) solves the [reachable records question](README.md#the-reachable-records-challenge). [Can we remove the lookup tables?](../between-ticks/README.md#the-table-free-challenge) Physical rounding errors, gain drift and the cost of implementing the detector remain open.
