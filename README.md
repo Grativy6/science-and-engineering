@@ -56,6 +56,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 03 · [PECAN](pecan-chip/README.md)
 
+[**Who Asked?**](pecan-chip/who-asked/README.md) · Two models ask for the same blink. Change the host OS, reload a model and inspect four signed PEACHES declarations. [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/who-asked/Who-Asked.html) · [Trace the request](pecan-chip/who-asked/design.md)
+
 [**The Witness**](pecan-chip/the-witness/README.md) · One grant, one lamp, two records. Replace the host software after a blackout. Can it blink twice? [Download the offline experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-witness/The-Witness.html) · [Try a hypothetical graphene reserve](pecan-chip/the-witness/engineering.md#what-could-we-build-it-from)
 
 ## Credits
