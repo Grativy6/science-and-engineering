@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split Ticks · Graphene Forge</title>
+<style>
+:root{color-scheme:dark;--paper:#f4f2e9;--dim:#b5c3c3;--mint:#83e4cc;--gold:#ffda7c;--peach:#ffab76;--edge:#35484c;--panel:#17262a;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}body{background:#0e181c;color:var(--paper);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(1100px,93%);margin:22px auto 37px}
+header,footer,.row,.tabs,.values,.flags{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.row,.values{justify-content:space-between}header,footer{font:14px/1.5 var(--mono);color:var(--dim)}
+header{border-bottom:1px solid var(--edge);padding-bottom:15px}footer{padding:20px 0}
+a{color:var(--mint);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}p{color:var(--dim)}h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em;line-height:1;margin:24px 0 13px}h2{font-size:21px}h3{font-size:17px}
+code{font-family:var(--mono)}.m{color:var(--peach)}.e{color:var(--mint)}.gold{color:var(--gold)}
+.tag,small{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{min-width:0;border-radius:15px;background:var(--panel);border:1px solid var(--edge);padding:22px}
+.tabs{margin:22px 0 14px}button{font:600 15px system-ui;color:inherit;background:#213135;border:1px solid #455e61;border-radius:9px;cursor:pointer;padding:10px 15px}
+button:hover{border-color:var(--mint)}button[aria-pressed=true]{color:#182025;border-color:var(--gold);background:var(--gold)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.values{font:clamp(21px,2.6vw,32px) var(--mono);margin:19px 0}.values div{text-align:right;flex:1}
+.values b{font:inherit;min-width:28px}.values code{display:block}
+.panel{margin-top:16px}.count{font:32px var(--mono);display:inline-block;color:var(--gold)}
+.bits{display:flex;gap:3px;height:32px;margin:16px 0}.bits i{background:#497673;flex:1;border-radius:3px}.bits i.first{margin-right:7px;background:#63999c}.bits i.bonus{background:var(--gold)}
+.box{background:#2e2922;border-left:4px solid var(--gold);padding:13px 15px;border-radius:8px}
+.box.right{background:#16312e;border-color:var(--mint)}.box p{font-size:15px;margin-top:4px}
+.stages{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:17px 0}
+.stages div{background:#101c20;padding:14px 16px;border-radius:9px}
+.stages code{display:block;color:var(--mint);font-size:24px;margin-top:4px}
+summary{cursor:pointer;color:var(--mint);font-weight:600}
+details p{margin-top:10px}
+@media(max-width:765px){.deck{grid-template-columns:1fr}.stages{grid-template-columns:1fr}.stages div{display:flex;justify-content:space-between;align-items:center}.card{padding:17px}.values{font-size:25px}header span{display:none}.tabs button,.flags button{font-size:14px;padding:8px 10px}.values div code{font-size:clamp(16px,5.4vw,25px)}}
+</style>
+</head>
+<body><main>
+<header><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/tree/main/graphene-reactor">Graphene Forge ↗</a><span>DETECTOR PRECISION</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/one-more-bit/README.md">One More Bit ↗</a></header>
+<h1>Split ticks<span class="gold">.</span></h1>
+<p>You have 45 fractional bits for two readings. Which tick gets the extra bit?</p>
+<div class="tabs" role="group" aria-label="Precision allocation">
+<button id="back">23 + 22</button><button id="win">22 + 23</button><button id="base">22 + 22</button><button id="equal">23 + 23</button>
+</div>
+<div class="deck">
+<section class="card">
+ <div class="row"><h2>First tick</h2><span class="count" id="n1"></span></div>
+ <div class="bits" id="strip1" aria-hidden="true"></div>
+ <div class="values m"><b>M</b><div><small>After noise</small><code id="m1"></code></div><div><small>Code I</small><code id="iM"></code></div></div>
+ <div class="values e"><b>E</b><div><code id="e1"></code></div><div><code id="iE"></code></div></div>
+</section>
+<section class="card">
+ <div class="row"><h2>Second tick</h2><span class="count" id="n2"></span></div>
+ <div class="bits" id="strip2" aria-hidden="true"></div>
+ <div class="values m"><b>M</b><div><small>After noise</small><code id="m2"></code></div><div><small>Code J</small><code id="jM"></code></div></div>
+ <div class="values e"><b>E</b><div><code id="e2"></code></div><div><code id="jE"></code></div></div>
+</section>
+</div>
+<div id="outcome" role="status" class="panel box"><h2 id="verdict"></h2><p id="reason"></p></div>
+<section class="card panel">
+<div class="row"><h2>Inside the 22 + 23 decoder</h2><div class="flags"><button id="useM">M</button><button id="useE">E</button><button id="edge">The missed pulse</button></div></div>
+<div class="stages">
+<div><small>I · First code</small><code id="first"></code></div>
+<div><small>Cutoff from I</small><code id="cut"></code></div>
+<div><small>J · Second code</small><code id="second"></code></div>
+</div>
+<p id="explain" aria-live="polite"></p>
+</section>
+<details class="card panel"><summary>How can one bit change the answer?</summary>
+<p>The first tick already gives the same code for these two histories at 23 bits. Sending an extra bit there cannot distinguish them. The second tick puts the two readings on different sides of a new rounding boundary.</p>
+<p>In this example the middle-heavy M pulse uses period 0.1438844 and delay 0.078836219. E uses 0.14388442 and 0.08. Errors are (+0.053, −0.053) for M and the reverse for E. Nearest rounding with even ties happens last. For the missed pulse use M with delay 0.078836241.</p>
+<p>The two records demonstrate a collision. Proving a guarantee takes more. Six families of examples exclude 1,080 other allocations of at most 45 bits. The analysis covers continuous times and independent errors within the stated <a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/hidden-clock/README.md">Hidden Clock</a> model.</p>
+<p>The first code maps to 793,433 distinct cutoffs. A 20-bit index can hold that decision state until tick two. This is a logical width for this classifier. The C example uses 32-bit variables.</p>
+</details>
+<footer><span>Engineering · Synthetic pulses only</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/split-ticks/split-ticks.md">Derivation</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/split-ticks/split_ticks.h">C decoder</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/split-ticks/check_shift.py">Rational check</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const put=(key,s)=>{$(key).textContent=s};
+const choices={back:[23,22],win:[22,23],base:[22,22],equal:[23,23]};
+function read(T,d,m){
+ const outer=m ? .8 : 1.2;
+ return [1,2].map(k=>{
+  const step=t=>-Math.expm1(-5*Math.max(k*T-d-t,0));
+  const clean=outer*(step(0)-step(.35))+(2-2*outer)*(step(.0875)-step(.2625));
+  return clean+((m===(k===1)) ? .053 : -.053);
+ });
+}
+function quantize(v,b){
+ const x=v*2**b,n=Math.floor(x);
+ return x-n===.5 ? n+(n%2) : Math.round(x);
+}
+const values={useM:read(.1438844,.078836219,true),useE:read(.14388442,.08,false),edge:read(.1438844,.078836241,true)};
+function codes(r,bits){return r.map((v,k)=>quantize(v,bits[k]))}
+function threshold(i){return i<1153926 ? 0 : Math.min(6398899,i+4451542,i+((i+1)>>1)+3701521)}
+function inspect(key){
+ for(const name of Object.keys(values))$(name).setAttribute('aria-pressed',name===key);
+ const [i,j]=codes(values[key],choices.win),t=threshold(i);
+ put('first',i);put('second',j);put('cut',t);
+ put('explain',key==='edge'?'J lands exactly on the cutoff. The first shortcut set the cutoff one code higher and rejected this valid M pulse. Equality must count as M here.':
+ j>=t?'J is one code above the cutoff. Report M.':'J is one code below the cutoff. Report E.');
+}
+function select(name){
+ const bits=choices[name],m=codes(values.useM,bits),e=codes(values.useE,bits);
+ for(const k of Object.keys(choices))$(k).setAttribute('aria-pressed',k===name);
+ for(let k=0;k<2;k++){
+  put('n'+(k+1),bits[k]+' bits');
+  $('strip'+(k+1)).innerHTML='<i></i>'.repeat(22)+(bits[k]===23?'<i class="bonus"></i>':'');
+  put('m'+(k+1),values.useM[k].toFixed(9));put('e'+(k+1),values.useE[k].toFixed(9));
+  put((k?'j':'i')+'M',m[k]);put((k?'j':'i')+'E',e[k]);
+ }
+ const same=m.every((v,k)=>v===e[k]);
+ $('outcome').classList.toggle('right',!same);
+ put('verdict',same?'One code pair, two possible pulses':name==='win'?'45 bits · The unique minimum':'46 bits · Equal precision works');
+ put('reason',same?'Both histories produced ('+m.join(', ')+'). The codes alone cannot tell them apart. Try 22 + 23.':
+ name==='win'?'Same first code. Two different second codes. The integer rule below separates every allowed pair.':'The equal-grid solution also works. Take one bit away from the first tick to reach the minimum.');
+}
+for(const k of Object.keys(choices))$(k).onclick=()=>select(k);
+for(const k of Object.keys(values))$(k).onclick=()=>inspect(k);
+select('back');inspect('useM');
+</script></body></html>

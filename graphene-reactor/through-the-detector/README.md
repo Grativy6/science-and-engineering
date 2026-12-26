@@ -77,4 +77,6 @@ Suppose a single clock triggers the readings at its first and second ticks. [Whi
 
 [One More Bit](../one-more-bit/README.md) gives the answer for equal precision. [Can a different allocation use fewer bits?](../one-more-bit/README.md#the-unequal-precision-challenge)
 
+[Split Ticks](../split-ticks/README.md) gives the minimum for unequal precision. [What if only reachable records count?](../split-ticks/README.md#the-reachable-records-challenge)
+
 [Back to Graphene Forge](../README.md) · [Collector design](../design/README.md)

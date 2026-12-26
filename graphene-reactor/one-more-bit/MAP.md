@@ -26,4 +26,4 @@ Neither the simulation nor the C test establishes converter precision, chip area
 
 ## Unresolved
 
-[Can the two ticks share a smaller bit budget?](README.md#the-unequal-precision-challenge) The 46-bit result is for equal numbers of fractional bits. Other grids, encodings, noise models and clock drift remain separate problems.
+[Split Ticks](../split-ticks/README.md) solves the [unequal precision question](README.md#the-unequal-precision-challenge). [How much state is necessary if only reachable records matter?](../split-ticks/README.md#the-reachable-records-challenge) Other grids, encodings, noise models and clock drift remain separate problems.

@@ -44,6 +44,8 @@ The last two commands return M and E respectively. See [the map](MAP.md) for the
 
 The two grids may differ. Each uses nearest rounding with ties to even. A proposed allocation needs a decoder. To rule one out, find two allowed histories that give the same two codes. Pay attention to where the cell boundaries actually fall.
 
+[**Split Ticks**](../split-ticks/README.md) answers the question with a [proof](../split-ticks/split-ticks.md), a [streaming C decoder](../split-ticks/split_ticks.h) and a new challenge. [What must the instrument remember between ticks?](../split-ticks/README.md#the-reachable-records-challenge)
+
 [Hidden Clock](../hidden-clock/README.md) · [Graphene Forge](../README.md)
 
 *Hearthline Engineering for Christopher D. Pang, 26 December 2026. These are synthetic detector results. Actual converter performance and graphene growth require separate measurements.*

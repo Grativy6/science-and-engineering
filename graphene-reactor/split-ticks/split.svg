@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="396" viewBox="0 0 1060 396" role="img" aria-labelledby="title desc">
+<title id="title">Only the second reading needs the extra bit</title>
+<desc id="desc">In the 23 plus 22 split the middle and ends pulses both yield 2307852, 2716205. At 22 plus 23, both begin at 1153926 but their second values straddle the decision cutoff of 5432410.</desc>
+<style>text{font:18px Arial,sans-serif;fill:#203f43}.mono{font:22px Consolas,monospace}.big{font:bold 25px Arial,sans-serif}.small{font:bold 14px Arial,sans-serif;letter-spacing:1.5px}.m{fill:#9e4626}.e{fill:#00695e}.hi{fill:#f2bf55}</style>
+<defs><pattern id="bits" width="8" height="22" patternUnits="userSpaceOnUse"><rect width="6" height="22" fill="#366d70"/></pattern></defs>
+<rect width="1060" height="396" fill="#f7f5ee" rx="18"/>
+<text x="32" y="38" class="small">GRAPHENE FORGE   /   SPLIT TICKS</text>
+<text x="1028" y="38" text-anchor="end">Same two pulses · 45 fractional bits</text>
+<path d="M32 61H1028M530 83V359" stroke="#c7d3cf"/>
+<g transform="translate(32 0)">
+<text y="106" class="big">23 + 22 · One shared record</text>
+<text x="64" y="150" class="small">FIRST TICK</text><text x="280" y="150" class="small">SECOND TICK</text>
+<rect x="64" y="163" width="176" height="20" fill="url(#bits)"/><rect x="240" y="163" width="6" height="20" class="hi"/>
+<rect x="280" y="163" width="176" height="20" fill="url(#bits)"/>
+<rect x="49" y="204" width="400" height="99" fill="#f5e7c7" rx="10"/>
+<g class="m"><text x="8" y="241" class="m">M</text><text x="64" y="241" class="mono m">2307852</text><text x="280" y="241" class="mono m">2716205</text></g>
+<text x="8" y="284" class="e">E</text><text x="64" y="284" class="mono e">2307852</text><text x="280" y="284" class="mono e">2716205</text>
+<text y="349">No decoder can distinguish these two records.</text></g>
+<g transform="translate(564 0)">
+<text y="106" class="big">22 + 23 · Two distinct records</text>
+<text x="64" y="150" class="small">FIRST TICK</text><text x="280" y="150" class="small">SECOND TICK</text>
+<rect x="64" y="163" width="176" height="20" fill="url(#bits)"/><rect x="280" y="163" width="176" height="20" fill="url(#bits)"/><rect x="456" y="163" width="6" height="20" class="hi"/>
+<rect x="263" y="204" width="188" height="48" fill="#f8e1d6" rx="9"/><rect x="263" y="255" width="188" height="48" fill="#d6eee5" rx="9"/>
+<text x="8" y="241" class="m">M</text><text x="64" y="241" class="mono m">1153926</text><text x="280" y="241" class="mono m">5432411</text>
+<text x="8" y="284" class="e">E</text><text x="64" y="284" class="mono e">1153926</text><text x="280" y="284" class="mono e">5432409</text>
+<text y="349">The first code sets the cutoff at 5432410.</text></g></svg>

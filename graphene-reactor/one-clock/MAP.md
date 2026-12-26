@@ -41,4 +41,4 @@ The cross-check needs [Three Contacts](../three-contacts/) and [Through the Dete
 
 ## Unresolved
 
-[Can the ticks use unequal precision?](../one-more-bit/README.md#the-unequal-precision-challenge) Independent jitter at each tick is a separate question. The physical detector response and calibration remain open.
+[Split Ticks](../split-ticks/README.md) settles asymmetric precision. [How much state is needed between ticks?](../split-ticks/README.md#the-reachable-records-challenge) Independent jitter at each tick is a separate question. The physical detector response and calibration remain open.
