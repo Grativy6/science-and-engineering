@@ -19,8 +19,8 @@ int main(){
         uint32_t post[9*6]={},probe[4]={};
         uint64_t ticks[101]={};
         int32_t ids[100]={},prompt=j.token;
-        int n=connected(j.mode,1,j.seed,&prompt,embedding.data(),w.data(),curve.data(),
-                        exp_lut.data(),ids,ticks,post,probe);
+        int n=connected(j.mode,1,j.seed,&prompt,rom.embedding.data(),rom.w.data(),
+                        rom.curve.data(),rom.exp_lut.data(),ids,ticks,post,probe);
         if(n<=0){std::fprintf(stderr,"simulation fault %d\n",n);return 1;}
         std::printf("{\"input\":%d,\"fused\":%d,\"seed\":%u,\"cycles\":%llu,"
             "\"ask_bits\":%u,\"idle_bits\":%u,\"top\":%u,\"draw\":%u,\"tokens\":[",
