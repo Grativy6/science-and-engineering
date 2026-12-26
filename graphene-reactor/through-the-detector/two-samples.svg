@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="482" viewBox="0 0 1040 482" role="img" aria-labelledby="title desc">
+<title id="title">Why two samples work</title>
+<desc id="desc">The teal and orange ranges overlap when the sensor is read at 0.2625 alone. Adding the reading at 0.0875 makes two disjoint bands, even with an absolute error of 0.02 in each coordinate.</desc>
+<style>text{font-family:Arial,sans-serif;font-size:16px;fill:#203c42}.muted{fill:#536568}.heading{font-size:23px;font-weight:bold}.teal{fill:#00655b;font-weight:bold}.rust{fill:#a54927;font-weight:bold}.axis{font-size:14px;fill:#4c6265}</style>
+<rect width="1040" height="482" rx="16" fill="#f7f6f0"/>
+<text x="36" y="39" style="font-size:15px;letter-spacing:2px;font-weight:bold">GRAPHENE FORGE   /   THROUGH THE DETECTOR</text>
+<text x="1004" y="39" class="muted" text-anchor="end">τ = 0.2   ·   Delay 0 to 0.08   ·   Error ±0.02</text>
+<path d="M36 60H1004 M396 83V453" stroke="#c6d0ce"/>
+<text class="heading" x="36" y="99">One reading can fit both</text>
+<text x="36" y="126" class="muted">Read the detector at 0.2625.</text>
+<text class="heading" x="430" y="99">A second reading separates them</text>
+<text x="430" y="126" class="muted">Keep that value on the vertical axis. Add the earlier reading below.</text>
+<path d="M85 379.47H352" stroke="#dae0db"/><text x="77" y="384.47" text-anchor="end" class="axis">0.55</text>
+<path d="M475 379.47H1000" stroke="#dae0db"/><text x="467" y="384.47" text-anchor="end" class="axis">0.55</text>
+<path d="M85 343.59H352" stroke="#dae0db"/><text x="77" y="348.59" text-anchor="end" class="axis">0.60</text>
+<path d="M475 343.59H1000" stroke="#dae0db"/><text x="467" y="348.59" text-anchor="end" class="axis">0.60</text>
+<path d="M85 307.71H352" stroke="#dae0db"/><text x="77" y="312.71" text-anchor="end" class="axis">0.65</text>
+<path d="M475 307.71H1000" stroke="#dae0db"/><text x="467" y="312.71" text-anchor="end" class="axis">0.65</text>
+<path d="M85 271.82H352" stroke="#dae0db"/><text x="77" y="276.82" text-anchor="end" class="axis">0.70</text>
+<path d="M475 271.82H1000" stroke="#dae0db"/><text x="467" y="276.82" text-anchor="end" class="axis">0.70</text>
+<path d="M85 235.94H352" stroke="#dae0db"/><text x="77" y="240.94" text-anchor="end" class="axis">0.75</text>
+<path d="M475 235.94H1000" stroke="#dae0db"/><text x="467" y="240.94" text-anchor="end" class="axis">0.75</text>
+<path d="M85 200.06H352" stroke="#dae0db"/><text x="77" y="205.06" text-anchor="end" class="axis">0.80</text>
+<path d="M475 200.06H1000" stroke="#dae0db"/><text x="467" y="205.06" text-anchor="end" class="axis">0.80</text>
+<path d="M85 164.18H352" stroke="#dae0db"/><text x="77" y="169.18" text-anchor="end" class="axis">0.85</text>
+<path d="M475 164.18H1000" stroke="#dae0db"/><text x="467" y="169.18" text-anchor="end" class="axis">0.85</text>
+<path d="M475 157V401" stroke="#dae0db"/><text x="475" y="424" text-anchor="middle" class="axis">0.0</text>
+<path d="M589.13 157V401" stroke="#dae0db"/><text x="589.13" y="424" text-anchor="middle" class="axis">0.1</text>
+<path d="M703.26 157V401" stroke="#dae0db"/><text x="703.26" y="424" text-anchor="middle" class="axis">0.2</text>
+<path d="M817.39 157V401" stroke="#dae0db"/><text x="817.39" y="424" text-anchor="middle" class="axis">0.3</text>
+<path d="M931.52 157V401" stroke="#dae0db"/><text x="931.52" y="424" text-anchor="middle" class="axis">0.4</text>
+<rect x="85" y="297.82" width="267" height="38.57" fill="#dedccd"/>
+<text x="218" y="322.04" text-anchor="middle" font-weight="bold">Overlap</text>
+<g stroke="#00685d">
+<rect x="124" y="172.83" width="38" height="163.56" fill="#00685d" fill-opacity=".16"/>
+<path d="M143 322.04V187.19" stroke-width="4"/>
+<polygon points="485.78,336.39 485.78,307.68 775.71,172.83 821.36,172.83 821.36,201.54 531.43,336.39" fill="#00685d" fill-opacity=".16"/>
+<path d="M508.61 322.04L798.54 187.19" stroke-width="3.5"/>
+<g fill="#00685d"><circle cx="508.61" cy="322.04" r="4"/><circle cx="798.54" cy="187.19" r="4"/></g>
+</g>
+<g stroke="#ad4922">
+<rect x="275" y="297.82" width="38" height="83.85" fill="#ad4922" fill-opacity=".16"/>
+<path d="M294 367.32V312.18" stroke-width="4" stroke-dasharray="7 5"/>
+<polygon points="502.58,381.67 502.58,352.97 937.48,297.82 983.13,297.82 983.13,326.53 548.23,381.67" fill="#ad4922" fill-opacity=".16"/>
+<path d="M525.41 367.32L960.31 312.18" stroke-width="3.5" stroke-dasharray="7 5"/>
+<g fill="#ad4922"><circle cx="525.41" cy="367.32" r="4"/><circle cx="960.31" cy="312.18" r="4"/></g>
+</g>
+<text x="143" y="425" text-anchor="middle" class="teal">Middle-heavy</text>
+<text x="294" y="425" text-anchor="middle" class="rust">Ends-heavy</text>
+<text x="218" y="454" text-anchor="middle" class="muted">Reading at 0.2625</text>
+<text x="737" y="454" text-anchor="middle" class="muted">Reading at 0.0875</text>
+<text x="845" y="194" class="teal">Middle-heavy</text>
+<text x="748" y="383" class="rust">Ends-heavy</text>
+</svg>

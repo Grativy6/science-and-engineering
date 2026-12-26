@@ -80,4 +80,6 @@ The check compares the predicted tie against a search over moving edges, checks 
 
 How slow could a detector be before the two uneven pulses look the same within a specified error? Try predicting the answer using the arrival signal alone. Then ask what changes if the delay of the detector is unknown.
 
+**Follow-up.** [Through the Detector](../through-the-detector/README.md) takes up this question. With the clock calibrated, one well-timed reading can work. With an unknown delay, the [two-reading proof](../through-the-detector/two-readings.md) shows when a second reading becomes necessary.
+
 *Christopher D. Pang proposed the rotating collector. Hearthline Engineering developed this experiment and derivation following Chat Hearthline’s studies of [starting angle](../half-a-patch/the-middle.md) and [spatial resolution](../patch-g/Rotation-Proof.md).*

@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Through the Detector · Graphene Forge</title>
+<style>
+:root{color-scheme:dark;--ink:#e7f1f3;--dust:#a0b5bd;--tint:#819da8;--inset:#0d161b;--panel:#132027;--edge:#293e46;--mint:#73ebce;--peach:#ffb16f;--lilac:#bcacff;--mono:Consolas,ui-monospace,monospace;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#0b1318}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2,h3{margin:0}
+body{background:radial-gradient(ellipse at 40% 0,#18303744,transparent 60%)}
+main,.bar{width:min(1330px,94vw);margin:auto}
+header{border-bottom:1px solid var(--edge);background:#0f1a20}
+.bar,.headline,.between,.switch,.split,.presets,.brand,.footline,.scrub{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar{padding:14px 0}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--mint)}
+button,select{background:#1b2c34;border:1px solid #39505a;border-radius:8px;font-size:14px;padding:9px 13px;font-weight:550}
+a,.mint{color:var(--mint)}
+.peach{color:var(--peach)}
+.lilac{color:var(--lilac)}
+.brand{gap:11px;text-decoration:none;font-size:18px;letter-spacing:-.4px;font-weight:650;color:var(--ink)}
+.brand small{display:block;color:var(--mint);font-size:12px;font-weight:500;letter-spacing:.1px}
+.brand svg{width:37px;height:37px;color:var(--mint)}
+button:hover,select:hover{border-color:var(--mint);color:var(--mint)}
+a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+button:disabled,select:disabled{opacity:.56;cursor:auto}
+button[aria-pressed=true]{border-color:#518d82;background:#25443f;color:var(--mint)}
+.switch{gap:3px;padding:4px;background:var(--inset);border:1px solid var(--edge);border-radius:11px}
+.switch button{border:1px solid transparent;background:none;padding:7px 13px;font-size:13px;color:var(--dust);white-space:nowrap}
+.switch button[aria-pressed=true]{color:#07221f;background:var(--mint)}
+.switch button:hover{border-color:var(--mint)}
+.headline{margin-top:24px;align-items:flex-end;flex-wrap:wrap}
+.tag{font:12px/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mint)}
+h1{font-weight:600;font-size:clamp(30px,3vw,43px);line-height:1.2;letter-spacing:-.055em;margin-top:4px}
+h2{font-size:18px;line-height:1.2;font-weight:610;letter-spacing:-.4px}
+h3{font-size:15px;font-weight:600}
+.presets{gap:7px;flex-wrap:wrap}
+.presets button{font-size:13px}
+.prompt{margin:11px 0 21px;font-size:16px;color:#c5d6dc}
+.workspace{display:grid;grid-template-columns:minmax(295px,27%) minmax(0,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--edge);padding:clamp(16px,1.8vw,25px);border-radius:16px;min-width:0}
+.display{background:linear-gradient(170deg,#183139 0,var(--panel) 42%)}
+.span{grid-column:1/-1}
+.footline{padding-block:17px;background:#14262b}
+.footline p{font-size:14px;color:#b3c7d0;margin-top:6px;max-width:96ch}
+.action{background:var(--mint);color:#0a211e;border-color:var(--mint);white-space:nowrap}
+.action:hover{color:#052622;background:#a5f3df}
+.split,.block{font-size:14px;margin-top:15px;color:var(--dust)}
+.split{gap:4px}
+.block,.block select,.controls input[type=range]{display:block;width:100%}
+.controls select{font-size:13px;padding:7px 9px;font-weight:550;color:var(--ink);max-width:100%}
+.block select{margin-top:8px}
+.controls .action{margin-top:17px;width:100%}
+.controls output,.controls b{font:14px var(--mono)}
+.controls output{color:var(--ink)}
+input[type=range]{height:22px;padding:0;margin:5px 0 0}
+hr{border:0;border-top:1px solid var(--edge);margin:19px 0}
+.scores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:18px 0 12px}
+.scores small{font-size:13px;color:var(--dust)}
+.scores strong{display:block;font:550 clamp(18px,2.05vw,28px)/1.3 var(--mono);letter-spacing:-.04em;margin-top:4px}
+canvas{display:block;width:100%;height:100%}
+.chart{height:clamp(160px,23vh,250px);background:var(--inset);border-radius:9px}
+.surface{height:98px;margin-top:10px}
+.chartNote,.note,.key{font-size:13px;line-height:1.5;color:var(--dust);margin-top:10px}
+.chartNote input{vertical-align:middle;margin:0 6px 2px 0}
+.chartNote label{cursor:pointer}
+#verdict,#conclusion,#shapeGap{margin-top:13px;border-left:3px solid var(--mint);color:#d7e8e8;padding:5px 12px;font-size:14px}
+.profileButtons{display:grid;gap:10px;grid-column:1/-1;margin-top:20px}
+.profileButtons button{text-align:left}
+.pulseBars{height:190px;padding:10px 12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0;align-items:end;border-bottom:1px solid var(--dust);border-radius:10px 10px 0 0;background:var(--inset)}
+.pulseBars div{padding-top:12px;border-radius:6px 6px 0 0;font:650 18px var(--mono);text-align:center;background:linear-gradient(#98f4dc,#348e83);color:#0b2827}
+.controls .note{margin-top:15px}
+.scrub{gap:11px}
+.scrub input{flex:1;min-width:0;margin:0}
+.scrub button{font-size:13px;padding:5px 11px}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;margin:20px 0}
+.maps canvas{background:var(--inset);border-radius:7px;aspect-ratio:2/1;height:auto;margin-top:8px}
+.maps .between span{font:13px var(--mono);color:var(--mint)}
+.maps .between span.break{color:var(--peach)}
+.notes{margin-top:16px;background:#101b20;padding-block:16px}
+.notes summary{cursor:pointer;color:var(--mint)}
+.notes h3{margin-top:15px}
+.notes p{font-size:14px;color:var(--dust);max-width:105ch;margin-top:7px}
+footer{font:12px var(--mono);color:var(--dust);margin:24px 0 30px}
+@media(max-width:1050px){.workspace{grid-template-columns:minmax(270px,32%) minmax(0,1fr)}.panel{padding:16px}.headline{align-items:center}.switch button{padding:8px}.between{flex-wrap:wrap;gap:7px}}
+@media(max-width:840px){.workspace{display:flex;flex-direction:column;gap:12px}.panel{width:100%}.controls{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-items:center}.controls h2,.controls hr,.controls p{grid-column:1/-1}.controls #timing,.controls #spreading,.controls #camera{display:contents}.controls hr{margin:14px 0}.footline{flex-wrap:wrap}.controls select{max-width:64%}.controls .block select{max-width:100%}.headline{margin-top:17px}.tag{font-size:11px}.maps .between{gap:3px}}
+@media(max-width:640px){.bar{flex-wrap:wrap;padding:10px 0;gap:9px}.bar .switch{order:3;width:100%}.bar .switch button{flex:1}.presets{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}.presets button{padding:8px 3px;font-size:12px}.prompt{font-size:14px;margin:10px 0 16px}.controls{display:block}.controls select{max-width:100%}.panel{padding:14px}.switch button{font-size:12px;padding:7px}.display .switch{width:100%;margin-top:5px}.display .switch button{flex:1;padding-inline:4px}.scores{gap:5px}.scores strong{font-size:clamp(14px,4.4vw,22px)}.scores small{font-size:12px}.footline .action{width:100%}.maps{grid-template-columns:1fr;gap:14px}.brand{font-size:16px;gap:7px}.brand svg{width:30px}.plain{padding:9px;font-size:12px}.chartNote{font-size:12px}h2{font-size:17px}.note{font-size:12px}.surface{height:92px}.key{font-size:12px}}
+</style>
+<style>
+.headline{align-items:flex-end}.presets{gap:6px}.presets button{font-size:13px;padding:9px 11px}
+.controls{display:block!important}
+.controls .switch{margin-top:15px}
+.controls .switch button{flex:1}
+.check{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:14px}
+.controls input[type=checkbox]{width:16px;height:16px;margin:0}
+.chart{height:clamp(235px,32vh,390px)}
+#values strong{font-size:clamp(17px,1.78vw,25px);letter-spacing:-.05em}
+#context{font-size:11px}
+#verdict{font-size:15px;margin-top:16px}
+#more{margin-top:15px;overflow:auto}
+table{border-collapse:collapse;width:100%}
+td,th{font:13px var(--mono);padding:8px 3px;text-align:right;border-bottom:1px solid var(--edge)}
+th,td:first-child{font:13px "Segoe UI",sans-serif;color:#b9ccd3}td:first-child,th:first-child{text-align:left}
+@media(max-width:930px){.workspace{display:flex;flex-direction:column}.controls{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 22px}.controls hr,.controls>h2,.controls>p{display:none}.controls>div:only-child{grid-column:1/-1}.controls:has(#signals[hidden])>div:not([hidden]){grid-column:1/-1}.controls .action{max-width:260px}.display,.controls,.footline{width:100%}.presets{justify-content:flex-start}}
+@media(max-width:620px){.controls{display:block!important}.presets{grid-template-columns:1fr 1fr}.presets button{font-size:12px}.presets button:last-child{grid-column:1/-1}.scores{gap:4px}.scores small{font-size:11px}.scores strong,#values strong{font-size:clamp(13px,3.85vw,19px)}.chart{height:220px}td,th,td:first-child{font-size:11px}.display .tag{letter-spacing:.02em}.footline{flex-wrap:wrap}.bar .brand{font-size:15px}.bar button{font-size:12px;padding:8px}}
+</style>
+
+
+</head>
+<body>
+<header><div class="bar"><a class="brand" target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/tree/main/graphene-reactor"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M5 21h7l3-8 5 15 4-17 4 10h7"/></svg><span>Graphene Forge<small>Project on GitHub ↗</small></span></a><button id="save">↓ Save readings</button></div></header>
+<main>
+<div class="headline"><div><span class="tag">Virtual reactor &nbsp; / &nbsp; Arrival signal</span><h1>Through the Detector</h1></div><div class="presets" role="group" aria-label="Experiment">
+<button data-mode="late">01 · Late twins</button><button data-mode="pair">02 · Two readings</button><button data-mode="blind">03 · Blind trial</button><button data-mode="heat">04 · Heat sharing</button><button data-mode="swap">05 · Swap the blur</button></div></div>
+<p id="question" class="prompt"></p>
+<div class="workspace">
+<aside class="panel controls">
+<div id="signals">
+<h2>The instrument</h2>
+<label class="split" for="tau">Response time τ <output id="tauText"></output></label>
+<input type="range" id="tau" min="0" max="10" value="5" step="1">
+<label class="split" for="noise">Absolute error ± <output id="noiseText"></output></label>
+<input type="range" id="noise" min="0" max="0.2" step=".001" value=".02">
+</div>
+<div id="lateOptions">
+<label class="check"><input type="checkbox" id="align" checked> Match the two tails</label>
+<p class="note">The original arrivals differ. The middle-heavy signal has a small extra delay before the recorder sees it. Read after both arrivals finish.</p>
+</div>
+<div id="pairOptions">
+<div class="switch" role="group" aria-label="Sampling plan"><button id="one">One sample</button><button id="two">Two samples</button></div>
+<label class="check"><input type="checkbox" id="known"> Onset known exactly</label>
+<p class="note">The two candidate pulses put 20% or 30% in each outside quarter. Unknown arrival delay can be anywhere from 0 to 8% of an interval.</p>
+</div>
+<div id="blindOptions">
+<h2>Read the hidden pulse</h2>
+<div class="switch"><button id="first">Trial A</button><button id="second">Trial B</button></div>
+<label class="check"><input id="cal" type="checkbox"> Calibrate delay</label>
+<label class="check"><input id="third" type="checkbox"> Add a third reading</label>
+<p id="calInfo" class="note"></p>
+<button id="reveal" class="action">Reveal pulse</button>
+</div>
+<div id="heatOptions">
+<h2>Change the wall</h2>
+<label class="split" for="spread">Heat spread σ <output id="spreadText"></output></label>
+<input id="spread" type="range" min="0" max="10" value="4" step="1">
+<p class="note">Assumed angular spread in degrees per square root of one pulse interval. A continuous ring shares heat with neighbors. The second model places finite cells on the ring.</p>
+<button id="goZero" class="action">Test no sharing</button>
+</div>
+<div id="swapOptions">
+<h2>What caused the blur?</h2>
+<label class="check"><input type="checkbox" id="calPulse"> Send a known test pulse</label>
+<p class="note">World A has a middle-heavy arrival and an ends-heavy detector. World B swaps them. Exchange the two four-tap responses. Can a perfect recorder say which is which?</p>
+</div>
+<hr>
+<h2>Fixed comparison</h2>
+<p class="note">12 unit arrivals · 300° plume · 35% duration · Heat half-life of 3 intervals. Compare +60° and +150° per interval.</p>
+<p class="note">Readings are synthetic. The detector observes an isolated arrival. Its response time differs from the cooling time of the surface.</p>
+</aside>
+<section class="panel display">
+<div class="between"><h2 id="heading"></h2><span class="tag" id="context"></span></div>
+<div class="scores" id="values"></div>
+<div class="chart"><canvas id="plot" aria-label="Signal traces and calculated readings"></canvas></div>
+<div class="between key" id="legend"></div>
+<div id="verdict" aria-live="polite"></div>
+<p class="note" id="reason"></p>
+<div id="more"></div>
+</section>
+<div class="panel span footline"><div><h2 id="nextTitle"></h2><p id="nextText"></p></div><button id="next" class="action"></button></div>
+</div>
+<details class="panel notes"><summary>Read the assumptions</summary>
+<h3>What the sensor measures</h3>
+<p>A wall pulse starts at time zero. The detector sees its input after a delay and relaxes toward the incoming rate with one time constant. The reference level is the rate of a flat pulse. At a chosen sample, ±ε means any independent absolute error within the stated bounds. Touching error boxes count as ambiguous.</p>
+<h3>One pulse, two possible shapes</h3>
+<p>Divide a pulse into four equal time slices. Middle-heavy means 20%, 30%, 30%, 20% of the dose. Ends-heavy means 30%, 20%, 20%, 30%. Both pulses start and end at the same source times and have the same mean arrival time.</p>
+<p>With τ = 0.2 and a delay anywhere from 0 to 0.08 interval, no one sampling time can always identify the shape. Sampling at 0.0875 and 0.2625 resolves it at ±0.02 absolute error. Try <b>One sample</b>, then <b>Two samples</b>. Each comparison draws the closest pair allowed by those settings.</p>
+<h3>Which waveforms are allowed?</h3>
+<p>Let x be the mass fraction in each outside quarter. Both inside quarters get 0.5 − x. The range 20–30% spans the two alternatives in <a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/second-pass/README.md#same-duration-different-winner">The Second Pass</a>. The blind trials allow every x in that range. Their samples are fixed before any switches are changed. The diagnostic third reading is centered at the truth and retains the same error budget.</p>
+<h3>When the answer changes</h3>
+<p>The first three views use the ideal pointwise model with no lateral heat transfer. The thermal panel shows precomputed runs, not a fitted wall or a continuous sweep. Positive gap means +60° is cooler. Numerical resolution matters most near a tie. None of these estimates predict how much graphene forms.</p>
+</details>
+<footer>Hearthline Engineering &nbsp; / &nbsp; <a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/through-the-detector/two-readings.md">Two-reading proof ↗</a></footer>
+</main>
+<script id="detector-models">
+/* Wall signal, first order detector and bounded inverse. No calibration data. */
+(function(scope){
+  'use strict';
+  const interval=.35,dt=interval/4,lo=.20,hi=.30;
+  function pulse(x){return [x,.5-x,.5-x,x];}
+  function observe(weights,t,tau,delay=0){
+    const z=t-delay;
+    if(z<=0)return 0;
+    if(tau===0)return z>=interval?0:4*weights[Math.floor(z/dt)];
+    let value=0;
+    for(let i=0;i<4 && z>i*dt;i++){
+      const s=Math.min(dt,z-i*dt);
+      value+=(4*weights[i]-value)*(-Math.expm1(-s/tau));
+    }
+    return z>interval?value*Math.exp(-(z-interval)/tau):value;
+  }
+  const y=(x,t,tau,delay=0)=>observe(pulse(x),t,tau,delay);
+  function tailDelay(tau){
+    if(!(tau>0))throw Error('A positive detector time constant is required');
+    return tau*Math.log(y(hi,interval,tau)/y(lo,interval,tau));
+  }
+  // For these exact observation times and a finite delay set, this is the
+  // smallest per-sample error radius at which two template boxes can touch.
+  function separation(times,tau,delays=[0]){
+    let best={gap:Infinity};
+    for(const first of delays)for(const second of delays){
+      const a=times.map(t=>y(lo,t,tau,first)),b=times.map(t=>y(hi,t,tau,second));
+      const gap=Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
+      if(gap<best.gap)best={gap,critical:gap/2,first,second,a,b,mid:a.map((v,i)=>(v+b[i])/2)};
+    }
+    return best;
+  }
+  function compatible(times,values,tau,error,delays=[0]){
+    const pieces=[];
+    for(const delay of delays){
+      let lower=lo,upper=hi;
+      for(let i=0;i<times.length;i++){
+        const a=y(lo,times[i],tau,delay),s=(y(hi,times[i],tau,delay)-a)/(hi-lo);
+        const v=values[i]-a;
+        if(Math.abs(s)<1e-14){
+          if(Math.abs(v)>error+2e-13){lower=1;break;}
+          continue;
+        }
+        const p=(v-error)/s+lo,q=(v+error)/s+lo;
+        lower=Math.max(lower,Math.min(p,q));upper=Math.min(upper,Math.max(p,q));
+      }
+      if(lower<=upper+1e-12){
+        if(lower>upper)lower=upper=(lower+upper)/2;
+        pieces.push([lower,upper]);
+      }
+    }
+    pieces.sort((a,b)=>a[0]-b[0]);
+    const union=[];
+    for(const [l,r] of pieces){
+      const prev=union.at(-1);
+      if(prev&&l<=prev[1]+1e-12)prev[1]=Math.max(prev[1],r);
+      else union.push([l,r]);
+    }
+    return union;
+  }
+  // At h=3, each candidate event has heat affine in x. Check the common
+  // event at 210 degrees and t=11.35 against every candidate at BOTH ends.
+  // Since each difference is affine, this covers the whole shape family.
+  function history(angle,step,weights){
+    const lambda=Math.LN2/3,events=[];
+    let last=0,h=0,dose=0;
+    for(let j=0;j<12;j++)for(let k=0;k<4;k++){
+      const a0=j+k*dt,b0=j+(k+1)*dt;
+      for(let n=-1;n<=6;n++){
+        const a=Math.max(a0,(angle+360*n-150)/step);
+        const b=Math.min(b0,(angle+360*n+150)/step);
+        if(b<=a)continue;
+        const rate=weights[k]/(dt*10);
+        h=h*Math.exp(-lambda*(b-last))+rate*(-Math.expm1(-lambda*(b-a)))/lambda;
+        dose+=rate*(b-a);last=b;
+        events.push({time:b,h});
+      }
+    }
+    return {events,dose};
+  }
+  function candidates(step){
+    const a=new Set();
+    for(let j=0;j<12;j++)for(let k=0;k<=4;k++)for(const e of [-150,150])
+      a.add(Math.round(8*((step*(j+k*dt)+e+360)%360))/8);
+    return Array.from(a);
+  }
+  function maximum(step,weights){
+    let peak=0,where=0,time=0,err=0;
+    for(const angle of candidates(step)){
+      const {events,dose}=history(angle,step,weights);
+      err=Math.max(err,Math.abs(dose-1));
+      for(const v of events)if(v.h>peak){peak=v.h;where=angle;time=v.time;}
+    }
+    return {peak,where,time,err};
+  }
+  function audit(){
+    const rows=[];
+    for(const x of [lo,hi])for(const v of [60,150]){
+      const {peak,err}=maximum(v,pulse(x)),pt=history(210,v,pulse(x)).events.at(-1);
+      if(Math.abs(pt.time-11.35)>1e-11||Math.abs(peak-pt.h)>1e-11||err>1e-11)throw Error('No common peak witness');
+      rows.push({x,v,peak,point:pt.h});
+    }
+    return rows;
+  }
+  const rows=audit();
+  const gap0=rows[1].point-rows[0].point,gap1=rows[3].point-rows[2].point;
+  function gap(x){return gap0+(gap1-gap0)*((x-lo)/(hi-lo));}
+  const tie=lo+(hi-lo)*gap0/(gap0-gap1);
+  function decide(union){
+    if(!union.length)return 'inconsistent';
+    if(union.every(a=>gap(a[1])>1e-11))return '60';
+    if(union.every(a=>gap(a[0])< -1e-11))return '150';
+    return 'unresolved';
+  }
+  const api={interval,dt,lo,hi,observe,y,pulse,tailDelay,separation,compatible,history,maximum,candidates,rows,tie,gap,decide};
+  scope.Detector=api;
+})(globalThis);
+
+/* Two sample times chosen so every allowed delay stays in one rate slice.
+   Inference below uses the continuous delay interval [0,limit]. */
+(function(root){
+ 'use strict';
+ const D=root.Detector;
+ const w=D.dt, times=[w,3*w];
+ const clip=(v,a,b)=>Math.max(a,Math.min(v,b));
+ function check(tau,limit){
+   if(!(tau>0&&Number.isFinite(tau)&&limit>=0&&limit<w))throw Error('Delay interval must end before the first sample');
+ }
+ function critical(tau){
+   const a=Math.exp(-w/tau);
+   return .2*(-Math.expm1(-w/tau))*(1+a-a*a);
+ }
+ function slowest(error){
+   if(error<=0)return Infinity;
+   if(error>=.2)return 0;
+   let a=0,b=1;
+   for(let i=0;i<62;i++){
+     const m=(a+b)/2;
+     if(.2*(1-m)*(1+m-m*m)>error)a=m;else b=m;
+   }
+   return -w/Math.log((a+b)/2);
+ }
+ function pair(x,tau,lag){return times.map(t=>D.y(x,t,tau,lag));}
+ function inverse(values,tau,error,limit=.08){
+   check(tau,limit);
+   if(values.length!==2||!values.every(Number.isFinite)||!(error>=0&&Number.isFinite(error)))throw Error('Check readings');
+   const [p,y]=values, e=error+2e-13, a=Math.exp(-w/tau);
+   const low=-Math.expm1((limit-w)/tau), high=-Math.expm1(-w/tau);
+   let l=Math.max(.8,(p-e)/high),r=Math.min(1.2,(p+e)/low);
+   if(l>r)return [];
+   function bounds(s){
+     const second=v=>2-s+a*((2-a)-2/s)*(s-v);
+     const v=second(Math.max(p-e,low*s)),u=second(Math.min(p+e,high*s));
+     return [Math.min(v,u),Math.max(v,u)];
+   }
+   if(bounds(r)[0]>y+e||bounds(l)[1]<y-e)return [];
+   if(bounds(l)[0]>y+e){
+     let a=l,b=r;
+     for(let k=0;k<56;k++){const m=(a+b)/2;if(bounds(m)[0]>y+e)a=m;else b=m;}
+     l=b;
+   }
+   if(bounds(r)[1]<y-e){
+     let a=l,b=r;
+     for(let k=0;k<56;k++){const m=(a+b)/2;if(bounds(m)[1]>=y-e)a=m;else b=m;}
+     r=a;
+   }
+   return l<=r?[[l/4,r/4]]:[];
+ }
+ // Distinct first/last weights have disjoint sample segments for these times.
+ // The closest pair therefore contains at least one segment endpoint.
+ function margin(tau,limit=.08){
+   check(tau,limit);
+   let best={critical:Infinity};
+   for(const flip of [false,true])for(const fixed of [0,limit]){
+     const x=flip ? .3 : .2,u=flip ? .2 : .3,A=pair(x,tau,fixed);
+     const B=pair(u,tau,0),C=pair(u,tau,limit);
+     const p=A[0]-B[0],r=A[1]-B[1],m=C[0]-B[0],n=C[1]-B[1];
+     const ts=[0,1];
+     for(const [top,bot] of [[p,m],[r,n],[p+r,m+n],[p-r,m-n]]){
+       if(bot!==0)ts.push(clip(top/bot,0,1));
+     }
+     for(const t of ts){
+       const Q=[B[0]+m*t,B[1]+n*t],epsilon=Math.max(Math.abs(A[0]-Q[0]),Math.abs(A[1]-Q[1]))/2;
+       const lag=tau*Math.log1p(t*Math.expm1(limit/tau));
+       if(epsilon<best.critical)best={critical:epsilon,mid:A.map((v,i)=>(v+Q[i])/2),
+         first:flip?lag:fixed,second:flip?fixed:lag};
+     }
+   }
+   return best;
+ }
+ function convolve(a,b){
+   const out=Array(a.length+b.length-1).fill(0);
+   a.forEach((x,i)=>b.forEach((y,j)=>out[i+j]+=x*y));return out;
+ }
+ const api={times,critical,slowest,pair,inverse,margin,convolve};
+ root.TwoReadings=api;
+})(globalThis);
+</script>
+<script type="application/json" id="case-data">
+{"heat":[{"sigma":0,"gaps":[0.00027061145235829365,5.3714592334830336e-05,-0.0001631822676907979],"previous":[0.0002684175653568377,5.0972271298077576e-05,-0.0001664730227600164],"signs":[1,1,-1],"coarse":[0.00021174486016367622,-1.9871287550710104e-05,-0.00025148743526381967],"cells":[0.00024336637745936418,1.965768762796083e-05,-0.0002040510022022768]},{"sigma":0.0625,"gaps":[0.00022234965811634977,-1.0919650261786984e-06,-0.000222352023920791],"previous":[0.00022536809056761253,2.526287175619313e-06,-0.0002178527056980184],"signs":[1,null,-1],"coarse":null,"cells":null},{"sigma":0.125,"gaps":[0.0001685884439299179,-6.259075966175143e-05,-0.00028946573599608616],"previous":[0.0001718814476345809,-5.865543355948466e-05,-0.000284831330218005],"signs":[1,-1,-1],"coarse":null,"cells":null},{"sigma":0.25,"gaps":[6.089842650475186e-05,-0.00018597823967353433,-0.00042424693228398924],"previous":[6.432613840517964e-05,-0.00018169358476299857,-0.00041910534638389674],"signs":[1,-1,-1],"coarse":null,"cells":null},{"sigma":0.5,"gaps":[-0.000154567201262501,-0.00043270703083392315,-0.0006938010731811772],"previous":[-0.00015119729442059082,-0.000428580933705347,-0.000688750497923718],"signs":[-1,-1,-1],"coarse":null,"cells":null},{"sigma":0.75,"gaps":[-0.0003705735367237617,-0.0006777319103160595,-0.0009592904804688884],"previous":[-0.0003683403093271975,-0.0006749818650886308,-0.0009560212836377535],"signs":[-1,-1,-1],"coarse":null,"cells":null},{"sigma":1,"gaps":[-0.0005876171252375828,-0.0009171037432746942,-0.0012125403617399555],"previous":[-0.0005890668657034803,-0.0009190411240828089,-0.0012149658144398057],"signs":[-1,-1,-1],"coarse":null,"cells":null},{"sigma":1.5,"gaps":[-0.0010429977071732544,-0.0013993676590982052,-0.0017051577103371907],"previous":[-0.0010411285691425132,-0.0013970271213548657,-0.0017026614073469837],"signs":[-1,-1,-1],"coarse":null,"cells":null},{"sigma":2,"gaps":[-0.0015209453698633024,-0.0018891879550890223,-0.002189302517621672],"previous":[-0.0015210913139663274,-0.0018896843554577214,-0.002189913099559848],"signs":[-1,-1,-1],"coarse":[-0.0014071907687425167,-0.0017647281668918269,-0.0020544427062356707],"cells":[-0.0014761676904173071,-0.0018409413762184301,-0.0021357182277282893]},{"sigma":5,"gaps":[-0.004241590221278513,-0.004655589898095169,-0.004900351464965702],"previous":[-0.004241602254165866,-0.004655513515142096,-0.004900339622818106],"signs":[-1,-1,-1],"coarse":[-0.004195011468449972,-0.004593661367760293,-0.004829828114578383],"cells":[-0.0042318900600680776,-0.0046396786751281005,-0.004885400474577584]},{"sigma":10,"gaps":[-0.007209413280919341,-0.0075572753041728835,-0.007783851511356188],"previous":[-0.007209404868029401,-0.007557276576662275,-0.007783845061302308],"signs":[-1,-1,-1],"coarse":[-0.007213608395652049,-0.007559337054056592,-0.0077831917639688],"cells":[-0.007212372408160861,-0.007559671612061614,-0.0077874899552822785]}],"schedule":[{"tau":0.01,"standard":0.19997006164026887,"best":[0.19998444474617044,[0.2625,0.31]],"single":[0.19997006164026887,0.2625]},{"tau":0.025,"standard":0.19118679901257246,"best":[0.19417421377595895,[0.2625,0.31]],"single":[0.19118679901257252,0.2625]},{"tau":0.05,"standard":0.1453707780666969,"best":[0.15328538016128165,[0.2625,0.31]],"single":[0.14537077806669707,0.2625]},{"tau":0.1,"standard":0.07542405215718237,"best":[0.08231401113480434,[0.175,0.2625]],"single":[0.06687380318765074,0.2625]},{"tau":0.137,"standard":0.048908769362262246,"best":[0.06178255938134728,[0.175,0.2625]],"single":[0.027018946776733332,0.2625]},{"tau":0.2,"standard":0.027490753767602925,"best":[0.0430652679331566,[0.175,0.2625]],"single":[0.0,1]},{"tau":0.243,"standard":0.020216672954830532,"best":[0.038156060176572984,[0.0875,0.31]],"single":[0.0,1]},{"tau":0.4,"standard":0.009214568672573436,"best":[0.025210237167758186,[0.0875,0.31]],"single":[0.0,1]},{"tau":0.8,"standard":0.003279652937714488,"best":[0.01096469860715511,[0.0875,0.31]],"single":[0.0,1]},{"tau":1.6,"standard":0.0012919634150655047,"best":[0.005467387447956198,[0.175,0.2625]],"single":[0.0,1]},{"tau":3.2,"standard":0.0005576781878795154,"best":[0.0028012380512934527,[0.125,0.31]],"single":[0.0,1]}],"holdouts":[{"x":0.273,"tau":0.137,"lag":0.023,"obs":[0.42204529778582484,0.7665620982555306],"region":[[0.268926834432855,0.2890651398735479]],"decision":"150","exact":-4.306339638662126e-05},{"x":0.287,"tau":0.243,"lag":0.0635,"obs":[0.09096344060628296,0.5439185783393105],"region":[[0.22984363934830915,0.2991491208580862]],"decision":"unresolved","exact":-0.00010364095077348805}]}
+</script>
+<script>
+(() => {
+ 'use strict';
+ const D=Detector,R=TwoReadings,bank=JSON.parse(document.getElementById('case-data').textContent),$=id=>document.getElementById(id);
+ const say=(id,t)=>$(id).textContent=t, act=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+ const f=(v,n=4)=>Number(v).toFixed(n),pct=(x,n=2)=>f(100*x,n)+'%';
+ const color=['#ffb16f','#73ebce','#bcacff','#c9dce2'];
+ let mode='pair',two=false,trial=1,revealed=false,draw=()=>{},record;
+ const modes=['late','pair','blind','heat','swap'];
+ const names=['Late twins','Two readings','Blind trial','Heat sharing','Swap the blur'];
+ const questions=[
+   'The pulses favor opposite speeds. Could they leave the same tail for the detector?',
+   'Can a second reading tell the pulses apart if we do not know exactly when they began?',
+   'How much of a pulse can you reconstruct without seeing the answer?',
+   'You know the pulse now. Does the same speed still win when neighbors share heat?',
+   'Which part of a blurred pulse came from travel, and which came from the instrument?'
+ ];
+ const hints=[
+   ['Add an early reading','After both inputs stop, either trace is a single exponential. Copies of the same tail bring no new shape information.'],
+   ['Try the unknown shape','Separating two endpoint templates can still leave many other pulses on the table. Test a whole range of shapes.'],
+   ['Challenge the heat decision','The inference so far assumes independent cooling. Change the amount of heat sharing and keep the arriving pulse fixed.'],
+   ['What if the sensor has a memory of its own?','Try two pathways that agree at every instant, including the leading edge.'],
+   ['Back to one detector','A calibration pulse sent directly to the detector can reveal which response belongs to the instrument.']
+ ];
+ function table(head,rows){
+   const t=document.createElement('table');
+   for(const [i,row] of [head,...rows].entries()){
+     const tr=t.insertRow();row.forEach(s=>{const td=document.createElement(i?'td':'th');td.textContent=s;tr.append(td)});
+   }
+   $('more').replaceChildren(t);
+ }
+ function display(heading,context,scores,labels,verdict,reason){
+   say('heading',heading);say('context',context);
+   $('values').replaceChildren(...scores.map(([label,n],i)=>{
+     const div=document.createElement('div'),s=document.createElement('small'),v=document.createElement('strong');
+     s.textContent=label;v.textContent=n;v.style.color=color[i];div.append(s,v);return div;
+   }));
+   $('legend').replaceChildren(...labels.map((t,i)=>{
+     const item=document.createElement('span');item.textContent=t;item.style.color=color[i];return item;
+   }));
+   say('verdict',verdict);say('reason',reason);$('plot').setAttribute('aria-label',heading+'. '+verdict);
+ }
+ function surface(){
+   const c=$('plot'),w=c.clientWidth,h=c.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+   c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+   const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+   function text(t,x,y,col='#aac0cb',align='center',size=11){
+     ctx.fillStyle=col;ctx.textAlign=align;ctx.textBaseline='middle';ctx.font=size+'px Consolas,monospace';ctx.fillText(t,x,y);
+   }
+   function stroke(ps,col,weight=1,dash=[]){
+     ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=weight;ctx.lineJoin='round';ctx.setLineDash(dash);
+     for(const a of ps)ctx.lineTo(...a);
+     ctx.stroke();ctx.setLineDash([]);
+   }
+   function dot(x,y,col,r=4){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}
+   return {w,h,ctx,text,stroke,dot};
+ }
+ function traces(tau,delays,times,eta){
+   const {w,h,ctx,text,stroke,dot}=surface();
+   const end=mode==='late' ? .8 : .55;
+   const X=t=>37+t/end*(w-61),Y=y=>h-31-(h-55)*(y+.2)/1.6;
+   const finish=.35+Math.max(...delays);
+   ctx.fillStyle='#bcacff12';ctx.fillRect(X(finish),Y(1.4),X(end)-X(finish),Y(0)-Y(1.4));
+   text('tail',X((end+finish)/2),14,color[2]);
+   for(const v of [0,.4,.8,1.2]){
+     stroke([[X(0),Y(v)],[X(end),Y(v)]],'#26383e');text(f(v,1),28,Y(v),undefined,'right');
+   }
+   for(let i=0;i<=4;i++)text(f(i*end/4,2),X(i*end/4),h-14);
+   const value=(k,t)=>D.y(k ? .3 : .2,t,tau,delays[k]);
+   for(let k=0;k<2;k++){
+     const pts=Array.from({length:650},(_,i)=>[X(end*i/649),Y(value(k,end*i/649))]);
+     stroke(pts,color[k],k?2.4:3.6,k?[6,4]:[]);
+   }
+   for(const t of times){
+     stroke([[X(t),Y(0)],[X(t),Y(1.35)]],color[2],1,[2,4]);
+     for(let j=0;j<2;j++){
+       const v=value(j,t),x=X(t)+(j?3:-3);
+       stroke([[x,Y(v-eta)],[x,Y(v+eta)]],color[j],4);
+       dot(x,Y(v),color[j]);
+     }
+   }
+ }
+ function late(tau,err){
+   const delay=$('align').checked?D.tailDelay(tau):0, times=[.45,.60,.75];
+   const pairs=times.map(t=>[t,D.y(.2,t,tau,delay),D.y(.3,t,tau)]);
+   const gap=Math.max(...pairs.map(row=>Math.abs(row[1]-row[2])));
+   const exact=gap<1e-12,ambiguous=gap<=2*err+1e-12;
+   display('After the arrival ends','Time in intervals',
+     [['Middle delay',pct(delay,3)],['Largest gap',f(gap,6)],['Late samples',ambiguous?'Overlap':'Separate']],
+     ['━ Middle-heavy','┄ Ends-heavy','┊ Sample time'],
+     exact?'The two tails coincide. Even a perfect late recorder cannot distinguish them.':
+         ambiguous?'The tails differ, but the allowed errors can hide the difference.':'The two readings separate at the chosen delays.',
+     'With response time τ, every tail is a constant times exp(−time / τ). A delay can exactly compensate for a different end value. Switch the delay off to see what changes.');
+   table(['Time','Middle','Ends','|Gap|'],pairs.map(([t,a,b])=>[f(t,2),f(a,7),f(b,7),f(Math.abs(a-b),7)]));
+   draw=()=>traces(tau,[delay,0],times,err);record={mode,tau,err,delay,pairs,ambiguous};
+ }
+ function single(tau,limit){
+   const t=R.times[1],v=x=>[D.y(x,t,tau),D.y(x,t,tau,limit)];
+   const a=v(.2),b=v(.3);
+   const bottom=Math.max(Math.min(...a),Math.min(...b));
+   function nearest(x,arr){
+     const dest=Math.min(bottom,Math.max(...arr));
+     let l=0,r=limit;
+     for(let j=0;j<53;j++){
+       const m=(l+r)/2;
+       if((D.y(x,t,tau,m)<dest)===(arr[0]<arr[1]))l=m;else r=m;
+     }
+     return (l+r)/2;
+   }
+   const first=nearest(.2,a),second=nearest(.3,b);
+   const p=D.y(.2,t,tau,first),q=D.y(.3,t,tau,second);
+   return {first,second,critical:Math.abs(p-q)/2,a:[p],b:[q],mid:[(p+q)/2]};
+ }
+ function pair(tau,err){
+   act('one',!two);act('two',two);
+   const known=$('known').checked, L=known?0:.08;
+   const m=two?R.margin(tau,L):single(tau,L),times=two?R.times:[R.times[1]];
+   m.a=times.map(t=>D.y(.20,t,tau,m.first));
+   m.b=times.map(t=>D.y(.30,t,tau,m.second));
+   const distinct=err+1e-12<m.critical;
+   const limit=R.slowest(err);
+   display('Closest two signals',known?'Known start':'Delay 0–8%',
+    [['Critical error',f(m.critical,5)],['Your error',f(err,3)],['Templates',distinct?'Separate':'Overlap']],
+    ['━ Middle-heavy','┄ Ends-heavy','┊ Sample time'],
+    distinct?'These sample times distinguish the two templates even at their closest allowed delays.':
+    'Both pulses can explain the shared reading in each row. Try two samples or a better clock.',
+     'Sample at '+times.map(t=>f(t,4)).join(' and ')+'. The error must be below half the closest gap. '+(known?(err===0?'With zero error any finite response time works in exact arithmetic.':limit===0?'This error is too large for any positive response time.':'With known onset the best single reading needs τ below '+f(limit,5)+'.'):'Closest delays here are '+pct(m.first,3)+' and '+pct(m.second,3)+'.'));
+   table(['Time','Middle','Ends',distinct?'Midpoint':'Shared value'],times.map((t,j)=>[f(t,4),f(m.a[j],5),f(m.b[j],5),f(m.mid[j],5)]));
+   draw=()=>traces(tau,[m.first,m.second],times,err);
+   record={mode,tau,err,known,times,closest:m,distinct,criticalKnown:R.critical(tau)};
+ }
+ function blind(){
+   const t=bank.holdouts[trial],cal=$('cal').checked;
+   $('third').disabled=!cal;if(!cal)$('third').checked=false;
+   const third=$('third').checked;
+   const ts=Array.from(R.times),v=t.obs.slice();
+   if(third){ts.push(.31);v.push(D.y(t.x,.31,t.tau,t.lag))}
+   const region=cal?D.compatible(ts,v,t.tau,.02,[t.lag]):R.inverse(v,t.tau,.02);
+   const [l,h]=region[0],winner=D.decide(region);
+   act('first',!trial);act('second',!!trial);
+   say('reveal',revealed?'Hide answer':'Reveal pulse');
+   say('calInfo','τ = '+f(t.tau,3)+' · ±0.02 per reading. '+(cal?'Delay measured at '+pct(t.lag)+'.':'Delay unknown from 0 to 8%. Calibrate it to add a third reading.'));
+   display('Which pulse fits?','20–30% in each outer quarter',
+    [['Minimum x',pct(l)],['Maximum x',pct(h)],['Lower peak',winner==='unresolved'?'Unknown':winner+'°']],
+    ['Possible x','Speed tie','Hidden x'],
+    winner==='unresolved'?'The interval still crosses the thermal tie. Withhold a speed choice.':
+      'Every compatible pulse in this family gives '+winner+'° the lower peak.',
+    'The tie occurs at '+pct(D.tie,4)+' per outer quarter. '+(revealed?'The actual pulse had x = '+pct(t.x)+', with delay '+pct(t.lag)+'.':'Use the readings before revealing the answer.'));
+   table(['Time','Reading','Lower limit','Upper limit'],ts.map((s,i)=>[f(s,4),f(v[i],5),f(v[i]-.02,5),f(v[i]+.02,5)]));
+   draw=()=>{
+     const {w,h:height,ctx,text,stroke,dot}=surface(),X=x=>26+(w-52)*(x-.2)*10,y=height*.54;
+     text('Mass in each outer quarter',w/2,20,'#cbdcdc');
+     ctx.fillStyle='#ffb16f1a';ctx.fillRect(X(.2),y-34,X(D.tie)-X(.2),68);
+     ctx.fillStyle='#73ebce1a';ctx.fillRect(X(D.tie),y-34,X(.3)-X(D.tie),68);
+     text('60°',X(.221),y-49,color[0]);text('150°',X(.285),y-49,color[1]);
+     stroke([[X(l),y],[X(h),y]],color[0],9);
+     stroke([[X(D.tie),y-36],[X(D.tie),y+36]],color[1],2,[4,4]);
+     if(revealed){dot(X(t.x),y,color[2],8);text('x',X(t.x),y-18,color[2])}
+     for(let i=0;i<=5;i++)text((20+2*i)+'%',X(.2+i*.02),y+52);
+   };
+   record={mode,trial,tau:t.tau,calibrated:cal,latency:cal?t.lag:[0,.08],times:ts,values:v,error:.02,region,tie:D.tie,winner,revealedX:revealed?t.x:null};
+ }
+ function bars(values){
+   const {w,h,ctx,text,stroke}=surface();
+   const range=Math.max(...values.map(Math.abs))||1;
+   const unit=(w-48)/values.length;
+   stroke([[14,h/2],[w-14,h/2]],'#536474');
+   for(let i=0;i<values.length;i++){
+     const a=values[i],height=-a/range*(h*.28),x=24+(i+.5)*unit,c=a>0?color[0]:color[1];
+     ctx.fillStyle=c;ctx.fillRect(x-unit*.3,h/2,unit*.6,height);
+     text(['Middle','Flat','Ends'][i],x,h-14,'#dce5e6');
+     text(f(1000*a,4),x,h/2+height+(height<0?-15:16),c);
+   }
+   text('Peak gap × 1,000',w/2,14);
+ }
+ function heat(){
+   const id=+$('spread').value,c=bank.heat[id];
+   say('spreadText',c.sigma+'°');
+   const values=id?c.gaps:[D.gap(.2),D.gap(.25),D.gap(.3)];
+   const choice=v=>v===null?'Hold':v>0?'60°':'150°';
+   display('When heat can spread',id?'Fourier calculation':'Point solution',
+     ['Middle','Flat','Ends'].map((label,i)=>[label,choice(c.signs[i])]),
+     ['Above zero · 60° lower','Below zero · 150° lower'],
+     !id?'The shape changes the lower peak. A 720-cell average even misreads the flat case.':
+     c.signs.includes(null)?'One sign is too close to call at the tested resolutions.':
+     new Set(c.signs).size===1?'The same advance wins all three tested profiles here.':'The pulse shape still influences the winner here.',
+     'Subtract the 60° peak from the 150° peak. Compare the point solution or the finest spectral approximation with the two cell grids. A dash means the cell case was not run. A hold marks an unstable refinement.');
+   table(['Profile','Gap','720 cells','1,440 cells'],values.map((v,i)=>[['Middle','Flat','Ends'][i],f(v,7),c.coarse?f(c.coarse[i],7):'—',c.cells?f(c.cells[i],7):'—']));
+   draw=()=>bars(values); record={mode,precomputed:true,physicalMeasurement:false,case:c,values};
+ }
+ function swap(){
+   const cal=$('calPulse').checked;
+   const M=[2,3,3,2],E=[3,2,2,3];
+   const a=cal?E:R.convolve(M,E),b=cal?M:R.convolve(E,M),div=cal?10:100;
+   display('Swap transport and detector',cal?'Calibration':'Unknown instrument',
+     [['World A','M → E'],['World B','E → M'],['Records',cal?'Different':'Identical']],
+     ['A · Ends detector','B · Middle detector'],
+     cal?'A direct test of the detector separates the worlds.':'The same recorded trace hides opposite wall decisions.',
+     'M and E divide the unit into 20/30/30/20% and 30/20/20/30%. The first kernel shapes the arrival. The second blurs it again. The test signal bypasses transport.');
+   table(['Slice','World A','World B'],a.map((v,i)=>[i+1,pct(v/div,0),pct(b[i]/div,0)]));
+   draw=()=>{
+     const {w,h,ctx,text}=surface(),unit=(w-36)/a.length;
+     for(const [j,series] of [a,b].entries())for(let i=0;i<a.length;i++){
+        const size=series[i]/div*(h-65)/.35;
+        ctx.fillStyle=color[j];ctx.fillRect(18+unit*(i+.13+j*.39),h-30-size,.35*unit,size);
+        if(!j)text(i+1,18+unit*(i+.5),h-14);
+     }
+     text(cal?'Direct test · detector only':'Recorded mass by time slice',w/2,18);
+   };
+   record={mode,calibration:cal,worldA:a.map(x=>x/div),worldB:b.map(x=>x/div)};
+ }
+ function update(){
+   const idx=modes.indexOf(mode);
+   for(const k of modes)$(k+'Options').hidden=mode!==k;
+   $('signals').hidden=idx>1;
+   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+   say('question',questions[idx]);say('nextTitle',hints[idx][0]);say('nextText',hints[idx][1]);say('next',names[(idx+1)%5]+' →');
+   const tau=bank.schedule[+$('tau').value].tau,err=+$('noise').value;
+   say('tauText',f(tau,3));say('noiseText',f(err,3));
+   ({late,pair,blind,heat,swap})[mode](tau,err);draw();
+ }
+ function choose(k){mode=k;update()}
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>choose(b.dataset.mode));
+ $('one').onclick=()=>{two=false;update()};$('two').onclick=()=>{two=true;update()};
+ function resetTrial(i){trial=i;revealed=false;$('cal').checked=$('third').checked=false;update()}
+ $('first').onclick=()=>resetTrial(0);$('second').onclick=()=>resetTrial(1);
+ $('goZero').onclick=()=>{$('spread').value=0;update()};
+ $('reveal').onclick=()=>{revealed=!revealed;update()};
+ $('next').onclick=()=>choose(modes[(modes.indexOf(mode)+1)%5]);
+ document.querySelectorAll('input').forEach(i=>i.oninput=update);
+ $('save').onclick=()=>{
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'forge-detector-1',synthetic:true,...record},null,2)],{type:'application/json'}));
+   a.download='detector-'+mode+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+ function hash(){const k=location.hash.slice(1);choose(modes.includes(k)?k:'pair')}
+ window.addEventListener('hashchange',hash);hash();
+ new ResizeObserver(()=>draw()).observe($('plot'));
+})();
+</script>
+</body>
+</html>
