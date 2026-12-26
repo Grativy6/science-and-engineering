@@ -33,4 +33,4 @@ The storage and power adapters, detector, physical channel and external effects 
 
 ## Unresolved
 
-[What must survive before the first commit?](README.md#the-interrupted-measurement-challenge) The current link also needs an independent-address storage guarantee and a channel that cannot deliver old messages after the turn wraps.
+[The Handoff](../the-handoff/README.md) addresses [the interrupted measurement](README.md#the-interrupted-measurement-challenge). [How can we protect the sensor itself?](../the-handoff/README.md#the-hold-up-challenge) The link still needs independent storage and a channel that excludes stale copies after wraparound.

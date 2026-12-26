@@ -39,6 +39,8 @@ The model assumes independent persistent writes and an ordered channel with one 
 
 Try alternating two banks. Let one keep the last usable state while the other prepares the next. Interrupt every write, including the one that selects the new bank. Count storage and write operations. Can the recovered detector tell whether a late second reading belongs to its original pulse? What if that reading was never captured?
 
+[**The Handoff**](../the-handoff/README.md) explores two alternating banks. Read the [endpoint argument](../the-handoff/handoff.md) or [try protecting the second tick](../the-handoff/README.md#the-hold-up-challenge).
+
 [No Tables](../no-tables/README.md) · [Graphene Forge](../README.md)
 
 *Hearthline Engineering for Christopher D. Pang · 26 December 2026. All examples are synthetic.*

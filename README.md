@@ -40,6 +40,8 @@ This companion to Christopher D. Pang’s SLEEP v0.2 uses illustrative rates. It
 
 [**Lights Out**](graphene-reactor/lights-out/README.md) · The receiver saved a result, then lost power before the reply. [Try the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/lights-out/Lights-Out.html) · [Read the recovery argument](graphene-reactor/lights-out/lights-out.md) · [Interrupt a measurement](graphene-reactor/lights-out/README.md#the-interrupted-measurement-challenge)
 
+[**The Handoff**](graphene-reactor/the-handoff/README.md) · Can the detector resume a measurement halfway through? [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/the-handoff/The-Handoff.html) · [Read the three-byte proof](graphene-reactor/the-handoff/handoff.md) · [Try the hold-up challenge](graphene-reactor/the-handoff/README.md#the-hold-up-challenge)
+
 Follow one spot on a rotating copper collector from one exposure to the next. Does arriving carbon close the gap between two islands or add another layer?
 
 **Can we lower the hottest reading while giving every patch the same dose?** For a 150° plume and a cooling half-life of three pulse intervals, changing the advance from 30° to 150° lowers the peak heat index by 29.22%. Patch J gets five hits in both runs.
