@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 339" width="1060" height="339" role="img" aria-labelledby="name desc">
+<title id="name">One change per new receipt</title>
+<desc id="desc">The valid bit stays on. A repeated verdict flips Y. A changed verdict flips X. Both operations reverse the turn.</desc>
+<style>text{font:17px Arial,sans-serif;fill:#193f40}.label{font:bold 14px Arial,sans-serif;letter-spacing:2px}.digit{font:28px Consolas,monospace}.name{font:bold 21px Arial,sans-serif}</style>
+<rect width="1060" height="339" rx="16" fill="#f6f5ee"/>
+<text x="35" y="43" class="name">One change per new receipt</text>
+<text x="1026" y="43" text-anchor="end" class="label">GRAPHENE FORGE / LIGHTS OUT</text>
+<g transform="translate(35 73)">
+<rect width="242" height="196" rx="13" fill="#fffdf7" stroke="#c8d2ce"/>
+<text x="121" y="41" text-anchor="middle" class="name">9 · 1 · M</text>
+<rect x="23" y="89" width="59" height="68" rx="8" fill="#dceae6"/><text x="52" y="77" text-anchor="middle" class="label">V</text><text x="52" y="133" text-anchor="middle" class="digit">1</text>
+<rect x="91" y="89" width="59" height="68" rx="8" fill="#dceae6"/><text x="120" y="77" text-anchor="middle" class="label">X</text><text x="120" y="133" text-anchor="middle" class="digit">1</text>
+<rect x="159" y="89" width="59" height="68" rx="8" fill="#dceae6"/><text x="188" y="77" text-anchor="middle" class="label">Y</text><text x="188" y="133" text-anchor="middle" class="digit">0</text>
+<text x="121" y="182" text-anchor="middle">A saved result</text></g>
+<g transform="translate(409 73)">
+<rect width="242" height="196" rx="13" fill="#fffdf7" stroke="#c8d2ce"/>
+<text x="121" y="41" text-anchor="middle" class="name">9 · 0 · M</text>
+<rect x="23" y="89" width="59" height="68" rx="8" fill="#dceae6"/><text x="52" y="77" text-anchor="middle" class="label">V</text><text x="52" y="133" text-anchor="middle" class="digit">1</text>
+<rect x="91" y="89" width="59" height="68" rx="8" fill="#dceae6"/><text x="120" y="77" text-anchor="middle" class="label">X</text><text x="120" y="133" text-anchor="middle" class="digit">1</text>
+<rect x="159" y="89" width="59" height="68" rx="8" fill="#ffdb83"/><text x="188" y="77" text-anchor="middle" class="label">Y</text><text x="188" y="133" text-anchor="middle" class="digit">1</text>
+<text x="121" y="182" text-anchor="middle">Repeat M · flip Y</text></g>
+<g transform="translate(783 73)">
+<rect width="242" height="196" rx="13" fill="#fffdf7" stroke="#c8d2ce"/>
+<text x="121" y="41" text-anchor="middle" class="name">9 · 1 · E</text>
+<rect x="23" y="89" width="59" height="68" rx="8" fill="#dceae6"/><text x="52" y="77" text-anchor="middle" class="label">V</text><text x="52" y="133" text-anchor="middle" class="digit">1</text>
+<rect x="91" y="89" width="59" height="68" rx="8" fill="#ffdb83"/><text x="120" y="77" text-anchor="middle" class="label">X</text><text x="120" y="133" text-anchor="middle" class="digit">0</text>
+<rect x="159" y="89" width="59" height="68" rx="8" fill="#dceae6"/><text x="188" y="77" text-anchor="middle" class="label">Y</text><text x="188" y="133" text-anchor="middle" class="digit">1</text>
+<text x="121" y="182" text-anchor="middle">Change to E · flip X</text></g>
+<path d="M298 172h90l-12-10m12 10-12 10M672 172h90l-12-10m12 10-12 10" fill="none" stroke="#38766e" stroke-width="3"/>
+<text x="530" y="310" text-anchor="middle">V marks a valid record. X stores the verdict. The turn is 1 when X and Y differ.</text>
+</svg>

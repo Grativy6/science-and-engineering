@@ -48,6 +48,8 @@ For the arithmetic certificate use `python -B check_arithmetic.py` in a trusted 
 
 Define exactly when a result counts. Compare the state needed to remember the last turn with the state needed to replay the last verdict. Which assumptions about storage and the link make a retry safe? Give two indistinguishable histories if a guarantee cannot be met.
 
+[**Lights Out**](../lights-out/README.md) takes up this challenge. [Interrupt a saved result](../lights-out/Lights-Out.html), [inspect the storage code](../lights-out/lights-out.md#a-one-change-code) or [try losing power during the measurement](../lights-out/README.md#the-interrupted-measurement-challenge).
+
 [Between Ticks](../between-ticks/README.md) · [Graphene Forge](../README.md)
 
 *Hearthline Engineering for Christopher D. Pang · 26 December 2026*

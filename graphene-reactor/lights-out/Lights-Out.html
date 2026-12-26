@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lights Out · Graphene Forge</title>
+<style>
+:root{color-scheme:dark;--paper:#f8f4e9;--muted:#b3c3c3;--line:#34454a;--panel:#17252a;--mint:#83e5cb;--amber:#ffd787;--orange:#ffb389;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#233c40,transparent 55%),#0d171b;color:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:20px auto 38px}
+nav,footer,.row,.parts,.buttons,.mark,.mem,.status,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}
+nav,footer,.row,.mark,.status{justify-content:space-between}
+nav,footer{padding:6px 0 16px;font:14px/1.45 var(--mono);color:var(--muted)}
+nav{border-bottom:1px solid var(--line)}footer{margin-top:20px}
+h1,h2,h3,p{margin:0}p{color:var(--muted)}a{color:var(--mint);text-underline-offset:4px}
+h1{font-weight:660;font-size:clamp(44px,6vw,67px);line-height:1.1;letter-spacing:-.055em}
+h2{font-size:20px;font-weight:625;letter-spacing:-.02em}h3{font-size:17px}
+.intro{margin:22px 0}.intro p{max-width:775px;margin-top:8px}
+small,.over{display:block;color:var(--muted);font:600 12px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.over{color:var(--mint)}.gold{color:var(--amber)}code{font:16px var(--mono)}
+button,input,select{border:1px solid #4c656c;background:#203237;color:inherit;border-radius:9px;font:600 14px system-ui;padding:9px 13px;cursor:pointer;max-width:100%}
+button:hover:enabled,select:hover{border-color:var(--mint)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+button:disabled,input:disabled{opacity:.45;cursor:default}
+.prime{background:var(--mint);border-color:transparent;color:#0c2523}.hot{background:#51301d;color:#ffcca3;border-color:#ab7651}
+.box,details{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:13px}
+.mark{border-bottom:1px solid var(--line);padding-bottom:14px}
+.tag{color:#352a1d;background:#ffe4a6;font:600 19px var(--mono);padding:7px 12px;border-radius:6px}
+.tag.empty{background:#31474a;color:var(--muted)}
+.status{margin-top:12px}
+.mem{flex-wrap:nowrap}.bit{width:52px;text-align:center;padding:5px 8px;border:1px solid #4f6569;background:#0d1a1d;border-radius:8px}
+.bit.on{background:#183d37;color:var(--mint);border-color:#4c8d80}
+.bit.pending{border-color:var(--amber);box-shadow:0 0 0 2px #ffd78738}
+.bit b{display:block;font:24px var(--mono)}
+#summary{margin-top:13px;background:#112f2c;border-left:4px solid var(--mint);border-radius:8px;padding:14px 18px;line-height:1.45}
+#summary p{color:#d6e5e0;font-size:15px;margin-top:4px}
+.actions{justify-content:space-between;margin-top:14px}
+.actions .buttons{flex:1}
+#cutrow{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+#byte{width:65px;text-transform:uppercase;font-family:var(--mono)}
+label{color:var(--muted);font-size:14px}
+#help{font-size:14px;margin-top:10px}
+#observer{margin:17px 0;font:15px/1.5 var(--mono);color:var(--mint)}
+#events{list-style:none;padding:0;margin:11px 0 0;max-height:220px;overflow:auto;font:14px/1.6 var(--mono);color:var(--muted)}
+#events li{padding:5px 0;border-bottom:1px solid var(--line)}
+details{margin-top:13px}summary{cursor:pointer;font-weight:600;color:var(--mint)}details p{margin-top:12px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.box,details{padding:14px}.bit{width:43px}.bit b{font-size:21px}.actions .buttons{flex:auto}nav span{display:none}.tag{font-size:16px}.buttons{gap:7px}button{padding:9px 10px}}
+</style></head>
+<body><main>
+<nav><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/tree/main/graphene-reactor">Graphene Forge ↗</a><span>RECEIPT MEMORY</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/no-tables/README.md">No Tables ↗</a></nav>
+<div class="intro"><small class="over">Power-cut bench · simulation only</small><h1>Lights out<span class="gold">.</span></h1>
+<p>The chip wakes up still knowing its name. Does it remember its last result? Interrupt a write or lose a reply, then watch both ends recover.</p></div>
+<div class="buttons"><button id="ack">Lost acknowledgment</button><button id="tear">Interrupt a write</button><button id="repeat">Repeat the verdict</button><button id="blank">Fresh pair</button></div>
+<div class="grid">
+<section class="box"><div class="mark"><h2>Sender</h2><span class="tag" id="tagS"></span></div>
+<div class="status"><small>Baked-in source</small><code>1001 · 9</code></div>
+<div class="status"><small>Retained cells</small><div class="mem" id="s"></div></div>
+<div class="status"><small>Temporary work</small><code id="left"></code></div></section>
+<section class="box"><div class="mark"><h2>Receiver</h2><span class="tag" id="tagR"></span></div>
+<div class="status"><small>Expected source</small><code>1001 · 9</code></div>
+<div class="status"><small>Retained cells</small><div class="mem" id="r"></div></div>
+<div class="status"><small>Temporary work</small><code id="right"></code></div></section>
+</div>
+<div id="summary" role="status"><h3 id="headline"></h3><p id="detail"></p></div>
+<section class="box" style="margin-top:14px">
+<div class="row"><h2>Run the link</h2><div class="buttons"><button id="M">Submit M</button><button id="E">Submit E</button></div></div>
+<div class="actions"><div class="buttons"><button id="tick">Step →</button><button class="prime" id="drain">Restore &amp; settle</button><button id="drop">Lose reply</button></div>
+<button id="back">Undo step</button></div>
+<div class="buttons" id="cutrow">
+<label>Power to <select id="who"><option value="both">Both</option><option value="sender">Sender</option><option value="receiver">Receiver</option></select></label>
+<label>Surviving byte <input id="byte" maxlength="2" value="00" pattern="[0-9a-fA-F]{2}" required></label>
+<button class="hot" id="cut">Cut &amp; reboot</button></div>
+<p id="help"></p></section>
+<div id="observer"></div>
+<details open><summary>Independent observer · newest first</summary><ol id="events"></ol></details>
+<details><summary>How the chip remembers a change</summary>
+<p>V marks a real stored result. Until V is set, X and Y are unfinished work. X is the verdict, with 1 for middle-heavy and 0 for ends-heavy. The turn is 1 whenever X and Y differ. The stamp reads source · turn · verdict.</p>
+<p>From a live record, repeating the verdict flips Y. Changing the verdict flips X. Either way the turn changes with exactly one write. The highlighted cell is the next write. This example gives each logical bit its own independently writable byte. A 00 byte means 1. Any other byte means 0.</p>
+<p><b>Restore &amp; settle</b> lets the current transaction finish, with no further losses. After a restart the sender repeats its last durable record. If the receiver already accepted it, it replies again without counting a new record. <b>Fresh pair</b> creates a separate experiment. Undo only moves the simulation.</p>
+<p>One ordered lane, one outstanding record and no late copies of earlier messages are assumed. Delivery here means changing the receiver’s retained record. The independent observer is outside the devices. No lamp, actuator or physical power switch is connected.</p>
+</details>
+<footer><span>Hearthline Engineering</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/lights-out/lights-out.md">Proof and limits</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/lights-out/durable_tag.sv">Hardware controller</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/lights-out/lights_out.py">Model</a></footer>
+</main>
+<script type="application/json" id="states">[[0,0,-1,-1,0,0,1,0,0,0,0,0,0,0,0,0],[0,0,-2,-1,0,0,2,3,4,1,0,0,1,1,0,0],[0,0,-2,-2,0,0,2,5,6,2,7,7,1,1,0,0],[0,0,3,-1,2,0,5,3,3,3,8,0,3,3,8,0],[0,0,2,-1,1,0,6,4,4,4,9,0,4,4,9,0],[0,0,3,-2,2,0,10,5,5,5,11,7,3,3,8,0],[0,0,2,-2,1,0,12,6,6,6,13,7,4,4,9,0],[0,0,-1,-2,0,0,2,7,7,7,7,7,0,0,0,0],[2,0,-1,-1,0,0,14,8,8,8,8,8,8,8,8,8],[1,0,-1,-1,0,0,15,9,9,9,9,9,9,9,9,9],[2,0,3,-2,4,0,16,10,10,10,17,11,18,18,19,8],[2,0,-1,-2,0,0,20,11,11,11,11,11,8,8,8,8],[1,0,2,-2,4,0,21,12,12,12,22,13,23,23,24,9],[1,0,-1,-2,0,0,25,13,13,13,13,13,9,9,9,9],[2,0,-2,-1,0,0,20,18,26,14,8,8,14,14,8,8],[1,0,-2,-1,0,0,25,27,23,15,9,9,15,15,9,9],[6,0,3,-2,0,0,28,16,16,16,17,17,29,29,19,19],[6,0,-1,-2,0,0,28,17,17,17,17,17,19,19,19,19],[2,0,3,-1,4,0,10,18,18,18,19,8,18,18,19,8],[6,0,-1,-1,0,0,30,19,19,19,19,19,19,19,19,19],[2,0,-2,-2,0,0,20,10,31,20,11,11,14,14,8,8],[5,0,2,-2,0,0,32,21,21,21,22,22,33,33,24,24],[5,0,-1,-2,0,0,32,22,22,22,22,22,24,24,24,24],[1,0,2,-1,4,0,12,23,23,23,24,9,23,23,24,9],[5,0,-1,-1,0,0,34,24,24,24,24,24,24,24,24,24],[1,0,-2,-2,0,0,25,35,12,25,13,13,15,15,9,9],[2,0,2,-1,2,0,31,26,26,26,8,0,26,26,8,0],[1,0,3,-1,2,0,35,27,27,27,36,9,27,27,36,9],[6,0,-3,-2,0,0,37,28,28,28,17,17,30,30,19,19],[6,0,3,-1,0,0,16,29,29,29,19,19,29,29,19,19],[6,0,-3,-1,0,0,28,30,30,30,19,19,30,30,19,19],[2,0,2,-2,2,0,6,31,31,31,11,7,26,26,8,0],[5,0,-3,-2,0,0,38,32,32,32,22,22,34,34,24,24],[5,0,2,-1,0,0,21,33,33,33,24,24,33,33,24,24],[5,0,-3,-1,0,0,32,34,34,34,24,24,34,34,24,24],[1,0,3,-2,2,0,39,35,35,35,40,13,27,27,36,9],[3,0,-1,-1,0,0,41,36,36,36,36,36,36,36,36,36],[6,0,-3,3,0,2,42,37,37,37,43,43,44,30,45,19],[5,0,-3,2,0,1,46,38,38,38,47,47,48,34,49,24],[3,0,3,-2,1,0,10,39,39,39,40,11,50,50,36,8],[3,0,-1,-2,0,0,51,40,40,40,40,40,36,36,36,36],[3,0,-2,-1,0,0,51,50,52,41,36,36,41,41,36,36],[6,2,-3,3,0,4,53,42,42,42,54,54,55,44,56,45],[6,0,-1,3,0,2,37,43,43,43,43,43,45,19,45,19],[6,2,-3,-1,0,0,57,44,44,44,45,45,44,44,45,45],[6,2,-1,-1,0,0,44,45,45,45,45,45,45,45,45,45],[5,1,-3,2,0,4,58,46,46,46,59,59,60,48,61,49],[5,0,-1,2,0,1,38,47,47,47,47,47,49,24,49,24],[5,1,-3,-1,0,0,62,48,48,48,49,49,48,48,49,49],[5,1,-1,-1,0,0,48,49,49,49,49,49,49,49,49,49],[3,0,3,-1,1,0,39,50,50,50,36,8,50,50,36,8],[3,0,-2,-2,0,0,51,39,63,51,40,40,41,41,36,36],[3,0,2,-1,2,0,63,52,52,52,36,9,52,52,36,9],[6,6,-3,3,0,0,64,53,53,53,65,65,55,55,56,56],[6,2,-1,3,0,4,42,54,54,54,54,54,56,45,56,45],[6,6,-3,-1,0,0,66,55,55,55,56,56,55,55,56,56],[6,6,-1,-1,0,0,55,56,56,56,56,56,56,56,56,56],[6,2,-3,-2,0,0,42,57,57,57,67,67,44,44,45,45],[5,5,-3,2,0,0,68,58,58,58,69,69,60,60,61,61],[5,1,-1,2,0,4,46,59,59,59,59,59,61,49,61,49],[5,5,-3,-1,0,0,70,60,60,60,61,61,60,60,61,61],[5,5,-1,-1,0,0,60,61,61,61,61,61,61,61,61,61],[5,1,-3,-2,0,0,46,62,62,62,71,71,48,48,49,49],[3,0,2,-2,2,0,12,63,63,63,40,13,52,52,36,9],[6,6,-3,-4,0,0,72,64,64,66,73,73,55,55,56,56],[6,6,-1,3,0,0,53,65,65,65,65,65,56,56,56,56],[6,6,-3,-2,0,0,64,66,66,66,74,74,55,55,56,56],[6,2,-1,-2,0,0,57,67,67,67,67,67,45,45,45,45],[5,5,-3,-4,0,0,75,68,68,70,76,76,60,60,61,61],[5,5,-1,2,0,0,58,69,69,69,69,69,61,61,61,61],[5,5,-3,-2,0,0,68,70,70,70,77,77,60,60,61,61],[5,1,-1,-2,0,0,62,71,71,71,71,71,49,49,49,49],[6,6,-2,-2,0,0,72,78,79,72,74,74,80,80,56,56],[6,6,-1,-4,0,0,64,73,73,74,73,73,56,56,56,56],[6,6,-1,-2,0,0,66,74,74,74,74,74,56,56,56,56],[5,5,-2,-2,0,0,75,81,82,75,77,77,83,83,61,61],[5,5,-1,-4,0,0,68,76,76,77,76,76,61,61,61,61],[5,5,-1,-2,0,0,70,77,77,77,77,77,61,61,61,61],[6,6,1,-2,1,0,84,78,78,78,85,74,86,86,87,56],[6,6,0,-2,2,0,88,79,79,79,74,89,90,90,56,91],[6,6,-2,-1,0,0,72,86,90,80,56,56,80,80,56,56],[5,5,1,-2,2,0,92,81,81,81,93,77,94,94,95,61],[5,5,0,-2,1,0,96,82,82,82,77,97,98,98,61,99],[5,5,-2,-1,0,0,75,94,98,83,61,61,83,83,61,61],[7,6,1,-2,0,0,100,84,84,84,85,85,101,101,87,87],[7,6,-1,-2,0,0,100,85,85,85,85,85,87,87,87,87],[6,6,1,-1,1,0,78,86,86,86,87,56,86,86,87,56],[7,6,-1,-1,0,0,102,87,87,87,87,87,87,87,87,87],[4,6,0,-2,0,0,103,88,88,88,89,89,104,104,91,91],[4,6,-1,-2,0,0,103,89,89,89,89,89,91,91,91,91],[6,6,0,-1,2,0,79,90,90,90,56,91,90,90,56,91],[4,6,-1,-1,0,0,105,91,91,91,91,91,91,91,91,91],[7,5,1,-2,0,0,106,92,92,92,93,93,107,107,95,95],[7,5,-1,-2,0,0,106,93,93,93,93,93,95,95,95,95],[5,5,1,-1,2,0,81,94,94,94,95,61,94,94,95,61],[7,5,-1,-1,0,0,108,95,95,95,95,95,95,95,95,95],[4,5,0,-2,0,0,109,96,96,96,97,97,110,110,99,99],[4,5,-1,-2,0,0,109,97,97,97,97,97,99,99,99,99],[5,5,0,-1,1,0,82,98,98,98,61,99,98,98,61,99],[4,5,-1,-1,0,0,111,99,99,99,99,99,99,99,99,99],[7,6,-3,-2,0,0,112,100,100,100,85,85,102,102,87,87],[7,6,1,-1,0,0,84,101,101,101,87,87,101,101,87,87],[7,6,-3,-1,0,0,100,102,102,102,87,87,102,102,87,87],[4,6,-3,-2,0,0,113,103,103,103,89,89,105,105,91,91],[4,6,0,-1,0,0,88,104,104,104,91,91,104,104,91,91],[4,6,-3,-1,0,0,103,105,105,105,91,91,105,105,91,91],[7,5,-3,-2,0,0,114,106,106,106,93,93,108,108,95,95],[7,5,1,-1,0,0,92,107,107,107,95,95,107,107,95,95],[7,5,-3,-1,0,0,106,108,108,108,95,95,108,108,95,95],[4,5,-3,-2,0,0,115,109,109,109,97,97,111,111,99,99],[4,5,0,-1,0,0,96,110,110,110,99,99,110,110,99,99],[4,5,-3,-1,0,0,109,111,111,111,99,99,111,111,99,99],[7,6,-3,1,0,1,116,112,112,112,117,117,118,102,119,87],[4,6,-3,0,0,2,120,113,113,113,121,121,105,122,91,123],[7,5,-3,1,0,2,116,114,114,114,124,124,118,108,119,95],[4,5,-3,0,0,1,120,115,115,115,125,125,111,122,99,123],[7,7,-3,1,0,0,126,116,116,116,127,127,118,118,119,119],[7,6,-1,1,0,1,112,117,117,117,117,117,119,87,119,87],[7,7,-3,-1,0,0,128,118,118,118,119,119,118,118,119,119],[7,7,-1,-1,0,0,118,119,119,119,119,119,119,119,119,119],[4,4,-3,0,0,0,129,120,120,120,130,130,122,122,123,123],[4,6,-1,0,0,2,113,121,121,121,121,121,91,123,91,123],[4,4,-3,-1,0,0,131,122,122,122,123,123,122,122,123,123],[4,4,-1,-1,0,0,122,123,123,123,123,123,123,123,123,123],[7,5,-1,1,0,2,114,124,124,124,124,124,119,95,119,95],[4,5,-1,0,0,1,115,125,125,125,125,125,99,123,99,123],[7,7,-3,-4,0,0,132,126,126,128,133,133,118,118,119,119],[7,7,-1,1,0,0,116,127,127,127,127,127,119,119,119,119],[7,7,-3,-2,0,0,126,128,128,128,134,134,118,118,119,119],[4,4,-3,-4,0,0,135,129,129,131,136,136,122,122,123,123],[4,4,-1,0,0,0,120,130,130,130,130,130,123,123,123,123],[4,4,-3,-2,0,0,129,131,131,131,137,137,122,122,123,123],[7,7,-2,-2,0,0,132,138,139,132,134,134,140,140,119,119],[7,7,-1,-4,0,0,126,133,133,134,133,133,119,119,119,119],[7,7,-1,-2,0,0,128,134,134,134,134,134,119,119,119,119],[4,4,-2,-2,0,0,135,141,142,135,137,137,143,143,123,123],[4,4,-1,-4,0,0,129,136,136,137,136,136,123,123,123,123],[4,4,-1,-2,0,0,131,137,137,137,137,137,123,123,123,123],[7,7,3,-2,1,0,144,138,138,138,134,145,146,146,119,147],[7,7,2,-2,2,0,148,139,139,139,134,149,150,150,119,151],[7,7,-2,-1,0,0,132,146,150,140,119,119,140,140,119,119],[4,4,3,-2,2,0,152,141,141,141,153,137,154,154,155,123],[4,4,2,-2,1,0,156,142,142,142,157,137,158,158,159,123],[4,4,-2,-1,0,0,135,154,158,143,123,123,143,143,123,123],[6,7,3,-2,0,0,160,144,144,144,145,145,161,161,147,147],[6,7,-1,-2,0,0,160,145,145,145,145,145,147,147,147,147],[7,7,3,-1,1,0,138,146,146,146,119,147,146,146,119,147],[6,7,-1,-1,0,0,162,147,147,147,147,147,147,147,147,147],[5,7,2,-2,0,0,163,148,148,148,149,149,164,164,151,151],[5,7,-1,-2,0,0,163,149,149,149,149,149,151,151,151,151],[7,7,2,-1,2,0,139,150,150,150,119,151,150,150,119,151],[5,7,-1,-1,0,0,165,151,151,151,151,151,151,151,151,151],[6,4,3,-2,0,0,166,152,152,152,153,153,167,167,155,155],[6,4,-1,-2,0,0,166,153,153,153,153,153,155,155,155,155],[4,4,3,-1,2,0,141,154,154,154,155,123,154,154,155,123],[6,4,-1,-1,0,0,168,155,155,155,155,155,155,155,155,155],[5,4,2,-2,0,0,169,156,156,156,157,157,170,170,159,159],[5,4,-1,-2,0,0,169,157,157,157,157,157,159,159,159,159],[4,4,2,-1,1,0,142,158,158,158,159,123,158,158,159,123],[5,4,-1,-1,0,0,171,159,159,159,159,159,159,159,159,159],[6,7,-3,-2,0,0,172,160,160,160,145,145,162,162,147,147],[6,7,3,-1,0,0,144,161,161,161,147,147,161,161,147,147],[6,7,-3,-1,0,0,160,162,162,162,147,147,162,162,147,147],[5,7,-3,-2,0,0,173,163,163,163,149,149,165,165,151,151],[5,7,2,-1,0,0,148,164,164,164,151,151,164,164,151,151],[5,7,-3,-1,0,0,163,165,165,165,151,151,165,165,151,151],[6,4,-3,-2,0,0,174,166,166,166,153,153,168,168,155,155],[6,4,3,-1,0,0,152,167,167,167,155,155,167,167,155,155],[6,4,-3,-1,0,0,166,168,168,168,155,155,168,168,155,155],[5,4,-3,-2,0,0,175,169,169,169,157,157,171,171,159,159],[5,4,2,-1,0,0,156,170,170,170,159,159,170,170,159,159],[5,4,-3,-1,0,0,169,171,171,171,159,159,171,171,159,159],[6,7,-3,3,0,1,53,172,172,172,176,176,162,55,147,56],[5,7,-3,2,0,2,58,173,173,173,177,177,165,60,151,61],[6,4,-3,3,0,2,53,174,174,174,178,178,55,168,56,155],[5,4,-3,2,0,1,58,175,175,175,179,179,60,171,61,159],[6,7,-1,3,0,1,172,176,176,176,176,176,147,56,147,56],[5,7,-1,2,0,2,173,177,177,177,177,177,151,61,151,61],[6,4,-1,3,0,2,174,178,178,178,178,178,56,155,56,155],[5,4,-1,2,0,1,175,179,179,179,179,179,61,159,61,159]]</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), text=(id,v)=>$(id).textContent=v;
+const states=JSON.parse($('states').textContent);
+const modes={'-1':'Boot check','-2':'Ready','-3':'Offering','-4':'Reply ready'};
+const name=phase=>modes[phase]||'Saving '+((phase&1)?'M':'E');
+const tag=im=>(im&4)?'9 · '+(((im>>1)^im)&1)+' · '+(im&2?'M':'E'):'Blank';
+let trace=[];
+function top(){return trace[trace.length-1]}
+function live(){return states[top().id]}
+function shut(){
+ const [a,b,l,r,ma,mb]=live(),who=$('who').value;
+ return (who==='receiver'?0:ma)||(who==='sender'?0:mb);
+}
+function bits(id,x,active){
+ $(id).innerHTML=[4,2,1].map((b,i)=>'<div class="bit '+(b&x?'on ':'')+(active===b?'pending':'')+'"><small>'+['V','X','Y'][i]+'</small><b>'+((b&x)?1:0)+'</b></div>').join('');
+}
+function show(){
+ const row=top(),[a,b,l,r,ma,mb]=live();
+ for(const [id,x] of [['tagS',a],['tagR',b]]){text(id,tag(x));$(id).classList.toggle('empty',!(x&4))}
+ bits('s',a,ma);bits('r',b,mb);text('left',name(l));text('right',name(r));
+ $('byte').disabled=!shut();
+ $('back').disabled=trace.length===1;
+ $('M').disabled=$('E').disabled=l!==-2;
+ $('drop').disabled=r!==-4;
+ $('drain').disabled=$('tick').disabled=l===-2&&r===-2;
+ text('help',shut()?'Cut inside the highlighted write. 00 leaves a 1. FF or any partial nonzero byte leaves a 0.':'No write on the selected side. The cut drops temporary work and keeps all three cells.');
+ text('headline',row.head);text('detail',row.note);
+ text('observer','Independent count · sent '+row.sent+' / accepted '+row.accepted+' / duplicate offers '+row.duplicates);
+ $('events').innerHTML=trace.slice(-20).reverse().map(t=>'<li>'+t.n+' · '+t.head+' · '+tag(states[t.id][0])+'  /  '+tag(states[t.id][1])+'</li>').join('');
+ $('events').scrollTop=0;
+}
+function action(ix,draw=true){
+ const old=top(),[s,r,t,u,ms,mr]=live(),id=live()[6+ix],next=states[id];
+ let sent=old.sent,accepted=old.accepted,duplicates=old.duplicates;
+ let head='Clock advanced', note='Step again or let both sides settle.';
+ if(ix===1||ix===2){head='New verdict offered';note='It can still be lost. Its receipt has not been committed.'}
+ if(ix===3){head='Reply lost';note='The receiver keeps the record. The sender still needs an acknowledgment.'}
+ if(ix>=4){
+   const who=['Sender','Receiver','Both'][Math.floor((ix-4)/2)];
+   head=who+' · power interrupted';
+   note='The fixed ID is still 9. The reset endpoint rereads its persistent cells. Restore and settle to finish recovery.';
+   if((ms&&who!=='Receiver')||(mr&&who!=='Sender'))note='A write was interrupted. The visible record is still the old one. The phase has to be read back.';
+ }
+ if(ix===0 && (t===-1||u===-1)){head='Boot check';note='A saved sender record is offered again, even when its reply might have been lost.'}
+ if(ix===0 && t===-3 && u===-2 && next[3]>=0){head='Received on the wire';note='The receiver still has to commit this record.'}
+ if(ix===0 && t===-3 && u===-2 && next[3]===-4){
+   head='Duplicate recognized';note='Both phase and verdict match. Reply again without accepting another result.';duplicates++;
+ }
+ if(ix===0 && u===-4 && t===-3){head='Acknowledged';note='Both endpoints agree. A new verdict may now be submitted.'}
+ if(ix===0 && next[3]===-4 && u>=0){head='Reply ready';note='The receiver has saved the verdict. A blackout here hides the acknowledgment.'}
+ if(tag(next[0])!==tag(s)){
+   sent++;head=(ix>=4?'Cut · ':'')+'Sender committed '+tag(next[0]);note='This verdict is now recoverable. It must reach the receiver before the next verdict can start.';
+ }
+ if(tag(next[1])!==tag(r)){
+   accepted++;head=(ix>=4?'Cut · ':'')+'Receiver accepted '+tag(next[1]);note='The receiver has a durable record. A retry must not count it twice.';
+ }
+ if(ix===0 && (ms||mr) && head==='Clock advanced'){head='Hidden data prepared';note='The validity marker is still clear. A partially prepared first record remains blank.'}
+ trace.push({n:old.n+1,id,head,note,sent,accepted,duplicates});if(draw)show();
+}
+function drain(draw=true){
+ const n=top().duplicates, accepted=top().accepted;
+ let steps=0;
+ while((live()[2]!==-2||live()[3]!==-2)&&steps++<24) action(0,false);
+ if(live()[2]!==-2||live()[3]!==-2)throw Error('recovery failed');
+ const row=top();
+ if(draw){
+  row.note=row.duplicates>n?'The receiver already had this result. It acknowledged the replay without accepting it twice.':
+   row.accepted>accepted?'One result reached the receiver. Both ends agree.':'Both ends are ready. An uncommitted attempt can disappear.';
+  row.head='Recovered · '+tag(live()[0]);show();
+ }
+}
+function reset(mode){
+ trace=[{id:0,n:0,sent:0,accepted:0,duplicates:0,head:'Factory blank',note:''}];
+ $('who').value='both';$('byte').value='00';$('byte').setCustomValidity('');
+ action(0,false);action(0,false);
+ if(mode!=='blank'){
+  action(1,false);for(let i=0;i<7;i++)action(0,false);
+  if(mode!=='ack'){drain(false);action(1,false)}
+  if(mode==='repeat')drain(false);
+ }
+ const r=top();
+ if(mode==='ack'){r.head='A result survived. Will the reply?';r.note='Cut both now. Then select Restore & settle. Watch the independent count when the same receipt comes back.'}
+ if(mode==='tear'){r.head='The next M is being saved';r.note='Cut now with 00, then try the same preset with FF. The ID stays 9. The saved turn can differ.'}
+ if(mode==='repeat'){r.head='Same verdict, next turn';r.note='The receiver now holds 9 · 0 · M. Submit M again and settle to see the tag wrap.'}
+ if(mode==='blank'){r.head='Fresh pair';r.note='Offer a verdict and step through the first publication. X and Y can change while the stamp still says Blank.'}
+ show();
+}
+for(const id of ['ack','tear','repeat','blank'])$(id).onclick=()=>reset(id);
+$('tick').onclick=()=>action(0);$('M').onclick=()=>action(1);$('E').onclick=()=>action(2);
+$('drop').onclick=()=>action(3);$('back').onclick=()=>{if(trace.length>1)trace.pop();show()};
+$('drain').onclick=()=>drain();
+$('who').onchange=show;
+$('byte').oninput=()=>$('byte').setCustomValidity('');
+$('cut').onclick=()=>{
+ const val=$('byte').value;
+ if(shut()&&!/^[0-9a-f]{2}$/i.test(val)){$('byte').setCustomValidity('Enter two hexadecimal digits such as 00 or FF.');$('byte').reportValidity();return}
+ action(4+2*['sender','receiver','both'].indexOf($('who').value)+(val==='00'?0:1));
+};
+reset('ack');
+})();
+</script></body></html>

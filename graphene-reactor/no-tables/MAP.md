@@ -31,4 +31,4 @@ Generic synthesis with Yosys 0.33 and ABC disabled gave five flip-flops for the 
 
 ## Unresolved
 
-[What survives a full outage?](README.md#the-power-cut-challenge) The original tagger assumes a synchronized stream and an always-ready consumer. It has no durable history, unique per-device serial assignment, or guarantee of delivery.
+[Lights Out](../lights-out/README.md) answers [the power-cut question](README.md#the-power-cut-challenge) under an explicit storage and channel model. [What if the measurement is still in progress?](../lights-out/README.md#the-interrupted-measurement-challenge) The original tagger itself remains volatile.
