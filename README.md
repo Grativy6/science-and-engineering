@@ -28,6 +28,8 @@ This companion to Christopher D. Pang’s SLEEP v0.2 uses illustrative rates. It
 
 [**One Clock**](graphene-reactor/one-clock/README.md) · How much do we lose when one clock sets both readings? [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/one-clock/One-Clock.html) · [Read the timing proof](graphene-reactor/one-clock/one-clock.md) · [Try the hidden clock challenge](graphene-reactor/one-clock/README.md#the-hidden-clock-challenge)
 
+[**Hidden Clock**](graphene-reactor/hidden-clock/README.md) · What can the decoder tell from two readings without timestamps? [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/hidden-clock/Hidden-Clock.html) · [Read the proof](graphene-reactor/hidden-clock/hidden-clock.md) · [Try the ADC challenge](graphene-reactor/hidden-clock/README.md#the-adc-challenge)
+
 Follow one spot on a rotating copper collector from one exposure to the next. Does arriving carbon close the gap between two islands or add another layer?
 
 **Can we lower the hottest reading while giving every patch the same dose?** For a 150° plume and a cooling half-life of three pulse intervals, changing the advance from 30° to 150° lowers the peak heat index by 29.22%. Patch J gets five hits in both runs.

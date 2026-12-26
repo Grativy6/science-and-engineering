@@ -73,4 +73,6 @@ Suppose a single clock triggers the readings at its first and second ticks. [Whi
 
 [One Clock](../one-clock/README.md) answers that question for a known period. Now suppose the decoder knows only the setting on the dial. [How much uncertainty can it tolerate?](../one-clock/README.md#the-hidden-clock-challenge)
 
+[Hidden Clock](../hidden-clock/README.md) answers the timing question. Now round each noisy reading to a digital code. [How many fractional bits preserve the decision?](../hidden-clock/README.md#the-adc-challenge)
+
 [Back to Graphene Forge](../README.md) · [Collector design](../design/README.md)

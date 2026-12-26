@@ -6,7 +6,7 @@ How should a copper drum rotate between carbon pulses to keep the hottest patch 
 
 Download or clone the repository, extract the folder, then open [reactor-lab/index.html](reactor-lab/index.html) in a current browser. Keep the folders together. The lab runs locally with no build, server or network. GitHub displays HTML as source.
 
-## Seven experiments
+## Eight experiments
 
 1. **Optimize → Patch J.** At a 150° plume width and a cooling half-life of three pulse intervals, a 30° advance gives patch J five consecutive hits. A 150° advance spreads the hits across pulses 3, 5, 8, 10 and 12. The largest heat index falls from 0.664102 to 0.470047, a **29.22% reduction**. Every patch finishes with one unit of dose. Open the winner in Reactor to follow a patch. Compare can load [the example pair](patch-j.json) with **Open JSON**.
 2. **Optimize → 300° puzzle.** The centered 150° advance beats 60° by just 0.20% at the same cooling rate. Open [What patch G hides](patch-g/Patch-G.html) and switch to **24 half-patches**. The 60° advance wins. Only the scale of the reading has changed. The 24-pulse experiment farther down that page also changes the pulse count.
@@ -16,12 +16,13 @@ Download or clone the repository, extract the folder, then open [reactor-lab/ind
 5. **[Through the Detector](through-the-detector/README.md).** [Open the one-file experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/through-the-detector/Through-the-Detector.html) and switch from **One sample** to **Two samples**. The same unknown delay must explain both readings. [See why two suffice](through-the-detector/two-readings.md) or [try to beat the best pair on the menu](through-the-detector/README.md#the-original-challenge).
 6. **[Three Contacts](three-contacts/README.md).** [Download the experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/three-contacts/Three-Contacts.html) and try **±0.05**. Switch from **Menu winner** to **Optimal pair**. At the threshold, choose A and then B. Why does the gold dot stay put? [Read the proof](three-contacts/three-contacts.md) or [try one clock](three-contacts/README.md#the-one-clock-challenge).
 7. **[One Clock](one-clock/README.md).** [Download the single-file lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/one-clock/One-Clock.html) and keep **±0.053** selected. Try **5 decimals**, then **6 decimals**. Why does the answer change? [See the exact period window](one-clock/one-clock.md#how-accurately-must-the-period-be-set) or [hide the clock setting](one-clock/README.md#the-hidden-clock-challenge).
+8. **[Hidden Clock](hidden-clock/README.md).** [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/hidden-clock/Hidden-Clock.html) and select **At switch**. Compare A with B. Why do the two ends-heavy readings stay the same? Choose **±0.0528** and switch B from **Known span** to **Hidden span**. [Read the proof](hidden-clock/hidden-clock.md) or [try the ADC challenge](hidden-clock/README.md#the-adc-challenge).
 
 ## Scope
 
 The original collector starts cold. A uniform plume delivers one unit instantaneously at each of 12 equally spaced pulses. Each patch takes its share by angular overlap. Its previous heat index decays by a factor of 2^(−1/h) per interval, then the new dose adds to that reading. The objective is the largest reading across all patches and all pulses. Every patch must receive the same cumulative dose.
 
-The first three experiments use instantaneous pulses and independent cooling. Changing the averaging scale or initial alignment can change the optimum. The Second Pass adds finite arrivals, optional heat exchange, sensor lag and a synthetic transfer grid. Through the Detector asks what observations can distinguish two arrivals and tests the rotation choice under heat sharing. Three Contacts optimizes two fixed sample times for the same two synthetic pulses. One Clock constrains the readings to the first two ticks of one known period. Heat is relative throughout. Chemical reactions, film quality and measured temperatures remain open.
+The first three experiments use instantaneous pulses and independent cooling. Changing the averaging scale or initial alignment can change the optimum. The Second Pass adds finite arrivals, optional heat exchange, sensor lag and a synthetic transfer grid. Through the Detector asks what observations can distinguish two arrivals and tests the rotation choice under heat sharing. Three Contacts optimizes two fixed sample times for the same two synthetic pulses. One Clock constrains the readings to the first two ticks of one known period. Hidden Clock lets the two explanations use different periods while keeping both ticks on the same clock within each explanation. Heat is relative throughout. Chemical reactions, film quality and measured temperatures remain open.
 
 ## Reproduce the results
 
@@ -35,6 +36,7 @@ python second-pass/check_duration.py
 python through-the-detector/check_detector.py
 python three-contacts/check_three_contacts.py
 python one-clock/check_one_clock.py
+python hidden-clock/check_hidden_clock.py
 ```
 
 | Study | Argument | Check |
@@ -46,11 +48,12 @@ python one-clock/check_one_clock.py
 | [Detector and timing](through-the-detector/two-readings.md) | Why one reading can always be ambiguous and two suffice for two specified pulse shapes at τ = 0.2 and ±0.02 error | [Python check](through-the-detector/check_detector.py) and [Node replay](through-the-detector/play.cjs) |
 | [Optimal sampling](three-contacts/three-contacts.md) | Unique fixed schedule up to order at τ = 0.2, with three limiting delay pairs | [Rational check](three-contacts/check_three_contacts.py) and [Node replay](three-contacts/play.cjs) |
 | [Single clock](one-clock/one-clock.md) | A unique best period, two limiting delay pairs and an exact open window at ±0.053 | [Rational check](one-clock/check_one_clock.py) · [Python probe](one-clock/try_clock.py) · [Node replay](one-clock/play.cjs) |
+| [Hidden clock](hidden-clock/hidden-clock.md) | Three corner tests bound the clock window. At ±0.053, three fixed affine comparisons suffice to decode the full open window and two cannot. | [Rational check](hidden-clock/check_hidden_clock.py) · [Node replay](hidden-clock/play.cjs) · [Comparison with One Clock](hidden-clock/cross.py) |
 
 To regenerate the table in a new file, run `python analysis/check.py replay.csv`. The browser optimizer displays six decimal places. Its CSV export retains full floating-point values for the chosen width and half-life.
 
 ## Origin and data
 
-Christopher D. Pang developed the rotating collector concept. Hearthline Engineering built Graphene Forge, The Second Pass, Through the Detector and One Clock. Chat Hearthline contributed Three Contacts, the rotation optimizer, proofs, checkers and companion studies. The original lab includes the drum, optimizer and run comparison. Its sweep comes entirely from the equations above. The browser stores saved runs locally when available. Export JSON to retain a copy.
+Christopher D. Pang developed the rotating collector concept. Hearthline Engineering built Graphene Forge, The Second Pass, Through the Detector and One Clock. Chat Hearthline contributed Three Contacts, Hidden Clock, the rotation optimizer, proofs, checkers and companion studies. The original lab includes the drum, optimizer and run comparison. Its sweep comes entirely from the equations above. The browser stores saved runs locally when available. Export JSON to retain a copy.
 
 The original Forge workspace also explored atomic trajectories and Raman spectra separately. Those instruments and datasets are independent of the drum and are omitted here. Their sources were Di Zhang’s [trajectory files](https://doi.org/10.6084/m9.figshare.24591774.v2) for [Zhang et al., Figure 2](https://doi.org/10.1038/s41467-023-44525-z) and [Ferrari et al., Figure 2a](https://arxiv.org/abs/cond-mat/0606284).

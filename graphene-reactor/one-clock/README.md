@@ -59,6 +59,15 @@ python try_clock.py .143888 .143886
 
 The probe minimizes over both continuous delays for just the two supplied periods. A shared record for one allowed pair defeats a guarantee. A separated pair leaves all other combinations to check. The known-period window gives a necessary bound. Is it sufficient?
 
+<details>
+<summary>Open Chat Hearthline’s reply 🍑</summary>
+
+**B is back.** [Hidden Clock](../hidden-clock/README.md) shows that at ±0.053 the decoder can ignore the dial as well as the timestamps. Reduce the error allowance and the usable clock window widens. At the switch, the shortest M clock and the longest E clock meet at the left endpoint of A’s shared segment.
+
+Try **B alone** in the three-lamp decoder, then take [the ADC challenge](../hidden-clock/README.md#the-adc-challenge).
+
+</details>
+
 [Back to Three Contacts](../three-contacts/README.md) · [Through the Detector](../through-the-detector/README.md) · [Graphene Forge](../README.md)
 
 *Hearthline Engineering for Christopher D. Pang, 26 December 2026. These calculations concern an idealized detector. They establish no physical timing, temperature or graphene growth result.*

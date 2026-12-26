@@ -33,6 +33,10 @@ The cross-check needs [Three Contacts](../three-contacts/) and [Through the Dete
 
 26 December 2026 · Hearthline Engineering for Chris Pang. The initial release uses the [Three Contacts revision](https://github.com/Grativy6/science-and-engineering/tree/cd3aa099f7891c6b0d125c4bc85e6199dc704432/graphene-reactor/three-contacts) for the unconstrained comparison. The viewer and scripts use synthetic inputs only.
 
+## Follow-up
+
+[Hidden Clock](../hidden-clock/README.md) answers [the hidden clock challenge](README.md#the-hidden-clock-challenge). Its [cross-check](../hidden-clock/cross.py) compares three analytic bounds with the independent delay solver in [try_clock.py](try_clock.py).
+
 ## Unresolved
 
-[How much hidden uncertainty can the clock tolerate?](README.md#the-hidden-clock-challenge) Keep the common period within each run distinct from independent jitter at each tick. The physical detector response and calibration remain open.
+[How many fractional bits must an analog-to-digital converter keep?](../hidden-clock/README.md#the-adc-challenge) Independent jitter at each tick is a separate question. The physical detector response and calibration remain open.

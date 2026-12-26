@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 466" width="1000" height="466" role="img" aria-labelledby="title desc">
+<title id="title">Hidden Clock · The return of B</title>
+<desc id="desc">Each axis runs from the shortest to the longest period of the known-clock window, including its limiting endpoints. Equal periods lie on the diagonal from C to A. At corner B the middle-heavy pulse uses the shortest period and the ends-heavy pulse uses the longest. As the permitted error falls and the window widens, their sets of readings go from separate to touching to overlapping.</desc>
+<style>
+text{font-family:Arial,sans-serif;fill:#f6efe4;font-size:20px}
+.title{font-size:31px;font-weight:bold}
+.small{fill:#c0c3bd;font-size:17px}
+.cap{fill:#c0c3bd;font-size:16px;font-weight:bold;letter-spacing:1.1px}
+.mint{fill:#75ddc7}.copper{fill:#ffae7c}.gold{fill:#ffdc83}
+.key{font-size:22px;font-weight:bold}
+.tick{font-family:monospace;font-size:20px}
+.dark{font-size:22px;font-weight:bold;fill:#141414}
+</style>
+<rect width="1000" height="466" rx="16" fill="#181a19"/>
+<text class="title" x="32" y="48">The return of B</text>
+<text x="964" y="45" text-anchor="end" class="small">HIDDEN CLOCK  /  GRAPHENE FORGE</text>
+<path d="M32 70H968M404 93V435" fill="none" stroke="#414642"/>
+<rect x="99" y="119" width="240" height="240" rx="2" fill="#21302c" stroke="#78a496" stroke-width="2"/>
+<path d="M159 119V359M219 119V359M279 119V359M99 179H339M99 239H339M99 299H339" fill="none" stroke="#385048"/>
+<path d="M99 359L339 119" stroke="#dfd6c6" stroke-width="2" stroke-dasharray="6 6"/>
+<g transform="translate(219 239) rotate(-45)">
+<rect x="-74" y="-15" width="148" height="30" fill="#21302c" rx="4"/>
+<text text-anchor="middle" y="7">Equal periods</text>
+</g>
+<g text-anchor="middle">
+<circle cx="99" cy="119" r="28" fill="none" stroke="#ffdc83" stroke-opacity=".38" stroke-width="2"/>
+<circle cx="99" cy="119" r="21" fill="#ffdc83"/>
+<text x="99" y="127" class="dark">B</text>
+<g fill="#181a19" stroke="#d3d3c8" stroke-width="2">
+<circle cx="339" cy="119" r="19"/><circle cx="99" cy="359" r="19"/>
+</g>
+<text x="339" y="127" class="key">A</text>
+<text x="99" y="367" class="key">C</text>
+<text x="99" y="402" class="small">Low</text>
+<text x="339" y="402" class="small">High</text>
+<text x="219" y="437" class="copper">M period →</text>
+<text transform="translate(33 239) rotate(-90)" class="mint">E period →</text>
+</g>
+<text x="59" y="125" class="small" text-anchor="end">High</text>
+<text x="59" y="365" class="small" text-anchor="end">Low</text>
+<text x="438" y="118" class="key">At B, the two clocks disagree.</text>
+<text x="438" y="155" class="copper">M · Middle-heavy pulse, shortest period</text>
+<text x="438" y="186" class="mint">E · Ends-heavy pulse, longest period</text>
+<text x="438" y="236" class="cap">ERROR PER READING</text>
+<text x="705" y="236" class="cap">READINGS AT B</text>
+<rect x="424" y="298" width="544" height="51" rx="7" fill="#393124"/>
+<path d="M426 250H968M426 396H968" stroke="#434742"/>
+<text x="438" y="282" class="tick">±0.053</text>
+<text x="438" y="331" class="tick gold">±0.052827604998…</text>
+<text x="438" y="379" class="tick">±0.0528</text>
+<text x="705" y="282">Separate</text>
+<text x="705" y="331" class="gold" font-weight="bold">Touching</text>
+<text x="705" y="379">Overlapping</text>
+<text x="438" y="429" class="small">Each row uses the limits of its known-period window.</text>
+</svg>
