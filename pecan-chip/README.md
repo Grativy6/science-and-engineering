@@ -1,5 +1,9 @@
 # PECAN · What is a machine allowed to do?
 
+[**May I Ask?**](../ember-core/may-i-ask/README.md) · [Download the offline experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/may-i-ask/May-I-Ask.html) · [Compare the two requests](../ember-core/may-i-ask/design.md)
+
+Ember Core produces two different requests on the same input. Set one independent human permission and watch what the question display does.
+
 [**The Last Word**](the-last-word/README.md) · [Download the offline handoff](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-last-word/The-Last-Word.html) · [Read the transfer argument](the-last-word/design.md)
 
 Freeze one reader, move the four household seats and try delivering an old message to its replacement. Compare a verified handoff with a stale backup.

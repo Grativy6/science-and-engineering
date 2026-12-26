@@ -1,0 +1,20 @@
+# Ember Core map
+
+## Human notes
+
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published these processor and PECAN experiments with synthetic numerical inputs. The permission question came from comparing two rounding paths in a trained writer. The public study reproduces the mechanism on a designed example.
+
+## Routes
+
+- [Start here and run the checks](README.md) · [The First Sum](The-First-Sum.html) · [Instruction guide](README.md#instruction-guide) · [Exact reference](reference.py) · [Clocked CPU checks](rtl.py) · [Bench](bench.sv)
+- [Standalone layer](first-layer/README.md) · [Complete inference path](whole-model/README.md) · [Public signals](whole-model/signals.json)
+- [May I Ask?](may-i-ask/README.md) · [Controlled output](may-i-ask/design.md) · [Solver and test runner](may-i-ask/check_port.py) · [PECAN](../pecan-chip/MAP.md)
+- [Quick verifier](verify.py) · [Fresh Verilator build](simulate.py) · [Science and Engineering](../README.md)
+
+## Checks
+
+The reference reader checks eight programs, the split interval and 90 dock samples. Five generated response sequences took 170,717,355 simulated active clocks in total. Two arithmetic modes also ran a separate dense first-layer probe. The permission tests cover 6,643 single-symbol changes, 13 truncated frames, 512 single-symbol suffixes, 17 stop positions, 13 write delays, 22 cut boundaries and a bounded 28-sample solver check.
+
+## Unresolved
+
+A spent grant can outlive a lost display. A silent turn can leave a grant available. Physical memory timing, trusted input paths and the desired lifetime of consent remain open.

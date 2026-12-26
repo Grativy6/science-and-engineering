@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember · The first sum</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f6f1e7;--muted:#b5c7c8;--edge:#394c52;--sea:#73e6c6;--peach:#ffa578;--gold:#ffdd91;--tile:#17272c;--code:Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#1b3437,transparent 62%),#0b161b;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(94%,1150px);margin:0 auto 32px}a{color:var(--sea);text-underline-offset:4px}
+nav,footer,.line,.opts,header{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}
+nav,footer{font:14px/1.6 var(--code);color:var(--muted);border-bottom:1px solid var(--edge);padding:16px 0}
+header{padding:23px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5vw,64px);letter-spacing:-.052em;line-height:1.1;margin-bottom:10px}
+h2{font-size:20px;letter-spacing:-.025em}h3{font-size:16px}p{color:var(--muted);max-width:765px}
+.badge,.jump{font:600 13px var(--code);color:var(--gold);letter-spacing:.09em;text-transform:uppercase}
+.badge{padding-left:14px;border-left:3px solid currentColor;line-height:1.85}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(344px,1fr);gap:15px}
+.card,details{padding:20px;border:1px solid var(--edge);border-radius:17px;background:var(--tile);min-width:0}
+button,select,input{font:600 14px system-ui;cursor:pointer;color:inherit;background:#203338;min-width:0;max-width:100%;border:1px solid #52666d;border-radius:8px;padding:8px 10px}
+button:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17262c}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+input[type=range]{width:100%;padding:0;margin:9px 0 1px;accent-color:var(--gold)}label,p.small,small{font-size:14px;color:var(--muted)}
+input[type=checkbox]{accent-color:var(--sea);margin:0 9px 0 0;width:16px;height:16px;vertical-align:middle}
+.opts{gap:6px;justify-content:flex-start;margin-top:10px}.opts button{flex:1;white-space:nowrap;padding:8px}
+.line{margin:10px 0}.sea,.yes{color:var(--sea)}.gold,output{color:var(--gold)}.peach,.no{color:var(--peach)}
+hr{height:1px;border:0;background:var(--edge);margin:15px 0}svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--code)}
+small{font:12px/1.5 var(--code);letter-spacing:.055em;text-transform:uppercase;display:block}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.readings div{background:#0e1c21;border-radius:9px;padding:11px;overflow-wrap:anywhere}
+.readings strong{font:23px/1.45 var(--code);display:block;margin-top:4px}
+code,output{font:16px var(--code)}.report{background:#103630;border-left:4px solid var(--sea);border-radius:8px;padding:12px 15px;margin-top:12px}
+.report p{font-size:15px;color:#ddeadf;margin-top:5px}.warn{background:#382820;border-color:var(--peach)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:bold;color:var(--sea)}details p{margin-top:10px;max-width:950px}
+@media(max-width:935px){.grid{grid-template-columns:1fr}.badge{display:none}main{width:min(94%,760px)}}
+@media(max-width:530px){.card,details{padding:13px}.opts button{font-size:13px}.readings{gap:5px}.readings div{padding:8px}.readings strong{font-size:clamp(14px,4.4vw,20px)}small{font-size:11px;letter-spacing:0}nav,footer{font-size:12px}.jump{font-size:11px}nav span{display:none}.report p{font-size:14px}header{padding:16px 0}h2{font-size:18px}}
+</style>
+<style>
+body{background:radial-gradient(ellipse at 13% -14%,#493127,transparent 58%),#10181c}
+header{padding:18px 0}.badge{color:var(--peach)}h1{font-size:clamp(44px,5vw,62px)}
+.grid{grid-template-columns:minmax(0,1.6fr) minmax(365px,1fr)}
+.card{padding:18px}#program{margin-top:9px}.inst{display:grid;grid-template-columns:31px 48px 1fr 55px;gap:5px;align-items:center;padding:6px 7px;font:15px var(--code);color:#d5e4e0;background:#101d22;border-radius:0;border:1px solid transparent;width:100%;text-align:left;font-weight:400}
+.inst span:last-child{text-align:right}.inst span:nth-child(2){color:var(--dim)}.inst.hot{background:#433528;border-color:#ffb681;color:#ffdd91}
+#flow{background:#0c191e;border-radius:10px}#machine{margin:12px 0}
+#machine button{font-size:14px}#computer{font:14px var(--code);color:var(--muted)}
+#trace{margin-top:10px}.line{margin:5px 0 10px}.readings{grid-template-columns:1fr 1fr}
+.readings strong{font-size:clamp(18px,2vw,26px)}#notes{margin-top:14px;padding:14px 17px;font-size:14px}
+#diff{font:16px var(--code);color:var(--gold)}
+#explain{margin-top:12px;font-size:14px}#delta{font:14px var(--code)}#cycle{width:100%}
+@media(max-width:935px){.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.card{padding:13px}#machine button{font-size:12px;padding:6px}#machine{display:grid;grid-template-columns:1fr 1fr}.inst{font-size:13px}.opts button{font-size:12px}.jump{letter-spacing:0}}
+</style></head><body>
+<main><nav><a href="may-i-ask/May-I-Ask.html">May I Ask?</a><span>EMBER / CPU 01</span><a href="README.md">Instruction guide ↗</a></nav>
+<header><div><h1>The first sum<span class="peach">.</span></h1>
+<p>A generated row of 136 products. Step through a tiny CPU program and watch the running total change when multiplication and addition share a rounding step.</p></div>
+<div class="badge">Public example<br>Synthetic inputs</div></header>
+<section class="grid"><article class="card">
+<div class="line"><h2>Inside the processor</h2><span id="computer"></span></div>
+<svg id="flow" viewBox="0 0 620 165" role="img" aria-label="Instruction, register and arithmetic trace"></svg>
+<div class="opts" id="machine"><button id="start">Start</button><button id="next">Step once</button><button id="sum">Next sum</button><button id="end">Finish</button></div>
+<div class="line"><label for="cycle">Instructions completed</label><output id="position"></output></div><input type="range" id="cycle" min="0" step="1">
+<p id="opnote" class="small"></p>
+<hr>
+<div class="line"><h2 id="extent"></h2><span id="diff"></span></div>
+<div class="readings"><div><small>Multiply then add</small><strong class="peach" id="split"></strong><span id="sa"></span></div><div><small>Fused</small><strong class="sea" id="fused"></strong><span id="fa"></span></div></div>
+<div class="report" id="report" role="status"><h3 id="headline"></h3><p id="message"></p></div>
+<div class="opts"><button id="diverge">First difference</button><button id="last">Last sum</button></div>
+</article><article class="card">
+<div class="line"><h2>Instruction memory</h2><small>16-bit words</small></div>
+<div class="opts"><button data-mode="0">Separate</button><button data-mode="1">Fused</button></div>
+<div class="opts"><button data-len="8">First 8</button><button data-len="136">Full 136</button></div>
+<div class="opts"><button data-rev="0">Forward</button><button data-rev="1">Reverse</button></div>
+<div id="program"></div>
+<p id="explain">Gold marks the most recent instruction. Click a row to jump to its next execution, wrapping to the beginning of the trace if needed.</p>
+</article></section>
+<article id="notes" class="card"><b>What ran?</b> The SystemVerilog processor executed these programs on CPU in a simulator. This page replays the verified instruction order and precomputed arithmetic. The totals stop before bias, recurrence, gate activations and word selection. Nothing here predicts Ember’s next word or controls a device.</article>
+<footer>Ember Core · CPU simulation<a href="ember_core.sv">The core</a><a href="math_unit.sv">Arithmetic unit</a><a href="README.md#run-the-checks">Checks</a></footer>
+</main>
+<script type="application/json" id="fixture">{"8-0":{"rom":[[4608,5128,5640,6144,10816,11392,28528,31032,16961,17537,21241,14464,0],[4608,5128,5640,6144,10816,11392,35184,16961,17537,21242,14464,0]],"trace":[[1015150298,1015150298,1015150298],[1015385848,1023656681,1023656681],[1015624339,1028152370,1028152370],[1015865770,1032283780,1032283779],[1016110142,1034653076,1034653074],[1016357454,1037084200,1037084198],[1016607708,1039577887,1039577885],[1016860902,1041161132,1041161131]]},"8-1":{"rom":[[4608,5128,5640,6144,10816,11392,28528,31032,16961,17537,21241,14464,0],[4608,5128,5640,6144,10816,11392,35184,16961,17537,21242,14464,0]],"trace":[[1016860902,1016860902,1016860902],[1016607708,1025122913,1025122913],[1016357454,1029985160,1029985160],[1016110142,1033261268,1033261267],[1015865770,1035569470,1035569469],[1015624339,1037817315,1037817314],[1015385848,1040005537,1040005536],[1015150298,1041161132,1041161131]]},"136-0":{"rom":[[4608,5256,5768,6144,10816,11392,28528,31032,16961,17537,21241,14464,0],[4608,5256,5768,6144,10816,11392,35184,16961,17537,21242,14464,0]],"trace":[[1015150298,1015150298,1015150298],[1015385848,1023656681,1023656681],[1015624339,1028152370,1028152370],[1015865770,1032283780,1032283779],[1016110142,1034653076,1034653074],[1016357454,1037084200,1037084198],[1016607708,1039577887,1039577885],[1016860902,1041161132,1041161131],[1017117036,1042471642,1042471641],[1017376112,1043814536,1043814535],[1017638128,1045190182,1045190181],[1017903084,1046598948,1046598947],[1018170982,1048041201,1048041200],[1018441820,1049046654,1049046654],[1018715598,1049801819,1049801819],[1018992318,1050574279,1050574279],[1019271978,1051364218,1051364218],[1019554579,1052171819,1052171819],[1019840120,1052997266,1052997267],[1020128602,1053840744,1053840745],[1020420025,1054702436,1054702437],[1020714389,1055582525,1055582526],[1021011693,1056481196,1056481197],[1021311938,1057181620,1057181621],[1021615123,1057649813,1057649814],[1021921249,1058127572,1058127573],[1022230316,1058614989,1058614990],[1022542324,1059112157,1059112158],[1022857272,1059619167,1059619168],[1023175161,1060136111,1060136112],[1023453083,1060663081,1060663082],[1023614969,1061200169,1061200170],[1023778324,1061747466,1061747467],[1023943150,1062305065,1062305066],[1024109446,1062873057,1062873058],[1024277213,1063451535,1063451536],[1024446449,1064040590,1064040591],[1024617157,1064640314,1064640315],[1024789334,1065250799,1065250800],[1024962982,1065612677,1065612677],[1025138100,1065928819,1065928819],[1025314689,1066250479,1066250479],[1025492748,1066577703,1066577703],[1025672277,1066910538,1066910538],[1025853277,1067249029,1067249029],[1026035747,1067593222,1067593222],[1026219687,1067943163,1067943163],[1026405097,1068298898,1068298898],[1026591978,1068660473,1068660473],[1026780330,1069027934,1069027934],[1026970151,1069401327,1069401327],[1027161443,1069780698,1069780698],[1027354206,1070166093,1070166093],[1027548438,1070557558,1070557558],[1027744141,1070955138,1070955138],[1027941315,1071358880,1071358880],[1028139958,1071768830,1071768830],[1020043424,1071978368,1071978369],[1020363882,1072192914,1072192915],[1020687281,1072412513,1072412514],[1021013620,1072637211,1072637212],[1021342899,1072867054,1072867055],[1021675120,1073102088,1073102089],[1022010281,1073342359,1073342360],[1022348383,1073587912,1073587913],[1022689425,1073790309,1073790310],[1023033408,1073918438,1073918439],[1023380332,1074049277,1074049278],[1023570186,1074182849,1074182850],[1023746589,1074319177,1074319178],[1023924462,1074458285,1074458286],[1024103805,1074600195,1074600196],[1024284619,1074744930,1074744931],[1024466903,1074892513,1074892514],[1024650657,1075042968,1075042969],[1024835882,1075196317,1075196318],[1025022577,1075352583,1075352584],[1025210742,1075511789,1075511790],[1025400378,1075673958,1075673959],[1025591484,1075839113,1075839114],[1025784060,1076007277,1076007278],[1025978107,1076178473,1076178474],[1026173624,1076352724,1076352725],[1026370611,1076530053,1076530054],[1026569069,1076710483,1076710484],[1026768997,1076894037,1076894038],[1026970396,1077080737,1077080738],[1027173264,1077270607,1077270608],[1027377603,1077463670,1077463671],[1027583413,1077659949,1077659950],[1027790693,1077859467,1077859468],[1027999443,1078062246,1078062247],[1028209663,1078268310,1078268311],[1028421354,1078477682,1078477683],[1028634515,1078690384,1078690385],[1028849146,1078906440,1078906441],[1029065248,1079125872,1079125874],[1029282820,1079348704,1079348706],[1029501863,1079574959,1079574961],[1029722376,1079804659,1079804661],[1021560998,1079921284,1079921286],[1021858782,1080040236,1080040238],[1022159507,1080161537,1080161539],[1022463172,1080285211,1080285213],[1022769778,1080411280,1080411282],[1023079325,1080539767,1080539769],[1023391812,1080670696,1080670698],[1023558708,1080804089,1080804091],[1023717893,1080939969,1080939971],[1023878547,1081078359,1081078361],[1024040672,1081219282,1081219285],[1024204268,1081362762,1081362765],[1024369334,1081508821,1081508824],[1016191811,1081583500,1081583503],[1016445113,1081660157,1081660160],[1016701356,1081738816,1081738819],[1016960539,1081819500,1081819503],[1017222663,1081902232,1081902235],[1017487728,1081987035,1081987038],[1017755733,1082073932,1082073935],[1018026679,1082146689,1082146690],[1018300565,1082192266,1082192267],[1018577393,1082238924,1082238925],[1018857161,1082286675,1082286676],[1019139870,1082335530,1082335531],[1019425519,1082385501,1082385502],[1019714109,1082436599,1082436600],[1020005640,1082488836,1082488837],[1020300111,1082542223,1082542224],[1020597523,1082596772,1082596773],[1020897876,1082652494,1082652495],[1021201170,1082709401,1082709402],[1021507404,1082767504,1082767505],[1021816579,1082826815,1082826816],[1022128694,1082887345,1082887346],[1022443750,1082949106,1082949107]]},"136-1":{"rom":[[4608,5256,5768,6144,10816,11392,28528,31032,16961,17537,21241,14464,0],[4608,5256,5768,6144,10816,11392,35184,16961,17537,21242,14464,0]],"trace":[[1022443750,1022443750,1022443750],[1022128694,1030674830,1030674830],[1021816579,1035032712,1035032712],[1021507404,1038751323,1038751323],[1021201170,1041290384,1041290384],[1020897876,1043073498,1043073499],[1020597523,1044819068,1044819069],[1020300111,1046527462,1046527463],[1020005640,1048199047,1048199048],[1019714109,1049205095,1049205096],[1019425519,1050004630,1050004631],[1019139870,1050786312,1050786313],[1018857161,1051550325,1051550326],[1018577393,1052296852,1052296853],[1018300565,1053026077,1053026078],[1018026679,1053738184,1053738185],[1017755733,1054433357,1054433358],[1017487728,1055111780,1055111781],[1017222663,1055773636,1055773637],[1016960539,1056419110,1056419111],[1016701356,1057006496,1057006497],[1016445113,1057313126,1057313127],[1016191811,1057611840,1057611841],[1024369334,1058196075,1058196076],[1024204268,1058769994,1058769995],[1024040672,1059333688,1059333689],[1023878547,1059887249,1059887250],[1023717893,1060430769,1060430770],[1023558708,1060964340,1060964341],[1023391812,1061488054,1061488055],[1023079325,1062002003,1062002004],[1022769778,1062506279,1062506280],[1022463172,1063000973,1063000974],[1022159507,1063486178,1063486179],[1021858782,1063961985,1063961986],[1021560998,1064428486,1064428487],[1029722376,1065347286,1065347287],[1029501863,1065802760,1065802761],[1029282820,1066248424,1066248425],[1029065248,1066687289,1066687290],[1028849146,1067119401,1067119402],[1028634515,1067544806,1067544807],[1028421354,1067963549,1067963550],[1028209663,1068375677,1068375678],[1027999443,1068781236,1068781237],[1027790693,1069180271,1069180272],[1027583413,1069572829,1069572830],[1027377603,1069958955,1069958956],[1027173264,1070338696,1070338697],[1026970396,1070712097,1070712098],[1026768997,1071079204,1071079205],[1026569069,1071440063,1071440064],[1026370611,1071794721,1071794722],[1026173624,1072143223,1072143224],[1025978107,1072485615,1072485616],[1025784060,1072821943,1072821944],[1025591484,1073152253,1073152254],[1025400378,1073476591,1073476592],[1025210742,1073768413,1073768414],[1025022577,1073924679,1073924680],[1024835882,1074078028,1074078029],[1024650657,1074228483,1074228484],[1024466903,1074376066,1074376067],[1024284619,1074520801,1074520802],[1024103805,1074662711,1074662712],[1023924462,1074801819,1074801820],[1023746589,1074938147,1074938148],[1023570186,1075071719,1075071720],[1023380332,1075202558,1075202559],[1023033408,1075330686,1075330688],[1022689425,1075456127,1075456129],[1022348383,1075578904,1075578906],[1022010281,1075699039,1075699041],[1021675120,1075816556,1075816558],[1021342899,1075931477,1075931479],[1021013620,1076043826,1076043828],[1020687281,1076153625,1076153627],[1020363882,1076260898,1076260900],[1020043424,1076365667,1076365669],[1028139958,1076570642,1076570644],[1027941315,1076772513,1076772515],[1027744141,1076971303,1076971305],[1027548438,1077167035,1077167037],[1027354206,1077359732,1077359734],[1027161443,1077549418,1077549420],[1026970151,1077736115,1077736117],[1026780330,1077919846,1077919848],[1026591978,1078100634,1078100636],[1026405097,1078278502,1078278504],[1026219687,1078453473,1078453475],[1026035747,1078625570,1078625572],[1025853277,1078794815,1078794817],[1025672277,1078961232,1078961234],[1025492748,1079124844,1079124846],[1025314689,1079285674,1079285676],[1025138100,1079443745,1079443747],[1024962982,1079599080,1079599082],[1024789334,1079751701,1079751703],[1024617157,1079901632,1079901634],[1024446449,1080048896,1080048898],[1024277213,1080193515,1080193517],[1024109446,1080335513,1080335515],[1023943150,1080474913,1080474915],[1023778324,1080611737,1080611739],[1023614969,1080746009,1080746011],[1023453083,1080877751,1080877753],[1023175161,1081006987,1081006989],[1022857272,1081133739,1081133741],[1022542324,1081258031,1081258033],[1022230316,1081379885,1081379887],[1021921249,1081499325,1081499327],[1021615123,1081616373,1081616375],[1021311938,1081731053,1081731055],[1021011693,1081843387,1081843389],[1020714389,1081953398,1081953400],[1020420025,1082061109,1082061111],[1020128602,1082148488,1082148489],[1019840120,1082200078,1082200079],[1019554579,1082250553,1082250554],[1019271978,1082299924,1082299925],[1018992318,1082348203,1082348204],[1018715598,1082395401,1082395402],[1018441820,1082441529,1082441530],[1018170982,1082486599,1082486600],[1017903084,1082530623,1082530624],[1017638128,1082573612,1082573613],[1017376112,1082615577,1082615578],[1017117036,1082656530,1082656531],[1016860902,1082696483,1082696484],[1016607708,1082735447,1082735448],[1016357454,1082773433,1082773434],[1016110142,1082810453,1082810454],[1015865770,1082846519,1082846520],[1015624339,1082881642,1082881643],[1015385848,1082915833,1082915834],[1015150298,1082949104,1082949105]]}}</script>
+<script>
+"use strict";
+const $=x=>document.getElementById(x);
+const data=JSON.parse($("fixture").textContent);
+let mode=0,n=8,rev=0,pos=0,seq=[],rom=[],trace=[];
+const hx=(x,d=8)=>x.toString(16).toUpperCase().padStart(d,"0");
+const f=x=>new Float32Array(new Uint32Array([x]).buffer)[0];
+const ordered=x=>x>=2147483648?4294967296-x:2147483648+x;
+function make(){
+  const input=data[n+"-"+rev];
+  rom=input.rom[mode];trace=input.trace;
+  const ops=["HALT","MOVI","LD","ST","ADDI","BNE","MUL","ADD","FMA"];
+  const reg=Array(8).fill(0);
+  seq=[{ip:-1,pc:0,op:"RESET",k:0,info:"All registers are zero. PC points to the first instruction.",v:0}];
+  let pc=0,k=0;
+  while(seq.length<1500){
+    const ip=pc,i=rom[pc++],code=i>>12,d=i>>9&7,a=i>>6&7,b=i>>3&7,imm=(i&63)-(i&32?64:0);
+    const op=ops[code];let asm=op,note="",value=0;
+    if(code===1){value=reg[d]=i&511;asm+=" r"+d+", "+value;note="Initialize r"+d+" to "+value+"."}
+    if(code===2){
+      const addr=reg[a]+imm;value="["+addr+"]";asm+=" r"+d+", [r"+a+"]";
+      note="Read "+(d===5?"an embedding element":"an input weight")+" from word "+addr+" into r"+d+".";
+    }
+    if(code===6){value=hx(trace[k][0]);asm+=" r7, r5, r6";note="Round the product to binary32 in r7 before adding it."}
+    if(code===7||code===8){reg[4]=trace[k++][1+mode];value=hx(reg[4]);asm+=mode?" r4, r5, r6":" r4, r4, r7";note=mode?"Add the exact product to r4, then round once.":"Add the rounded product in r7 to r4, then round the sum."}
+    if(code===4){reg[d]=reg[a]+imm;value=reg[d];asm+=" r"+d+", r"+a+", "+imm;note="Advance the data pointer to word "+value+"."}
+    if(code===5){if(reg[d]!==reg[a])pc+=imm;asm+=" r"+d+", r"+a+", "+imm;value="PC "+pc;note=pc===4?"More products remain. Jump back to the two loads.":"The loop is complete. Continue to the store."}
+    if(code===3){asm+=" r"+d+", [r"+a+"]";value="["+reg[a]+"]";note="Write the final r4 bits to result word "+reg[a]+"."}
+    if(code===0){pc=ip;value="STOP";note="Halted after storing the result."}
+    seq.push({ip,pc,op,asm,k,info:note,v:reg[4],value});
+    if(!code)break;
+  }
+  $("cycle").max=seq.length-1;
+}
+function jump(k){pos=k===0?0:seq.findIndex(s=>s.k===k);render()}
+function render(){
+  const s=seq[pos],k=s.k,limit=seq.length-1;
+  $("cycle").value=pos;$("position").textContent=pos+" / "+limit;
+  $("computer").textContent="PC "+s.pc+" · r4 "+hx(s.v);
+  $("opnote").textContent=s.info;
+  $("next").disabled=pos===limit;$("sum").disabled=k===n;
+  const split=k?trace[k-1][1]:0, fused=k?trace[k-1][2]:0,delta=ordered(fused)-ordered(split);
+  $("extent").textContent="Sum after "+k+" of "+n;
+  $("diff").textContent=Math.abs(delta)+(Math.abs(delta)===1?" step apart":" steps apart");
+  $("split").textContent=hx(split);$("fused").textContent=hx(fused);
+  $("sa").textContent=f(split).toPrecision(10);$("fa").textContent=f(fused).toPrecision(10);
+  $("headline").textContent=delta===0?"The totals agree here.":"The "+(delta>0?"fused":"separate")+" total is larger.";
+  $("message").textContent=k===8&&rev===0?"The separate total leads by one representable step. Now select Full 136 and Last sum to see the order flip.":"Both totals include the same products in the same order. The two programs differ in where rounding occurs.";
+  const txt=(x,y,v,c="#d4e2e2",size=18)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="middle">'+v+'</text>';
+  const blocks=[["Executed",s.ip<0?"—":hx(rom[s.ip],4)],["Operation",s.op],["Accumulator",hx(s.v)]];
+  let svg="";
+  for(let j=0;j<3;j++){
+    const x=10+215*j;
+    svg+='<rect x="'+x+'" y="26" width="170" height="90" rx="12" fill="#203238" stroke="'+(j===1?"#ffac7b":"#5e8184")+'" stroke-width="2"/>';
+    svg+=txt(x+85,55,blocks[j][0])+txt(x+85,93,blocks[j][1],j===1?"#ffae7c":"#87e9d2",25);
+    if(j<2)svg+='<path d="M'+(x+171)+' 71h39l-10 -7m10 7l-10 7" stroke="#e4ca8c" fill="none" stroke-width="2"/>';
+  }
+  $("flow").innerHTML=svg+txt(310,148,s.asm?s.asm+"  →  "+s.value:"Reset", "#ffdd91",19);
+  $("program").innerHTML=rom.map((word,ip)=>{
+    const ex=seq.find(z=>z.ip===ip);
+    return '<button class="inst '+(s.ip===ip?"hot":"")+'" data-ip="'+ip+'"><span>'+String(ip).padStart(2,"0")+'</span><span>'+hx(word,4)+'</span><span>'+ex.asm+'</span><span>'+(s.ip===ip?"◀":"")+'</span></button>';
+  }).join("");
+  for(const [key,num] of [["mode",mode],["len",n],["rev",rev]])document.querySelectorAll("[data-"+key+"]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset[key])===num));
+}
+$("program").onclick=e=>{const btn=e.target.closest("button");if(!btn)return;const ip=+btn.dataset.ip,idx=seq.findIndex((v,i)=>v.ip===ip&&i>pos);pos=idx<0?seq.findIndex(v=>v.ip===ip):idx;render()};
+$("cycle").oninput=()=>{pos=+$("cycle").value;render()};
+$("start").onclick=()=>jump(0);
+$("next").onclick=()=>{pos=Math.min(pos+1,seq.length-1);render()};
+$("sum").onclick=()=>jump(Math.min(n,seq[pos].k+1));
+$("end").onclick=()=>{pos=seq.length-1;render()};
+$("last").onclick=()=>jump(n);
+$("diverge").onclick=()=>jump(trace.findIndex(v=>v[1]!==v[2])+1);
+document.querySelectorAll("[data-mode],[data-len],[data-rev]").forEach(b=>b.onclick=()=>{
+ const k=seq[pos].k,finished=pos===seq.length-1;
+ if(b.dataset.mode!==undefined)mode=+b.dataset.mode;
+ if(b.dataset.len!==undefined)n=+b.dataset.len;
+ if(b.dataset.rev!==undefined)rev=+b.dataset.rev;
+ make();if(finished){pos=seq.length-1;render()}else jump(Math.min(k,n));
+});
+make();jump(8);
+</script></body></html>

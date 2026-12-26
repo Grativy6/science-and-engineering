@@ -2,7 +2,7 @@
 
 How much does timing matter? A chain can change shape to survive a shift in its surroundings. A rotating collector can spread five identical hits across twelve pulses. Both models let you change the timing and watch the outcome.
 
-[**Download the labs**](https://github.com/Grativy6/science-and-engineering/archive/refs/heads/main.zip) · [SLEEP](SLEEP/) · [Graphene reactor](graphene-reactor/) · [PECAN](pecan-chip/)
+[**Download the labs**](https://github.com/Grativy6/science-and-engineering/archive/refs/heads/main.zip) · [SLEEP](SLEEP/) · [Graphene reactor](graphene-reactor/) · [PECAN](pecan-chip/) · [Ember Core](ember-core/)
 
 Extract the ZIP and open an entry file below in your browser. The labs work offline. The calculations, data tables and independent checks live beside each experiment.
 
@@ -56,6 +56,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 03 · [PECAN](pecan-chip/README.md)
 
+[**May I Ask?**](ember-core/may-i-ask/README.md) · Connect a model to the reader. Can rounding change what appears after you withdraw permission?
+
 [**The Last Word**](pecan-chip/the-last-word/README.md) · Move a household between readers. What happens if the old reader comes back? [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-last-word/The-Last-Word.html) · [Why the interlock matters](pecan-chip/the-last-word/design.md)
 
 [**Save My Seat**](pecan-chip/save-my-seat/README.md) · Replace a personal AI module and try delivering yesterday’s unanswered request. [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/save-my-seat/Save-My-Seat.html) · [How the reader renews a grant](pecan-chip/save-my-seat/design.md)
@@ -69,6 +71,12 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 [**Who Asked?**](pecan-chip/who-asked/README.md) · Two models ask for the same blink. Change the host OS, reload a model and inspect four signed PEACHES declarations. [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/who-asked/Who-Asked.html) · [Trace the request](pecan-chip/who-asked/design.md)
 
 [**The Witness**](pecan-chip/the-witness/README.md) · One grant, one lamp, two records. Replace the host software after a blackout. Can it blink twice? [Download the offline experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-witness/The-Witness.html) · [Try a hypothetical graphene reserve](pecan-chip/the-witness/engineering.md#what-could-we-build-it-from)
+
+## 04 · [Ember Core](ember-core/README.md)
+
+[**The First Sum**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/The-First-Sum.html) · Step through a 16-bit program. Does multiplying and adding in one operation give the same answer as doing each separately?
+
+[**May I Ask?**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/may-i-ask/May-I-Ask.html) · Two arithmetic modes generate different requests. Follow both through PECAN. [Rebuild the synthetic demonstration](ember-core/README.md#run-the-checks) · [Check the rounding boundary](ember-core/whole-model/README.md)
 
 ## Credits
 

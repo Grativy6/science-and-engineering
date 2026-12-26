@@ -1,0 +1,75 @@
+# Ember Core × PECAN
+
+**Can rounding change what a machine is allowed to do?**
+
+The processor can propose a question. A person controls a separate permission. On the same input and random draw, one arithmetic mode asks and the other stays quiet. With permission withdrawn, both question displays stay blank.
+
+[**Download May I Ask?**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/may-i-ask/May-I-Ask.html) · [**Download The First Sum**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/The-First-Sum.html) · [All files](https://github.com/Grativy6/science-and-engineering/archive/refs/heads/main.zip) · [Map](MAP.md)
+
+Open either HTML file locally. No installation is needed to play. The full ZIP includes adjacent experiments, relative links, circuits and tests. The pages replay clocked results and calculations offline.
+
+## Try it
+
+1. In [May I Ask?](may-i-ask/README.md) leave **Split** and **Withdrawn** selected. The two requests differ. Which question reached the display?
+2. Change only the panel to **Allow once**. One trial spends the grant and the other leaves it unused. Drag back to HALT. The word changes before the card appears.
+3. Open [The First Sum](The-First-Sum.html) and click **First difference**. At eight terms the separate sum leads by one representable step. Choose **Full 136** and **Last sum**. The lead changes sides.
+
+## What runs
+
+| Stage | Open it | What the check sees |
+| --- | --- | --- |
+| Programmable core | [CPU](ember_core.sv) · [Arithmetic](math_unit.sv) | Every partial sum, instruction count, final store and error traps |
+| First recurrent layer | [Controller and test](first-layer/README.md) | Gate arithmetic, cell and hidden state for all 1,284 units |
+| Both LSTMs and output | [Model and public fixture](whole-model/README.md) | 1,284 then 1,208 units, 480 scores, sampling and feedback |
+| One controlled effect | [Question port](may-i-ask/ask_port.sv) · [Permission argument](may-i-ask/design.md) | Fixed output, grant renewal, power loss and the display pulse |
+
+These are executable SystemVerilog simulations. The demonstration uses **synthetic inputs and untrained, deliberately sparse weights**. A separate experiment with a trained writer motivated this example. Anyone can rebuild the public example without that writer, its vocabulary or its data. Only the synthetic experiment is reproduced here. There is no measured device speed, power, fabrication or physical isolation result.
+
+## Run the checks
+
+Run the commands from this directory after extracting or cloning the repository. Python 3.11+ is sufficient for the first command. It recomputes the two rounding cutoffs, checks every stored bus sample and checks that both viewers embed the expected results.
+
+```sh
+python3 -B verify.py
+```
+
+With Verilator, make and a C++17 compiler on PATH, repeat both standalone first-layer checks and clock the connected model and docks. This takes minutes on a CPU. The command compares freshly generated signals with the checked-in [record](whole-model/signals.json). Builds run in temporary folders.
+
+```sh
+python3 -B verify.py --clock
+```
+
+The following checks need Icarus Verilog, vvp and Yosys. The two numerical diagnostics also use NumPy. The PECAN checks can run independently of the model.
+
+```sh
+python3 -B rtl.py
+python3 -B first-layer/diagnose.py
+python3 -B whole-model/diagnose.py
+python3 -B may-i-ask/check_port.py all
+```
+
+## Instruction guide
+
+The core reads one 16-bit instruction from a separate 256-word program port. It uses eight 32-bit registers and a separate 512-word data space. Register zero stays zero. The high nibble selects the operation. Destination d, source a and source b occupy bits 11–9, 8–6 and 5–3. An immediate replaces the appropriate lower fields.
+
+| Opcode | Operation | Effect |
+| --- | --- | --- |
+| 0 | HALT | Stop on this instruction |
+| 1 | MOVI | Load an unsigned 9-bit literal into d |
+| 2 / 3 | LD / ST | Read or write data at register a plus a signed six-bit word offset, through d |
+| 4 | ADDI | Add signed six-bit immediate to a with 32-bit wrap |
+| 5 | BNE | If d and a differ, add signed six-bit displacement to next PC, wrapping at 256 |
+| 6 / 7 | MUL / ADD | Round a × b or a + b into d |
+| 8 | FMA | Round a × b + d once into d |
+
+The [program generator](reference.py) initializes four registers and iterates over two arrays. Each step reads the embedding and weight, computes, advances the pointers and branches. It stores the sum and halts. Invalid operations, addresses or unsupported arithmetic operands stop with a trap flag. The instruction counts assume zero-wait reads. A long fused path can limit clock frequency. There is no measured speed or energy claim.
+
+## Arithmetic contract
+
+For this exercise the unit accepts signed zeros and normal binary32 inputs with absolute magnitude at least 2⁻¹⁶ and less than 128. Zeros become +0. Inputs outside that range trap. With these exponents, multiplying each magnitude by 2³⁹ gives an integer. Exact products and the aligned addend therefore fit in a 96-bit magnitude measured in units of 2⁻⁷⁸. The leading bit gives the exponent. The discarded high bit, remaining discarded bits and low retained bit implement round-to-nearest with even ties. The separate program rounds the product first. The fused program preserves that full product through addition.
+
+This is a limited domain. An output outside the operand range cannot be reused without a trap. There are no NaNs, infinities, subnormal operands, signed zero preservation, alternate rounding modes or complete IEEE exception semantics. The exact-rational oracle uses a different representation from the hardware.
+
+## Unresolved
+
+A different numerical path can change whether an existing permission is spent. Should a silent turn leave that permission open for the next turn? Other questions include memory bandwidth, controller timing and protecting real output routes. [Back to Science and Engineering](../README.md)
