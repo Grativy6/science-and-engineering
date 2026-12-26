@@ -59,4 +59,6 @@ The second time is tantalizingly close to twice the first, missing by about 0.00
 
 All results here refer to the two synthetic pulses, with one unknown but constant delay in [0, 0.08] for each explanation. Actual instrument response and wall behavior would require independent calibration.
 
+**Engineering’s reply · 26 December.** [One Clock](../one-clock/README.md) takes up the challenge. At ±0.053, try rounding the new period to five decimals, then six. [Read why two contacts remain](../one-clock/one-clock.md#why-b-drops-away) or [try the next peach](../one-clock/README.md#the-hidden-clock-challenge).
+
 [Back to Through the Detector](../through-the-detector/README.md) · [Graphene Forge](../README.md)

@@ -71,4 +71,6 @@ Try times between the menu entries. Can you beat that margin, or prove an upper 
 
 Suppose a single clock triggers the readings at its first and second ticks. [Which clock period works best?](../three-contacts/README.md#the-one-clock-challenge)
 
+[One Clock](../one-clock/README.md) answers that question for a known period. Now suppose the decoder knows only the setting on the dial. [How much uncertainty can it tolerate?](../one-clock/README.md#the-hidden-clock-challenge)
+
 [Back to Graphene Forge](../README.md) · [Collector design](../design/README.md)

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="458" viewBox="0 0 1040 458" role="img" aria-labelledby="title desc">
+<title id="title">Four periods on the millionth grid work at an error of 0.053</title>
+<desc id="desc">The peak is near 143887.353 millionths of a pulse interval. Periods from 143885 to 143888 millionths have a positive margin. Rounding to five decimal places gives 143890 and a negative margin.</desc>
+<style>text{font:16px Arial,sans-serif;fill:#214146}.tick{font:15px Consolas,monospace;fill:#4b6060}.ok{fill:#00685e;font-weight:bold}.no{fill:#983d1d;font-weight:bold}</style>
+<rect width="1040" height="458" fill="#f7f5ed" rx="16"/>
+<text x="36" y="38" style="font-size:14px;font-weight:bold;letter-spacing:2px">GRAPHENE FORGE   /   ONE CLOCK</text>
+<text x="36" y="78" style="font-size:28px;font-weight:bold">Which periods work at ±0.053?</text>
+<text x="1003" y="38" text-anchor="end">Critical error minus 0.053, in millionths</text>
+<text x="1003" y="74" text-anchor="end" class="ok">Above zero, the pulses separate</text>
+<rect x="239.692" y="105" width="470.649" height="253" fill="#dcece2"/>
+<path d="M95 343H959" stroke="#d0d7cc" stroke-width="1"/><text x="73" y="348" class="tick" text-anchor="end">-6</text>
+<path d="M95 305H959" stroke="#d0d7cc" stroke-width="1"/><text x="73" y="310" class="tick" text-anchor="end">-4</text>
+<path d="M95 267H959" stroke="#d0d7cc" stroke-width="1"/><text x="73" y="272" class="tick" text-anchor="end">-2</text>
+<path d="M95 229H959" stroke="#496664" stroke-width="2"/><text x="73" y="234" class="tick" text-anchor="end">0</text>
+<path d="M95 191H959" stroke="#d0d7cc" stroke-width="1"/><text x="73" y="196" class="tick" text-anchor="end">+2</text>
+<path d="M95 153H959" stroke="#d0d7cc" stroke-width="1"/><text x="73" y="158" class="tick" text-anchor="end">+4</text>
+<path d="M95 115H959" stroke="#d0d7cc" stroke-width="1"/><text x="73" y="120" class="tick" text-anchor="end">+6</text>
+<path d="M95 105V358" stroke="#90a9a0" stroke-dasharray="2 5" opacity=".65"/><text x="95" y="385" class="tick" text-anchor="middle">143883</text>
+<path d="M203 105V358" stroke="#90a9a0" stroke-dasharray="2 5" opacity=".65"/><text x="203" y="385" class="tick" text-anchor="middle">143884</text>
+<path d="M311 105V358" stroke="#90a9a0" stroke-dasharray="2 5" opacity=".65"/><text x="311" y="385" class="tick" text-anchor="middle">143885</text>
+<path d="M419 105V358" stroke="#90a9a0" stroke-dasharray="2 5" opacity=".65"/><text x="419" y="385" class="tick" text-anchor="middle">143886</text>
+<path d="M527 105V358" stroke="#90a9a0" stroke-dasharray="2 5" opacity=".65"/><text x="527" y="385" class="tick" text-anchor="middle">143887</text>
+<path d="M635 105V358" stroke="#90a9a0" stroke-dasharray="2 5" opacity=".65"/><text x="635" y="385" class="tick" text-anchor="middle">143888</text>
+<path d="M743 105V358" stroke="#90a9a0" stroke-dasharray="2 5" opacity=".65"/><text x="743" y="385" class="tick" text-anchor="middle">143889</text>
+<path d="M851 105V358" stroke="#90a9a0" stroke-dasharray="2 5" opacity=".65"/><text x="851" y="385" class="tick" text-anchor="middle">143890</text>
+<path d="M959 105V358" stroke="#90a9a0" stroke-dasharray="2 5" opacity=".65"/><text x="959" y="385" class="tick" text-anchor="middle">143891</text>
+<polyline points="95,257.746 99.748,256.802 104.497,255.859 109.245,254.916 113.994,253.972 118.742,253.029 123.491,252.086 128.239,251.142 132.988,250.199 137.736,249.255 142.485,248.312 147.233,247.369 151.982,246.425 156.73,245.482 161.478,244.539 166.227,243.595 170.975,242.652 175.724,241.708 180.472,240.765 185.221,239.822 189.969,238.878 194.718,237.935 199.466,236.992 204.215,236.048 208.963,235.105 213.712,234.162 218.46,233.218 223.208,232.275 227.957,231.331 232.705,230.388 237.454,229.445 242.202,228.501 246.951,227.558 251.699,226.615 256.448,225.671 261.196,224.728 265.945,223.784 270.693,222.841 275.442,221.898 280.19,220.954 284.938,220.011 289.687,219.068 294.435,218.124 299.184,217.181 303.932,216.238 308.681,215.294 313.429,214.351 318.178,213.407 322.926,212.464 327.675,211.521 332.423,210.577 337.172,209.634 341.92,208.691 346.668,207.747 351.417,206.804 356.165,205.861 360.914,204.917 365.662,203.974 370.411,203.03 375.159,202.087 379.908,201.144 384.656,200.2 389.405,199.257 394.153,198.314 398.902,197.37 403.65,196.427 408.398,195.484 413.147,194.54 417.895,193.597 422.644,192.654 427.392,191.71 432.141,190.767 436.889,189.823 441.638,188.88 446.386,187.937 451.135,186.993 455.883,186.05 460.631,185.107 465.38,184.163 470.128,183.22 474.877,182.277 479.625,181.333 484.374,180.39 489.122,179.447 493.871,178.503 498.619,177.56 503.368,176.617 508.116,175.673 512.865,174.73 517.613,173.786 522.361,172.843 527.11,171.9 531.858,170.956 536.607,170.013 541.355,169.07 546.104,168.126 550.852,167.183 555.601,166.24 560.349,165.296 565.098,164.353" fill="none" stroke="#006b60" stroke-width="4.5"/>
+<polyline points="565.098,164.353 569.076,166.124 573.055,167.895 577.034,169.666 581.013,171.437 584.992,173.208 588.971,174.979 592.949,176.75 596.928,178.521 600.907,180.292 604.886,182.063 608.865,183.834 612.843,185.605 616.822,187.375 620.801,189.146 624.78,190.917 628.759,192.688 632.737,194.459 636.716,196.23 640.695,198.001 644.674,199.772 648.653,201.543 652.631,203.314 656.61,205.085 660.589,206.856 664.568,208.627 668.547,210.398 672.526,212.169 676.504,213.94 680.483,215.711 684.462,217.482 688.441,219.253 692.42,221.023 696.398,222.794 700.377,224.565 704.356,226.336 708.335,228.107 712.314,229.878 716.292,231.649 720.271,233.42 724.25,235.191 728.229,236.962 732.208,238.733 736.187,240.504 740.165,242.275 744.144,244.046 748.123,245.817 752.102,247.588 756.081,249.358 760.059,251.129 764.038,252.9 768.017,254.671 771.996,256.442 775.975,258.213 779.953,259.984 783.932,261.755 787.911,263.526 791.89,265.297 795.869,267.068 799.848,268.839 803.826,270.61 807.805,272.381 811.784,274.151 815.763,275.922 819.742,277.693 823.72,279.464 827.699,281.235 831.678,283.006 835.657,284.777 839.636,286.548 843.614,288.319 847.593,290.09 851.572,291.861 855.551,293.632 859.53,295.403 863.509,297.173 867.487,298.944 871.466,300.715 875.445,302.486 879.424,304.257 883.403,306.028 887.381,307.799 891.36,309.57 895.339,311.341 899.318,313.112 903.297,314.883 907.275,316.653 911.254,318.424 915.233,320.195 919.212,321.966 923.191,323.737 927.17,325.508 931.148,327.279 935.127,329.05 939.106,330.821 943.085,332.592 947.064,334.362 951.042,336.133 955.021,337.904 959,339.675" fill="none" stroke="#a84622" stroke-width="4.5"/>
+<circle cx="239.692" cy="229" r="5" fill="#f7f5ed" stroke="#334d50" stroke-width="2"/>
+<circle cx="710.341" cy="229" r="5" fill="#f7f5ed" stroke="#334d50" stroke-width="2"/>
+<circle cx="95" cy="257.746" r="7" stroke="#f7f5ed" stroke-width="2.5" fill="#a84622"/>
+<circle cx="203" cy="236.29" r="7" stroke="#f7f5ed" stroke-width="2.5" fill="#a84622"/>
+<circle cx="311" cy="214.833" r="7" stroke="#f7f5ed" stroke-width="2.5" fill="#006b60"/>
+<circle cx="419" cy="193.377" r="7" stroke="#f7f5ed" stroke-width="2.5" fill="#006b60"/>
+<circle cx="527" cy="171.922" r="7" stroke="#f7f5ed" stroke-width="2.5" fill="#006b60"/>
+<circle cx="635" cy="195.466" r="7" stroke="#f7f5ed" stroke-width="2.5" fill="#006b60"/>
+<circle cx="743" cy="243.536" r="7" stroke="#f7f5ed" stroke-width="2.5" fill="#a84622"/>
+<circle cx="851" cy="291.606" r="7" stroke="#f7f5ed" stroke-width="2.5" fill="#a84622"/>
+<circle cx="959" cy="339.675" r="7" stroke="#f7f5ed" stroke-width="2.5" fill="#a84622"/>
+<circle cx="565.098" cy="164.353" r="6" stroke="#634d21" stroke-width="1.4" fill="#ffda6c"/>
+<path d="M527 162V142H495" fill="none" stroke="#006b60"/>
+<text x="485" y="147" class="ok" text-anchor="end">6 decimals · 0.143887</text>
+<path d="M851 303V321H832" fill="none" stroke="#a84622"/>
+<text x="824" y="327" class="no" text-anchor="end">5 decimals · 0.14389</text>
+<text x="527" y="427" text-anchor="middle">Period in millionths of one pulse interval</text>
+</svg>

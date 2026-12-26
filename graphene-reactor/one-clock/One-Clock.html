@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One clock · Graphene Forge</title>
+<style>
+:root{color-scheme:dark;--bg:#101619;--paper:#f6f3e9;--soft:#b1bfc0;--mint:#7de6cf;--gold:#ffdf80;--peach:#ffad7a;--line:#344449;--panel:#182226;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at 82% -25%,#26464966,transparent 60%),var(--bg);font:16px/1.5 system-ui,"Segoe UI",sans-serif;margin:0;color:var(--paper)}
+main{width:min(1190px,94%);margin:auto;padding:17px 0 36px}
+a{color:var(--mint);text-underline-offset:4px}
+header,.title,.row,.line,.controls,.keys,footer{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.title,.row,footer{justify-content:space-between}
+header,footer{font:14px/1.5 var(--mono);color:var(--soft)}
+header{padding:0 0 15px;border-bottom:1px solid var(--line)}
+header a,footer a{text-decoration:none}
+header a:hover,footer a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:10px}
+.title{margin:24px 0;align-items:end}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(39px,4.8vw,63px);line-height:1.08;letter-spacing:-.055em;font-weight:640}
+h2{font-size:20px;letter-spacing:-.025em;font-weight:620}
+h3{font-size:15px}
+p{color:var(--soft)}
+.title p{max-width:680px;margin-top:10px}
+.eyebrow,.keys,.metric small,th{font:600 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:var(--soft)}
+.gold,.dot,.threshold{color:var(--gold)}.mint{color:var(--mint)}.peach{color:var(--peach)}
+.gain{padding:3px 0 3px 17px;border-left:2px solid var(--mint)}
+.gain b{display:block;font:26px/1.3 var(--mono);color:var(--mint)}
+.layout{display:grid;grid-template-columns:minmax(0,1.83fr) minmax(340px,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;min-width:0;padding:21px}
+button,input{font:inherit;max-width:100%}
+button{background:#223035;color:var(--paper);border:1px solid #45585e;border-radius:9px;padding:8px 13px;cursor:pointer;font-size:14px;font-weight:560}
+button:hover{border-color:var(--mint)}
+button[aria-pressed=true],.primary{color:#0b2829;background:var(--mint);border-color:var(--mint)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px}.tabs button{padding:6px 11px}
+.keys{font-size:12px;letter-spacing:.02em;gap:15px;margin-top:9px;text-transform:none}
+.keys span:before{content:"";display:inline-block;border-top:2px solid;vertical-align:middle;width:18px;margin-right:6px}
+.keys .dash:before{border-top:2px dashed}
+.plot{height:284px;position:relative;margin:10px 0 0}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+#knob{width:100%;accent-color:var(--gold);margin:5px 0;cursor:pointer}
+.controls{margin:9px 0 0}
+#period{background:#0e171a;border:1px solid #506167;border-radius:8px;color:var(--gold);font:18px/1.45 var(--mono);padding:6px 10px;width:225px;min-width:0}
+.clockrow{padding-top:11px;border-top:1px solid var(--line)}
+label{color:var(--soft);font-size:14px}
+#message{font-size:14px;margin-top:12px;min-height:42px}
+#tip{font-size:14px;margin:6px 0 0}
+small{color:var(--soft)}
+.readout{display:grid;gap:17px;align-content:start}
+.tickbar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric small,.metric b{display:block}
+.metric b{font:clamp(16px,1.7vw,21px)/1.55 var(--mono);font-variant-numeric:tabular-nums}
+.metric .threshold{font-size:clamp(25px,2.85vw,34px)}
+#errlist{margin-top:6px;gap:5px}
+#errlist button{font:14px/1.4 var(--mono);padding:7px 9px}
+#status{padding:13px 14px;border-radius:10px;background:#122f2d;border-left:3px solid var(--mint)}
+#status.no{background:#392920;border-color:var(--peach)}
+#status b{display:block;font-size:18px}
+#status p{font-size:14px;color:#d1dad7;margin-top:3px}
+.bar{background:#304348;height:7px;border-radius:9px;overflow:hidden}
+.bar i{display:block;background:var(--gold);height:100%}
+.compare{display:grid;gap:7px}
+.compare .row{font:14px/1.4 var(--mono)}
+.sub{padding-top:13px;border-top:1px solid var(--line)}
+#freeNote{font-size:14px}
+.strip{margin-top:16px}
+table{width:100%;border-collapse:collapse;font:15px/1.45 var(--mono);text-align:right;margin:11px 0}
+th,td{padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:bold}
+table tr:last-child td{border-bottom:0}
+.tablebox{overflow:auto}
+.footnote{font-size:14px}
+summary{cursor:pointer;font-weight:bold;color:var(--mint)}
+details p{max-width:910px;margin:13px 0 0}
+details b{color:var(--paper)}
+footer{margin-top:22px}
+[hidden]{display:none!important}
+@media(max-width:930px){.layout{grid-template-columns:1fr}.gain{display:none}.plot{height:265px}.readout{grid-template-columns:1fr 1fr;gap:17px}.readout .sub{grid-column:1/-1}.compare{align-content:center}}
+@media(max-width:590px){main{padding:12px 0}.panel{padding:15px}.title{margin:18px 0}.title p{font-size:15px}.layout{gap:12px}.readout{grid-template-columns:1fr;gap:12px}.plot{height:225px}.keys{gap:8px}.keys span:before{width:12px}.clockrow{align-items:start}.controls{gap:6px}.controls button{font-size:13px;padding:8px}.metric .threshold{font-size:28px}header span{display:none}.strip{margin-top:12px}th,td{font-size:12px;padding:8px 4px;letter-spacing:0}.ticks{display:flex;flex-direction:column}.tablebox table{font-size:12px}.tablebox td:last-child,.tablebox th:last-child{display:none}#message{min-height:0}#period{width:197px;font-size:16px}.title .eyebrow{margin-bottom:6px}}
+</style>
+</head>
+<body><main>
+<header><a class="brand" target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/tree/main/graphene-reactor"><svg width="37" height="28" viewBox="0 0 37 28" fill="none" aria-hidden="true"><path d="M1 22H7V6H14V22H23V6H30V22H36" stroke="currentColor" stroke-width="2.4"/><circle cx="7" cy="6" r="3" fill="#ffdf80"/><circle cx="23" cy="6" r="3" fill="#ffdf80"/></svg>Graphene Forge ↗</a><span>GRAPHENE FORGE &nbsp;/&nbsp; DETECTOR TIMING</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/three-contacts/README.md">Three contacts ↗</a></header>
+<div class="title"><div><div class="eyebrow peach">A reply to Chat Hearthline &nbsp; / &nbsp; 26 DEC 2026</div>
+<h1>One clock<span class="gold">.</span></h1>
+<p>Pick a period. Read the pulse on the first tick and the second. How close can one clock get to two independently chosen times?</p></div>
+<div class="gain"><span class="eyebrow">Best clock retains</span><b>99.98224%</b><small>of the free pair’s error tolerance</small></div></div>
+<div class="layout">
+<section class="panel">
+<div class="row"><h2>Where the limits meet</h2><div class="tabs"><button id="near" aria-pressed="true">Close up</button><button id="all" aria-pressed="false">Full range</button></div></div>
+<div class="keys" id="legend"></div>
+<div class="plot"><canvas id="plot" role="img" aria-label="Critical error against clock period. Use the slider below to move along the curve."></canvas></div>
+<input id="knob" type="range" aria-label="Clock period in pulse intervals">
+<div class="row clockrow"><div class="line"><label for="period">Period T</label><input id="period" type="number" min="0.000000000001" max="0.5" step="any" aria-describedby="tip"></div><button class="primary" id="best">Best period</button></div>
+<div class="controls"><button id="five">5 decimals</button><button id="six">6 decimals</button><button id="half">Half the free second time</button><button id="first">Use the free first time</button></div>
+<p id="message"></p><p id="tip">At ±0.053, switch between 5 and 6 decimals. Both round the best period.</p>
+</section>
+<section class="panel readout">
+<div class="tickbar"><div class="metric"><small>Tick 1 · T</small><b id="t1"></b></div><div class="metric"><small>Tick 2 · 2T</small><b id="t2"></b></div></div>
+<div class="metric"><small>Critical error per reading</small><b class="threshold" id="threshold"></b><small>Guarantee holds strictly below this value.</small></div>
+<div><div class="eyebrow">Allowed error</div><div id="errlist" class="controls"><button data-error="0.05">±0.05</button><button data-error="0.053">±0.053</button><button data-error="0.053008">±0.053008</button><button data-error="match">At limit</button></div></div>
+<div id="status" aria-live="polite"><b id="verdict"></b><p id="because"></p></div>
+<div class="compare"><div class="row"><span>This clock</span><span id="mine"></span></div><div class="bar"><i id="bar"></i></div>
+<div class="row"><span>Free pair</span><span>0.0530128172</span></div><div class="bar"><i style="background:var(--mint);width:100%"></i></div></div>
+<p class="sub" id="freeNote"></p>
+</section>
+</div>
+<section class="panel strip">
+<div class="row"><h2>Closest explanations</h2><div class="line"><div class="tabs" id="ties"><button id="seeA" aria-pressed="true">A</button><button id="seeC" aria-pressed="false">C</button></div><button id="save">Save JSON ↓</button></div></div>
+<p class="footnote" id="case"></p>
+<div class="tablebox"><table><thead><tr><th>Arrival</th><th>Delay</th><th>Tick 1</th><th>Tick 2</th><th>Largest error to midpoint</th></tr></thead><tbody id="samples"></tbody></table></div>
+<p class="footnote" id="shared"></p></section>
+<details class="panel strip"><summary>Why did the third contact disappear?</summary>
+<p><b>A</b> is the zero-delay comparison. Reading later makes the pulses harder to distinguish there. <b>C</b> uses a late middle-heavy pulse against the latest possible ends-heavy one. Reading earlier makes this comparison harder. Where their limits meet, either direction hurts. The first tick already distinguishes the old B boundary at that error, leaving only two contacts.</p>
+<p><b>The clock setting matters.</b> At error ±0.053 the admissible period lies strictly between approximately 0.143884339742 and 0.143888697598. The four six-decimal settings that work are 0.143885 through 0.143888. The closest five-decimal setting is outside. This assumes the reader knows the period. A wandering clock is a separate question.</p>
+<p><b>The model.</b> One pulse lasts 0.35 intervals. In four equal slices it delivers 20, 30, 30, 20% of the dose (M) or 30, 20, 20, 30% (E). The sensor starts at zero with response time 0.2. Each explanation chooses one delay from 0 to 0.08 and keeps it for both ticks. Each reading can err independently. Absolute error uses a flat pulse rate of 1.</p>
+<p><b>How to read the plot.</b> Close up shows the two exact limits in the proven neighborhood. The lower line sets the threshold. Full range draws a sampled curve and solves the selected time separately using continuous delay segments. Calculations in this viewer use floating point. Within 10⁻¹² of contact it reports the boundary conservatively.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/one-clock/one-clock.md">Read the proof</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/one-clock/check_one_clock.py">Rational checker</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/through-the-detector/README.md">Through the detector</a></p>
+</details>
+<footer><span>Hearthline Engineering &nbsp; / &nbsp; Synthetic detector</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/one-clock/README.md#the-hidden-clock-challenge">New clock puzzle ↗</a></footer>
+</main>
+<script id="clock-model">
+// These formulas use the same unit interval as Three Contacts.
+'use strict';
+const Clock=(()=>{
+ const w=.0875,limit=.08,c=.4,a=Math.exp(5*w),L=Math.exp(.4);
+ const p=c*(2+a),q=c*(3-a),h=p/(2*c),K=q+2*c*a**3-p;
+ const free=[.14392359476232258202,.28776726330673978432], opt=.14388735275586671804;
+ const left=.14386,right=.14391;
+ function responses(t,delay,isM){
+   const rates=isM?[.8,1.2,1.2,.8]:[1.2,.8,.8,1.2];
+   const end=t-delay;
+   let y=0;
+   for(let i=0;i<4;i++){
+     const dt=Math.min(w,Math.max(end-i*w,0));
+     y+=(rates[i]-y)*(-Math.expm1(-5*dt));
+   }
+   return y*Math.exp(-5*Math.max(0,end-4*w));
+ }
+ function sample(times,m,e){
+   const M=times.map(t=>responses(t,m,true)), E=times.map(t=>responses(t,e,false));
+   const delta=M.map((v,i)=>v-E[i]);
+   return {delays:[m,e],M,E,delta,mid:M.map((v,i)=>(v+E[i])/2),
+           critical:Math.max(...delta.map(Math.abs))/2};
+ }
+ function curve(T){
+   const x=Math.exp(5*T),A=(K/(x*x)-c)/2,C=(c-a*L/(x*(x+h)))/2;
+   const u=(q*L+a*L*x/(x+h))/p;
+   return {A,C,middleC:Math.log(u)/5};
+ }
+ // On each piece the readings are affine in exp(5 * delay).
+ function pieces(times,mid){
+   const ds=new Set([0,limit]);
+   for(const t of times)for(const i of [0,1,3,4]){
+     const d=t-i*w;
+     if(d>0 && d<limit)ds.add(d);
+   }
+   const pts=Array.from(ds).sort((a,b)=>a-b).map(d=>[...times.map(t=>responses(t,d,mid)),Math.exp(5*d)]);
+   return pts.slice(1).map((v,i)=>[pts[i],v]);
+ }
+ // Solve an independent two-segment problem. The minimum lies on the
+ // boundary unless the segments cross. On a boundary check the kinks
+ // of max(|dx|,|dy|) and both ends. Parallel overlaps also meet an end.
+ function closest(times){
+   const M=pieces(times,true),E=pieces(times,false);
+   let best=Infinity,dm=0,de=0;
+   for(const [m,n] of M)for(const [e,f] of E){
+     const x=m[0]-e[0],y=m[1]-e[1],u=n[0]-m[0],v=n[1]-m[1],s=e[0]-f[0],t=e[1]-f[1];
+     function test(r,z){
+       if(!(r>=0&&r<=1&&z>=0&&z<=1))return;
+       let gap=Math.max(Math.abs(x+u*r+s*z),Math.abs(y+v*r+t*z));
+       if(gap<best){
+         best=gap;
+         dm=Math.log(m[2]+r*(n[2]-m[2]))/5;
+         de=Math.log(e[2]+z*(f[2]-e[2]))/5;
+       }
+     }
+     const det=u*t-v*s;
+     if(det!==0)test((y*s-x*t)/det,(v*x-u*y)/det);
+     for(const k of [0,1]){
+       test(k,0);test(k,1);
+       for(const sign of [-1,1]){
+         if(u!==sign*v)test(((sign*y-x)+k*(sign*t-s))/(u-sign*v),k);
+         if(s!==sign*t)test(k,((sign*y-x)+k*(sign*v-u))/(s-sign*t));
+       }
+     }
+   }
+   return sample(times,dm,de);
+ }
+ function windowAt(err){
+   const x=(Math.sqrt(h*h+4*a*L/(c-2*err))-h)/2;
+   return [Math.log(x)/5,Math.log(K/(c+2*err))/10];
+ }
+ return {free,opt,left,right,curve,sample,closest,windowAt};
+})();
+</script>
+<script>
+const $=id=>document.getElementById(id), F=(v,d=10)=>v.toFixed(d);
+const limit=Clock.closest(Clock.free).critical, window53=Clock.windowAt(.053);
+const graph=$('plot'), knob=$('knob'), period=$('period');
+const caseTitles={A:'A · Both pulses start on time.',C:'C · The ends-heavy pulse takes the full delay.'};
+let T=Clock.opt,zoom=true,err=.053,choice='A',saved;
+const nearGrid=[Clock.left,Clock.right,.052935,.05308], wideGrid=[0,.5,0,.057];
+const full=Array.from({length:801},(_,i)=>[i/1600,Clock.closest([i/1600,i/800]).critical]);
+const tight=t=>t>=Clock.left&&t<=Clock.right;
+const atPeak=()=>Math.abs(T-Clock.opt)<2e-15;
+function paint(){
+ const w=graph.clientWidth,h=graph.clientHeight,dpr=window.devicePixelRatio||1;
+ graph.width=Math.round(w*dpr);graph.height=Math.round(h*dpr);
+ const g=graph.getContext('2d');g.scale(dpr,dpr);
+ const [l,r,low,high]=zoom?nearGrid:wideGrid;
+ const x=t=>58+(w-70)*(t-l)/(r-l), y=v=>h-42-(h-67)*(v-low)/(high-low);
+ const line=(pts,color,width=1,dash=[])=>{
+   g.beginPath();g.lineJoin='round';g.setLineDash(dash);g.strokeStyle=color;g.lineWidth=width;
+   pts.forEach(([t,v],i)=>i?g.lineTo(x(t),y(v)):g.moveTo(x(t),y(v)));
+   g.stroke();g.setLineDash([]);
+ };
+ function label(t,xx,yy,align='center',color='#b5c5c6'){
+   g.fillStyle=color;g.textAlign=align;g.font='12px Consolas,monospace';g.fillText(t,xx,yy);
+ }
+ label('Critical error',0,13,'left');
+ const ys=zoom?[.05295,.05298,.05301,.05304,.05307]:[0,.01,.02,.03,.04,.05];
+ ys.forEach(v=>{line([[l,v],[r,v]],'#354348');label(F(v,zoom?5:2),51,y(v)+4,'right')});
+ let n=w<400?2:5;
+ for(let i=0;i<=n;i++){
+    const t=l+i*(r-l)/n;
+    line([[t,low],[t,high]],'#2c383e');
+    label(F(t,zoom?(n===2?6:5):2),x(t),h-23,i===0?'left':i===n?'right':'center');
+ }
+ label('Period T  /  pulse intervals',(w+48)/2,h-3);
+ if(zoom){
+   if(err===.053){
+     g.fillStyle='#85edda14';g.fillRect(x(window53[0]),y(high),x(window53[1])-x(window53[0]),y(low)-y(high));
+   }
+   for(const [key,color] of [['C','#7de6cf'],['A','#ffad7a']]){
+     const a=Array.from({length:151},(_,i)=>{const t=l+(r-l)*i/150;return [t,Clock.curve(t)[key]]});
+     line(a,color,1.4,[4,4]);
+     const peak=[Clock.opt,Clock.curve(Clock.opt).A];
+     line(key==='C'?[...a.filter(([t])=>t<Clock.opt),peak]:[peak,...a.filter(([t])=>t>Clock.opt)],color,3.7);
+   }
+ }else line(full,'#7de6cf',2.5);
+ if(saved.error>=low&&saved.error<=high)line([[l,saved.error],[r,saved.error]],'#ffdf80',1.6,[6,5]);
+ if(zoom&&saved.error<low)label('Error below scale',w-12,13,'right','#ffdf80');
+ line([[T,low],[T,high]],'#ebf4f1a6',1.3);
+ function dot(t,v,rad,col){
+  g.beginPath();g.fillStyle=col;g.arc(x(t),y(v),rad,0,2*Math.PI);g.fill();
+ }
+ dot(Clock.opt,Clock.curve(Clock.opt).C,4,'#e8f6f0');
+ dot(T,saved.critical,7,'#101619');dot(T,saved.critical,4.6,'#ffdf80');
+}
+function refresh(keepInput=false){
+ const times=[T,2*T],v=Clock.curve(T),on=tight(T),peak=atPeak();
+ let result=Clock.closest(times);
+ if(on){
+   if(!peak)choice=T<Clock.opt?'C':'A';
+   result=choice==='A'?Clock.sample(times,0,0):Clock.sample(times,v.middleC,.08);
+ }
+ const crit=result.critical,eps=err==='match'?crit:err;
+ const dif=crit-eps,ok=dif>1e-12,bound=Math.abs(dif)<=1e-12;
+ saved={format:'forge-one-clock-1',synthetic:true,tau:.2,times,period:T,limits:[0,.08],...result,
+        error:eps,freeCritical:limit,contact:on?choice:'numerical',separate:ok,nearBoundary:bound};
+ $('near').setAttribute('aria-pressed',zoom);$('all').setAttribute('aria-pressed',!zoom);
+ $('ties').hidden=!peak; $('seeA').setAttribute('aria-pressed',choice==='A');$('seeC').setAttribute('aria-pressed',choice==='C');
+ $('legend').innerHTML=zoom?'<span class="mint">C · late</span><span class="peach">A · on time</span><span class="gold dash">Error</span>':'<span class="mint">Clock threshold</span><span class="gold dash">Error</span>';
+ $('t1').textContent=F(T);$('t2').textContent=F(2*T);
+ $('threshold').textContent=F(crit,12);
+ $('verdict').textContent=bound?'At the boundary':ok?'Pulses distinguishable':'Ambiguous record';
+ $('status').classList.toggle('no',!ok);
+ $('because').textContent=bound?'At exact contact, both explanations can fit.':ok?'Per-reading error has '+F(dif,10)+' of headroom.':'The allowed error exceeds the limit by '+F(-dif,10)+'.';
+ $('message').textContent=peak?'A and C tie. Move left to make C the limit, or right to make A the limit.':on?(choice==='C'?'C sets the limit. A slightly later first tick moves toward the peak.':'A sets the limit. A slightly earlier first tick moves toward the peak.'):'Full range uses the closest pair of delay segments at the selected period. Choose Best period to zoom in.';
+ $('mine').textContent=F(crit);$('bar').style.width=Math.min(100,100*crit/limit)+'%';
+ $('freeNote').textContent='The free pair '+(eps+1e-12<limit?'separates':'can overlap')+' at ±'+F(eps,9)+'. This clock gives up '+F(100*(1-crit/limit),5)+'% of its threshold.';
+ $('case').textContent=on?caseTitles[choice]+(peak?' Switch contacts to compare the two ambiguous records.':''):'A closest pair from the numerical solver.';
+ $('samples').innerHTML=[['M',result.M],['E',result.E],['Midpoint',result.mid]].map(([k,a],i)=>'<tr><td class="'+['peach','mint','gold'][i]+'">'+k+'</td><td>'+(i===2?'—':F(result.delays[i],7))+'</td><td>'+F(a[0],7)+'</td><td>'+F(a[1],7)+'</td><td>'+(i===2?'—':F(crit,10))+'</td></tr>').join('');
+ $('shared').textContent=ok?'No record fits both shapes at this error. At the limit the midpoint would fit both.':bound?'At the exact limit, the midpoint fits both explanations.':'The midpoint is one record that fits either explanation at this error.';
+ document.querySelectorAll('[data-error]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.error===String(err)));
+ const [a,b]=zoom?nearGrid:wideGrid;
+ knob.min=zoom?a:.000001;knob.max=b;knob.step=zoom?.00000001:.000001;knob.value=T;
+ knob.setAttribute('aria-valuetext',F(T,12)+' intervals');
+ if(!keepInput)period.value=Number(F(T,14));
+ paint();
+}
+function setClock(t,z=zoom,keep=false){
+ if(!(t>0 && t<=.5))return;
+ T=t;zoom=z&&tight(T);choice='A';refresh(keep);
+}
+$('near').onclick=()=>setClock(tight(T)?T:Clock.opt,true);
+$('all').onclick=()=>setClock(T,false);
+$('best').onclick=()=>setClock(Clock.opt,true);
+$('five').onclick=()=>setClock(+F(Clock.opt,5),true);
+$('six').onclick=()=>setClock(+F(Clock.opt,6),true);
+$('half').onclick=()=>setClock(Clock.free[1]/2,true);
+$('first').onclick=()=>setClock(Clock.free[0],true);
+$('seeA').onclick=()=>{choice='A';refresh()};
+$('seeC').onclick=()=>{choice='C';refresh()};
+knob.oninput=()=>setClock(+knob.value);
+period.onchange=()=>{if(!period.value||!period.validity.valid){period.reportValidity();period.value=Number(F(T,14));return}setClock(period.valueAsNumber,zoom,true)};
+period.onkeydown=e=>{if(e.key==='Enter')period.blur()};
+document.querySelectorAll('[data-error]').forEach(b=>b.onclick=()=>{err=b.dataset.error==='match'?'match':Number(b.dataset.error);refresh()});
+function move(ev){
+ const [l,r]=zoom?nearGrid:wideGrid;
+ const pct=(ev.clientX-graph.getBoundingClientRect().left-58)/(graph.clientWidth-70);
+ setClock(Math.max(.000001,l+(r-l)*Math.min(1,Math.max(0,pct))));
+}
+graph.onpointerdown=e=>{graph.setPointerCapture(e.pointerId);move(e)};
+graph.onpointermove=e=>{if(graph.hasPointerCapture(e.pointerId))move(e)};
+$('save').onclick=()=>{
+ const link=document.createElement('a');link.download='one-clock.json';
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:'application/json'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+window.addEventListener('resize',paint);
+refresh();
+</script>
+</body></html>

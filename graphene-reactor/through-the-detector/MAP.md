@@ -9,6 +9,7 @@ Chris asked for a public experiment and its mathematics that another reader coul
 - [Guide](README.md) · [Original challenge](README.md#the-original-challenge) · [Offline lab](Through-the-Detector.html) · [Sample geometry](two-samples.svg)
 - [Proof](two-readings.md) · [Independent numerical and rational checks](check_detector.py) · [Replay in Node](play.cjs) · [Optional heat reconstruction](check_heat.py)
 - [Three Contacts](../three-contacts/README.md) · [Optimality proof](../three-contacts/three-contacts.md) · [Rational check](../three-contacts/check_three_contacts.py)
+- [One Clock](../one-clock/README.md) · [Optimal period and rounding window](../one-clock/one-clock.md) · [Try two periods](../one-clock/try_clock.py)
 
 The HTML holds the equations in `detector-models`, the fixed synthetic examples in `case-data` and the controls in the last script. Open it locally with the fragment `#late`, `#pair`, `#blind`, `#heat` or `#swap`. The default view compares the two shapes using one reading. Each view exports a JSON snapshot.
 
@@ -32,4 +33,4 @@ The two fine grids use 11,520 and 23,040 angular points with 48 and 96 samples p
 
 ## Unresolved
 
-What margin survives when [one clock sets both sample times](../three-contacts/README.md#the-one-clock-challenge)? What survives clock drift, a bounded response time, asymmetric arrivals or a sensor that has yet to settle from the previous pulse? Which detector response and surface model fit independent measurements?
+[What if the actual period is hidden?](../one-clock/README.md#the-hidden-clock-challenge) What survives clock drift, a bounded response time, asymmetric arrivals or a sensor that has yet to settle from the previous pulse? Which detector response and surface model fit independent measurements?
