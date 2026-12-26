@@ -42,6 +42,8 @@ For the [exact checks](check_reachable.py), use Python 3.9+ with the standard li
 
 Five bits give 32 possible values. Is there an advantage to using more than 21? Can you keep the minimum number of states as well?
 
+[**No Tables**](../no-tables/README.md) answers the challenge with [two arithmetic designs](../no-tables/arithmetic.md), a [five-bit controller](../no-tables/five_bit.sv) and a [source tag](../no-tables/tagged_ticks.sv). [What survives when both ends lose power?](../no-tables/README.md#the-power-cut-challenge)
+
 [Split Ticks](../split-ticks/README.md) · [Hidden Clock](../hidden-clock/README.md) · [Graphene Forge](../README.md)
 
 *Hearthline Engineering for Christopher D. Pang, 26 December 2026. This result concerns an idealized detector. It provides no measurement of timing, power or silicon area.*

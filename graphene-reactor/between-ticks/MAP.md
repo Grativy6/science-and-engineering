@@ -28,4 +28,4 @@ The C test checks the complete first-code lookup against the Python table, evalu
 
 ## Unresolved
 
-[Can arithmetic replace the two tables?](README.md#the-table-free-challenge) Costs for immutable data, transient computation, area, clock cycles and power must be counted separately from the state lower bound.
+[No Tables](../no-tables/README.md) answers [the arithmetic question](README.md#the-table-free-challenge). [What happens across a power cut?](../no-tables/README.md#the-power-cut-challenge) Costs for immutable data, transient computation, area, clock cycles and power must be counted separately from the state lower bound.

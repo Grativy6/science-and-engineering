@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No Tables · Graphene Forge</title>
+<style>
+:root{color-scheme:dark;--bg:#101719;--fg:#f5f1e8;--dim:#b7c5c4;--line:#34464a;--gold:#ffde87;--mint:#8de6cc;--peach:#ffb07c;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 74% 0,#284144,transparent 52%),var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{width:min(1080px,94%);margin:auto;padding:20px 0 40px}
+nav,footer,.row,.actions,.bits,.counts{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+nav,footer,.row,.counts{justify-content:space-between}
+nav,footer{font:14px/1.5 var(--mono);color:var(--dim)}
+nav{padding-bottom:15px;border-bottom:1px solid var(--line)}footer{margin-top:25px}
+a{color:var(--mint);text-underline-offset:4px}
+h1,h2,p{margin:0}h1{font-size:clamp(38px,5vw,62px);font-weight:650;line-height:1.1;letter-spacing:-.05em;margin:22px 0 8px}h2{font-size:20px;letter-spacing:-.02em}
+p{color:var(--dim)}small{font:600 12px/1.5 var(--mono);text-transform:uppercase;color:var(--dim);letter-spacing:.075em}
+.intro{max-width:745px}code,output{font:17px var(--mono)}
+button,input{font:600 15px system-ui,sans-serif;border:1px solid #536469;border-radius:9px;background:#1b2b30;color:inherit;min-height:39px;padding:8px 13px}
+button{cursor:pointer}button:disabled{opacity:.48;cursor:default}button:hover:enabled{border-color:var(--mint)}button.active{background:var(--gold);border-color:var(--gold);color:#1b2829}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.actions{margin:18px 0}.gold{color:var(--gold)}
+.entry,.box,details{background:#172529;border:1px solid var(--line);padding:19px 22px;border-radius:15px}
+.entry{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.entry label{font-size:14px;color:var(--dim)}input{font:20px var(--mono);color:var(--gold);width:158px;margin-left:8px;background:#0e191c}
+button.primary:enabled{background:var(--mint);color:#10322d;border-color:var(--mint)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}
+.box{min-width:0;border-top:3px solid var(--accent)}
+.recur{--accent:var(--peach)}.direct{--accent:var(--mint)}
+.box h2,.box output{color:var(--accent)}
+.bits{margin:17px 0;gap:9px;flex-wrap:nowrap}
+.bits i{display:block;border-radius:9px;flex:1;text-align:center;padding:10px 0;color:#bcd1d3;background:#0c181a;font:27px var(--mono);border:1px solid #3d5559}
+.bits .on{color:#0e2827;background:var(--accent)}
+.idle .bits i{border-style:dashed;background:#253437;color:#b5c2c1}
+.box p{margin-top:12px;min-height:46px;font-size:15px}
+.counts{margin:8px 0}#report{display:block;border-left:3px solid var(--gold);border-radius:8px;background:#2f2b22;padding:14px 17px;line-height:1.55}
+.band{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:15px}
+details{margin-top:14px}summary{cursor:pointer;color:var(--mint);font-weight:600}details p{margin-top:12px;max-width:930px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.entry{justify-content:flex-start}.box p{min-height:0}input{display:block;margin:4px 0;width:152px}}
+@media(max-width:550px){nav span{display:none}button{font-size:14px;padding:8px 10px}.entry,.box,details{padding:13px}.entry label{width:46%}input{width:100%;font-size:16px}.entry{gap:10px}.bits{gap:6px}h2{font-size:18px}output{font-size:16px}}
+.receipt{border:1px solid var(--line);background:#172529;border-radius:15px;padding:20px 22px;margin-top:16px;display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,2fr);gap:21px;align-items:center}
+.receipt p{font-size:14px;margin:6px 0 12px}.stamp{border-radius:10px;border:1px solid #e7d48f;background:#fff0c4;color:#402e18;padding:15px 19px;min-height:130px}
+.stamp small{color:#745629}.stamp code{display:block;font-size:clamp(22px,3vw,32px);letter-spacing:.04em;margin:4px 0 7px}.stamp .pins{font:15px var(--mono)}
+.trail{font:14px var(--mono);color:var(--mint);overflow-wrap:anywhere;min-height:22px}
+input[type=checkbox]{width:17px;min-height:auto;height:17px;accent-color:var(--mint);margin:0 4px;vertical-align:middle}
+@media(max-width:720px){.receipt{grid-template-columns:1fr;gap:12px;padding:15px}.stamp{min-height:0}}
+</style></head><body><main>
+<nav><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/tree/main/graphene-reactor">Graphene Forge ↗</a><span>DETECTOR LOGIC</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/between-ticks/README.md">Between Ticks ↗</a></nav>
+<h1>No tables<span class="gold">.</span></h1>
+<p class="intro">Keep five bits between two readings. Replace the lookup tables with arithmetic. Two designs can draw different boundaries and still agree on every record the detector can produce.</p>
+<div class="actions"><button id="m">Middle-heavy</button><button id="e">Ends-heavy</button><button id="gap">Impossible pair</button><button id="edge">At the cutoff</button></div>
+<div class="entry">
+<label>First code · 22 bits<input id="i" type="number" step="1" min="0" max="4194303" required value="1351911"></label>
+<label>Second code · 23 bits<input id="j" type="number" step="1" min="0" max="8388607" required value="5774608"></label>
+<button class="primary" id="capture">1 · Hold first</button><button class="primary" id="finish">2 · Read second</button><button id="reset">Reset</button>
+</div>
+<div class="grid">
+<section class="box recur" id="box21"><div class="row"><h2>Generate the cutoffs</h2><small>21 states</small></div>
+<div class="bits" id="b21"></div>
+<div class="counts"><small>Register</small><output id="s21"></output></div><div class="counts"><small>Cutoff</small><output id="k21"></output></div><div class="counts"><small>Last result</small><output id="out21"></output></div>
+<p>Generate groups from the two ends by growing offsets with shifts and additions.</p></section>
+<section class="box direct" id="box31"><div class="row"><h2>Read the leading bits</h2><small>31 states</small></div>
+<div class="bits" id="b31"></div>
+<div class="counts"><small>Register</small><output id="s31"></output></div><div class="counts"><small>Cutoff</small><output id="k31"></output></div><div class="counts"><small>Last result</small><output id="out31"></output></div>
+<p>Use the position of the highest set bit to choose a range. The all-ones code means idle.</p></section>
+</div>
+<div id="report" role="status"></div>
+<section class="receipt" aria-label="Tagged results from the 31-state decoder">
+<div class="stamp"><small>Source 9 · fixed ID</small><code id="tag">Waiting</code><div class="pins" id="pins">1001 | – | –</div></div>
+<div><div class="row"><h2>One bit of continuity</h2><small>31-state path</small></div>
+<p id="note" role="status">Read the second code. Repeat the same pair to see the turn bit alternate.</p>
+<div class="actions" style="margin:0 0 10px"><button id="repeat">Repeat pair</button><button id="session">New session</button><label><input type="checkbox" id="miss">Miss next</label></div>
+<div class="trail" id="trail">Receiver · no receipts yet</div></div>
+</section>
+<div class="band"><small>5 bits per design · Same 22 + 23 input widths</small><button id="again">Hold the displayed example</button></div>
+<details><summary>What does the tag tell us?</summary>
+<p>Read the three fields as source, turn and pulse shape. The four fixed ID bits 1001 mean source 9. The turn flips on each completed pair. The last bit is 1 for M and 0 for E. A dedicated wire can identify its source without sending those four bits.</p>
+<p>Try Repeat pair three times. The first and third frames match. Miss one frame and the next visible turn repeats. Miss two and it looks normal. This marker helps with adjacent results. It cannot establish a unique run, prove delivery or count arbitrary gaps.</p>
+<p>Reset drops an incomplete pair and preserves the turn. New session resets both. The fixed source survives, but the turn sequence starts again. Two chips wired with the same ID cannot be told apart by the ID alone.</p>
+<p>The history shown here is a separate simulated receiver. Only the 31-state path supplies this receipt. A verdict and a turn take two payload bits plus a valid indication. The tagger needs one extra bit of retained state in addition to the five in the classifier.</p>
+</details>
+<details><summary>What did we save?</summary>
+<p>The table version stores 40 constants in two arrays. These designs use a few fixed coefficients and calculate the answer. They keep one five-bit state per decoder. They do different amounts of work to obtain it.</p>
+<p>Click <b>Impossible pair</b>, then <b>Read second</b>. The two cutoffs bracket the second code and give opposite labels. Both rules have been checked on all reachable records, so this particular pair is impossible under the assumed model. Agreement by itself cannot confirm that an arbitrary pair is possible.</p>
+<p>The sample boxes stay visible so you can repeat a trial. Only the saved state and the new second code are used in the decision. After a decision the screen keeps a result for inspection, while the simulated register returns to idle. Reset before the second tick to discard a partial record.</p>
+<p>All examples use the Split Ticks model. The detector has no clock input. A valid pair comes from one pulse at a constant hidden period in [0.1438844, 0.1438886] with error up to ±0.053 before rounding. These are logic simulations. No physical timing or power measurements are implied.</p>
+</details>
+<footer><span>Hearthline Engineering</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/no-tables/arithmetic.md">Derivation</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/no-tables/arithmetic_ticks.h">C code</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/no-tables/five_bit.sv">Hardware logic</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Grativy6/science-and-engineering/blob/main/graphene-reactor/no-tables/tagged_ticks.sv">Tagger</a></footer>
+</main>
+<script id="logic">
+'use strict';
+const NoTables=(()=>{
+ const left=1153926,low=5432410,right=1946880,top=6398900,D=1536;
+ function grow(d){return d<50?(29*d+26)>>4:(29*d>>3)-74}
+ function hold21(i){
+   if (i<left) return 0;
+   let g=0;
+   for(let k=0;k<=5;k++){
+    if(i>=right-g)return 20-k;
+    if(k<5)g=(55*g>>4)+D;
+   }
+   let d=0;
+   for(let k=1;k<=13;k++){d=grow(d);if(i<left+d)return k}
+   return 14;
+ }
+ function cut21(s){
+   if(s<0||s>20)return null;
+   if(s===0)return 0;
+   let x=0;
+   if(s<=14){for(let k=1;k<s;k++)x=grow(x);return low+((55*x+31)>>5)}
+   for(let k=s;k<20;k++)x=(55*x>>4)+D;
+   return top-x;
+ }
+ function hold31(i){
+   if(i<left)return 0;
+   if(i>=right)return 30;
+   if(i>=right-127*D){
+    const x=right-i+D;
+    let k=31-Math.clz32(x)-10;
+    if(x>(D<<k))k++;
+    return 30-k;
+   }
+   const n=i-left+1, k=31-Math.clz32(n);
+   if(k<3)return k+1;
+   if(k<6)return 2*k-2+((n>>(k-1))&1);
+   return Math.min(k,18)+4;
+ }
+ function cut31(s){
+   if(s<0||s>=31)return null;
+   if(s===0)return 0;
+   if(s<4)return low+(1<<s)-2;
+   if(s>=23)return top+D-(D<<(30-s));
+   let n=s<10?1<<((s>>1)+1):1<<(s-4);
+   if(s<10&&(s&1))n+=n>>1;
+   return low+n+(n>>1);
+ }
+ return {hold21,hold31,cut21,cut31};
+})();
+</script>
+<script>
+const $=name=>document.getElementById(name);
+const say=(name,t)=>$(name).textContent=t;
+let a=31,b=31;
+let phase=0,heard=null,log=[];
+function clearSession(){
+ phase=0;heard=null;log=[];$('miss').checked=false;
+ say('tag','Waiting');say('pins','1001 | – | –');say('trail','Receiver · new session');
+ say('note','No continuity across this boundary. The next accepted result will have turn 1.');
+}
+function emit(isM){
+ phase=1-phase;
+ const kind=isM?'M':'E',name='9 · '+phase+' · '+kind;
+ say('tag',name);say('pins','1001 | '+phase+' | '+Number(isM));
+ if($('miss').checked){
+   $('miss').checked=false;
+   say('note','The source completed a result. The receiver missed this frame and kept its previous turn.');
+   return;
+ }
+ say('note',heard===null?'First observed receipt in this session. Repeat the pair.':heard===phase?'Repeated turn. The receiver cannot tell a duplicate from a missing result.':'Turn changed as expected. An even number of missing results would also look normal.');
+ heard=phase;
+ log.push('9/'+phase+'/'+kind);
+ if(log.length>5)log.shift();
+ say('trail','Receiver · '+log.join('  →  '));
+}
+const put=(k,s,cut,result)=>{
+ $('box'+k).classList.toggle('idle',s===31);
+ $('b'+k).innerHTML=[...s.toString(2).padStart(5,'0')].map(x=>'<i class="'+(x==='1'?'on':'')+'">'+x+'</i>').join('');
+ say('s'+k,s===31?'Idle':s+' / held');
+ say('k'+k,cut===null?'—':cut);
+ say('out'+k,result||'—');
+};
+function show(x=null,y=null){
+ put(21,a,NoTables.cut21(a),x);put(31,b,NoTables.cut31(b),y);
+ $('capture').disabled=$('i').disabled=a!==31;
+ $('finish').disabled=a===31;
+ $('repeat').disabled=a!==31;
+}
+function capture(){
+ if(!$('i').reportValidity()||a!==31)return;
+ const i=$('i').valueAsNumber;
+ a=NoTables.hold21(i);b=NoTables.hold31(i);show();
+ say('report','Both registers hold five bits. The first code can now be discarded. Read the second code or change it before the second tick.');
+}
+function finish(){
+ if(a===31||!$('j').reportValidity())return;
+ const j=$('j').valueAsNumber;
+ const verdict=t=>j>=t?'M · middle-heavy':'E · ends-heavy';
+ const p=NoTables.cut21(a),q=NoTables.cut31(b),x=verdict(p),y=verdict(q);
+ emit(j>=q);a=b=31;show(x,y);
+ say('report',x===y?'Same verdict. The two cutoffs were '+p+' and '+q+'. Both registers are idle again.':
+ 'Opposite answers. The second code falls between '+Math.min(p,q)+' and '+Math.max(p,q)+'. This record is impossible under the model.');
+}
+function preset(key,i,j){
+ document.querySelectorAll('.actions button').forEach(el=>el.classList.toggle('active',el.id===key));
+ $('i').value=i;$('j').value=j;a=b=31;capture();
+}
+$('m').onclick=()=>preset('m',1351911,5774608);
+$('e').onclick=()=>preset('e',1715477,5774608);
+$('gap').onclick=()=>preset('gap',1351911,5700000);
+$('edge').onclick=()=>preset('edge',1153926,5432410);
+$('capture').onclick=capture;
+$('finish').onclick=finish;
+$('reset').onclick=()=>{a=b=31;show();say('report','Detector reset. Both classifiers are idle. The receipt bit is unchanged.')};
+$('again').onclick=()=>{a=b=31;show();capture()};
+for(const k of ['i','j'])$(k).oninput=()=>document.querySelectorAll('.actions button').forEach(el=>el.classList.remove('active'));
+$('session').onclick=()=>{$('reset').click();clearSession()};
+$('repeat').onclick=()=>{if(a===31&&$('i').reportValidity()&&$('j').reportValidity()){capture();finish()}};
+$('m').click();
+</script></body></html>
