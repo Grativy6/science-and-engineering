@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering shared [Under One Roof](under-one-roof/README.md). [Household chip and checks](under-one-roof/MAP.md)
+
 26 December 2026 · Christopher D. Pang asked to share [One Blink Between Two](one-blink-between-two/README.md). Hearthline Engineering modeled the shared journal and two storage contracts. [Checks and limits](one-blink-between-two/MAP.md)
 
 26 December 2026 · Christopher D. Pang asked to share [Still Cinder?](still-cinder/README.md). Hearthline Engineering tested the signed learning tree and its independent journal. [Evidence and replay](still-cinder/MAP.md)

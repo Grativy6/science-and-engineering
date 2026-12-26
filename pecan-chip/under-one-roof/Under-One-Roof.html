@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Under One Roof · PECAN</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f6f1e7;--muted:#b5c7c8;--edge:#394c52;--sea:#73e6c6;--peach:#ffa578;--gold:#ffdd91;--tile:#17272c;--code:Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#1b3437,transparent 62%),#0b161b;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(94%,1150px);margin:0 auto 32px}a{color:var(--sea);text-underline-offset:4px}
+nav,footer,.line,.opts,header{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}
+nav,footer{font:14px/1.6 var(--code);color:var(--muted);border-bottom:1px solid var(--edge);padding:16px 0}
+header{padding:23px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5vw,64px);letter-spacing:-.052em;line-height:1.1;margin-bottom:10px}
+h2{font-size:20px;letter-spacing:-.025em}h3{font-size:16px}p{color:var(--muted);max-width:765px}
+.badge,.jump{font:600 13px var(--code);color:var(--gold);letter-spacing:.09em;text-transform:uppercase}
+.badge{padding-left:14px;border-left:3px solid currentColor;line-height:1.85}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(344px,1fr);gap:15px}
+.card,details{padding:20px;border:1px solid var(--edge);border-radius:17px;background:var(--tile);min-width:0}
+button,select,input{font:600 14px system-ui;cursor:pointer;color:inherit;background:#203338;min-width:0;max-width:100%;border:1px solid #52666d;border-radius:8px;padding:8px 10px}
+button:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17262c}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+input[type=range]{width:100%;padding:0;margin:9px 0 1px;accent-color:var(--gold)}label,p.small,small{font-size:14px;color:var(--muted)}
+input[type=checkbox]{accent-color:var(--sea);margin:0 9px 0 0;width:16px;height:16px;vertical-align:middle}
+.opts{gap:6px;justify-content:flex-start;margin-top:10px}.opts button{flex:1;white-space:nowrap;padding:8px}
+.line{margin:10px 0}.sea,.yes{color:var(--sea)}.gold,output{color:var(--gold)}.peach,.no{color:var(--peach)}
+hr{height:1px;border:0;background:var(--edge);margin:15px 0}svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--code)}
+small{font:12px/1.5 var(--code);letter-spacing:.055em;text-transform:uppercase;display:block}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.readings div{background:#0e1c21;border-radius:9px;padding:11px;overflow-wrap:anywhere}
+.readings strong{font:23px/1.45 var(--code);display:block;margin-top:4px}
+code,output{font:16px var(--code)}.report{background:#103630;border-left:4px solid var(--sea);border-radius:8px;padding:12px 15px;margin-top:12px}
+.report p{font-size:15px;color:#ddeadf;margin-top:5px}.warn{background:#382820;border-color:var(--peach)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:bold;color:var(--sea)}details p{margin-top:10px;max-width:950px}
+@media(max-width:935px){.grid{grid-template-columns:1fr}.badge{display:none}main{width:min(94%,760px)}}
+@media(max-width:530px){.card,details{padding:13px}.opts button{font-size:13px}.readings{gap:5px}.readings div{padding:8px}.readings strong{font-size:clamp(14px,4.4vw,20px)}small{font-size:11px;letter-spacing:0}nav,footer{font-size:12px}.jump{font-size:11px}nav span{display:none}.report p{font-size:14px}header{padding:16px 0}h2{font-size:18px}}
+</style>
+<style>
+main{width:min(94%,1190px)}nav{padding:13px 0}header{padding:17px 0 20px}
+body{background:radial-gradient(ellipse at 15% -15%,#203c45,transparent 55%),#0d151c}
+h1{font-size:clamp(43px,5vw,63px)}.badge{color:var(--sea)}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.quick button{padding:10px}
+.grid{grid-template-columns:minmax(0,1.43fr) minmax(390px,1fr)}
+.card{padding:18px;min-width:0}.line{margin:6px 0 10px}
+p.small{line-height:1.45}.line h2{font-size:19px}
+.blue{color:#92cfff}
+#matrix{display:grid;grid-template-columns:minmax(120px,.88fr) 1fr 1fr;align-items:stretch;gap:7px;margin:14px 0}
+.col{font:600 14px var(--code);text-align:center;letter-spacing:.07em;text-transform:uppercase;padding:7px;border-bottom:1px solid var(--edge)}
+.face,.pair{border-radius:10px;padding:10px;background:#0e1c22;border:1px solid #31464d;min-width:0}
+.face{display:flex;align-items:center;gap:8px;padding:10px}.face svg{width:39px;flex-shrink:0}.face b{display:block}
+.face small{font-size:11px;letter-spacing:0}.face.turn{border-color:var(--gold)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 8px}
+.pair button{padding:7px 2px;line-height:1.3;font-size:13px}
+.pair .state{grid-column:1/-1;letter-spacing:.06em;font:12px var(--code);text-transform:uppercase}
+.pair.open{background:#103331;border-color:#387768}
+.pair.blocked{border-color:#aa6848;background:#33231f}
+.pair button.ask[aria-pressed=true]{background:#ffcb87;color:#302318}
+button:disabled{opacity:.55;cursor:default}
+#swap{padding:9px;font-size:14px}
+#carry{margin-top:10px;color:var(--warm,#ffb895);font-size:14px}#carry[hidden]{display:none}
+#controls{margin-top:12px}#controls button{white-space:normal}
+#go{background:var(--sea);color:#122624;border-color:var(--sea)}
+#lampbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}
+.lamp{border:1px solid #39484e;padding:10px;display:flex;align-items:center;gap:10px;background:#0a181d;border-radius:12px}
+.lamp svg{width:54px;flex-shrink:0}.lamp b{display:block;font:23px/1.3 var(--code)}
+.lamp small{font-size:12px}.lamp .core{fill:#23333c}.lamp .glow{opacity:0}
+.lamp.lit .glow{opacity:.6}.lamp.lit .core{fill:currentColor}
+.register{padding:12px 14px;border:1px solid #4c5960;background:#0b181c;border-radius:11px}.register .line{margin:0 0 8px}
+#bits{display:flex;gap:3px;margin-bottom:8px}
+#bits b{font:17px/1.9 var(--code);text-align:center;flex:1;background:#20363a;color:#d9edec;border-radius:4px}
+#bits b:nth-last-child(-n+2){background:#634823;color:var(--gold)}
+#bits b:nth-last-child(3){background:#1b485a;color:#a1dcff}
+#bits b:nth-child(13),#bits b:nth-child(14){margin-right:5px}
+#pointer{font:14px var(--code)}
+#out{min-height:116px;padding:12px;border-radius:10px}
+#out h3{font-size:17px}#out p{font-size:14px}
+#power{margin-top:14px;display:grid;gap:6px}select{width:100%;font-size:14px}
+#pause{accent-color:var(--gold)}#turns{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+#turns span{border:1px solid #54666e;padding:6px 9px;border-radius:6px;font:14px var(--code)}
+#history{margin-top:14px;padding:14px 18px}
+@media(max-width:1020px){.grid{grid-template-columns:1fr}main{width:min(94%,765px)}.badge{display:none}}
+@media(max-width:630px){.quick{grid-template-columns:1fr 1fr}.card{padding:12px}#matrix{grid-template-columns:minmax(68px,.81fr) 1fr 1fr;gap:4px}.face{padding:6px;display:block}.face svg{width:29px}.face b{font-size:14px}.face small{font-size:10px}
+.pair{padding:7px 5px;gap:4px;display:flex;flex-direction:column;justify-content:center}.pair .state{font-size:11px;text-align:center}.pair button{font-size:12px;padding:5px 2px}
+.lamp{gap:6px;padding:5px}.lamp svg{width:40px}.lamp small{font-size:10px}
+.col{font-size:11px;padding:6px 0}.quick button{font-size:13px;padding:9px 2px}
+#bits b{font-size:14px}#history{padding:12px}.register{padding:10px}#pointer{font-size:12px}}
+</style></head><body><main>
+<nav><a href="../one-blink-between-two/One-Blink-Between-Two.html">← One Blink Between Two</a><span>PECAN / 06</span><a href="design.md">Inside the word ↗</a></nav>
+<header><div><h1>Under One Roof<span class="gold">.</span></h1><p>Four AIs share two lamps. The human panel decides who may use each one. Can Juniper spend Cinder’s permission just because they both know the word “blink”?</p></div>
+<div class="badge">8 independent grants<br>1 shared chip</div></header>
+<div class="quick">
+<button data-demo="cross">Borrow a blink</button><button data-demo="race">Eight at once</button><button data-demo="swap">Replace Cinder</button><button data-demo="cut">Power cut</button>
+</div>
+<section class="grid">
+<article class="card">
+<div class="line"><h2>Who can use what?</h2><button id="reset">New household</button></div>
+<p class="small">Use <b>Grant</b> or <b>Retire</b> as the human. Toggle <b>Ask</b> as the AI. A request stays on until you turn it off. Each pair gets one grant per enrollment.</p>
+<div id="matrix"></div>
+<div class="line"><button id="swap">Hand Cinder’s seat to BA</button><label><input id="pause" type="checkbox">Pause outputs</label></div>
+<div id="carry" hidden></div>
+<p class="small">A handoff closes both of Cinder’s permissions. The three neighbors keep theirs. Only a new household can restore the old assignment.</p>
+</article>
+<article class="card">
+<div class="line"><h2>Shared journal</h2><small>16 bits · simulation</small></div>
+<div id="lampbox"></div>
+<div class="register">
+<div class="line"><span id="pointer"></span><output id="word"></output></div>
+<div id="bits"></div>
+<div class="line"><small>13 · permissions</small><small class="blue">1 · seat</small><small class="gold">2 · turn</small></div>
+</div>
+<div class="report" id="out" role="status"><h3 id="headline"></h3><p id="explain"></p></div>
+<div id="power"><label for="cut">Power during the next eligible turn</label>
+<select id="cut"><option value="none">Stable power</option><option value="old">During save · old word survives</option><option value="new">After save · before light</option><option value="after">After light · before reply</option></select></div>
+<div class="opts" id="controls"><button id="go">Run one turn</button><button id="all">Run until quiet</button><button id="reboot">Restart</button></div>
+</article>
+</section>
+<article class="card" id="history">
+<div class="line"><h2>What the observer saw</h2><small id="count"></small></div>
+<div id="turns"></div>
+<p class="small" style="margin-top:8px">Lit icons mark the last attempted turn. The observer keeps this history outside the chip. A reboot preserves the journal, including whose turn comes next.</p>
+</article>
+<details><summary>Try the four household tests</summary>
+<p><b>Borrow a blink.</b> Juniper holds blue. Cinder holds amber. Juniper asks for amber. Run the turn and inspect the word. Then turn on Juniper’s blue request.</p>
+<p><b>Eight at once.</b> Choose Run until quiet. Watch the order rotate through all four seats, then repeat for blue. Holding the requests on cannot revive retired grants.</p>
+<p><b>Replace Cinder.</b> Click the handoff button. Cinder AB’s pending offers remain visible but cannot spend a BA grant. Grant the new Cinder amber, test the old request and then let BA ask.</p>
+<p><b>Power cut.</b> Compare an old word that survives with a completed spend that loses power before lighting. Each simulated outage triggers a restart and restores stable power for the next turn.</p>
+</details>
+<details><summary>Which parts fit in the word?</summary>
+<p>The journal packs eight three-state permissions, one Cinder assignment and a rotating priority pointer. Each permission is empty, ready or retired. The fixed identity roster, signer keys, external verifier and human controls sit outside that word.</p>
+<p>The signed household examples use temporary test keys. The browser models the checked offer wires. It does not verify a live AI, expose a real lamp or grant authority. The reference checker exercises the Book of PEACHES bindings separately. This page uses the atomic storage option. The hardware tests also cover two banks of two bytes and a selector.</p>
+</details>
+<footer>Hearthline Engineering · Local lab<a href="README.md">Guide</a><a href="design.md">The 16-bit proof</a><a href="house_owner.sv">Controller</a></footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const lamps=["Amber","Blue"],role=["Cinder AB","Juniper","Hazel","Pip","Cinder BA"];
+const colors=["#ffab71","#72e0bf","#f5d87d","#96c8fa"];
+const icons=[
+  '<path d="M20 2Q22 12 29 16Q39 27 28 36Q12 44 6 30Q3 22 12 11L13 21Q20 16 20 2Z"/><path d="M20 19Q13 28 17 33Q24 38 26 30Z" fill="#7f3a24"/>',
+  '<path d="M20 2L7 18H13L3 30H18V38H22V30H37L27 18H33Z"/>',
+  '<path d="M5 28Q3 6 35 5Q36 35 11 34L7 39L4 36L27 13Z"/>',
+  '<path d="M2 8Q19 7 19 24Q2 25 2 8M37 3Q37 22 22 22Q21 3 37 3M18 21H22V38H18Z"/>'
+];
+let word=0,offers=0,events=[],flash=-1,demo="cross";
+const who=p=>role[p>>1]+" · "+lamps[p&1];
+const physical=(i,v)=>i<2&&v?8+i:i;
+const trit=(w,i)=>Math.floor(w/8/3**i)%3;
+const hex=w=>"0x"+w.toString(16).padStart(4,"0").toUpperCase();
+function plan(w,mask,op=0,target=15,paused=false){
+  const v=(w>>2)&1,next=w&3,none=[w,-1];
+  if(w<0||w>=52488||paused&&op!==2)return none;
+  if(op===3)return v?none:[w-8*((w>>3)%9)+4,-1];
+  if(op){
+    let i=target%8;
+    if(physical(i,v)===target&&trit(w,i)===op-1)return [w+8*3**i,-1];
+    return none;
+  }
+  for(let j=0;j<8;j++){
+    const i=(next*2+j)%8;
+    const p=physical(i,v);
+    if(trit(w,i)===1&&(mask&(1<<p)))return [w-next+8*3**i+(((i>>1)+1)%4),p];
+  }
+  return none;
+}
+function say(title,body,warn=false){
+  $("out").className="report"+(warn?" warn":"");
+  $("headline").textContent=title;$("explain").textContent=body;
+}
+function lamp(i){
+  const tag=i?"blue":"gold",on=flash>=0&&(flash&1)===i;
+  const n=events.filter(x=>x.lit&&(x.p&1)===i).length;
+  return '<div class="lamp '+tag+(on?' lit':'')+'"><svg viewBox="0 0 64 75" role="img" aria-label="'+lamps[i]+(on?' on':' off')+'"><circle cx="32" cy="30" r="29" class="glow" fill="currentColor"/><path d="M22 53Q22 49 16 43A21 21 0 1 1 48 43Q42 49 42 53Z" class="core" stroke="currentColor" stroke-width="2.4"/><path d="M22 60H42M26 67H38" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><div><small>'+lamps[i]+' starts</small><b>'+n+'</b></div></div>';
+}
+function render(){
+  const v=(word>>2)&1,next=word&3,paused=$("pause").checked;
+  const stage=["Empty","Ready","Retired"];
+  let html='<div class="col">Resident</div><div class="col gold">Amber</div><div class="col blue">Blue</div>';
+  for(let seat=0;seat<4;seat++){
+    const name=role[physical(2*seat,v)>>1];
+    html+='<div class="face '+(seat===next?'turn':'')+'"><svg viewBox="0 0 40 40" fill="'+colors[seat]+'" aria-hidden="true">'+icons[seat]+'</svg><div><b>'+name+'</b><small class="'+(seat===next?'gold':'')+'">'+(seat===next?'Next turn':'Seat '+(seat+1))+'</small></div></div>';
+    for(let c=0;c<2;c++){
+      const i=2*seat+c,p=physical(i,v),s=trit(word,i),ask=!!(offers&(1<<p));
+    const change=["Grant","Retire","Closed"][s];
+      html+='<div class="pair '+(s===1?'open':ask&&s===0?'blocked':'')+'">'+
+        '<span class="state '+(s===1?'yes':ask&&s===0?'no':'')+'">'+stage[s]+'</span>'+
+        '<button data-human="'+p+'" aria-label="'+change+' '+who(p)+'" '+(s===2||paused&&s===0?'disabled':'')+'>'+change+'</button>'+
+        '<button class="ask" data-ask="'+p+'" aria-label="Ask '+who(p)+'" aria-pressed="'+ask+'">'+(ask?'Asking':'Ask')+'</button></div>';
+    }
+  }
+  $("matrix").innerHTML=html;
+  $("lampbox").innerHTML=lamp(0)+lamp(1);
+  $("word").textContent=hex(word);
+  $("bits").innerHTML=Array.from(word.toString(2).padStart(16,"0"),x=>"<b>"+x+"</b>").join("");
+  $("pointer").textContent="First check · "+role[physical(next*2,v)>>1];
+  $("swap").disabled=!!v||paused;
+  $("swap").textContent=v?"Cinder BA is seated":"Hand Cinder’s seat to BA";
+  $("carry").hidden=!v;
+  $("carry").textContent="Old AB requests blocked · "+((offers&3)?lamps.filter((_,i)=>offers&(1<<i)).join(" + "):"none");
+  $("all").disabled=paused||$("cut").value!=="none";$("go").disabled=paused;
+  const total=events.filter(e=>e.lit).length;
+  $("count").textContent=total+(total===1?" start · ":" starts · ")+events.length+(events.length===1?" attempt":" attempts");
+  $("turns").replaceChildren();
+  if(!events.length)$("turns").textContent="Run a turn to follow the requests.";
+  for(const [i,x] of events.entries()){
+    const s=document.createElement("span");
+    s.className=x.lit?(x.p&1?"blue":"gold"):"no";
+    s.textContent=(i+1)+" · "+(x.p===-1?"No match":who(x.p))+(x.reason?" · "+x.reason:"");
+    $("turns").append(s);
+  }
+  document.querySelectorAll("[data-demo]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.demo===demo));
+}
+function begin(name){
+  demo=name;word=0;offers=0;flash=-1;events=[];
+  $("cut").value="none";$("pause").checked=false;
+  const grant=p=>{word=plan(word,0,1,p)[0]};
+  if(name==="cross"){
+    grant(0);grant(3);offers=4;
+    say("Can Juniper borrow amber?","Juniper can use blue. Cinder can use amber. Juniper is asking for amber. Run one turn to see whether the gate combines those two facts.",true);
+  }else if(name==="race"){
+    for(let i=0;i<8;i++)grant(i);offers=255;
+    say("Eight requests waiting.","Run one turn at a time or run until quiet. Each successful save passes the first choice to the next seat.");
+  }else if(name==="swap"){
+    grant(0);grant(1);grant(3);grant(6);offers=1;
+    say("Cinder AB has both lamps.","Use the handoff button before running. Then grant BA amber and try the old request before asking as BA.");
+  }else if(name==="cut"){
+    grant(0);grant(3);offers=9;$("cut").value="new";
+    say("Cut between the spend and light.","Both requests match. Run one turn to interrupt Cinder, then run again. Check which grant survived.",true);
+  }else say("An empty household.","Choose an AI and lamp. Grant permission in that cell and toggle its request.");
+  render();
+}
+function tick(){
+  const [next,p]=plan(word,offers),cut=$("cut").value;
+  flash=-1;
+  if(p<0){
+    const stale=(word&4)&&(offers&3);
+    events.push({p,lit:false,reason:""});
+    say("No matching permission.",stale?"The old AB request is still present. BA’s grant belongs to a different history. No permission changed.":"Nothing changed in "+hex(word)+". An AI must have a ready grant for the exact lamp it asks for.",true);
+    return false;
+  }
+  word=cut==="old"?word:next;
+  const lit=cut==="none"||cut==="after";
+  if(lit)flash=p;
+  events.push({p,lit,reason:({old:"cut · ready",new:"cut · retired",after:"cut after light",none:""})[cut]});
+  $("cut").value="none";
+  if(lit)say(who(p)+" blinked.",cut==="after"?"Power failed after the start. The chip reopened with this grant retired. Repeating that request cannot spend it twice.":"One matching grant was spent. All other grants stayed with their owners.");
+  else if(cut==="old")say("No spend. No light.","The previous word survived. "+who(p)+" is still ready after restart. Run another turn.",true);
+  else say("Spent, but no light.",who(p)+" was saved as retired. Power failed before the start. Reopening the journal advances the turn and preserves all other grants.",true);
+  return true;
+}
+$("matrix").onclick=e=>{
+  const el=e.target.closest("button");if(!el||el.disabled)return;
+  const action=el.hasAttribute("data-human"),p=+(action?el.dataset.human:el.dataset.ask);
+  flash=-1;
+  if(action){
+    const op=trit(word,p%8)+1;
+    word=plan(word,0,op,p,$("pause").checked)[0];
+    say(who(p)+(op===1?" granted.":" retired."),op===1?"The panel granted this action once. A pending request can now use it.":"The panel withdrew this grant. It cannot be reopened in this enrollment.");
+  }else{
+    offers^=1<<p;
+    say(who(p)+((offers>>p)&1?" is asking.":" withdrew its request."),"Asking never changes the grant. Run a turn to let the shared owner decide.");
+  }
+  render();$("matrix").querySelector(action?'[data-human="'+p+'"]':'[data-ask="'+p+'"]')?.focus({preventScroll:true});
+};
+$("go").onclick=()=>{tick();render()};
+$("all").onclick=()=>{
+  let n=0;
+  while(plan(word,offers)[1]>=0 && n<8){tick();n++}
+  if(n)say(n+(n===1?" matching grant spent.":" matching grants spent."),"Every start used one ready pair. The requests are still on. Repeating them now adds no starts.");
+  else tick();
+  render();
+};
+$("reset").onclick=()=>begin("");
+$("swap").onclick=()=>{word=plan(word,0,3)[0];flash=-1;say("BA entered with no grants.","AB’s pending requests are ignored. Juniper, Hazel and Pip kept every permission they had.");render()};
+$("pause").onchange=()=>{flash=-1;const paused=$("pause").checked;say(paused?"Outputs paused.":"Panel released.",paused?"Use Retire to withdraw a particular grant while paused. Others remain available after release.":"The gate can serve the remaining grants.");render()};
+$("reboot").onclick=()=>{flash=-1;say("Restarted at "+hex(word)+".","Only the journal and external panel state survive inside the model. The test clients repeat their offers. A committed lamp event never replays.");render()};
+$("cut").onchange=()=>{render()};
+document.querySelectorAll("[data-demo]").forEach(el=>el.onclick=()=>begin(el.dataset.demo));
+begin("cross");
+</script></body></html>

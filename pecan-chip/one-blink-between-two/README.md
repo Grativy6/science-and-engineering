@@ -47,4 +47,6 @@ The last command also requires Icarus Verilog, vvp and Yosys. It runs the full-I
 
 ## Unresolved
 
+[Under One Roof](../under-one-roof/README.md) extends the owner to four household roles, with separate decisions for two lamps and a persistent turn order.
+
 A real implementation still needs a qualified, private nonvolatile memory path and independent reset supervisor. The chip cannot guarantee a blink for every grant across arbitrary outages. Nor can it settle two independent stores that are both allowed to spend the same grant. The results are for simulated hardware.

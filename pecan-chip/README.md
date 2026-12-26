@@ -1,5 +1,9 @@
 # PECAN · What is a machine allowed to do?
 
+[**Under One Roof**](under-one-roof/README.md) · [Download the offline household](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/under-one-roof/Under-One-Roof.html) · [The 16-bit proof](under-one-roof/design.md#why-fifteen-bits-fall-short)
+
+Juniper may use blue. Cinder may use amber. Can Juniper spend the amber grant? Try all eight requests together, then interrupt power between turns.
+
 [**One Blink Between Two**](one-blink-between-two/README.md) · [Download the offline race](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/one-blink-between-two/One-Blink-Between-Two.html) · [See the circuit](one-blink-between-two/pecan_owner.sv)
 
 Which Cinder gets the blink? Offer two simultaneous requests. Cut power during a write, restart and try again. Then give both gates a copy of the same grant.
