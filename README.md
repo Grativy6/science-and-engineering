@@ -56,6 +56,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 03 · [PECAN](pecan-chip/README.md)
 
+[**The Last Word**](pecan-chip/the-last-word/README.md) · Move a household between readers. What happens if the old reader comes back? [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-last-word/The-Last-Word.html) · [Why the interlock matters](pecan-chip/the-last-word/design.md)
+
 [**Save My Seat**](pecan-chip/save-my-seat/README.md) · Replace a personal AI module and try delivering yesterday’s unanswered request. [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/save-my-seat/Save-My-Seat.html) · [How the reader renews a grant](pecan-chip/save-my-seat/design.md)
 
 [**Under One Roof**](pecan-chip/under-one-roof/README.md) · Four AIs, two lamps and eight permissions share a 16-bit journal. [Download the offline household](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/under-one-roof/Under-One-Roof.html) · [Why fifteen bits fall short](pecan-chip/under-one-roof/design.md#why-fifteen-bits-fall-short)

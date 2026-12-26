@@ -1,0 +1,5 @@
+# PECAN · The Last Word · transfer profile 1
+
+This is a separate synthetic exercise. The protected output dock gates every reader write and every actual lamp start by physical port and non-repeating generation. The panel freezes at an idle boundary, with both outputs clamped. Rollback, bypass, forged port identity or an unisolated second lamp path are excluded. No signature alone authorizes an effect.
+
+The enrolled source names the frozen household, source and destination ports, generation, exact four seat words, enrollment reference and the four owner-directory records. The replacement acknowledges that exact statement and the next generation after staging. The panel checks the source again at activation. Every later command and each ticket and answer must be bound to the new reader and generation. Unused rights move in a verified warm transfer. Outstanding requests do not. If no current source state is available the only recovery in this lab is an independently approved directory and empty bindings and rights, with fresh pairing and grants. Never infer a safe takeover from a timeout.

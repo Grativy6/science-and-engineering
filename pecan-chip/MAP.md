@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering shared [The Last Word](the-last-word/README.md). [Controller, checks and handoff records](the-last-word/MAP.md)
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering shared [Save My Seat](save-my-seat/README.md). [Reader design, tests and replay](save-my-seat/MAP.md)
 
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering shared [Under One Roof](under-one-roof/README.md). [Household chip and checks](under-one-roof/MAP.md)

@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>The Last Word · PECAN</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f6f1e7;--muted:#b5c7c8;--edge:#394c52;--sea:#73e6c6;--peach:#ffa578;--gold:#ffdd91;--tile:#17272c;--code:Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#1b3437,transparent 62%),#0b161b;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(94%,1150px);margin:0 auto 32px}a{color:var(--sea);text-underline-offset:4px}
+nav,footer,.line,.opts,header{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}
+nav,footer{font:14px/1.6 var(--code);color:var(--muted);border-bottom:1px solid var(--edge);padding:16px 0}
+header{padding:23px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5vw,64px);letter-spacing:-.052em;line-height:1.1;margin-bottom:10px}
+h2{font-size:20px;letter-spacing:-.025em}h3{font-size:16px}p{color:var(--muted);max-width:765px}
+.badge,.jump{font:600 13px var(--code);color:var(--gold);letter-spacing:.09em;text-transform:uppercase}
+.badge{padding-left:14px;border-left:3px solid currentColor;line-height:1.85}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(344px,1fr);gap:15px}
+.card,details{padding:20px;border:1px solid var(--edge);border-radius:17px;background:var(--tile);min-width:0}
+button,select,input{font:600 14px system-ui;cursor:pointer;color:inherit;background:#203338;min-width:0;max-width:100%;border:1px solid #52666d;border-radius:8px;padding:8px 10px}
+button:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17262c}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+input[type=range]{width:100%;padding:0;margin:9px 0 1px;accent-color:var(--gold)}label,p.small,small{font-size:14px;color:var(--muted)}
+input[type=checkbox]{accent-color:var(--sea);margin:0 9px 0 0;width:16px;height:16px;vertical-align:middle}
+.opts{gap:6px;justify-content:flex-start;margin-top:10px}.opts button{flex:1;white-space:nowrap;padding:8px}
+.line{margin:10px 0}.sea,.yes{color:var(--sea)}.gold,output{color:var(--gold)}.peach,.no{color:var(--peach)}
+hr{height:1px;border:0;background:var(--edge);margin:15px 0}svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--code)}
+small{font:12px/1.5 var(--code);letter-spacing:.055em;text-transform:uppercase;display:block}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.readings div{background:#0e1c21;border-radius:9px;padding:11px;overflow-wrap:anywhere}
+.readings strong{font:23px/1.45 var(--code);display:block;margin-top:4px}
+code,output{font:16px var(--code)}.report{background:#103630;border-left:4px solid var(--sea);border-radius:8px;padding:12px 15px;margin-top:12px}
+.report p{font-size:15px;color:#ddeadf;margin-top:5px}.warn{background:#382820;border-color:var(--peach)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:bold;color:var(--sea)}details p{margin-top:10px;max-width:950px}
+@media(max-width:935px){.grid{grid-template-columns:1fr}.badge{display:none}main{width:min(94%,760px)}}
+@media(max-width:530px){.card,details{padding:13px}.opts button{font-size:13px}.readings{gap:5px}.readings div{padding:8px}.readings strong{font-size:clamp(14px,4.4vw,20px)}small{font-size:11px;letter-spacing:0}nav,footer{font-size:12px}.jump{font-size:11px}nav span{display:none}.report p{font-size:14px}header{padding:16px 0}h2{font-size:18px}}
+</style>
+<style>
+main{width:min(94%,1170px)}nav{padding:13px 0}header{padding:17px 0 21px}header p{max-width:748px}
+h1{font-size:clamp(42px,5.1vw,60px)}.card{padding:18px}.line{margin:5px 0 10px}
+.grid{grid-template-columns:minmax(0,1.76fr) minmax(350px,1fr)}
+#diagram{background:#0c191f;border-radius:12px;margin:9px 0 12px}
+#chairs{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:4px 7px;align-items:center;font-size:14px}
+#chairs .cell{padding:6px 10px;background:#102027;border-radius:6px;font:15px var(--code);text-align:center}
+#chairs .moved{color:var(--sea);background:#153b39}#chairs .hdr{font:13px var(--code);text-align:center;color:#afc7c9}
+#chairs span em{font-size:13px;color:var(--muted);font-style:normal}
+#chairs .label{line-height:1.22}#chairs .label small{font-size:11px}
+#report{min-height:113px}
+#presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:13px}
+#next{width:100%;background:var(--sea);color:#122724;padding:11px}
+#power{width:100%;margin-top:6px}#help{font-size:14px;margin:10px 0}
+#rail{display:flex;gap:4px;margin:10px 0}#rail span{font:14px var(--code);flex:1;text-align:center;padding:6px 2px;background:#24353a;border-radius:5px}
+#rail .done{color:var(--sea);background:#19483c}#rail .now{color:#172728;background:var(--gold)}
+.opts button{white-space:normal}#mail button{width:100%;margin-top:7px}#log{font:14px/1.4 var(--code);max-height:145px;overflow:auto;color:var(--muted);padding-left:20px}#log li{margin:5px 0}
+#meter{color:var(--gold);font:16px var(--code)}#restart{padding:6px 10px}
+@media(max-width:940px){.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.card{padding:13px}#presets button{padding:7px 4px;font-size:13px}#chairs{font-size:13px}#chairs span em{display:block}#chairs .cell{padding:7px 3px;font-size:13px}}
+</style></head><body><main>
+<nav><a href="../save-my-seat/Save-My-Seat.html">← Save My Seat</a><span>PECAN / 08</span><a href="design.md">Handoff design ↗</a></nav>
+<header><div><h1>The Last Word<span class="gold">.</span></h1>
+<p>The family is replacing reader A. Can reader B inherit the unused grants without letting A spend them again? One byte beside the lamp wiring decides which reader is connected.</p></div>
+<div class="badge">Four seats · two readers<br>One path to the lamps</div></header>
+<div id="presets"><button data-mode="warm">Planned handoff</button><button data-mode="cold">Reader A died</button><button data-mode="unsafe">Try a stale backup</button></div>
+<section class="grid"><article class="card">
+<div class="line"><h2>Who can act?</h2><output id="meter"></output></div>
+<svg id="diagram" role="img" aria-label="Two readers meet a single maintained interlock at the lamp." viewBox="0 0 650 212"></svg>
+<div id="chairs"></div>
+<p class="small" style="margin-top:10px">Each word holds two lamp grants and the module assignment. The four directory cards travel with the words. River’s original bookmark is page 7.</p>
+<div id="report" class="report" role="status"><h3 id="headline"></h3><p id="reason"></p></div>
+</article><article class="card">
+<div class="line"><h2 id="modeTitle"></h2><button id="restart">Reboot</button></div>
+<div id="rail"></div>
+<button id="next"></button>
+<p id="help"></p>
+<label for="power">Power during the next write</label>
+<select id="power"><option value="live">Stable power</option><option value="old">Cut · old value survives</option><option value="new">Cut · new value survives</option></select>
+<hr>
+<div class="line"><h2>River’s amber lamp</h2><span class="jump" id="generation"></span></div>
+<p class="small">One grant. Keep trying the same old envelope, or let Juniper make a new request through the active reader.</p>
+<div id="mail"><button id="oldMail">Wake A · deliver original request</button><button id="fresh">Send fresh request</button></div>
+<hr><small>Independent observations · latest first</small><ol id="log"></ol>
+</article></section>
+<details><summary>Try the three histories</summary>
+<p><b>Planned handoff.</b> Freeze both paths. Copy all four seats and publish B. Wake A. Ask through B twice. Move back to A and try the original envelope again. The reader name has come back, but its generation has moved on.</p>
+<p><b>Reader A died.</b> River used amber after the backup was taken. The source is unavailable. Freeze, restore the approved directory with no bindings or grants and activate B. The stored places survive. Pairing and permission must start again.</p>
+<p><b>Try a stale backup.</b> This deliberately unsafe branch bypasses the live-state check. The backup still says ready. Ask through B to see a second start even though only one reader was ever connected at a time.</p>
+</details>
+<details><summary>Assumptions and limits</summary><p>Both hardware paths share one protected selector, an independent panel and a single output route. Publication is an atomic old-or-new byte write. Every command and every light goes through that boundary. If the selector itself is copied or rolled back, the guarantee is gone.</p><p>This viewer uses simulated records and an independent start counter. It does not drive a device. Reboot drops all volatile permissions. The test retains the directory and the current persistent words. In the failed-reader case, an external disconnect is assumed to isolate the lost device before cold recovery.</p></details>
+<footer>Hearthline Engineering · Offline simulation<a href="README.md">Guide</a><a href="dock_owner.sv">Circuit</a><a href="verify.py">Replay</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),letter=i=>i?"B":"A",hex=(x,n=4)=>x.toString(16).toUpperCase().padStart(n,"0");
+const home=[0x1422,0x1421,0x2823,0x1441],names=["Sam","River","Lee","Jo"],pages=[2,7,3,9];
+const gold="#ffdd91",green="#73e6c6",peach="#ffa578",dim="#b6c6c6";
+let f,mem,cards,mode,count,events,lit;
+const generation=()=>f>>1,source=()=>generation()%2,frozen=()=>!!(f&1),dead=()=>mode==="cold"&&generation()===0;
+const current=()=>frozen()||dead()?-1:source();
+const word=(index,i)=>index<0?"—":hex(mem[index][i]);
+function say(title,reason,warn=false){
+  $("headline").textContent=title;$("reason").textContent=reason;
+  $("report").className="report"+(warn?" warn":"");
+  events.unshift(title);events=events.slice(0,8);
+}
+function render(){
+  const g=generation(),s=source(),other=1-s,who=current();
+  const header=(x,y,t,c=dim,n=17)=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+c+'" text-anchor="middle">'+t+'</text>';
+  const rect=(x,y,w,h,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="11" fill="#162a31" stroke-width="2" stroke="'+color+'"/>';
+  let svg='<defs><radialGradient id="light"><stop stop-color="#ffce66" stop-opacity=".8"/><stop offset="1" stop-color="#ffce66" stop-opacity="0"/></radialGradient></defs>';
+  for(const i of [0,1]){
+    const y=15+100*i,live=i===who,c=live?green:dim;
+    const label=dead()&&i===0?"Unavailable":live?"Connected":frozen()&&i===other?"Receiving":"Blocked";
+    svg+=rect(16,y,176,81,c)+header(104,y+31,"Reader "+letter(i),c,21)+header(104,y+60,label,c,16);
+    svg+='<path d="M193 '+(y+41)+'H235L284 '+(i?125:87)+'" stroke="'+(live?green:"#657376")+'" fill="none" stroke-width="3" '+(live?"":'stroke-dasharray="6 6"')+'/>';
+  }
+  svg+=rect(285,47,163,120,gold)+header(366,78,"Dock · "+hex(f,2),gold,19)+header(366,110,who<0?"Neither":letter(who)+" only",who<0?peach:green,23)+header(366,141,"Generation "+g);
+  svg+='<path d="M448 107 H535" stroke="'+(lit?gold:dim)+'" stroke-width="3"/>';
+  if(lit)svg+='<circle cx="570" cy="107" r="64" fill="url(#light)"/>';
+  svg+='<circle cx="570" cy="107" r="33" stroke="'+gold+'" stroke-width="3" fill="'+(lit?gold:"#243132")+'"/>';
+  svg+=header(570,113,lit?"ON":"OFF",lit?"#10242b":dim,18)+header(570,174,"Amber",gold,17);
+  $("diagram").innerHTML=svg;
+  $("diagram").setAttribute("aria-label","Generation "+g+". "+(who<0?"Neither reader acts.":"Reader "+letter(who)+" controls output.")+" Total starts "+count);
+  $("meter").textContent=count+" start"+(count===1?"":"s");
+  $("generation").textContent="Generation "+g;
+  let table='<small>Stored places</small><div class="hdr">A · words</div><div class="hdr">B · words</div>';
+  for(let i=0;i<4;i++){
+    table+='<span class="label">'+names[i]+' <em>· page '+pages[i]+'</em></span>';
+    for(const ix of [0,1]){
+      let value=dead()&&ix===0?"Lost":word(ix,i);
+      if(!cards[ix][i]&&mem[ix][i]===0)value="—";
+      table+='<div class="cell '+(ix===who||frozen()&&ix===other&&cards[ix][i]?"moved":"")+'">'+value+'</div>';
+    }
+  }
+  $("chairs").innerHTML=table;
+  $("modeTitle").textContent=mode==="cold"?"Recover places":mode==="unsafe"?"Unsafe control":"Move the household";
+  const done=frozen()?cards[other].filter(Boolean).length:0;
+  const step=frozen()?done+1:0;
+  $("rail").innerHTML=["Stop","1","2","3","4","Live"].map((t,i)=>'<span class="'+(i===step?"now":i<step?"done":"")+'">'+t+'</span>').join("");
+  $("next").disabled=f>=254||mode==="unsafe"&&g>0||mode==="cold"&&g>0;
+  $("next").textContent=$("next").disabled?"Trial complete":mode==="unsafe"?"Skip checks · use old backup":!frozen()?"Freeze "+letter(s)+" → "+letter(other):done<4?(dead()?"Restore ":"Copy ")+names[done]+"’s seat":"Verify and activate "+letter(other);
+  $("help").textContent=mode==="unsafe"?"Negative control. An old copy can show a grant as ready after it has been used.":g>0&&!frozen()?"The earlier reader and its old generation are fenced out. Previously signed requests cannot be forwarded as current.":dead()?"No trustworthy live ledger. Restore the four directory cards with empty seat words.":frozen()?"Neither reader can spend. The dock waits for all four verified cards and the current words.":"Finish outstanding writes and block the output before taking a snapshot.";
+  $("log").replaceChildren();
+  events.forEach(t=>{const li=document.createElement("li");li.textContent=t;$("log").append(li)});
+  document.querySelectorAll("[data-mode]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.mode===mode));
+}
+function begin(m){
+  mode=m;f=0;events=[];count=m==="warm"?0:1;lit=false;
+  mem=[home.slice(),m==="warm"?[0,0,0,0]:home.slice()];
+  cards=[[true,true,true,true],[false,false,false,false]];
+  $("power").value="live";
+  if(m!=="warm")mem[0][1]++;
+  if(m==="warm")say("River’s amber grant is ready.","Try freezing the old reader first. Or spend the grant now and see whether it can cross as ready again.");
+  else say("The backup is one blink behind.","River spent amber on A. The backup still says 1421, ready. "+(m==="cold"?"Only directory recovery is permitted.":"Deliberately skip the state check, then request amber through B."),true);
+  render();
+}
+function cut(){
+  const val=$("power").value;$("power").value="live";
+  return val;
+}
+function advance(){
+  const g=generation(),s=source(),other=1-s;
+  lit=false;const loss=cut();
+  if(loss==="old")say("Old value survived.","The write never became durable. Only the previous confirmed state can be used. Try the step again.",true);
+  else if(mode==="unsafe"){
+    f=2;cards[1].fill(true);say("B accepted the stale copy.","This is deliberately outside the handoff protocol. A is fenced out, but yesterday’s ready grant has been resurrected.",true);
+  }else if(!frozen()){
+    f++;cards[other].fill(false);
+    say("Both paths blocked.","The dock is frozen at "+hex(f,2)+". The old ledger cannot change. An interruption here costs availability, not a second spend.");
+  }else{
+    const i=cards[other].indexOf(false);
+    if(i>=0){
+      mem[other][i]=dead()?0:mem[s][i];cards[other][i]=true;
+      say(names[i]+"’s place saved.",dead()?"The approved directory card moves without the old permissions.":"The new record matches the frozen source. Neither reader can spend before activation.");
+    }else if(mem[other].every((v,k)=>v===(dead()?0:mem[s][k]))){
+      const empty=dead();f++;
+      say("Reader "+letter(other)+" is live.",empty?"The directory survived. Pair chips and issue new grants before anyone can blink.":"All four records agree. The previous requests have expired. Only a new request under generation "+(g+1)+" can spend a surviving grant.");
+    }else say("Records disagree.","Both readers must remain blocked.",true);
+  }
+  if(loss==="new")$("reason").textContent+=" Restart kept the completed write.";
+  render();
+}
+function deliver(old){
+  const p=old?0:source(),g=old?0:generation();
+  lit=false;
+  if(current()<0)say("No reader is connected.","The frozen or lost source cannot drive the lamp. Neither copy changed.",true);
+  else if(p!==current()||g!==generation())say("Original request refused.","The envelope names reader A, generation 0. The dock now requires "+letter(current())+", generation "+generation()+". No grant was spent.",true);
+  else if(!(mem[p][1]&1))say("No live amber grant.","The seat is empty or the grant was already spent. The reader will not issue another start.",true);
+  else{
+    const loss=cut();
+    if(loss==="old")say("Spend did not commit.","No light. The original grant remains available after restart.",true);
+    else{
+      mem[p][1]++;lit=loss!=="new";if(lit)count++;
+      if(!lit)say("Spent before light.","The spend was saved before the power failed. The grant is gone and the lamp stayed dark.",true);
+      else if(count>1)say("The stale backup spent twice.","There was never more than one current reader. Restoring obsolete state was enough to cause a duplicate.",true);
+      else say("One amber start.","The selected reader recorded the spend first. A second delivery cannot use that grant.");
+    }
+  }
+  render();
+}
+$("next").onclick=advance;$("oldMail").onclick=()=>deliver(true);$("fresh").onclick=()=>deliver(false);
+$("restart").onclick=()=>{lit=false;say("Reopened at "+hex(f,2)+".","Only confirmed writes survived. No volatile lamp command was replayed.");render()};
+document.querySelectorAll("[data-mode]").forEach(el=>el.onclick=()=>begin(el.dataset.mode));
+begin("warm");
+</script></body></html>

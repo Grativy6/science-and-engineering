@@ -44,4 +44,6 @@ The first and fifth commands use the standard library only. The digital replay r
 
 ## Unresolved
 
+[The Last Word](../the-last-word/README.md) tests replacing the reader itself, including a backup that missed one spend.
+
 The reader refuses to recycle exhausted numbers. A new trusted enrollment procedure would be needed for longer use. Losing every trusted copy of reader state is a different problem from replacing an AI module. [What the simulation assumes](design.md#where-the-guarantee-stops)

@@ -1,5 +1,9 @@
 # PECAN · What is a machine allowed to do?
 
+[**The Last Word**](the-last-word/README.md) · [Download the offline handoff](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-last-word/The-Last-Word.html) · [Read the transfer argument](the-last-word/design.md)
+
+Freeze one reader, move the four household seats and try delivering an old message to its replacement. Compare a verified handoff with a stale backup.
+
 [**Save My Seat**](save-my-seat/README.md) · [Download the offline household](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/save-my-seat/Save-My-Seat.html) · [Renewal and module replacement](save-my-seat/design.md)
 
 Juniper has a new chip and the same seat at home. Can an old message use a new permission? Swap modules, move the bookmark with the owner's approval, and try an interrupted write.
