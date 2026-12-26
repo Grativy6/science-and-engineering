@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[The Sixteenth Turn](sixteenth-turn/README.md) tests what happens when G1 comes around again. Try the short-number control, then compare it with the full label.
+
 The follow-up [This Turn Only](this-turn-only/README.md) gives the grant an ending. Cut power at 25 different boundaries and compare the next request with a fresh approval.
 
 1. In [May I Ask?](may-i-ask/README.md) leave **Split** and **Withdrawn** selected. The two requests differ. Which question reached the display?
