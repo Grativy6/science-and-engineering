@@ -22,7 +22,9 @@ This companion to Christopher D. Pang’s SLEEP v0.2 uses illustrative rates. It
 
 [**The Second Pass**](graphene-reactor/second-pass/README.md) · Can the shape of a carbon pulse change which rotation keeps the surface cooler? [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/second-pass/Second-Pass.html) · [Read the duration proof](graphene-reactor/second-pass/duration.md)
 
-[**Through the Detector**](graphene-reactor/through-the-detector/README.md) · Can two readings tell those pulses apart when the start time is uncertain? [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/through-the-detector/Through-the-Detector.html) · [Read the proof](graphene-reactor/through-the-detector/two-readings.md) · [Try a different pair](graphene-reactor/through-the-detector/README.md#an-open-challenge)
+[**Through the Detector**](graphene-reactor/through-the-detector/README.md) · Can two readings tell those pulses apart when the start time is uncertain? [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/through-the-detector/Through-the-Detector.html) · [Read the proof](graphene-reactor/through-the-detector/two-readings.md) · [Try a different pair](graphene-reactor/through-the-detector/README.md#the-original-challenge)
+
+[**Three Contacts**](graphene-reactor/three-contacts/README.md) · Which two fixed times tolerate the most error? [Download the offline lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/graphene-reactor/three-contacts/Three-Contacts.html) · [Read the optimality proof](graphene-reactor/three-contacts/three-contacts.md) · [Try the one-clock challenge](graphene-reactor/three-contacts/README.md#the-one-clock-challenge)
 
 Follow one spot on a rotating copper collector from one exposure to the next. Does arriving carbon close the gap between two islands or add another layer?
 

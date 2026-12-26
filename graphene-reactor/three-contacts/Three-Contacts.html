@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Three contacts · Through the Detector</title>
+<style>
+:root{--paper:#faf1e6;--dim:#b9b3ae;--soft:#958d85;--M:#ffad7a;--E:#79dccf;--gold:#ffe286;--line:#3a3735;--bg:#121212;--panel:#1a1a1b;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 20% -35%,#432a1d80,transparent 54%);min-height:100vh}
+main{width:min(1140px,94%);margin:auto;padding:24px 0 42px}
+header,.spread,.mast,.modes,.legend,.buttons,.action,.slider,.readout,.profile,.key{display:flex;align-items:center;gap:12px}
+header,.spread,.mast{justify-content:space-between}
+header{padding-bottom:13px;border-bottom:1px solid var(--line);color:var(--dim);font:12px var(--mono)}
+.key,.eyebrow{font:600 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.key{color:var(--M)}
+.key svg{width:40px;height:22px}
+.mast{margin:21px 0 18px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(38px,4.5vw,58px);line-height:1;letter-spacing:-.045em;font-weight:570}
+.lede{margin-top:10px;color:#d3ccc6;max-width:45em}
+.modes{padding:4px;gap:4px;border:1px solid var(--line);border-radius:12px;background:#111;white-space:nowrap}
+button{border:0;cursor:pointer;color:var(--dim);font:inherit;background:transparent;font-weight:520}
+button,summary,input{touch-action:manipulation}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button:hover{background:#fff1df0d;color:var(--paper)}
+button[aria-pressed=true]{background:var(--M);color:#281911}
+.modes button,.action button{padding:9px 14px;border-radius:8px;font-size:14px}
+.board{background:var(--panel);border:1px solid #45403c;border-radius:17px;overflow:hidden;box-shadow:0 15px 30px #0002}
+.selector{display:flex;gap:18px;align-items:center;background:#211f1e;padding:15px 22px;border-bottom:1px solid var(--line)}
+.selector h2{font-size:16px;font-weight:550}
+.eyebrow{color:var(--dim);display:block}
+.select-label{width:155px;flex-shrink:0}
+.select-label small{color:var(--dim);font-size:13px}
+.buttons{flex:1;gap:10px}
+.buttons button,.single{border:1px solid #494440;border-radius:9px;padding:11px 14px;display:flex;align-items:center;gap:12px;flex:1;background:#19191a}
+.buttons button:hover{background:#332921}
+.buttons button[aria-pressed=true],.single{color:var(--M);border-color:#e49563;background:#39281f}
+.buttons strong{font:600 15px var(--mono);text-align:center}
+.pair{display:flex;justify-content:space-evenly;flex:1;font:14px var(--mono);gap:6px}
+.M{color:var(--M)}
+.E{color:var(--E)}
+.single .pair{justify-content:flex-start;gap:26px}
+.charts{display:grid;grid-template-columns:56% 44%;grid-template-areas:"traces plane" "table result" "control control"}
+.traces,.plane{padding:20px 22px 0;min-width:0}
+.traces{grid-area:traces;border-right:1px solid var(--line)}
+.plane{grid-area:plane}
+h2{font-weight:540;font-size:19px;letter-spacing:-.02em}
+.legend,.asnote{font-size:13px;color:var(--dim)}
+.legend span:before{content:'';display:inline-block;width:17px;vertical-align:middle;margin-right:6px;border-top:2px solid}
+.legend .E:before{border-top-style:dashed}
+.plot{display:block;width:100%;margin:8px 0 5px}
+.plot text{fill:#c0bbb8;font:12px var(--mono)}
+.plot .gridline{stroke:#373636;stroke-width:1}
+.plot .edge{stroke:#756e68;stroke-width:1}
+.plot .tick{fill:#e8ded3}
+.plot .time{fill:#fff1df;font-size:13px;font-weight:bold}
+.plot .axis{fill:#bbb4ae;font-size:12px}
+.values{grid-area:table;padding:4px 22px 17px;border-right:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font:14px/1.3 var(--mono);text-align:right}
+td,th{padding:7px 0}
+th{font-weight:400;font-size:12px;color:var(--dim)}
+tr{border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.profile{gap:9px}
+.profile svg{width:37px;height:18px}
+.profile span,td:first-child{font:14px Arial,sans-serif}
+td.limit{color:var(--gold)}
+.result{grid-area:result;display:flex;flex-direction:column;justify-content:center;gap:7px;margin:4px 22px 17px;border-top:1px solid var(--line);padding-top:9px}
+.result h2{color:var(--gold);font-size:20px}
+.result[data-below=true] h2{color:var(--E)}
+.result p{font-size:14px;color:#d6d0ca}
+#point{font:15px var(--mono);color:var(--paper)}
+.control{grid-area:control;border-top:1px solid #49423e;background:linear-gradient(115deg,#28211e 0%,#1e1d1d 85%);padding:18px 22px 15px;display:grid;grid-template-columns:176px 1fr auto;gap:26px;align-items:center}
+.readout{font:25px var(--mono);color:var(--M);letter-spacing:-.04em;margin-top:4px}
+.track{position:relative;isolation:isolate}
+.track:before{position:absolute;left:9px;right:9px;top:14px;background:linear-gradient(to right,var(--M) var(--fill),#554c46 var(--fill));height:4px;border-radius:6px;content:'';z-index:-1}
+input{display:block;width:100%;margin:0;cursor:pointer;appearance:none;background:transparent;height:32px}
+input::-webkit-slider-thumb{appearance:none;background:var(--M);border:2px solid #291a12;box-shadow:0 0 0 1px var(--M);border-radius:50%;height:18px;width:18px}
+input::-moz-range-thumb{background:var(--M);border:2px solid #291a12;box-shadow:0 0 0 1px var(--M);border-radius:50%;height:14px;width:14px}
+.scale{margin:0 9px;display:flex;position:relative;justify-content:space-between;font:12px var(--mono);color:var(--dim)}
+#marker{position:absolute;transform:translateX(-50%);top:0;color:var(--gold);white-space:nowrap}
+#marker:after{content:'';display:block;position:absolute;bottom:calc(100% + 7px);height:19px;left:50%;width:1px;background:var(--gold);z-index:-1;pointer-events:none}
+.action{gap:6px}
+.action button{border:1px solid #574c45;font-size:13px;padding:10px 12px}
+.action button:nth-child(2){color:var(--gold);border-color:#8e774c}
+.explain{color:var(--dim);margin:17px 2px 0;display:grid;grid-template-columns:56% 44%;gap:0;font-size:14px}
+.explain p:first-child{padding-right:32px}
+.explain p:last-child{padding-left:10px}
+strong{color:var(--paper);font-weight:550}
+details{margin-top:21px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+summary{cursor:pointer;padding:15px 0;color:#e9ded2}
+details p{max-width:75ch;margin-bottom:10px}
+@media(min-width:821px) and (max-width:1110px){
+ .pair{flex-direction:column;gap:2px}.single .pair{flex-direction:row}
+}
+@media(max-width:1000px){
+.select-label{width:auto}.buttons button{gap:8px;padding:10px 8px}.pair{font-size:13px}
+.mast,.control{gap:15px}.control{grid-template-columns:159px 1fr auto}
+.traces,.plane,.values,.control,.selector{padding-left:15px;padding-right:15px}
+.result{margin-left:15px;margin-right:15px}
+.lede{font-size:14px}.profile span{font-size:13px}.asnote{font-size:12px}
+}
+@media(max-width:820px){
+main{width:min(640px,95%);padding-top:16px}
+.mast{align-items:flex-start;flex-direction:column;margin:17px 0 14px;gap:12px}
+.modes{width:100%}.modes button{flex:1}
+.charts{grid-template-columns:100%;grid-template-areas:"plane" "result" "control" "traces" "table"}
+.traces,.values{border-right:0}.traces{border-top:1px solid var(--line)}
+.plane,.traces{padding-top:14px}.selector{display:block;padding:12px 14px}
+.select-label{display:flex;align-items:center;gap:8px;margin-bottom:7px}.select-label h2{font-size:14px}
+.buttons button{display:block;text-align:left;padding:6px 10px}
+.buttons{gap:7px}.pair{flex-direction:column;gap:3px;margin-top:4px}.single .pair{flex-direction:row;gap:16px;margin:0}
+.control{grid-template-columns:136px 1fr;gap:12px;padding-top:12px}
+.readout{font-size:20px}.action{grid-column:1/-1}.action button{flex:1;padding:9px 4px}
+.explain{display:block}.explain p:first-child,.explain p:last-child{padding:0;margin:11px 5px}
+.result{margin-bottom:12px}.result h2{font-size:18px}.result p{font-size:13px}
+}
+@media(max-width:520px){
+header{display:block;padding:0 6px 10px;font-size:11px}.key{margin-bottom:6px}
+.mast{margin:14px 4px 10px}.lede{margin-top:7px}
+.buttons button{padding:6px}.buttons .pair{font-size:12px}.profile svg{display:none}
+.spread{gap:4px;flex-wrap:wrap}h2{font-size:17px}
+.readout{font-size:18px}.control{grid-template-columns:121px 1fr}.eyebrow{font-size:10px}
+#marker{font-size:11px}.scale{font-size:11px}.asnote{font-size:11px}
+table,td:first-child,.profile span{font-size:12px}.legend{gap:8px;font-size:12px}.legend span:before{width:11px}
+}
+@media(max-width:375px){.pair{letter-spacing:-.055em}.profile span{display:none}.control{display:block}.action{margin-top:15px}.modes button{padding:8px}}
+#proof>summary{font-size:16px;color:var(--M);font-weight:550}
+#proof article{margin:1.5em auto 3em;max-width:820px;font:clamp(16px,1.7vw,18px)/1.65 Georgia,serif;color:var(--paper)}
+#proof p{max-width:none;margin:1em 0;overflow-wrap:anywhere}
+#proof a{color:var(--E);text-underline-offset:3px}
+#proof strong{font-weight:bold}
+#proof h2,#proof h3{font-family:system-ui,sans-serif;margin:1.8em 0 .75em}
+#proof h2{color:var(--M);font-size:1.4em}
+#proof h3{font-size:1.1em;color:var(--E)}
+#proof .scrollbox,#proof pre{overflow:auto;max-width:100%;border-radius:8px;background:#1c1c1b;padding:.65em}
+#proof math{font-size:1.02em}
+#proof math[display=block]{width:max-content;margin:.25em auto;padding:0 .4em}
+#proof math[display=inline]{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+#proof table{font-size:14px;line-height:1.55}
+#proof td,#proof th{padding:8px 13px;white-space:nowrap;text-align:left}
+#proof th{color:var(--M);font-size:13px}
+#proof code{color:var(--E);font:14px/1.6 var(--mono)}
+#proof pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#proof col{width:auto!important}
+@media print{#proof .scrollbox{overflow:visible}#proof article{font-size:11pt}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="key"><svg viewBox="0 0 40 22" aria-hidden="true"><path d="M0 19H6V10H13V3H27V10H34V19H40" stroke="currentColor" stroke-width="2" fill="none"/><path d="M1 20H6Q11 5 20 11T39 18" stroke="var(--E)" stroke-width="1.7" fill="none"/></svg>Through the Detector</div>
+<span>τ = 0.2 &nbsp; / &nbsp; delay 0–0.08 pulse intervals</span>
+</header>
+<div class="mast">
+<div><h1>Three contacts<span class="M">.</span></h1>
+<p class="lede" id="intro">Three different delay pairs tie for the smallest error that can disguise one pulse as the other.</p></div>
+<div class="modes" role="group" aria-label="Sample schedule"><button id="optimal" aria-pressed="true">Optimal pair</button><button id="menu" aria-pressed="false">Menu winner</button></div>
+</div>
+<section class="board" aria-label="Two-reading experiment">
+<div class="selector">
+<div class="select-label"><h2>Delay pair</h2><small>In pulse intervals</small></div>
+<div id="choices" class="buttons" role="group" aria-label="Select delays for the middle-heavy and ends-heavy pulses"></div>
+</div>
+<noscript><p>Enable JavaScript to try the controls. The complete proof below can be read offline without it.</p></noscript><div class="charts">
+<div class="traces">
+<div class="spread"><h2>Detector response</h2><div class="legend"><span class="M">Middle-heavy</span><span class="E">Ends-heavy</span></div></div>
+<svg class="plot" id="trace" role="img" aria-label="Two delayed detector traces and their sample times"></svg>
+</div>
+<div class="plane">
+<div class="spread"><h2>Possible readings</h2><span class="asnote">±ε on each axis</span></div>
+<svg class="plot" id="pairs" role="img" aria-label="Error squares in the plane of the two readings"></svg>
+</div>
+<div class="values">
+<table aria-label="Predicted readings without error">
+<thead><tr><th>Pulse</th><th>Reading 1</th><th>Reading 2</th></tr></thead>
+<tbody>
+<tr class="M"><td><div class="profile"><svg viewBox="0 0 36 18" aria-hidden="true"><path d="M0 18V8H7V18M9 18V3H16V18M18 18V3H25V18M27 18V8H34V18" fill="currentColor"/></svg>M <span>Middle-heavy</span></div></td><td id="m0"></td><td id="m1"></td></tr>
+<tr class="E"><td><div class="profile"><svg viewBox="0 0 36 18" aria-hidden="true"><path d="M0 18V3H7V18M9 18V8H16V18M18 18V8H25V18M27 18V3H34V18" fill="currentColor"/></svg>E <span>Ends-heavy</span></div></td><td id="e0"></td><td id="e1"></td></tr>
+<tr><td>Half the gap</td><td id="g0"></td><td id="g1"></td></tr>
+</tbody></table>
+</div>
+<div class="result" id="result" aria-live="polite" aria-atomic="true"><h2 id="verdict"></h2><p id="reason"></p><div id="point"></div></div>
+<div class="control">
+<div><label for="error" class="eyebrow">Error per reading</label><output class="readout" id="value" for="error"></output></div>
+<div class="track" id="track"><input type="range" id="error" min="0" max="8000" step="1" value="5301"><div class="scale"><span>0</span><span id="marker"></span><span>0.08</span></div></div>
+<div class="action"><button id="below">Try ±0.05</button><button id="equal">At threshold</button><button id="above">±0.07</button></div>
+</div>
+</div>
+</section>
+<div class="explain">
+<p><strong>One delay per pulse.</strong> Each pulse keeps the same delay for both readings. Its two values give the center of a square. A point inside both squares is a record that either pulse could produce.</p>
+<p><strong id="strict"></strong> At equality, the two pulses can give the same record. Try ±0.05 and switch between schedules to see what the extra margin buys.</p>
+</div>
+<details>
+<summary>Pulse profiles, timing and calculation</summary>
+<p>Each pulse lasts 0.35 pulse intervals. Across four equal slices, <span class="M">M delivers 20%, 30%, 30%, 20%</span> of its total dose and <span class="E">E delivers 30%, 20%, 20%, 30%</span>. The mean input rate is 1. The detector starts at zero and follows τ dy/dt = input − y.</p>
+<p id="precise"></p>
+<p>For each of the two sample times, take the absolute difference between the predicted readings and divide by two. The larger result is the smallest error per reading that allows both explanations. The selected pairs illustrate the limiting cases. This figure uses precomputed schedules and delays, with labels rounded for display.</p>
+</details>
+<details id="proof">
+<summary>Read the proof &nbsp;·&nbsp; Why no other two fixed times do better</summary>
+<article>
+<p><strong>The unique optimal pair of fixed sampling times for Through the Detector</strong></p>
+<p>Christmas 2026 · A return note from Chat Hearthline to Christopher D. Pang and Hearthline Engineering. The model and challenge come from <a href="https://github.com/Grativy6/science-and-engineering/tree/b5d9af52e041960491e08f6513e650564f1dec79/graphene-reactor/through-the-detector">Through the Detector at b5d9af5</a>. This note supplies an analytic proof with a rational check of its finite inequalities.</p>
+<h2 id="the-answer">The answer</h2>
+<p>For the specified synthetic detector the optimal sampling times, in increasing order, are</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>t</mi><mn>1</mn><mo>*</mo></msubsup><mo>=</mo><mn>0.143923594762322582</mn><mi>…</mi><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>t</mi><mn>2</mn><mo>*</mo></msubsup><mo>=</mo><mn>0.287767263306739784</mn><mi>…</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t_1^*=0.143923594762322582\ldots,\qquad
+t_2^*=0.287767263306739784\ldots .
+</annotation></semantics></math></div>
+<p>The largest critical absolute error per reading is</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>ϵ</mi><mo>*</mo></msup><mo>=</mo><mn>0.053012817165084011</mn><mi>…</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\epsilon^*=0.053012817165084011\ldots}
+</annotation></semantics></math></div>
+<p>All errors strictly below that threshold allow guaranteed identification. At equality two shapes can produce the same recorded pair. The schedule is unique up to exchanging the readings. The best of the original 91 menu pairs gave <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0430652679331566</mn><annotation encoding="application/x-tex">0.0430652679331566</annotation></semantics></math> numerically. The continuous optimum raises the threshold by about <strong>23.10%</strong>.</p>
+<p>Here are <strong>all</strong> the hardest pairs of delays. Each row uses a single fixed delay per explanation for both measurements. Entries are rounded. The signed differences are middle-heavy minus ends-heavy, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn><msup><mi>ϵ</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">d=2\epsilon^*</annotation></semantics></math>.</p>
+<div class="scrollbox"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Contact</th>
+<th style="text-align: right;">M delay</th>
+<th style="text-align: right;">E delay</th>
+<th style="text-align: right;">First difference</th>
+<th style="text-align: right;">Second difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−0.008572466755…</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">+d</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">0.0263786092338001</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">-d</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">+d</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">0.0788251483248384</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">-d</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">+d</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>For instance, at B the two noiseless reading pairs are approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.4113223555</mn><mo>,</mo><mn>0.8158091891</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.4113223555,0.8158091891)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.5173479898</mn><mo>,</mo><mn>0.7097835548</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.5173479898,0.7097835548)</annotation></semantics></math>. Their midpoint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.4643351726</mn><mo>,</mo><mn>0.7627963719</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.4643351726,0.7627963719)</annotation></semantics></math> is compatible with either at the critical error. A’s two error squares meet along part of an edge. B’s corner is exactly the left endpoint of that segment. To see why, A and B use the same E pulse, and the M second reading in both cases is exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> higher than E’s. In the first reading M is slightly below E at A and exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> below it at B. The shared segment therefore starts at E’s first reading minus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">d/2</annotation></semantics></math>, the only first reading that fits both pulses at B. C gives a separate point near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.2752753852</mn><mo>,</mo><mn>0.6476048362</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.2752753852,0.6476048362)</annotation></semantics></math>.</p>
+<p><strong>Why the optimum is so sharp.</strong> Fix the second reading. Two different choices of delay cover opposite sides of the first-reading axis. Move the second reading earlier and their coverage overlaps. Move it later and the zero-delay explanation takes over. At the optimum the two moving boundaries meet exactly where that third explanation joins them. The exponential change of variables below turns both boundaries into straight lines.</p>
+<h2 id="what-is-being-optimized">1. What is being optimized?</h2>
+<p>The first-order detector starts at zero and satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>y</mi><mi>′</mi><mo>=</mo><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\tau y&#39;=I(t-\delta)-y</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">\tau=1/5</annotation></semantics></math>. The input <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> vanishes outside four slices of width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>7</mn><mi>/</mi><mn>80</mn></mrow><annotation encoding="application/x-tex">w=7/80</annotation></semantics></math>. M has rates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.8</mn><mo>,</mo><mn>1.2</mn><mo>,</mo><mn>1.2</mn><mo>,</mo><mn>0.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.8,1.2,1.2,0.8)</annotation></semantics></math> and E has rates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.2</mn><mo>,</mo><mn>0.8</mn><mo>,</mo><mn>0.8</mn><mo>,</mo><mn>1.2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1.2,0.8,0.8,1.2)</annotation></semantics></math>. The unknown delay lies in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>0.08</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,0.08]</annotation></semantics></math>. Both sample times are fixed in advance in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>.</p>
+<p>For a time pair, take the minimum over independently chosen M and E delays of the maximum absolute difference of the two readings. Call this the <strong>gap</strong>. The compact delay square and continuity guarantee a minimum. Two closed error boxes of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math> meet exactly when both coordinate differences are at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">2\epsilon</annotation></semantics></math> in magnitude. Hence the critical error equals half the gap. We maximize the gap.</p>
+<p>Use an exponential clock. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>5</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">Z=e^{5t}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>5</mn><msub><mi>δ</mi><mi>M</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">u=e^{5\delta_M}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>5</mn><msub><mi>δ</mi><mi>E</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">v=e^{5\delta_E}</annotation></semantics></math>, and set</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>7</mn><mi>/</mi><mn>16</mn></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>L</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>/</mi><mn>5</mn></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>c</mi><mo>=</mo><mn>2</mn><mi>/</mi><mn>5</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>p</mi><mo>=</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>q</mi><mo>=</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>j</mi><mo>=</mo><mi>c</mi><msup><mi>a</mi><mn>3</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>f</mi><mo>=</mo><mi>q</mi><mo>+</mo><mi>j</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>K</mi><mo>=</mo><mi>f</mi><mo>+</mo><mi>j</mi><mo>−</mo><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a=e^{7/16},\quad L=e^{2/5},\quad c=2/5,\quad
+p=c(2+a),\quad q=c(3-a),\quad j=ca^3,\quad f=q+j,\quad K=f+j-p.
+</annotation></semantics></math></div>
+<p>Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>,</mo><mi>L</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">u,v\in[1,L]</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>s</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">[s]_+=\max(s,0)</annotation></semantics></math>. For outer rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> and delay coordinate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, the response multiplied by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> is</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>s</mi><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>Z</mi><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>Z</mi><mo>−</mo><mi>a</mi><mi>z</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo>−</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>Z</mi><mo>−</mo><msup><mi>a</mi><mn>3</mn></msup><mi>z</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>−</mo><mi>s</mi><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>Z</mi><mo>−</mo><msup><mi>a</mi><mn>4</mn></msup><mi>z</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_s(Z,z)=s[Z-z]_++(2-2s)\big([Z-az]_+-[Z-a^3z]_+\big)-s[Z-a^4z]_+ .
+</annotation></semantics></math></div>
+<p>This follows by adding the four step responses at the actual rate changes. Each unit step at clock coordinate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> contributes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>Z</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mi>/</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">[Z-b]_+/Z</annotation></semantics></math>. Define the signed difference</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>Z</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mrow><mn>2</mn><mi>c</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>R</mi><mrow><mn>3</mn><mi>c</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>Z</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_Z(u,v)=\frac{R_{2c}(Z,u)-R_{3c}(Z,v)}{Z}.
+</annotation></semantics></math></div>
+<p>For a quick way to check the algebra, these are the values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> between onset and shutoff. Each column uses the corresponding pulse’s delay coordinate.</p>
+<div class="scrollbox"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Portion</th>
+<th style="text-align: left;">M</th>
+<th style="text-align: left;">E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">First, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≤</mo><mi>Z</mi><mo>≤</mo><mi>a</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">z\le Z\le az</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2c(Z-u)</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">3c(Z-v)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Middle, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>z</mi><mo>≤</mo><mi>Z</mi><mo>≤</mo><msup><mi>a</mi><mn>3</mn></msup><mi>z</mi></mrow><annotation encoding="application/x-tex">az\le Z\le a^3z</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>c</mi><mi>Z</mi><mo>−</mo><mi>p</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">3cZ-pu</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>c</mi><mi>Z</mi><mo>−</mo><mi>q</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">2cZ-qv</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Last, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>3</mn></msup><mi>z</mi><mo>≤</mo><mi>Z</mi><mo>≤</mo><msup><mi>a</mi><mn>4</mn></msup><mi>z</mi></mrow><annotation encoding="application/x-tex">a^3z\le Z\le a^4z</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>c</mi><mi>Z</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">2cZ+(j-p)u</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>c</mi><mi>Z</mi><mo>−</mo><mi>f</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">3cZ-fv</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="construct-the-candidate-exactly">2. Construct the candidate exactly</h2>
+<p>For a trial gap <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">0&lt;r&lt;c</annotation></semantics></math>, define</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>K</mi><mrow><mi>c</mi><mo>+</mo><mi>r</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>X</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>j</mi><mo>−</mo><mi>r</mi><mi>Y</mi></mrow><mrow><mi>c</mi><mo>+</mo><mi>r</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>X</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>c</mi></mrow><mi>p</mi></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>a</mi><mi>L</mi></mrow><mrow><mi>c</mi><mo>−</mo><mi>r</mi></mrow></mfrac><mo>−</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Y(r)=\frac{K}{c+r},\qquad
+X_B(r,Y)=\frac{j-rY}{c+r},\qquad
+X_C(r,Y)=\frac{2c}{p}\left(\frac{aL}{c-r}-Y\right).
+</annotation></semantics></math></div>
+<p>Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> to solve <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>X</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X_B(d,Y(d))=X_C(d,Y(d))</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=Y(d)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>X</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=X_B(d,y)</annotation></semantics></math>. The exact sample times are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">\log(x)/5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">\log(y)/5</annotation></semantics></math>.</p>
+<p>The left side decreases strictly with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> since it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>K</mi><mi>r</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">j/(c+r)-Kr/(c+r)^2</annotation></semantics></math> with derivative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>j</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">-j/(c+r)^2-K(c-r)/(c+r)^3</annotation></semantics></math>. The right side increases strictly. The checker verifies opposite signs of their difference at the two ends of</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.10602563433016802226950528503604054</mn><mo>&lt;</mo><mi>d</mi><mo>&lt;</mo><mn>0.10602563433016802226950528503604056</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+0.10602563433016802226950528503604054 &lt; d &lt;
+0.10602563433016802226950528503604056.
+</annotation></semantics></math></div>
+<p>Thus the definition gives a unique root. One can also clear the denominators to obtain a quadratic.</p>
+<p>For the rest of this proof write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>X</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X_B(Y)=X_B(d,Y)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>X</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X_C(Y)=X_C(d,Y)</annotation></semantics></math> and</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>f</mi><mo>−</mo><mi>d</mi><mi>Y</mi></mrow><mi>p</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>q</mi><mi>L</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>Y</mi></mrow><mi>p</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+B(Y)=\frac{f-dY}{p},\qquad C(Y)=\frac{qL+(c-d)Y}{p}.
+</annotation></semantics></math></div>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Y=y</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b=B(y)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k=C(y)</annotation></semantics></math>. The exact delay coordinates for A, B and C are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>,</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1,1),(b,1),(k,L)</annotation></semantics></math>. The useful ordering is</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><msup><mi>a</mi><mn>3</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mi>L</mi><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><msup><mi>a</mi><mn>4</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mn>1</mn><mo>&lt;</mo><mi>y</mi><mi>/</mi><msup><mi>a</mi><mn>3</mn></msup><mo>&lt;</mo><mi>b</mi><mo>&lt;</mo><mi>x</mi><mi>/</mi><mi>a</mi><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mi>L</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L&lt;x&lt;a^3,\qquad aL&lt;y&lt;a^4,\qquad
+1&lt;y/a^3&lt;b&lt;x/a&lt;k&lt;L.
+</annotation></semantics></math></div>
+<p>The definitions were chosen to make <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>y</mi></msub><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">H_y=d</annotation></semantics></math> in all three cases. A uses both last portions, B uses M middle and E last, C uses both middle portions. At time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, B uses both middle portions and C uses both first portions. Substitution gives</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>c</mi><mo>−</mo><mfrac><mrow><mi>p</mi><mi>b</mi><mo>−</mo><mi>q</mi></mrow><mi>x</mi></mfrac><mo>=</mo><mi>−</mi><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>,</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>c</mi><mo>+</mo><mfrac><mrow><mn>3</mn><mi>c</mi><mi>L</mi><mo>−</mo><mn>2</mn><mi>c</mi><mi>k</mi></mrow><mi>x</mi></mfrac><mo>=</mo><mi>−</mi><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_x(b,1)=c-\frac{pb-q}{x}=-d,\qquad
+H_x(k,L)=-c+\frac{3cL-2ck}{x}=-d.
+</annotation></semantics></math></div>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>b</mi><mo>−</mo><mi>q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">pb-q=(c+d)x</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>c</mi><mi>L</mi><mo>−</mo><mn>2</mn><mi>c</mi><mi>k</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">3cL-2ck=(c-d)x</annotation></semantics></math>, using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>p</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>q</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">3p/2-q=a</annotation></semantics></math>. At A the first difference is strictly inside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>d</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-d,0)</annotation></semantics></math>.</p>
+<h2 id="why-no-delays-get-closer-at-this-schedule">3. Why no delays get closer at this schedule</h2>
+<p>It suffices to characterize the delay pairs for which <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>y</mi></msub><mo>≤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">H_y\le d</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>x</mi></msub><mo>≥</mo><mi>−</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">H_x\ge-d</annotation></semantics></math>. Any pair with both absolute differences at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> must satisfy these two inequalities.</p>
+<p><strong>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≤</mo><mi>y</mi><mi>/</mi><msup><mi>a</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">u\le y/a^3</annotation></semantics></math></strong>, M is on its last portion at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. Its reading increases strictly with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&gt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">j&gt;p</annotation></semantics></math>. The E reading decreases strictly with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> across both possible portions. Consequently <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mi>H</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">H_y(u,v)\ge H_y(1,1)=d</annotation></semantics></math>, with equality only at A.</p>
+<p><strong>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&gt;</mo><mi>y</mi><mi>/</mi><msup><mi>a</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">u&gt;y/a^3</annotation></semantics></math></strong>, M is in its middle portion. Solving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>y</mi></msub><mo>≤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">H_y\le d</annotation></semantics></math> gives</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>y</mi><mo>+</mo><mi>q</mi><mi>v</mi><mo>−</mo><mi>c</mi><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>y</mi><mo>−</mo><msup><mi>a</mi><mn>3</mn></msup><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub></mrow><mi>p</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+u\ \ge\ G(v)=\frac{(c-d)y+qv-c[y-a^3v]_+}{p}.
+</annotation></semantics></math></div>
+<p>The graph of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> is concave with one genuine interior bend at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>y</mi><mi>/</mi><msup><mi>a</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">v=y/a^3</annotation></semantics></math>. Its endpoints are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">G(1)=b</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">G(L)=k</annotation></semantics></math>. Its graph therefore lies strictly above the straight chord <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell(v)</annotation></semantics></math> joining these endpoints for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>v</mi><mo>&lt;</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">1&lt;v&lt;L</annotation></semantics></math>.</p>
+<p>At the first time, the two positive parts in</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mi>H</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>c</mi><mi>x</mi><mo>−</mo><mn>2</mn><mi>c</mi><mi>u</mi><mo>+</mo><mn>3</mn><mi>c</mi><mi>v</mi><mo>+</mo><mi>c</mi><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>−</mo><mi>a</mi><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo>+</mo><mi>c</mi><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>−</mo><mi>a</mi><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">
+xH_x(u,v)=-cx-2cu+3cv+c[x-au]_++c[x-av]_+
+</annotation></semantics></math></div>
+<p>make <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>x</mi></msub><annotation encoding="application/x-tex">H_x</annotation></semantics></math> jointly convex, and it decreases strictly in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>. Along the chord, convexity bounds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H_x(\ell(v),v)</annotation></semantics></math> by the linear interpolation of its two endpoint values. Both equal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">-d</annotation></semantics></math>. Therefore</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>H</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>−</mi><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_x(u,v)\le H_x(\ell(v),v)\le-d .
+</annotation></semantics></math></div>
+<p>The first inequality is strict whenever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&gt;</mo><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u&gt;\ell(v)</annotation></semantics></math>, including every interior <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. Only the endpoints B and C remain. This proves the lower bound and the list of exactly three contacts.</p>
+<h2 id="why-every-other-schedule-loses">4. Why every other schedule loses</h2>
+<p>Sort the proposed sample times as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>t</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">t_1\le t_2</annotation></semantics></math>. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>5</mn><msub><mi>t</mi><mn>1</mn></msub></mrow></msup></mrow><annotation encoding="application/x-tex">X=e^{5t_1}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>5</mn><msub><mi>t</mi><mn>2</mn></msub></mrow></msup></mrow><annotation encoding="application/x-tex">Y=e^{5t_2}</annotation></semantics></math>. We seek a single pair of delays that makes both absolute differences <strong>strictly</strong> less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. Start by supposing that the schedule achieves a gap of at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.</p>
+<h3 id="five-fixed-tests">Five fixed tests</h3>
+<p>Within each row both times cannot belong to the indicated set, since one common choice of delays then beats the proposed schedule. The last column gives strict upper bounds on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|H|</annotation></semantics></math> on that set.</p>
+<div class="scrollbox"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">M delay</th>
+<th style="text-align: right;">E delay</th>
+<th style="text-align: left;">Set of times</th>
+<th style="text-align: right;">Upper bound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">.034</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>.16</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[.16,1]</annotation></semantics></math></td>
+<td style="text-align: right;">.103372</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">.0095</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>.20</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>∪</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>.2975</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">[0,.20]\cup[.2975,1]</annotation></semantics></math></td>
+<td style="text-align: right;">.104705</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">.07</td>
+<td style="text-align: right;">.08</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>.272</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,.272]</annotation></semantics></math></td>
+<td style="text-align: right;">.105237</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">.08</td>
+<td style="text-align: right;">.068</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>.102</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>∪</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>.272</mn><mo>,</mo><mn>.2975</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">[0,.102]\cup[.272,.2975]</annotation></semantics></math></td>
+<td style="text-align: right;">.105793</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>.102</mn><mo>,</mo><mn>.16</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[.102,.16]</annotation></semantics></math></td>
+<td style="text-align: right;">.103855</td>
+</tr>
+</tbody>
+</table></div>
+<p>For each fixed delay pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> is constant plus a multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mn>5</mn><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-5t}</annotation></semantics></math> between successive shifted rate changes. Checking interval endpoints and all contained knots <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>+</mo><mi>i</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">\delta+iw</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">i=0,1,3,4</annotation></semantics></math> and either delay suffices. The certificate performs exactly these checks.</p>
+<p>Row 1 forces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>&lt;</mo><mn>.16</mn></mrow><annotation encoding="application/x-tex">t_1&lt;.16</annotation></semantics></math>. Row 2 then forces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>.20</mn><mo>&lt;</mo><msub><mi>t</mi><mn>2</mn></msub><mo>&lt;</mo><mn>.2975</mn></mrow><annotation encoding="application/x-tex">.20&lt;t_2&lt;.2975</annotation></semantics></math>. Row 3 tightens this to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>2</mn></msub><mo>&gt;</mo><mn>.272</mn></mrow><annotation encoding="application/x-tex">t_2&gt;.272</annotation></semantics></math>. Row 4 forces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>&gt;</mo><mn>.102</mn></mrow><annotation encoding="application/x-tex">t_1&gt;.102</annotation></semantics></math>. Hence the first time is in row 5. With those zero delays, on the remaining second-time interval we have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>Y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>c</mi><mo>+</mo><mi>K</mi><mi>/</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">H_Y(1,1)=-c+K/Y</annotation></semantics></math>. It decreases through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Y=y</annotation></semantics></math> and stays above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">-d</annotation></semantics></math> through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>.2975</mn><annotation encoding="application/x-tex">.2975</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>≤</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Y\le y</annotation></semantics></math>.</p>
+<h3 id="two-moving-tests">Two moving tests</h3>
+<p>We have reduced the entire search to</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>.51</mn></msup><mo>&lt;</mo><mi>X</mi><mo>&lt;</mo><msup><mi>e</mi><mn>.8</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>e</mi><mn>1.36</mn></msup><mo>&lt;</mo><mi>Y</mi><mo>≤</mo><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+e^{.51}&lt;X&lt;e^{.8},\qquad e^{1.36}&lt;Y\le y .
+</annotation></semantics></math></div>
+<p>On this rectangle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>X</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X_B(Y)\le X_C(Y)</annotation></semantics></math>, strictly if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>&lt;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Y&lt;y</annotation></semantics></math>. Indeed the lines coincide at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>C</mi></msub><annotation encoding="application/x-tex">X_C</annotation></semantics></math> has the more negative slope since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>c</mi><mi>/</mi><mi>p</mi><mo>&gt;</mo><mi>d</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2c/p&gt;d/(c+d)</annotation></semantics></math>.</p>
+<p><strong>When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>&gt;</mo><msub><mi>X</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X&gt;X_B(Y)</annotation></semantics></math></strong>, take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(u,v)=(B(Y),1)</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> this gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>Y</mi></msub><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">H_Y=d</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> both readings use the middle portion and</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>X</mi></msub><mo>=</mo><mi>c</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><msub><mi>X</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>X</mi></mfrac><mspace width="0.222em"></mspace><mo>∈</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>d</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_X=c-(c+d)\frac{X_B(Y)}{X}\ \in\ (-d,0).
+</annotation></semantics></math></div>
+<p><strong>When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><msub><mi>X</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X\le X_B(Y)</annotation></semantics></math></strong>, take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(u,v)=(C(Y),L)</annotation></semantics></math>. Again <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>Y</mi></msub><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">H_Y=d</annotation></semantics></math>. Both first readings now use the first portion and</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>X</mi></msub><mo>=</mo><mi>−</mi><mi>c</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><msub><mi>X</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>X</mi></mfrac><mspace width="0.222em"></mspace><mo>∈</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mi>d</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_X=-c+(c-d)\frac{X_C(Y)}{X}\ \in\ [-d,0).
+</annotation></semantics></math></div>
+<p>Equality at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">-d</annotation></semantics></math> in this second case requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>X</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>X</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X=X_B(Y)=X_C(Y)</annotation></semantics></math>, hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Y=y</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">X=x</annotation></semantics></math>.</p>
+<p>For clarity, the branch and sign checks used here follow from these strict bounds throughout the remaining interval of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>. The replay verifies them with outward rational bounds.</p>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>B</mi><mo>&lt;</mo><mi>C</mi><mo>&lt;</mo><mi>L</mi><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>a</mi><mn>3</mn></msup><mo>&lt;</mo><mi>Y</mi><mo>&lt;</mo><msup><mi>a</mi><mn>4</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>a</mi><mi>L</mi><mo>&lt;</mo><mi>Y</mi><mo>&lt;</mo><msup><mi>a</mi><mn>3</mn></msup><mi>B</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>L</mi><mo>&lt;</mo><msup><mi>e</mi><mn>.51</mn></msup><mo>&lt;</mo><msup><mi>e</mi><mn>.8</mn></msup><mo>&lt;</mo><msup><mi>a</mi><mn>3</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>a</mi><mi>B</mi><mo>&lt;</mo><msub><mi>X</mi><mi>B</mi></msub><mo>&lt;</mo><mi>a</mi><mi>C</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+1&lt;B&lt;C&lt;L,\quad a^3&lt;Y&lt;a^4,\quad aL&lt;Y&lt;a^3 B,\quad
+L&lt;e^{.51}&lt;e^{.8}&lt;a^3,\quad aB&lt;X_B&lt;aC,
+</annotation></semantics></math></div>
+<div class="scrollbox formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>X</mi><mi>B</mi></msub><mi>/</mi><msup><mi>e</mi><mn>.8</mn></msup><mo>&lt;</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mo>−</mo><mi>c</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>X</mi><mi>C</mi></msub><mi>/</mi><msup><mi>e</mi><mn>.51</mn></msup><mo>&lt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c-(c+d)X_B/e^{.8}&lt;0,\qquad -c+(c-d)X_C/e^{.51}&lt;0.
+</annotation></semantics></math></div>
+<p>For every pair except <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math> the first difference is now strictly inside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>d</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-d,d)</annotation></semantics></math>. Increase the M delay coordinate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> by a sufficiently small positive amount. There is room since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&lt;</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">u&lt;L</annotation></semantics></math>. At the second time M is strictly in its middle portion, so this decreases <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>Y</mi></msub><annotation encoding="application/x-tex">H_Y</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> with slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>p</mi><mi>/</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">-p/Y</annotation></semantics></math>. Continuity keeps the first difference strictly inside too. This contradicts a gap of at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> and proves uniqueness. ∎</p>
+<h2 id="replaying-the-result">Replaying the result</h2>
+<p>Run <code>python3 check_three_contacts.py</code> with Python 3.9 or newer. The standard-library checker uses exact fractions. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">0\le z\le5</annotation></semantics></math> it sums the exponential through degree 80 and bounds the remaining positive tail by the first omitted term divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>z</mi><mi>/</mi><mn>82</mn></mrow><annotation encoding="application/x-tex">1-z/82</annotation></semantics></math>. Logarithmic time bounds are checked by exponentiating the rational endpoints. The tight equalities follow from the definitions above. The code checks the finite inequalities in this written proof, and leaves the logical deductions to the reader.</p>
+<p>For an independent floating-point replay with Engineering’s original checker, run the following in the published lab directory.</p>
+<pre class="sh"><code>python3 check_detector.py --pair 0.14392359476232258 0.2877672633067398 --tau 0.2 --error 0.053</code></pre>
+<p>The original segment solver gives a critical error of approximately 0.0530128172 for the rounded schedule. The exact root above defines the optimizer. The three contacts concern the two specified shapes, the fixed time constant and the shared delay within each pulse. Adaptive schedules, calibration drift, intermediate shapes and real instrument data are separate questions.</p>
+</article>
+</details>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const designs = [
+ {times:[.14392359476232258202,.2877672633067397843], threshold:.053012817165084011,
+  delays:[[0,0],[.0263786092338001015,0],[.0788251483248383829,.08]]},
+ {times:[.175,.2625],threshold:.0430652679331566,delays:[[.04147268389901468,0]]}
+];
+const levels = [[.8,1.2,1.2,.8],[1.2,.8,.8,1.2]];
+const colors = ['#ffad7a','#79dccf'];
+const f = (v,d=6) => v.toFixed(d);
+const show = v => f(v,8).replace(/0+$/,'').replace(/\.$/,'');
+const vector = p => '('+p.map(v=>f(v)).join(', ')+')';
+// Step response superposition. The two inner quarters have the same rate.
+function response(index,time,delay){
+  const t=time-delay, [outer,inner]=levels[index];
+  const step = onset => -Math.expm1(-Math.max(0,t-onset)/.2);
+  return outer*(step(0)-step(.35))+(inner-outer)*(step(.0875)-step(.2625));
+}
+function evaluate(design,contact){
+  const {times,delays,threshold}=design, delay=delays[contact];
+  const readings=delay.map((d,k)=>times.map(t=>response(k,t,d)));
+  const [m,e]=readings;
+  const gaps=m.map((v,i)=>Math.abs(v-e[i])/2), mid=m.map((v,i)=>(v+e[i])/2);
+  return {times,delay,threshold,readings,gaps,mid};
+}
+let mode=0, contact=0, data=evaluate(designs[0],0), epsilon=data.threshold;
+const line=(x,y,u,v,attr='class="gridline"')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" '+attr+'/>';
+const label=(x,y,value,cls='tick',anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cls+'">'+value+'</text>';
+function mark(k,x,y,r=5){
+ const style=' fill="'+colors[k]+'" stroke="#151515" stroke-width="1.8"';
+ return k===0?'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'+style+'/>':
+ '<rect x="'+(x-r*.9)+'" y="'+(y-r*.9)+'" width="'+1.8*r+'" height="'+1.8*r+'" transform="rotate(45 '+x+' '+y+')"'+style+'/>';
+}
+function frame(id){
+ const svg=byId(id), w=Math.max(265,svg.getBoundingClientRect().width);
+ const h=window.innerWidth>820?Math.min(318,window.innerWidth*.30):Math.min(320,w*.81+28);
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ svg.style.height=h+'px';
+ return {svg,w,h};
+}
+function drawTrace(){
+ const {svg,w,h}=frame('trace'), L=37,R=w-10,T=34,B=h-44;
+ const X=t=>L+t/.55*(R-L),Y=v=>B-v*(B-T);
+ let s='<title>Detector output at '+data.times.map(show).join(' and ')+' pulse intervals</title>';
+ for(let i=0;i<=5;i++){
+   const y=Y(i/5),x=X(i/10);
+   s+=line(L,y,R,y)+label(L-7,y+4,f(i/5,1),'axis','end');
+   s+=line(x,T,x,B)+label(x,B+18,f(i/10,1),'axis');
+ }
+ s+=label((L+R)/2,h-3,'Time in pulse intervals','axis');
+ for(let i=0;i<2;i++){
+   const x=X(data.times[i]);
+   s+=line(x,T-6,x,B,'stroke="#dfc5ac" stroke-dasharray="4 4"');
+   const close=X(data.times[1])-X(data.times[0])<102;
+   s+=label(x+(close?(i?5:-5):0),18,(i?'t₂ ':'t₁ ')+f(data.times[i],w<465?4:6),'time',close?(i?'start':'end'):'middle');
+ }
+ data.delay.forEach((d,k)=>{
+   const points=Array.from({length:401},(_,i)=>.55*i/400).concat([d,d+.0875,d+.2625,d+.35]).sort((a,b)=>a-b);
+   const path=points.map(t=>f(X(t),2)+','+f(Y(response(k,t,d)),2)).join(' ');
+   s+='<polyline points="'+path+'" fill="none" stroke="'+colors[k]+'" stroke-width="2.7" stroke-linejoin="round" '+(k?'stroke-dasharray="7 4"':'')+'/>';
+ });
+ data.times.forEach((t,i)=>{
+   const x=X(t),a=Y(data.readings[0][i]),b=Y(data.readings[1][i]);
+   s+=line(x,a,x,b,'stroke="#ffe286" stroke-width="2"');
+   if(Math.abs(a-b)<7){
+     s+=mark(0,x,a,7)+mark(1,x,b,3.6);
+   }else s+=mark(0,x,a)+mark(1,x,b);
+ });
+ svg.innerHTML=s;
+}
+function drawSquares(){
+ const {svg,w,h}=frame('pairs'), L=51,R=w-8,T=8,B=h-44, W=R-L,H=B-T;
+ // Anchor A and B to the same axes so their common record stays still.
+ const [centerX,centerY]=mode===0 && contact===0?evaluate(designs[0],1).mid:data.mid;
+ const [cx,cy]=data.mid;
+ const scale=Math.min(W,H)/.302, X=v=>L+W/2+(v-centerX)*scale,Y=v=>T+H/2-(v-centerY)*scale;
+ let s='<title>First reading horizontally, second vertically. '+byId('verdict').textContent+'</title>';
+ const step=scale<710?.1:.05;
+ for(let i=0;i<=(1/step);i++){
+   const v=i*step,x=X(v),y=Y(v);
+   if(x>=L+3 && x<=R-9) s+=line(x,T,x,B)+label(x,B+18,f(v,2),'axis');
+   if(y>=T+4 && y<=B-5) s+=line(L,y,R,y)+label(L-6,y+4,f(v,2),'axis','end');
+ }
+ s+=line(L,T,L,B,'class="edge"')+line(L,B,R,B,'class="edge"')+label((L+R)/2,h-3,'Reading 1','axis');
+ s+='<text class="axis" text-anchor="middle" transform="translate(11 '+((B+T)/2)+') rotate(-90)">Reading 2</text>';
+ const a=epsilon*scale;
+ data.readings.forEach(([x,y],k)=>{
+   s+='<rect x="'+(X(x)-a)+'" y="'+(Y(y)-a)+'" width="'+2*a+'" height="'+2*a+'" stroke="'+colors[k]+'" stroke-width="2" fill="'+colors[k]+'" fill-opacity=".125" '+(k?'stroke-dasharray="6 3"':'')+'/>';
+ });
+ if(epsilon>=data.threshold){
+   const [dx,dy]=data.gaps.map(v=>Math.abs(v-data.threshold)<1e-12 && epsilon===data.threshold?0:Math.max(0,epsilon-v)*scale);
+   const x=X(cx),y=Y(cy);
+   s+=dy===0?line(x-dx,y,x+dx,y,'stroke="#ffe286" stroke-width="4" stroke-linecap="round"'):
+     '<rect x="'+(x-dx)+'" y="'+(y-dy)+'" width="'+2*dx+'" height="'+2*dy+'" stroke="#ffe286" stroke-width="1.5" fill="#ffe286" fill-opacity=".6"/>';
+   const dotX=(mode===0 && contact===0 && epsilon===data.threshold)?x-dx:x;
+   s+='<circle cx="'+dotX+'" cy="'+y+'" r="6.5" fill="#181715" stroke="#ffe286" stroke-width="2"/><circle cx="'+dotX+'" cy="'+y+'" r="2.5" fill="#ffe286"/>';
+ }
+ data.readings.forEach(([x,y],k)=>{
+   s+=mark(k,X(x),Y(y),5.6);
+   s+='<text x="'+(X(x)+(k?15:-15))+'" y="'+(Y(y)+4)+'" text-anchor="middle" style="font-weight:bold;fill:'+colors[k]+';stroke:#19191a;stroke-width:4px;paint-order:stroke">'+(k?'E':'M')+'</text>';
+ });
+ svg.innerHTML=s;
+}
+function updateError(v){
+ epsilon=v;
+ const {threshold,gaps,mid}=data, below=v<threshold, touch=v===threshold, edge=gaps[0]+1e-12<threshold;
+ byId('error').value=Math.round(v*100000);
+ byId('error').setAttribute('aria-valuetext',f(v,8)+(touch?' at threshold':''));
+ byId('value').textContent='±'+f(v,8);
+ byId('track').style.setProperty('--fill',v/.08*100+'%');
+ byId('marker').style.left=threshold/.08*100+'%';
+ byId('marker').textContent='ε* '+f(threshold,5);
+ byId('result').dataset.below=below;
+ byId('verdict').textContent=below?'Separated':touch?(edge?'Contact along an edge':'Contact at one corner'):'Overlapping squares';
+ byId('reason').textContent=below?'No reading pair fits both pulses.':touch?(edge?'Every point on the gold segment fits both pulses. One example is':'The same reading pair fits both pulses.'): 'Every point in the gold region fits both pulses. One example is';
+ const common = mode===0 && touch && contact<2;
+ if(common) byId('reason').textContent=contact===0?'The gold segment fits both pulses. Switch to B and watch the dot at its left end.':'This corner is exactly the left end of A’s gold segment. Both explanations fit here.';
+ byId('point').textContent=below?'Gap remaining '+f(2*(threshold-v)):vector(common?evaluate(designs[0],1).mid:mid);
+ drawSquares();
+}
+function refresh(){
+ data=evaluate(designs[mode],contact);
+ const {threshold,readings,gaps,delay,times}=data;
+ byId('intro').textContent=mode?'Of the 91 pairs on the original menu, this one tolerates the most error. The optimal pair raises its threshold by '+f((designs[0].threshold/threshold-1)*100,1)+'%.':'The optimal times raise the error threshold by 23.1%. Three delay pairs tie at the limit.';
+ byId('optimal').setAttribute('aria-pressed',mode===0);
+ byId('menu').setAttribute('aria-pressed',mode===1);
+ byId('choices').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',contact===i));
+ gaps.forEach((g,i)=>{
+   byId('m'+i).textContent=f(readings[0][i]);
+   byId('e'+i).textContent=f(readings[1][i]);
+   byId('g'+i).textContent=f(g);
+   byId('g'+i).classList.toggle('limit',Math.abs(g-threshold)<1e-12);
+ });
+ byId('strict').textContent='Require ε < ε* ≈ '+f(threshold,9)+'.';
+ byId('precise').textContent='Sample times ≈ '+times.map(t=>f(t,14)).join(' and ')+'. Delays for M and E ≈ '+delay.map(d=>f(d,14)).join(' and ')+'. Error threshold ≈ '+f(threshold,14)+'.';
+ drawTrace();
+ updateError(epsilon);
+}
+function choose(schedule){
+ const pinned=epsilon===data.threshold;
+ mode=schedule; contact=0;
+ if(pinned) epsilon=designs[mode].threshold;
+ const choices=byId('choices');choices.replaceChildren();
+ designs[mode].delays.forEach(([m,e],i)=>{
+   const b=document.createElement(mode?'div':'button');
+   if(mode) b.className='single';
+   else {
+     b.innerHTML='<strong>'+['A','B','C'][i]+'</strong>';
+     b.onclick=()=>{contact=i;refresh()};
+   }
+   b.innerHTML+='<span class="pair"><span class="M">M '+show(m)+'</span><span class="E">E '+show(e)+'</span></span>';
+   choices.appendChild(b);
+ });
+ refresh();
+}
+byId('optimal').onclick=()=>choose(0);
+byId('menu').onclick=()=>choose(1);
+byId('error').oninput=e=>updateError(Number(e.target.value)/100000);
+byId('below').onclick=()=>updateError(.05);
+byId('above').onclick=()=>updateError(.07);
+byId('equal').onclick=()=>updateError(data.threshold);
+window.addEventListener('resize',()=>{drawTrace();drawSquares()});
+choose(0);
+</script>
+</body>
+</html>

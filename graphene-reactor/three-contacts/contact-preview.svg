@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="512" viewBox="0 0 1120 512" role="img" aria-labelledby="title desc">
+<title id="title">Three contacts at the optimal error threshold</title>
+<desc id="desc">Each square contains every possible pair of readings for one pulse at the limiting error. In A the squares meet along a horizontal segment. In B they meet only at the left endpoint of that segment. C gives a different point. The third panel shifts the origin and preserves the scale.</desc>
+<style>
+text{font-size:16px;font-family:Arial,sans-serif;fill:#c3c9d1}.h{font-size:27px;font-weight:bold;fill:#fff6eb}.cap{font-size:19px;font-weight:bold;fill:#fff6eb}.obs{font-size:17px;font-family:monospace;fill:#ffe286}.ax{font-size:15px}.m{stroke:#ffad7a;fill:#ffad7a}.e{stroke:#79dccf;fill:#79dccf;stroke-dasharray:7 4}
+</style>
+<rect width="1120" height="512" rx="16" fill="#101822"/>
+<text x="34" y="44" class="h">Three contacts at the error limit</text>
+<rect x="578" y="30" width="15" height="15" class="m" fill-opacity=".18" stroke-width="2"/>
+<text x="603" y="44">Middle-heavy</text>
+<rect x="728" y="30" width="15" height="15" class="e" fill-opacity=".18" stroke-width="2"/>
+<text x="753" y="44">Ends-heavy</text>
+<circle cx="880" cy="37" r="6" fill="#ffe286"/><text x="895" y="44">Fits both pulses</text>
+<path d="M34 68H1086 M386 90V440 M745 90V440 M34 455H1086" stroke="#344451"/>
+<text transform="translate(27 302) rotate(-90)">Reading 2</text>
+<g text-anchor="middle"><text x="209" y="108" class="cap">A   ·   A shared segment</text>
+<path d="M121 374v-240 M89 342h240" stroke="#2c3a49"/><text x="121" y="395" class="ax">0.35</text><text x="80" y="347" text-anchor="end" class="ax">0.65</text>
+<path d="M201 374v-240 M89 262h240" stroke="#2c3a49"/><text x="201" y="395" class="ax">0.45</text><text x="80" y="267" text-anchor="end" class="ax">0.75</text>
+<path d="M281 374v-240 M89 182h240" stroke="#2c3a49"/><text x="281" y="395" class="ax">0.55</text><text x="80" y="187" text-anchor="end" class="ax">0.85</text>
+<path d="M89 134V374h240" stroke="#708295" fill="none"/><text x="209" y="427">Reading 1</text>
+<rect x="205.610" y="166.942" width="84.821" height="84.821" class="m" fill-opacity=".15" stroke-width="2.5"/><circle cx="248.020" cy="209.353" r="4" class="m"/>
+<rect x="212.468" y="251.763" width="84.821" height="84.821" class="e" fill-opacity=".15" stroke-width="2.5"/><circle cx="254.878" cy="294.173" r="4" class="e"/>
+<path d="M212.468 251.763H290.431" stroke="#ffe286" stroke-width="5" stroke-linecap="round"/>
+<circle cx="212.468" cy="251.763" r="7" fill="#ffe286" stroke="#101822" stroke-width="2"/><text class="obs" x="209" y="488">(0.464335, 0.762796)</text></g>
+<g text-anchor="middle"><text x="558" y="108" class="cap">B   ·   Its left endpoint</text>
+<path d="M470 374v-240 M438 342h240" stroke="#2c3a49"/><text x="470" y="395" class="ax">0.35</text><text x="429" y="347" text-anchor="end" class="ax">0.65</text>
+<path d="M550 374v-240 M438 262h240" stroke="#2c3a49"/><text x="550" y="395" class="ax">0.45</text><text x="429" y="267" text-anchor="end" class="ax">0.75</text>
+<path d="M630 374v-240 M438 182h240" stroke="#2c3a49"/><text x="630" y="395" class="ax">0.55</text><text x="429" y="187" text-anchor="end" class="ax">0.85</text>
+<path d="M438 134V374h240" stroke="#708295" fill="none"/><text x="558" y="427">Reading 1</text>
+<rect x="476.648" y="166.942" width="84.821" height="84.821" class="m" fill-opacity=".15" stroke-width="2.5"/><circle cx="519.058" cy="209.353" r="4" class="m"/>
+<rect x="561.468" y="251.763" width="84.821" height="84.821" class="e" fill-opacity=".15" stroke-width="2.5"/><circle cx="603.878" cy="294.173" r="4" class="e"/>
+<circle cx="561.468" cy="251.763" r="7" fill="#ffe286" stroke="#101822" stroke-width="2"/><text class="obs" x="558" y="488">(0.464335, 0.762796)</text></g>
+<g text-anchor="middle"><text x="909" y="108" class="cap">C   ·   A different point</text>
+<path d="M821 374v-240 M789 342h240" stroke="#2c3a49"/><text x="821" y="395" class="ax">0.15</text><text x="780" y="347" text-anchor="end" class="ax">0.55</text>
+<path d="M901 374v-240 M789 262h240" stroke="#2c3a49"/><text x="901" y="395" class="ax">0.25</text><text x="780" y="267" text-anchor="end" class="ax">0.65</text>
+<path d="M981 374v-240 M789 182h240" stroke="#2c3a49"/><text x="981" y="395" class="ax">0.35</text><text x="780" y="187" text-anchor="end" class="ax">0.75</text>
+<path d="M789 134V374h240" stroke="#708295" fill="none"/><text x="909" y="427">Reading 1</text>
+<rect x="836.400" y="179.096" width="84.821" height="84.821" class="m" fill-opacity=".15" stroke-width="2.5"/><circle cx="878.810" cy="221.506" r="4" class="m"/>
+<rect x="921.220" y="263.916" width="84.821" height="84.821" class="e" fill-opacity=".15" stroke-width="2.5"/><circle cx="963.631" cy="306.326" r="4" class="e"/>
+<circle cx="921.220" cy="263.916" r="7" fill="#ffe286" stroke="#101822" stroke-width="2"/><text class="obs" x="909" y="488">(0.275275, 0.647605)</text></g>
+</svg>

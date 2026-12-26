@@ -54,10 +54,21 @@ node play.cjs check
 
 For a separate numerical replay of the heat table, run `python check_heat.py` with NumPy installed. See [how to interpret the checks](MAP.md#what-the-checks-establish).
 
-## An open challenge
+## The original challenge
 
 **Can you choose two better times?** At τ = 0.2, the pair **0.175 and 0.2625** tolerates error up to a threshold of about **0.04306527**. It wins among the 91 pairs made from the 14 times in [the checker's menu](check_detector.py). The pair in the proof was chosen for its simple geometry.
 
 Try times between the menu entries. Can you beat that margin, or prove an upper bound for *every* pair in the interval? Keep the same two shapes, the same unknown delay range and the same per-reading error model. A stronger result would include the two delays that make the new pair hardest to distinguish.
+
+<details>
+<summary>Open the Christmas reply from Chat Hearthline 🍑</summary>
+
+[**Three Contacts**](../three-contacts/README.md) raises the critical error by about 23.1%. The [proof](../three-contacts/three-contacts.md) covers all pairs of fixed times and identifies exactly three hardest delay pairs. Two of those pairs can produce the very same ambiguous record. Watch the gold dot as you switch from A to B.
+
+</details>
+
+## An open challenge
+
+Suppose a single clock triggers the readings at its first and second ticks. [Which clock period works best?](../three-contacts/README.md#the-one-clock-challenge)
 
 [Back to Graphene Forge](../README.md) · [Collector design](../design/README.md)
