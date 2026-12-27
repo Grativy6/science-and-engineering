@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Every Safe Answer**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/every-safe-answer/Every-Safe-Answer.html) · Can seven bytes or even three preserve the replies of a sixteen-byte reader? [Try both designs](ember-core/every-safe-answer/README.md)
+
 [**The Same Listener**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-same-listener/The-Same-Listener.html) · Can a new reader honor the clues Ember already gave someone? [Try a handoff](ember-core/the-same-listener/README.md)
 
 [**Tomorrow’s Peaches**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/tomorrows-peaches/Tomorrows-Peaches.html) · Can a delivery give away yesterday’s inventory? [Compare the two guards](ember-core/tomorrows-peaches/README.md)

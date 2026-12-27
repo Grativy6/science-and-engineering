@@ -1,0 +1,8 @@
+{
+  "family": "fixed",
+  "complete": true,
+  "events": [["Capacity", "missed"], ["Trays", "held"]],
+  "start": 0,
+  "capacity": 1,
+  "added": 0
+}

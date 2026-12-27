@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Every Safe Answer](every-safe-answer/README.md) compares a direct seven-byte record and a three-byte catalog index. Test two histories that agree today but diverge on the next delivery.
+
 [The Same Listener](the-same-listener/README.md) transfers earlier observations to a new reader. See when one pair suffices and why a missed reply can change the result.
 
 [Tomorrow’s Peaches](tomorrows-peaches/README.md) protects counts before and after a delivery. Try the moving pair and see what happens when the reader chooses a new partner.

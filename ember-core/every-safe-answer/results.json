@@ -1,0 +1,231 @@
+{
+ "audit": {
+  "source": {
+   "sources": 115010,
+   "source_records": 2105921
+  },
+  "templates": 25644,
+  "translated_templates": 3610922,
+  "original_slots_after_moves": 27160747,
+  "classes": 13516,
+  "slots": 166585,
+  "states": 15907911,
+  "bits": 24,
+  "direct_modes": {
+   "residues": 11137,
+   "narrow": 2212,
+   "trays": 12291,
+   "mass": 4
+  },
+  "rom_bytes": [
+   94612,
+   666340,
+   384660
+  ],
+  "total_bytes": 1145612,
+  "hashes": [
+   "d8d3131e2a4c6588426147db7616b504c5f1827f560a4ebd81ca23058e1cffa1",
+   "635116e4821067170180065e96dda07a48ceab590772ebb72cc09ed9e24fad3a",
+   "649e89a2804e29625b89cdebf5318ec2d4db9357a6f95da6a3fbb6c8939f61f1"
+  ],
+  "normalized_inputs": 498882,
+  "answers": 25276454,
+  "moves": 459366,
+  "additional_profiles": 69,
+  "examples": {
+   "residues": {
+    "rows": [
+     [
+      1,
+      0,
+      255
+     ],
+     [
+      2,
+      0,
+      255
+     ],
+     [
+      3,
+      0,
+      255
+     ],
+     [
+      4,
+      0,
+      255
+     ],
+     [
+      5,
+      0,
+      255
+     ],
+     [
+      6,
+      0,
+      255
+     ],
+     [
+      7,
+      0,
+      255
+     ]
+    ],
+    "uniform": false,
+    "current": [
+     0,
+     1
+    ],
+    "direct": 1069613056,
+    "code": 1
+   },
+   "narrow": {
+    "rows": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      3,
+      2,
+      2
+     ],
+     [
+      4,
+      3,
+      3
+     ],
+     [
+      5,
+      4,
+      4
+     ],
+     [
+      6,
+      5,
+      5
+     ],
+     [
+      7,
+      6,
+      6
+     ]
+    ],
+    "uniform": true,
+    "current": [
+     0,
+     1
+    ],
+    "direct": 67147489782333440,
+    "code": 3585
+   },
+   "trays": {
+    "rows": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      3,
+      4,
+      4
+     ],
+     [
+      4,
+      6,
+      6
+     ],
+     [
+      5,
+      8,
+      8
+     ],
+     [
+      6,
+      10,
+      10
+     ],
+     [
+      7,
+      12,
+      12
+     ]
+    ],
+    "uniform": true,
+    "current": [
+     0,
+     1
+    ],
+    "direct": 581722191233024,
+    "code": 10385
+   },
+   "mass": {
+    "rows": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      3,
+      16,
+      16
+     ],
+     [
+      5,
+      20,
+      20
+     ]
+    ],
+    "uniform": true,
+    "current": [
+     0,
+     1
+    ],
+    "direct": 5851333066752,
+    "code": 475289
+   }
+  }
+ },
+ "clock56": {
+  "bench": {
+   "cases": 76757,
+   "answers": 537299,
+   "moves": 460542,
+   "move_cuts": 43200,
+   "handoff_cuts": 383785,
+   "withdrawals": 18900
+  },
+  "source_templates": 25644,
+  "extra": 70
+ },
+ "clock24": {
+  "bench": {
+   "ranked_ids": 15907911,
+   "owner_boots": 333170,
+   "answers": 94612,
+   "moves": 81096,
+   "returned": 80750,
+   "handoff_cuts": 67580,
+   "move_cuts": 72,
+   "withdrawals": 189
+  },
+  "hashes": [
+   "d8d3131e2a4c6588426147db7616b504c5f1827f560a4ebd81ca23058e1cffa1",
+   "635116e4821067170180065e96dda07a48ceab590772ebb72cc09ed9e24fad3a",
+   "649e89a2804e29625b89cdebf5318ec2d4db9357a6f95da6a3fbb6c8939f61f1"
+  ]
+ }
+}

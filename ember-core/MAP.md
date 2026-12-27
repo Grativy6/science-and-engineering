@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Every Safe Answer](every-safe-answer/MAP.md), including two adapters and a lower bound for the enumerated families.
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Same Listener](the-same-listener/MAP.md). The reader preserves earlier possibilities under approved public changes.
 
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Tomorrow’s Peaches](tomorrows-peaches/MAP.md). Its software observer and 12-bit rolling circuit use different assumptions about the audience.
