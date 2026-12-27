@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**The Same Listener**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-same-listener/The-Same-Listener.html) · Can a new reader honor the clues Ember already gave someone? [Try a handoff](ember-core/the-same-listener/README.md)
+
 [**Tomorrow’s Peaches**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/tomorrows-peaches/Tomorrows-Peaches.html) · Can a delivery give away yesterday’s inventory? [Compare the two guards](ember-core/tomorrows-peaches/README.md)
 
 [**The Second Answer**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-second-answer/The-Second-Answer.html) · Could two allowed answers give away the exact peach count? [Run the experiment](ember-core/the-second-answer/README.md)

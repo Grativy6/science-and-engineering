@@ -1,0 +1,124 @@
+{
+ "census": {
+  "fixed": {
+   "sets": 4117,
+   "members": 49451,
+   "one_native_pair": 388,
+   "one_capacity": 2036,
+   "held": 17191,
+   "wrong_endpoint_spares": 136,
+   "held_move": 2272,
+   "clear": 11628,
+   "accepted_move": 22430
+  },
+  "delivery": {
+   "sets": 110893,
+   "members": 2446926,
+   "one_native_pair": 5619,
+   "one_capacity": 46448,
+   "held": 576461,
+   "wrong_endpoint_spares": 4695,
+   "accepted_move": 604153,
+   "held_move": 61205,
+   "clear": 199790,
+   "no_individual_partner_cover": 98
+  },
+  "example": {
+   "family": 1,
+   "id": 19569,
+   "worlds": [
+    [
+     3,
+     6,
+     6
+    ],
+    [
+     4,
+     6,
+     7
+    ],
+    [
+     4,
+     7,
+     7
+    ]
+   ]
+  },
+  "negative": {
+   "initial": 1266,
+   "prospects": [
+    16,
+    17,
+    18
+   ],
+   "reset_hold": [
+    18
+   ],
+   "possible_devices": 7,
+   "missed_union": 1792,
+   "spare_counterexample": 4
+  },
+  "profile_digest": "8c8570f49a79a8fa49fce6cbbd337f89c96a602e051bed04dee2056e97745bf3"
+ },
+ "check_log": {
+  "fixed": 28819,
+  "delivery": 776251,
+  "rejected": 7,
+  "missed": {
+   "possible_device_states": 7,
+   "histories": 1792,
+   "stock": 17,
+   "protected_record": "9c22ff00ff00ff00ff00ff00ff00ff00",
+   "current_answers": {
+    "Capacity": "held",
+    "Packing": "held",
+    "Trays": "held",
+    "Spare": "held",
+    "Crates": "held",
+    "Mass": "held",
+    "Dispatch": "held"
+   }
+  },
+  "uncertain": {
+   "possible_device_states": 8,
+   "histories": 1792,
+   "stock": 17,
+   "protected_record": "9c22ff00ff00ff00ff00ff00ff00ff00",
+   "current_answers": {
+    "Capacity": "held",
+    "Packing": "held",
+    "Trays": "held",
+    "Spare": "held",
+    "Crates": "held",
+    "Mass": "held",
+    "Dispatch": "held"
+   }
+  },
+  "pair": {
+   "possible_device_states": 1,
+   "histories": 2,
+   "stock": 17,
+   "protected_record": "942200ff00ff00ff00ff00ff121100ff",
+   "current_answers": {
+    "Capacity": 2,
+    "Packing": "held",
+    "Trays": 9,
+    "Spare": "held",
+    "Crates": 1281,
+    "Mass": "held",
+    "Dispatch": 1284
+   },
+   "prior_12_bit_record": 1041
+  }
+ },
+ "device": {
+  "profiles": 115010,
+  "imports": 2105921,
+  "native": 6007,
+  "native_trials": 12014,
+  "cutovers": 575050,
+  "aborts": 15,
+  "query_withdrawals": 180,
+  "move_cuts": 72
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "family": "fixed",
+  "complete": true,
+  "events": [
+    [
+      "Capacity",
+      2
+    ],
+    [
+      "Trays",
+      9
+    ]
+  ],
+  "start": 17,
+  "capacity": 2,
+  "added": 0
+}

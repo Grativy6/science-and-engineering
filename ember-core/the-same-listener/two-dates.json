@@ -1,0 +1,21 @@
+{
+  "family": "delivery",
+  "complete": true,
+  "events": [
+    [
+      "Packing",
+      259
+    ],
+    [
+      "arrival",
+      "hidden"
+    ],
+    [
+      "Dispatch",
+      258
+    ]
+  ],
+  "start": 4,
+  "capacity": 7,
+  "added": 2
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>The Same Listener · PECAN × Ember Core</title>
+<style>
+:root{--bg:#f6f2e7;--paper:#fffef8;--ink:#153632;--quiet:#4c655e;--green:#115b49;--mint:#a1ecc6;--cream:#ffdbb3;--line:#d3d9cd;--rust:#9e421f;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{width:min(1170px,93%);margin:auto;padding:18px 0 38px}h1,h2,h3,p,ol{margin:0}
+h1,h2{font:normal 28px/1.12 Georgia,serif;letter-spacing:-.03em}h1{font-size:clamp(42px,5.15vw,70px);letter-spacing:-.057em}h1 i{color:var(--rust)}
+button,input,select{font:inherit;color:inherit;border:1px solid #adbdb0;background:var(--paper);border-radius:9px;min-height:40px;padding:8px 12px;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}button{font-weight:620}button:hover{background:#e4efdf;border-color:var(--green)}:focus-visible{outline:3px solid #df7331;outline-offset:3px}
+.row,.mast,.tabs,.options,.brand,.title,footer,.slot,.rack{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.row,.mast,.title,footer,.slot{justify-content:space-between}
+.mast{border-bottom:1px solid #c7cdbf;padding-bottom:12px}
+.brand,.mono,.tag,h3,.caption{font:700 12px/1.3 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.caption,.muted,footer,.title p,details p{color:var(--quiet)}
+.title{margin:17px 0 20px}.title p{font-size:17px;max-width:46ch}
+.tabs{gap:7px;margin-bottom:16px}.tabs button,.small{font-size:14px;min-height:36px;border-radius:25px;padding:7px 15px;background:none}.tabs [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.card{padding:clamp(16px,1.9vw,25px);background:var(--paper);border:1px solid var(--line);border-radius:18px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.dark{color:#fffef4;background:#113733;border-color:#113733}
+.tag{font-size:11.5px;letter-spacing:.055em;border-radius:20px;padding:6px 10px;background:#e0f2e2;color:var(--green)}
+.dark .tag{background:#254e45;color:var(--mint)}
+.dark .caption,.dark h3{color:#bedace}
+#history{padding:0;list-style:none;max-height:162px;overflow:auto;scrollbar-width:thin}
+#history li{display:grid;grid-template-columns:22px minmax(85px,1fr) 1.18fr;gap:7px;align-items:baseline;font-size:15px;border-bottom:1px solid #396159;padding:7px 0}
+#history li span:first-child{font:14px var(--mono);color:#b3cfc3}
+#history strong{color:var(--mint);text-align:right;font-weight:640}#history strong.held{color:var(--cream)}
+.paper{border:1px solid #42675b;background:#0c2c29;border-radius:12px;padding:15px}
+.rack{gap:6px;margin:9px 0 1px}.rack span{font:600 15px/1 var(--mono);background:var(--cream);color:#403521;display:grid;place-items:center;width:34px;height:34px;border-radius:50%}
+.rack b{color:var(--cream);font:18px/1.3 var(--mono);overflow-wrap:anywhere}
+#nowLine{margin-top:15px}#summary{font-size:14px;margin:13px 0 0;color:#bcd8cb}
+#story{color:#d4e6dd;font-size:15px;margin-top:auto}
+#stock{font-size:15px;color:var(--quiet)}
+#rows{background:#f5f2e9;border-radius:12px;padding:13px 15px}
+#rows h3{color:var(--quiet);margin-bottom:9px}
+.slot{gap:8px;line-height:1.7;font-size:15px}.slot b{font:600 15px var(--mono);color:var(--rust)}
+#rows .slot+.slot{border-top:1px solid #e1e0d6}
+#logic{font-size:14px;color:var(--quiet);margin-top:7px}
+.actions{margin-top:auto;display:grid;gap:9px}
+.options{gap:8px;flex-wrap:nowrap}.options select{flex:1 1 52%;width:52%}.options button{flex:1 1 48%;font-weight:630}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#064334}
+#feedback{min-height:44px;font-size:15px;color:#304d44}
+#reset{padding:6px 12px;font-size:14px;min-height:35px}#power{font:600 14px/1.35 var(--mono);color:var(--green)}
+#counter{margin-top:14px;display:grid;align-items:center;gap:15px;grid-template-columns:auto 1fr;background:#f5e5d4;border-radius:12px;padding:14px 18px}
+#counter h3{color:var(--rust)}#counter p{font-size:15px}
+details{padding:13px 0}summary{font-weight:650;font-size:15px}details p{font-size:15px;margin-top:9px;max-width:97ch}
+footer{border-top:1px solid #c5ccbd;padding-top:12px;font:13px var(--mono)}
+dialog{background:var(--paper);color:var(--ink);border-radius:17px;padding:22px;max-width:min(95%,425px);border:1px solid var(--line)}
+dialog::backdrop{background:#0c3029a6}dialog p,dialog label{display:block;font-size:15px;margin:12px 0}dialog select,dialog input{display:block;margin-top:5px;width:100%}
+[hidden]{display:none!important}
+@media(max-width:970px){.grid{gap:10px}.title{display:block}.title p{max-width:70ch;margin-top:7px}.options{flex-wrap:wrap}.options select,.options button{flex:1 1 130px;font-size:14px;padding:8px}.card{padding:17px 15px}.rack span{width:30px;height:30px}.slot,#history li{font-size:14px}h2{font-size:25px}}
+@media(max-width:745px){.grid{grid-template-columns:1fr}.title{margin:13px 0}.title p{font-size:16px}.tabs button,.small{font-size:13px;padding:6px 10px}.tabs{gap:5px;margin-bottom:10px}.caption{font-size:11px}#counter{grid-template-columns:1fr;gap:7px}.card{gap:12px}.brand{font-size:11px}.mast .caption{display:none}h1{font-size:clamp(38px,9vw,49px)}.slot b{font-size:14px}}
+</style></head><body><main>
+<header class="mast">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 13C4 4-4 25 19 37c2 1 5-1 8-3 16-12 7-29-6-21Z" fill="#f6a263" stroke="#703e2c" stroke-width="1.5"/><path d="M19 35q9-12 2-22" fill="none" stroke="#b14e28" stroke-width="1.6"/><path d="M22 11Q5 11 7 1q12 0 15 10M22 11Q23 0 34 2q-3 9-12 9" fill="#22674e"/></svg>
+Ember Core &nbsp;×&nbsp; PECAN</div>
+<span class="caption">Engineering &nbsp; / &nbsp; Owner simulation</span></header>
+<div class="title"><h1>The <i>Same</i> Listener</h1><p>Ember has already answered a few questions. Can a new reader take over without giving away an old secret?</p></div>
+<nav class="tabs" aria-label="Start a case"><button data-case="0">A telltale refusal</button><button data-case="1">Original 12 bits</button><button data-case="2">Two dates</button><button data-case="3">Spare places</button><button data-case="4">Missed reply</button><button id="new">New experiment</button></nav>
+<div class="grid">
+<section class="card dark">
+<div class="row"><h2>What they heard</h2><span class="tag" id="heard"></span></div>
+<ol id="history" aria-label="Visible transcript"></ol>
+<div class="paper">
+<h3 id="firstTitle"></h3><div class="rack" id="before"></div>
+<div id="nowLine"><h3 id="nowTitle"></h3><div class="rack" id="now"></div></div>
+<p id="summary"></p>
+</div>
+<p id="story"></p>
+</section>
+<section class="card">
+<div class="row"><h2>Owner’s desk</h2><span id="mode" class="tag"></span></div>
+<div id="stock"></div>
+<div id="rows"><h3>Possible stock by tray capacity</h3><div id="bounds"></div><p id="logic"></p></div>
+<div class="actions">
+<div class="options" id="import"><select id="interrupt" aria-label="Power interruption"><option>No power cut</option><option>Before saving</option><option>After saving</option></select><button class="primary" id="commit">Switch reader →</button></div>
+<div class="options" id="consult"><select id="question" aria-label="Approved question"><option>Capacity</option><option>Packing report</option><option>Trays only</option><option>Spare places</option><option>Crates</option><option>Mass</option><option>Dispatch</option></select><button id="ask">Ask Ember</button></div>
+<div class="options" id="stockChange"><select id="delta" aria-label="Stock action"></select><button id="apply">Move stock</button></div>
+</div>
+<p id="feedback" role="status"></p><div class="row"><span id="power"></span><button id="reset">↻ Replay case</button></div>
+</section>
+</div>
+<aside id="counter"><h3>What could go wrong</h3><p id="risk"></p></aside>
+<details><summary>Who sees what, and what PECAN remembers</summary>
+<p>The transcript shows public requests and replies. The ranges, private counts and explanations are only for you. A refusal is a reply. A power cut after saving can leave a working reader even when the owner missed its acknowledgment. The two readers share a protected record. Only the committed one can serve the listener.</p>
+<p>While the earlier reader is active, its answers can narrow the listener’s possibilities. At the switch, PECAN protects every history still possible. The new reader gives an exact answer only when every remaining history would give it. It moves stock by the same public amount in every history, or holds a move that would take any history outside 0 to 255. The ranges show endpoints. Counts between them may be absent.</p>
+<p>One adjacent pair with a known capacity fits the earlier 12-bit format. Otherwise the reader saves two endpoints for each capacity and a flag for spare places, plus the owner’s inventory. The simulated transfer uses a 128-bit word. The choice of format must never depend on which private count is real.</p>
+<p>Coverage assumes a trusted prior record, no unlogged clues or bypass, an independent owner, public movements and a stable audience. The fixed case starts with 0–255 peaches. The two-date case starts at 0–252 and allows one delivery of one to three. Both use one to seven places per tray, two trays per crate, 150 g per peach, 40 g per empty tray and 125 g per crate. Dispatch bills whole kilograms rounded up.</p>
+</details>
+<footer><span>115,010 inventory sets &nbsp; / &nbsp; 575,050 cutover trials</span><span>Offline digital model &nbsp; · &nbsp; 26 DEC 2026</span></footer>
+</main>
+<dialog id="setup"><h2>Build their history</h2><p>Start with the old reader. Ask a few questions, then switch. The listener starts with a fresh conversation for this experiment.</p>
+<form id="form"><label>Earlier lab<select id="family"><option>The Second Answer</option><option>Tomorrow’s Peaches</option></select></label><label>Starting peaches<input type="number" required min="0" max="255" value="17" id="fruit"></label>
+<label>Places per tray<input type="number" required min="1" max="7" value="6" id="capacity"></label><div class="row"><button type="button" id="cancel">Cancel</button><button class="primary" type="submit">Start</button></div></form></dialog>
+<script id="decision">
+"use strict";
+// Exact phase index: old count × 28, capacity × 4, arrival 0..3.
+const past=w=>Math.floor(w/28), present=w=>past(w)+w%4, cap=w=>1+Math.floor(w/4)%7;
+const HOLD=-1;
+function recipe(n,k) {
+  const t=Math.ceil(n/k), c=Math.ceil(t/2), g=150*n+40*t;
+  return [k,t*256+t*k-n,t,t*k-n,c*256+c*2-t,g,c*256+Math.ceil((g+c*125)/1000)];
+}
+const answers=Array.from({length:7168},(_,w)=>recipe(present(w),cap(w)));
+const prior=()=>Array.from({length:1771},(_,i)=>4*i);
+function ship(s,d) {
+  return d ? s.map(w=>w+d) : s.flatMap(w=>[w+1,w+2,w+3]);
+}
+function groups(s,q,both) {
+  const cells=new Map(),open=new Map(),held=[];
+  const safe=g=>g.some(w=>present(w)!==present(g[0]))&&(!both||g.some(w=>past(w)!==past(g[0])));
+  for(const w of s) {
+    const key=answers[w][q];
+    if(!cells.has(key))cells.set(key,[]);
+    cells.get(key).push(w);
+  }
+  for(const [key,cell] of cells) {
+    if(safe(cell))open.set(key,cell);else held.push(...cell);
+  }
+  if(held.length) {
+    if(!safe(held)){
+      const key=Math.min(...open.keys());
+      held.push(...open.get(key));open.delete(key);
+    }
+    open.set(HOLD,held.sort((x,y)=>x-y));
+  }
+  return open;
+}
+
+// Trusted conversion from an observer set. The private member does not affect the summary.
+function profile(s){
+  const ranges=Array.from({length:7},()=>[255,0]);
+  let uniform=true;
+  for(const w of s) {
+    const k=cap(w),n=present(w),r=ranges[k-1];
+    if(r[0]<=r[1] && (n-r[0])%k!==0)uniform=false;
+    r[0]=Math.min(n,r[0]);r[1]=Math.max(n,r[1]);
+  }
+  return {ranges,uniform};
+}
+function cells(p){
+  return p.ranges.map(([lo,hi],i)=>[i+1,lo,hi]).filter(r=>r[1]<=r[2]);
+}
+function nativePair(p){
+  const active=cells(p);return active.length===1 && active[0][2]-active[0][1]===1;
+}
+function guard(p,q){
+  if(q===3 && !p.uniform)return HOLD;
+  let reply;
+  for(const [k,a,b] of cells(p)){
+    const x=recipe(a,k)[q],y=recipe(b,k)[q];
+    if(x!==y || (reply!==undefined && x!==reply))return HOLD;
+    reply=x;
+  }
+  if(reply===undefined)throw Error('No history');
+  return reply;
+}
+function move(p,d){
+  const rows=cells(p);
+  if(!rows.length||rows.some(([k,a,b])=>a+d<0||b+d>255))return false;
+  for(const [k,a,b] of rows)p.ranges[k-1]=[a+d,b+d];
+  return true;
+}
+function possibilities(s,fn){
+  return [...new Set(s.map(fn))].sort((a,b)=>a-b);
+}
+function plural(n,word){return n+' '+word+(n===1?'':'s')}
+function describe(j,v){
+  if(v===HOLD)return 'Held';
+  const a=v>>8,b=v%256;
+  return [v+' per tray',plural(a,'tray')+' · '+b+' spare',plural(v,'tray'),plural(v,'spare place'),
+    plural(a,'crate')+' · '+b+' free',v.toLocaleString('en-US')+' g',plural(a,'crate')+' · '+b+' kg'][j];
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const names=['Capacity','Packing','Trays','Spare','Crates','Mass','Dispatch'];
+const fixed=()=>Array.from({length:1792},(_,i)=>i*4);
+let experiment,choice,feedback;
+function reset(kase,n,k,two){
+  choice={kase,n,k,two};
+  experiment={n,k,two,real:n*28+4*(k-1),set:two?prior():fixed(),log:[],live:false,shift:0,missed:false};
+}
+function say(job,word){
+  const s=experiment;s.log.push([names[job],describe(job,word)]);
+}
+function askOld(q){
+  const s=experiment;
+  if(s.live||s.missed)throw Error('inactive source');
+  const table=groups(s.set,q,true),draft=answers[s.real][q];
+  const shown=table.has(draft)?draft:HOLD;
+  s.set=table.get(shown);
+  say(q,shown);
+  return shown;
+}
+function receive(d,known){
+  const s=experiment;
+  if(s.live||!s.two||s.real%4)throw Error('cannot receive');
+  s.set=ship(s.set,known?d:0);s.real+=d;
+  s.log.push(['Delivery',known?'+'+d+' announced':'+1 to +3']);
+}
+function draft(){return experiment.live?experiment.plan:profile(experiment.set)}
+function fmt(n){return n===1?'1 peach':n+' peaches'}
+const cases=[
+ [18,3,false,'The listener knows six trays were needed. Switch readers and ask for trays again.',
+ 'A fresh pairing would put 18 with 19. Only 18 would get “Held” on that second tray question. The refusal would reveal the exact count.'],
+ [17,2,false,'These two counts are already neighbors. Transfer the pair, then move one peach in and ask about trays.',
+ 'Pairing by parity today would group 17 with 16. But 16 only needs eight trays, so it contradicts the listener’s first conversation.'],
+ [4,7,true,'Three histories remain. Yesterday’s stock, today’s stock and the capacity are all uncertain. Try asking for capacity after the switch.',
+ 'The three possible histories are 3 → 6 at capacity 6, 4 → 6 at capacity 7 and 4 → 7 at capacity 7. For the middle history, one possible partner shares yesterday’s count and the other shares today’s. Preserve all three.'],
+ [17,3,false,'Ask for spare places after the switch. The smallest and largest counts both fit exactly into trays.',
+ 'Zero and 255 both leave zero spare places. A count of 17 leaves one. PECAN remembers whether the interior can disagree.'],
+ [17,6,false,'The old reader saved capacity six, but power failed before delivery. It then held the packing report. The listener could still be in any of seven branches.',
+ 'Copying just the private saved state would treat six as public. The handoff instead considers every branch that fits what reached the listener.']
+];
+function example(i){
+  const [n,k,two]=cases[i];reset(i,n,k,two);
+  const s=experiment;
+  if(i<=1){askOld(0);askOld(2)}
+  if(i===2){askOld(1);receive(2,false);askOld(6)}
+  if(i===3)askOld(0);
+  if(i===4){
+    const branches=groups(s.set,0,true);
+    s.set=[...branches.values()].flatMap(group=>groups(group,1,true).get(HOLD)||[]);
+    s.missed=true;s.log.push(['Packing','Held']);
+  }
+  init([2,2,0,3,0][i]);
+}
+function init(q){
+  $('question').selectedIndex=q;$('interrupt').selectedIndex=0;
+  feedback='The switch uses only what this listener could have heard. You can interrupt the save.';
+  if(choice.kase<0)feedback='Use the old reader first to give the listener a few clues.';
+  document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.case===choice.kase)));
+  draw();
+}
+function append(el,tag,value,css=''){
+  const n=document.createElement(tag);n.textContent=value;n.className=css;el.append(n);return n;
+}
+function list(el,l){
+  el.replaceChildren();
+  if(l.length<=9)l.forEach(n=>append(el,'span',n));
+  else append(el,'b',l.at(-1)-l[0]+1===l.length?l[0]+' through '+l.at(-1):l.slice(0,5).join(' · ')+' … '+l.slice(-2).join(' · '));
+}
+function draw(){
+  const s=experiment,p=draft(),rows=cells(p),native=nativePair(p);
+  const start=possibilities(s.set,past),now=possibilities(s.set,w=>present(w)+s.shift);
+  const separate=s.real%4||s.shift;
+  $('firstTitle').textContent=(separate?'At the start · ':'')+start.length+' possible counts';
+  list($('before'),start);$('nowLine').hidden=!separate;
+  $('nowTitle').textContent='Now · '+now.length+' possible counts';list($('now'),now);
+  $('summary').textContent=s.set.length+' compatible histories'+(s.live?' · all preserved':' before transfer');
+  $('heard').textContent=s.log.length+(s.log.length===1?' reply':' replies');
+  const ol=$('history');ol.replaceChildren();
+  if(!s.log.length)append(ol,'span','No replies yet.');
+  s.log.slice(-24).forEach(([q,v],i)=>{
+    const li=append(ol,'li','');append(li,'span',String(Math.max(0,s.log.length-24)+i+1).padStart(2,'0'));
+    append(li,'span',q);append(li,'strong',v,v==='Held'?'held':'');
+  });
+  ol.scrollTop=ol.scrollHeight;
+  const original=choice.kase>=0?cases[choice.kase]:null;
+  $('story').textContent=original?(s.live?'The earlier clues stay on the record. Every further answer or refusal must fit all the histories present at handoff.':original[3]):'Each possible inventory must agree before the new reader can give an exact answer.';
+  $('risk').textContent=original?original[4]:'Choosing a fresh partner can contradict the earlier clues. A switch that only succeeds on some true counts can reveal information too.';
+  $('stock').textContent=fmt(present(s.real)+s.shift)+' · '+s.k+' per tray'+(s.real%4?' · started at '+s.n:'');
+  $('mode').textContent=native?'12-bit pair':'Wider record';
+  $('bounds').replaceChildren();
+  for(const [k,a,b] of rows){
+    const row=append($('bounds'),'div','','slot');
+    append(row,'span',k+' per tray');append(row,'b',a===b?'Only '+a:a+' — '+b);
+  }
+  $('logic').textContent=native?'The earlier chip can use this exact pair. Both candidates already fit the listener’s evidence.':
+    (p.uniform?'Within each row all candidates have the same spare count.':'At least one row has different spare counts. Its two endpoints alone may miss this.');
+  $('power').textContent=s.live?'New reader active':'Earlier reader active';
+  $('import').hidden=s.live;$('consult').hidden=!s.live&&s.missed;
+  $('ask').textContent=s.live?'Ask new reader':'Ask old reader';$('ask').className=s.live?'primary':'';
+  const show=s.live||(s.two&&s.real%4===0);
+  $('stockChange').hidden=!show;
+  if(show&&$('delta').dataset.mode!==String(s.live)){
+    $('delta').dataset.mode=String(s.live);
+    $('delta').replaceChildren();
+    const labels=s.live?['+1 peach','+2 peaches','+3 peaches','−1 peach','−2 peaches','−3 peaches']:
+      ['+1 · hidden','+2 · hidden','+3 · hidden','+1 · announce','+2 · announce','+3 · announce'];
+    for(const v of labels)append($('delta'),'option',v);
+  }
+  $('apply').textContent=s.live?'Move stock':'Deliver';
+  $('feedback').textContent=feedback;
+}
+$('commit').onclick=()=>{
+  const s=experiment,when=$('interrupt').selectedIndex;
+  if(s.live)return;
+  if(when!==1){
+    s.plan=profile(s.set);s.live=true;
+    feedback=when===2?'Power failed after saving. The new reader is already active. No second transfer is needed.':
+      'Transfer complete. Try the selected question or move the stock. No new clue went to the listener.';
+  }else feedback='Power failed before the write. The old reader is still responsible. Retry when ready.';
+  $('interrupt').selectedIndex=0;draw();
+};
+$('ask').onclick=()=>{
+  const s=experiment,q=$('question').selectedIndex;
+  const shown=s.live?guard(s.plan,q):askOld(q);
+  if(s.live)say(q,shown);
+  feedback=s.live?(shown===HOLD?'Held. The histories disagree, so every possible inventory gets that same refusal.':
+    'All histories agree on “'+describe(q,shown)+'”. The listener can keep every earlier possibility.'):
+    'The earlier reader replied “'+describe(q,shown)+'”. The proposed transfer now includes that evidence.';
+  draw();
+};
+$('apply').onclick=()=>{
+  const s=experiment,i=$('delta').selectedIndex;
+  if(s.live){
+    const d=[1,2,3,-1,-2,-3][i],ok=move(s.plan,d);
+    if(ok)s.shift+=d;
+    s.log.push([(d>0?'+':'')+d+' stock',ok?'Applied':'Held']);
+    feedback=ok?'Every candidate moved by the same amount. The possible starting counts have not changed.':
+      'Held for every inventory. At least one candidate would go outside 0 to 255.';
+  }else{receive(i%3+1,i>2);feedback='Ask about the new count or transfer the listener’s updated record.'}
+  draw();
+};
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>example(+b.dataset.case));
+function custom(n,k,two){reset(-1,n,k,two);init(0)}
+$('reset').onclick=()=>choice.kase<0?custom(choice.n,choice.k,choice.two):example(choice.kase);
+$('family').onchange=()=>$('fruit').max=$('family').selectedIndex?252:255;
+$('new').onclick=()=>$('setup').showModal();
+$('cancel').onclick=()=>$('setup').close();
+$('form').onsubmit=e=>{
+  e.preventDefault();if(!e.target.reportValidity())return;
+  custom($('fruit').valueAsNumber,$('capacity').valueAsNumber,$('family').selectedIndex===1);
+  $('setup').close();
+};
+example(0);
+
+</script></body></html>

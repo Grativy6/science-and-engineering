@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**The Same Listener**](../ember-core/the-same-listener/README.md) · [Offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-same-listener/The-Same-Listener.html) · [Transferring the record](../ember-core/the-same-listener/design.md)
+
 [**Tomorrow’s Peaches**](../ember-core/tomorrows-peaches/README.md) · [Offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/tomorrows-peaches/Tomorrows-Peaches.html) · [How the 12-bit record works](../ember-core/tomorrows-peaches/design.md)
 
 [**The Second Answer**](../ember-core/the-second-answer/README.md) · [Offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-second-answer/The-Second-Answer.html) · [What a listener can infer](../ember-core/the-second-answer/design.md)

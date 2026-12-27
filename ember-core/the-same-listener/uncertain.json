@@ -1,0 +1,17 @@
+{
+  "family": "fixed",
+  "complete": true,
+  "events": [
+    [
+      "Capacity",
+      "uncertain"
+    ],
+    [
+      "Packing",
+      "held"
+    ]
+  ],
+  "start": 17,
+  "capacity": 6,
+  "added": 0
+}
