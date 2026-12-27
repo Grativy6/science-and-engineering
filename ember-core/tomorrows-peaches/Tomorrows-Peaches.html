@@ -1,0 +1,333 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Tomorrow’s Peaches · Ember Core × PECAN</title>
+<style>
+:root{--bg:#f6f2e7;--paper:#fffef8;--ink:#153632;--quiet:#4c655e;--green:#115b49;--mint:#a1ecc6;--cream:#ffdbb3;--line:#d3d9cd;--orange:#a23e1b;--hot:#9e351e;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.42 "Segoe UI",system-ui,sans-serif}
+main{width:min(1170px,93%);margin:0 auto;padding:18px 0 35px}h1,h2,p,ol,h3{margin:0}
+h1,h2,.large{font:normal 28px/1.1 Georgia,serif;letter-spacing:-.032em}
+h1{font-size:clamp(44px,5.1vw,68px);letter-spacing:-.054em}h1 i{color:var(--orange)}
+button,select,input{font:inherit;color:inherit;border:1px solid #b6c2b6;background:var(--paper);border-radius:9px;min-height:40px;max-width:100%;padding:8px 12px}
+button,select,summary{cursor:pointer}button{font-weight:620}button:hover{background:#e2efdf;border-color:var(--green)}*:focus-visible{outline:3px solid #db7233;outline-offset:3px}
+.row,.mast,.tabs,.facts,.work,.brand,.digits,.title,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mast,.row,.title,.foot{justify-content:space-between}.mast{border-bottom:1px solid #c6cfc1;padding-bottom:14px}
+.brand,.mono,.badge,.eyebrow{font:700 12px/1.25 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.eyebrow,.foot,.muted,.explain{color:var(--quiet)}
+.mast button,.tabs button{border-radius:24px;padding:8px 16px;background:none;font-size:14px;min-height:36px}
+.tabs{gap:6px}.tabs [aria-pressed=true]{color:#fffef5;background:var(--ink);border-color:var(--ink)}
+.tabs button:hover{border-color:var(--green)}
+.title{margin:21px 0 19px}.title p{font-size:17px;max-width:45ch;color:var(--quiet)}
+.intro{padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:var(--paper);display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+.facts{gap:8px;margin-bottom:7px}.facts b{color:var(--orange);font:600 17px var(--mono)}.facts>span{font:600 12px var(--mono);text-transform:uppercase;color:var(--quiet)}
+#guide{font-size:15px;max-width:62ch}
+.work{gap:8px;justify-content:flex-end}
+.send{background:var(--green);color:white;border-color:var(--green);min-width:122px}
+.send:hover{background:#064334}.small{min-height:34px;padding:6px 10px;font-size:14px}
+#cut{color:var(--green)}#move{margin-top:9px}.control{min-width:0}
+.twin{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:16px 0 12px}
+.card{min-width:0;padding:22px 23px 18px;border-radius:17px;background:var(--paper);border:1px solid var(--line);display:flex;gap:12px;flex-direction:column}
+.card.good{background:#113733;color:#fffef4;border-color:#113733}
+.badge{font-size:11px;letter-spacing:.065em;color:var(--green);background:#e4f1e5;border-radius:30px;padding:6px 10px}
+.good .badge{background:#254e45;color:var(--mint)}
+.badge.leak{background:#ffe6d5;color:var(--hot)}
+.card .lede{font-size:14px;color:var(--quiet)}.good .lede,.good .eyebrow{color:#bbd7ce}
+.roll{font:15px/1.45 var(--mono);padding:9px 12px;background:#f4f1e8;border-radius:9px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px}
+.good .roll{background:#0b2927;color:var(--cream)}
+.log{padding:0;list-style:none;max-height:176px;overflow:auto;scrollbar-width:thin}
+.log li{display:grid;grid-template-columns:23px minmax(80px,.94fr) 1.25fr;gap:8px;align-items:center;font-size:15px;border-bottom:1px solid var(--line);padding:6px 0}
+.good li{border-color:#386056}.log li span:first-child{font:13px var(--mono);opacity:.72}.log strong{font-weight:650;text-align:right;color:var(--green)}
+.log strong.warn,.exposed{color:var(--hot)}.good .log strong{color:var(--mint)}.good .log strong.warn{color:var(--cream)}
+.readout{padding-top:3px}.readout h3{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.84}
+.figure{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.value{font:26px/1 Georgia,serif;letter-spacing:-.035em}
+.number{display:grid;place-items:center;background:#e8eee5;border-radius:50%;width:32px;height:32px;font:600 15px var(--mono)}
+.good .number{background:#ffdbb3;color:#3c301b}.figure{gap:6px}
+.figure.single .number{background:var(--hot);color:#fff}
+.range{font:16px/1.65 var(--mono)}
+.shade{opacity:.75;font-size:14px}
+.private{margin-top:4px;padding:13px 15px;border-radius:10px;background:#efebdc}
+.bits{font:600 16px var(--mono);letter-spacing:.13em;padding:4px 9px;border-radius:5px;background:#fffef5;border:1px solid #d8d7c7}
+.bits:nth-child(2){background:#ffce9f}.digits{gap:5px}
+#story{display:grid;align-items:center;grid-template-columns:1fr auto;gap:10px;font-size:15px;margin:8px 0}
+#insight{max-width:82ch}summary{font-size:15px;font-weight:650}
+details{border-top:1px solid #c5cebf;padding:13px 0;margin-top:14px}
+details p{margin:10px 0;max-width:100ch;font-size:15px}
+.foot{font:13px/1.4 var(--mono);gap:8px}.foot button{background:none}
+dialog{color:var(--ink);background:var(--paper);max-width:min(440px,92%);border:1px solid var(--line);border-radius:17px;padding:22px}
+dialog::backdrop{background:#0c302aaa}dialog p,dialog label{display:block;margin:12px 0}dialog input,dialog select{display:block;width:100%;margin-top:4px}dialog p{font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.title{display:block}.title p{max-width:68ch;margin-top:6px}.intro{grid-template-columns:1fr}.work{justify-content:flex-start}.card{padding:18px 15px}.log li{font-size:14px;gap:6px}.number{width:29px;height:29px}.figure{gap:4px}}
+@media(max-width:730px){.mast{gap:10px}.tabs{width:100%}.tabs button{flex-grow:1;font-size:13px;padding:6px 10px}.twin{grid-template-columns:1fr;gap:10px;margin-top:10px}.card{gap:9px}.intro{padding:14px}.row{gap:6px}.title{margin:13px 0}.title p{font-size:16px}.work{gap:6px}.work select,.work .send{flex-grow:1;min-width:0;font-size:14px;padding:8px}.work .send{min-width:100px}#story{grid-template-columns:1fr}.foot{font-size:12px}.log{max-height:156px}h2{font-size:25px}.brand{font-size:11px}h1{font-size:clamp(34px,9.5vw,53px)}.digits{gap:4px}.bits{font-size:14px;padding:3px 6px}}
+@media(max-width:380px){.log li{grid-template-columns:18px 82px 1fr}.work .send{min-width:85px}.intro{padding:12px}.card{padding:15px 12px}.badge{padding:5px 8px}}
+</style></head><body>
+<main>
+<header class="mast">
+<div class="brand">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 13C4 4-4 25 19 37c2 1 5-1 8-3 16-12 7-29-6-21Z" fill="#f6a263" stroke="#703e2c" stroke-width="1.5"/><path d="M19 35q9-12 2-22" fill="none" stroke="#b14e28" stroke-width="1.6"/><path d="M22 11Q5 11 7 1q12 0 15 10M22 11Q23 0 34 2q-3 9-12 9" fill="#22674e"/></svg>
+Ember Core &nbsp;×&nbsp; PECAN</div>
+<nav class="tabs" aria-label="Start a different simulation">
+<button id="exact" aria-pressed="true">01 &nbsp; One delivery</button><button id="rolling" aria-pressed="false">02 &nbsp; Moving pair</button></nav>
+</header>
+<div class="title"><h1>Tomorrow’s <i>Peaches</i></h1><p id="subtitle"></p></div>
+<section class="intro">
+<div><div class="facts"><span>Owner only</span><b id="stock"></b></div><p id="guide"></p></div>
+<div class="control">
+<div class="work"><select id="question" aria-label="Approved question"><option>Capacity</option><option>Packing report</option><option>Trays only</option><option>Spare places</option><option>Crates</option><option>Mass</option><option>Dispatch</option></select><button class="send" id="ask">Ask PECAN →</button></div>
+<div class="work" id="move"><select id="amount" aria-label="Stock change"></select><button class="send" id="apply">Apply</button><button class="small" id="cut">Reboot</button></div>
+</div>
+</section>
+<div class="twin" id="compare"></div>
+<div id="story"><p id="insight" aria-live="polite"></p><div class="work"><button class="small" id="reset">↻ Replay case</button><button id="new" class="small">New experiment</button></div></div>
+<div class="private row" id="word" hidden>
+<div><span class="mono">Private stock word · 12 bits</span><p id="wordText" class="explain"></p></div>
+<div class="digits"><span class="bits" id="kbits"></span><span class="bits" id="member"></span><span class="bits" id="lo"></span></div>
+</div>
+<details><summary>What each listener sees and how to try a different case</summary>
+<p>Each panel follows a separate listener. They see the public questions and replies, including “Held”. The inventory, possible counts, private word and explanations are for you. The counts shown under each transcript include every inventory that fits it. A long transcript displays its latest 24 entries.</p>
+<p><b>One delivery.</b> Start with 0 through 252 peaches and a tray capacity of one through seven, both hidden. Each tray goes into a two-tray crate. A peach weighs 150 g, a tray 40 g and an empty crate 125 g. Dispatch rounds the total up to kilograms. A delivery adds one to three peaches. Choose whether to announce its size. The left guard protects both dates when it groups unsafe answers. The other checks only the current count.</p>
+<p><b>Moving pair.</b> Use a fresh audience with a known capacity. Every initial even count and the following odd count are partners. The circuit translates the same two candidates together. It sends a result only when both agree. PECAN holds any move that would put either count outside 0 through 255. At the right, a comparison device redraws the pairs after each successful stock change. Near a limit, one device can consequently reject a move the other allows. Each panel then shows its own true stock.</p>
+<p>Every button assumes independent approval. The simulated reader already has permission to use the required ingredients. Selecting a different case starts a fresh experiment. Reboot preserves the word and the listener’s record. This single file runs offline. The two-date policy is software. The moving pair follows a clocked SystemVerilog model. Neither protects against outside clues or a deliberate signal in the choice of question.</p>
+</details>
+<div class="foot"><span id="checks"></span><span>Engineering &nbsp; / &nbsp; Owner simulation</span></div>
+</main>
+<dialog id="setup"><h2>New experiment</h2>
+<p id="help"></p><form id="form">
+<label>Starting peaches<input required type="number" id="n" value="17" min="0" max="252"></label>
+<label>Places per tray<input required type="number" id="k" value="6" min="1" max="7"></label>
+<div class="row"><button id="cancel" type="button">Cancel</button><button class="send" type="submit">Start fresh</button></div>
+</form></dialog>
+<script id="decision">
+"use strict";
+// Exact phase index: old count × 28, capacity × 4, arrival 0..3.
+const past=w=>Math.floor(w/28), present=w=>past(w)+w%4, cap=w=>1+Math.floor(w/4)%7;
+const HOLD=-1;
+function recipe(n,k) {
+  const t=Math.ceil(n/k), c=Math.ceil(t/2), g=150*n+40*t;
+  return [k,t*256+t*k-n,t,t*k-n,c*256+c*2-t,g,c*256+Math.ceil((g+c*125)/1000)];
+}
+const answers=Array.from({length:7084},(_,w)=>recipe(present(w),cap(w)));
+const prior=()=>Array.from({length:1771},(_,i)=>4*i);
+function ship(s,d) {
+  return d ? s.map(w=>w+d) : s.flatMap(w=>[w+1,w+2,w+3]);
+}
+function groups(s,q,both) {
+  const cells=new Map(),open=new Map(),held=[];
+  const safe=g=>g.some(w=>present(w)!==present(g[0]))&&(!both||g.some(w=>past(w)!==past(g[0])));
+  for(const w of s) {
+    const key=answers[w][q];
+    if(!cells.has(key))cells.set(key,[]);
+    cells.get(key).push(w);
+  }
+  for(const [key,cell] of cells) {
+    if(safe(cell))open.set(key,cell);else held.push(...cell);
+  }
+  if(held.length) {
+    if(!safe(held)){
+      const key=Math.min(...open.keys());
+      held.push(...open.get(key));open.delete(key);
+    }
+    open.set(HOLD,held.sort((x,y)=>x-y));
+  }
+  return open;
+}
+// For the moving guard, each candidate is an original count. Known movements
+// translate every surviving candidate for that listener by a common offset.
+function rollingWord(origin,offset,k,job,stable) {
+  const current=origin+offset;
+  const low=current-(stable?origin%2:current%2);
+  if(job>=8) {
+    const next=low+(job<=10?job-7:10-job);
+    return next>=0 && next<255 ? 1 : HOLD;
+  }
+  const a=recipe(low,k)[job],b=recipe(low+1,k)[job];
+  return a===b?a:HOLD;
+}
+function model(rolling,safe,n,k){
+  return {rolling,safe,n,k,world:n*28+(k-1)*4,offset:0,
+    possible:rolling?Array.from({length:256},(_,i)=>i):prior(),replies:[]};
+}
+function announce(s,d,known) {
+  if(s.rolling||s.world%4||d<1||d>3)throw Error('invalid arrival');
+  s.world+=d;
+  s.possible=ship(s.possible,known?d:0);
+  s.replies.push([7,known?d:0]);
+}
+function consult(s,job){
+  let seen;
+  if(s.rolling) {
+    const run=n=>rollingWord(n,s.offset,s.k,job,s.safe);
+    seen=run(s.n);
+    s.possible=s.possible.filter(n=>run(n)===seen);
+    if(job>=8 && seen!==HOLD)s.offset+=job<=10?job-7:10-job;
+  } else {
+    const partition=groups(s.possible,job,s.safe),word=answers[s.world][job];
+    seen=partition.has(word)?word:HOLD;
+    s.possible=partition.get(seen);
+  }
+  if(!s.possible.includes(s.rolling?s.n:s.world))throw Error('actual history lost');
+  s.replies.push([job,seen]);
+  return seen;
+}
+function support(s,now) {
+  const map=s.rolling ? n=>n+(now?s.offset:0) : now?present:past;
+  return [...new Set(s.possible.map(map))].sort((a,b)=>a-b);
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const Q=['Capacity','Packing','Trays','Spare','Crates','Mass','Dispatch','Delivery','+1 peach','+2 peaches','+3 peaches','−1 peach','−2 peaches','−3 peaches'];
+const fmt=(n,w)=>n+' '+w+(n===1?'':'s');
+function describe(job,value) {
+  if(value===HOLD)return 'Held';
+  if(job===7)return value?'+'+value+' announced':'+1 to +3';
+  if(job>=8)return 'Applied';
+  const a=value>>8,b=value%256;
+  return [value+' per tray',fmt(a,'tray')+' · '+b+' spare',fmt(value,'tray'),fmt(value,'spare place'),
+    fmt(a,'crate')+' · '+b+' free',value.toLocaleString('en-US')+' g',fmt(a,'crate')+' · '+b+' kg'][job];
+}
+function panel(id,good) {
+  const el=document.createElement('section');el.className=good?'card good':'card';
+  el.innerHTML='<div class="row"><h2></h2><span class="badge"></span></div>'+
+    '<p class="lede"></p><div class="roll" hidden></div>'+
+    '<ol class="log" aria-label="Visible answers"></ol>'+
+    '<div class="readout then"><h3></h3><div class="figure"></div></div>'+
+    '<div class="readout now"><h3></h3><div class="figure"></div></div>';
+  el.id=id;$('compare').appendChild(el);
+  return el;
+}
+const cards=[panel('kept',true),panel('control',false)];
+const add=(el,tag,txt,cls='')=>{
+  const node=document.createElement(tag);node.textContent=txt;node.className=cls;el.appendChild(node);return node;
+};
+function displayCounts(box,ns,label) {
+  const line=box.querySelector('.figure');line.replaceChildren();
+  line.className='figure'+(ns.length===1?' single':'');
+  box.querySelector('h3').textContent=ns.length===1 ? label+' · exact count revealed' :
+    label+' · '+ns.length+' possible counts';
+  if(ns.length<=8)ns.forEach(n=>add(line,'span',String(n),'number'));
+  else if(ns.at(-1)-ns[0]===ns.length-1)add(line,'span',ns[0]+' through '+ns.at(-1),'range');
+  else add(line,'span',ns.slice(0,4).join(' · ')+' … '+ns.slice(-2).join(' · '),'range');
+}
+let rolling=false,guards,started=false;
+function render(s,el) {
+  const $c=sel=>el.querySelector(sel);
+  const then=support(s,false),now=support(s,true),leak=then.length===1||now.length===1;
+  $c('h2').textContent=rolling?(s.safe?'Keep the pair':'Redraw the pair'):(s.safe?'Both dates':'Today only');
+  const badge=$c('.badge');
+  badge.className='badge'+(leak?' leak':'');
+  badge.textContent=leak?'Exposed':(s.safe?'PECAN':'Comparison');
+  $c('.lede').textContent=rolling?(s.safe?'Both counts move by the same amount.':'The partner changes after a stock update.'):
+      (s.safe?'Check what a reply would reveal about either day.':'Check the current count and ignore past exposure.');
+  const pair=$c('.roll');pair.hidden=!rolling;
+  if(rolling){
+    const actual=s.n+s.offset,bottom=actual-(s.safe?s.n%2:actual%2);
+    pair.replaceChildren();
+    add(pair,'span','Private pair  '+bottom+' & '+(bottom+1));
+    add(pair,'b','Stock  '+actual);
+  }
+  const log=$c('.log');log.replaceChildren();
+  s.replies.slice(-24).forEach(([q,x],i)=>{
+    const li=add(log,'li','');
+    add(li,'span',String(Math.max(s.replies.length-24,0)+i+1).padStart(2,'0'));
+    add(li,'span',Q[q]);add(li,'strong',describe(q,x),x===HOLD?'warn':'');
+  });
+  if(!s.replies.length)add(log,'span','No replies yet.','shade');
+  log.scrollTop=log.scrollHeight;
+  displayCounts($c('.then'),then,rolling?'Start':'Yesterday');
+  $c('.now').hidden=!rolling&&s.world%4===0;
+  displayCounts($c('.now'),now,rolling?'Now':'Today');
+}
+function draw(note) {
+  guards.forEach((g,i)=>render(g,cards[i]));
+  const s=guards[0],hasDelivery=s.world%4>0;
+  $('stock').textContent=rolling?('Start '+s.n+' · '+s.k+' per tray'):
+      (s.n+(hasDelivery?' → '+present(s.world):' peaches')+' · '+s.k+' per tray');
+  $('move').hidden=!rolling&&hasDelivery;
+  $('cut').hidden=!rolling;
+  $('word').hidden=!rolling;
+  if(rolling) {
+    const lo=s.n+s.offset-s.n%2;
+    $('kbits').textContent=s.k.toString(2).padStart(3,'0');
+    $('member').textContent=String(s.n%2);
+    $('lo').textContent=lo.toString(2).padStart(8,'0');
+    $('wordText').textContent='Capacity '+s.k+' · '+(s.n%2?'upper':'lower')+' member · lower count '+lo;
+  }
+  $('insight').textContent=note;
+}
+function start(second,example=true,n=17,k=6) {
+  rolling=second;started=example;
+  $('exact').setAttribute('aria-pressed',String(!rolling));$('rolling').setAttribute('aria-pressed',String(rolling));
+  $('subtitle').textContent=rolling?'What if one private bit could keep two possibilities alive through a whole season?':
+   'A delivery changed the count. Could an answer about today give away yesterday’s secret?';
+  $('checks').textContent=rolling?'3,198,720 permission checks · 128,520 simulated cuts':'110,893 inventory sets · 17,128,482 checked cases';
+  $('apply').textContent=rolling?'Move':'Deliver';
+  $('amount').replaceChildren();
+  const opts=rolling?Q.slice(8):['+1 · size hidden','+2 · size hidden','+3 · size hidden','+1 · announce','+2 · announce','+3 · announce'];
+  opts.forEach(t=>add($('amount'),'option',t));
+  $('amount').selectedIndex=rolling?0:1;$('question').selectedIndex=rolling?2:0;
+  guards=[model(rolling,true,n,k),model(rolling,false,n,k)];
+  for(const s of guards) {
+    if(rolling)consult(s,0);
+    if(example){
+      if(rolling){consult(s,2);consult(s,8)}
+      else {consult(s,1);announce(s,2,false)}
+    }
+  }
+  $('guide').textContent=example?(rolling?'One peach arrived. Ask for trays again and see which refusal gives the count away.':
+    'The listener heard the packing plan, then learned one to three peaches arrived. Ask for the tray capacity.'):
+    (rolling?'The capacity is public. Ask questions or move stock one to three peaches at a time.':
+      'Ask something first. Deliver once, with or without announcing the size, then keep asking.');
+  draw(example?(rolling?'Before the delivery, both readers said three trays. Rebooting keeps the private word. A new experiment starts with a new listener.':
+    'Six starting counts fit the packing report. The listener knows the delivery happened, but only you know it added two.'):
+    'Each panel starts a separate conversation with the same initial facts. The dots and ranges show what its listener can deduce.');
+}
+function act(q) {
+  const [good,bad]=guards;
+  const outputs=guards.map(s=>consult(s,q));
+  const pastBad=support(bad,false),nowBad=support(bad,true);
+  let message='PECAN answered “'+describe(q,outputs[0])+'”. The comparison answered “'+describe(q,outputs[1])+'”.';
+  if(started&&q===(rolling?2:0)){
+    message=rolling?'Only 18 would get “Held” on the right. The original 16 and 17 moved to 17 and 18. Both still need three trays.':
+        'Six places × three trays − one spare = 17 yesterday. Today could still be 18, 19 or 20. The guard on the right missed the leak.';
+  }else if(pastBad.length===1||nowBad.length===1){
+    message+=' The comparison has revealed '+(pastBad.length===1?'the starting count of '+pastBad[0]:'the current count of '+nowBad[0])+'. Earlier replies cannot be taken back.';
+  }else if(outputs[0]===HOLD) {
+    message+=q>=8?' A move must fit both possible counts.':' A refusal is part of the listener’s evidence too.';
+  }
+  started=false;
+  $('guide').textContent=rolling?'Try another move, ask for Dispatch, or reboot.':
+    good.world%4?'Change the question and keep following the earlier clues.':'Try a delivery now. The listener can learn the size or just the range.';
+  draw(message);
+}
+$('ask').onclick=()=>act($('question').selectedIndex);
+$('apply').onclick=()=>{
+  const i=$('amount').selectedIndex;
+  if(rolling){act(i+8);return}
+  for(const s of guards)announce(s,1+i%3,i>=3);
+  $('guide').textContent='The delivery is in. Try a new question about this inventory.';
+  draw(i>=3?'Both listeners know exactly how much was added.':'The delivery size is private. Each earlier inventory now supports three possible new counts.');
+};
+$('cut').onclick=()=>{
+  // Recover the stable state from its 12-bit code, leaving audience evidence intact.
+  const s=guards[0],current=s.n+s.offset,member=s.n%2;
+  const stored=(s.k<<9)|(member<<8)|(current-member);
+  const restored=(stored&255)+((stored>>8)&1);
+  s.offset=restored-s.n;s.k=stored>>9;
+  draw('Power restored. The private word still selects '+restored+' and preserves its partner. No message was sent.');
+};
+$('exact').onclick=()=>start(false);$('rolling').onclick=()=>start(true);$('reset').onclick=()=>start(rolling);
+$('new').onclick=()=>{
+  $('n').value=guards[0].n;$('n').max=rolling?255:252;$('k').value=guards[0].k;
+  $('help').textContent=rolling?'A fresh audience learns the tray capacity. Start with 0 to 255 peaches.':
+    'Both numbers start hidden. Choose 0 to 252 peaches to leave room for any permitted delivery.';
+  $('setup').showModal();
+};
+$('cancel').onclick=()=>$('setup').close();
+$('form').onsubmit=e=>{
+  e.preventDefault();if(!e.target.reportValidity())return;
+  $('setup').close();start(rolling,false,$('n').valueAsNumber,$('k').valueAsNumber);
+};
+start(false);
+
+</script></body></html>

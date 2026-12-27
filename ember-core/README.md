@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Tomorrow’s Peaches](tomorrows-peaches/README.md) protects counts before and after a delivery. Try the moving pair and see what happens when the reader chooses a new partner.
+
 [The Second Answer](the-second-answer/README.md) tracks earlier replies, including refusals. Try giving a listener two clues and cutting power before the third.
 
 [The Lending Library](lending-library/README.md) connects ten facts to six outputs. Test permissions on a derived result and revoke one before it leaves the gate.

@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Tomorrow’s Peaches](tomorrows-peaches/MAP.md). Its software observer and 12-bit rolling circuit use different assumptions about the audience.
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Second Answer](the-second-answer/MAP.md). The finite replay covers seven questions, 4,117 states and both outcomes of a simulated power interruption at the write.
 
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Lending Library](lending-library/MAP.md), including synthetic model trials, permission checks and the offline replay.

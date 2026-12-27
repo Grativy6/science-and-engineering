@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Tomorrow’s Peaches](../ember-core/tomorrows-peaches/MAP.md). The moving pair preserves an alternative inventory across approved changes.
+
 26 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [The Second Answer](../ember-core/the-second-answer/MAP.md). The simulated guard records disclosures before speaking.
 
 26 December 2026 · For Christopher D. Pang, Hearthline Engineering published [The Lending Library](../ember-core/lending-library/MAP.md). Six distinct output paths enforce the permissions of every source.

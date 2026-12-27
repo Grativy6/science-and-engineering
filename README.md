@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Tomorrow’s Peaches**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/tomorrows-peaches/Tomorrows-Peaches.html) · Can a delivery give away yesterday’s inventory? [Compare the two guards](ember-core/tomorrows-peaches/README.md)
+
 [**The Second Answer**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-second-answer/The-Second-Answer.html) · Could two allowed answers give away the exact peach count? [Run the experiment](ember-core/the-second-answer/README.md)
 
 [**The Lending Library**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/lending-library/The-Lending-Library.html) · May a fact used for packing also go into a courier label? [Change the permissions](ember-core/lending-library/README.md)
