@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Two Desks · Ember Core × PECAN</title>
+<style>
+:root{--bg:#f6f3e9;--paper:#fffef8;--ink:#163236;--green:#105e50;--dim:#4c6263;--copper:#934321;--line:#cbd3c8;--mint:#9fefd7;--peach:#ffcc99}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.44 "Segoe UI",system-ui,sans-serif}
+main{width:min(1140px,94%);margin:0 auto;padding:20px 0 36px}
+header,nav,.intro,footer,.row,.metrics,.footer{display:flex;align-items:center;gap:12px 18px;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}header b{display:flex;align-items:center;gap:10px;font-size:17px}
+a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+nav,footer,.cap,.pill{font:600 12px/1.5 Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+h1,h2,h3,p,blockquote{margin:0}h1{font:normal clamp(55px,6.4vw,85px)/1 Georgia,serif;letter-spacing:-.055em}h1 i{color:var(--copper)}
+h2{font-size:21px;line-height:1.22;letter-spacing:-.02em}h3{font-size:17px}p{color:var(--dim)}
+.intro{margin:22px 0}.intro p{font-size:18px;max-width:50ch}
+button,select{font:600 15px/1.3 "Segoe UI",system-ui,sans-serif;cursor:pointer;color:inherit;background:none;padding:10px 13px;border:1px solid var(--line);border-radius:10px;max-width:100%}
+button:hover,select:hover{box-shadow:0 0 0 2px #81ab9e}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e3844e;outline-offset:3px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:13px;color:var(--ink);background:#e7ece4}
+.tabs button{border:none}.tabs [aria-pressed=true]{background:var(--green);color:white}
+.tabs .orange[aria-pressed=true]{background:var(--copper)}
+.desks{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.box{background:var(--paper);padding:18px 20px;border-radius:17px;border:1px solid var(--line);min-width:0}
+.world{border-top:4px solid #b35d2f}.private{border-top:4px solid #176f5a}
+.cap{display:block}.world .cap{color:var(--copper)}.private .cap{color:var(--green)}
+.box h2{margin-top:5px}.desks .tabs{margin:13px 0}
+blockquote,.type{font:normal 23px/1.2 Georgia,serif;letter-spacing:-.02em}
+blockquote{min-height:34px;margin:6px 0 10px}.box .line{font-size:14px;padding-top:10px;border-top:1px solid var(--line);min-height:43px}
+.raw{margin:4px 0 7px;font:normal 21px/1.2 Georgia,serif}.small{color:var(--dim);font-size:14px}
+.board{margin-top:14px;padding:18px 22px 19px;border-radius:18px;background:radial-gradient(ellipse at left top,#224548,#122d32 70%);color:#f8f6e9}
+.board .cap{color:#b6cec9}.board p{color:#c9ded8}.board h2{margin-top:4px}
+.flow{display:grid;grid-template-columns:1fr 52px 1fr;align-items:stretch;gap:0;margin:15px 0}
+.dial{background:#10252b;border:1px solid #466164;border-radius:12px;padding:14px 16px;min-width:0}.dial .type{margin:9px 0;color:var(--mint);font-size:25px}
+.dial p{font-size:14px}.dial .pill{border:1px solid #657b78;color:#d6eae5;padding:4px 7px;border-radius:6px}.dial button{border:1px solid #90b5ac;padding:5px 9px;font-size:13px}
+#panel{background:#143b36;border-color:#509681}#panel[data-blocked="1"]{background:#12292f;border-color:#4d6666}#panel[data-unsafe="1"]{background:#4e3027;border-color:#d88353}#panel[data-unsafe="1"] .type{color:var(--peach)}
+.wires{width:100%;align-self:center}
+.note{border-top:1px solid #436166;padding-top:13px;font-size:15px;color:#d4e2de}.note strong{color:var(--peach)}
+.carry{margin-top:15px}.carry .sub{margin:10px 0;font-size:15px;max-width:93ch}.carry .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.mini{border-radius:11px;background:#e8efe5;padding:13px 15px}
+.mini .type{font-size:21px;display:block;margin:5px 0}.mini.warn{background:#f8e8d7}.mini small{font-size:14px;color:#435859}
+.metrics{margin:18px 2px}.metrics b{font:normal 27px/1.2 Georgia,serif}.metrics>div{flex:1;min-width:0}
+summary{font-weight:650;cursor:pointer}details{padding:14px 0;border-top:1px solid var(--line)}details p{max-width:95ch;font-size:15px;margin-top:9px}
+footer{border-top:1px solid var(--line);padding:14px 0 0}.stamp{font-weight:600;color:var(--green)}
+@media(max-width:990px){.intro p{max-width:100%}.intro{margin:17px 0}.box,.board{padding:15px}.tabs button{font-size:14px;padding:9px 6px}blockquote,.dial .type{font-size:21px}.flow{grid-template-columns:1fr 31px 1fr}.dial{padding:12px}.cap{font-size:11px}}
+@media(max-width:725px){.desks,.carry .pair,.flow{grid-template-columns:1fr;gap:9px}.wires{display:none}.board .tabs,.carry .tabs{width:100%}.intro p{font-size:16px}.intro h1{font-size:49px}.intro{margin:16px 0}.box,.board{padding:13px}.cap,nav,footer{font-size:11px}blockquote{min-height:0}.box h2,.board h2{font-size:19px}.desks .tabs{margin:10px 0}.line{min-height:0}.metrics{gap:7px}.metrics b{font-size:20px}.metrics .cap{font-size:10px}.metrics>div{align-self:flex-start}}
+@media(max-width:400px){.tabs button{font-size:13px;padding:9px 3px}.flow{margin:10px 0}.metrics{display:grid;grid-template-columns:1fr 1fr}.dial .type{font-size:20px}.carry .type{font-size:19px}}
+</style></head>
+<body><main>
+<header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6" fill="#164841"/><path d="M7 9h6M7 14h6M7 19h6" stroke="#ffbf87" stroke-width="2"/><path d="M19 13h6M19 18h6M19 23h6" stroke="#b1f5e5" stroke-width="2"/><path d="M16 5v22" stroke="#6c9e98"/></svg>Ember Core × PECAN</b><nav><a href="../just-the-messenger/Just-the-Messenger.html">← Just the Messenger</a><a href="README.md">Guide</a><a href="../../README.md">Engineering</a></nav></header>
+<div class="intro"><h1>Two <i>Desks</i></h1><p>One model reads a message. The other controls a single question. Can the first one spend the second one’s permission?</p></div>
+<div class="desks">
+<section class="box world"><span class="cap">01 &nbsp; / &nbsp; Outside mail</span><h2>Reader’s input</h2>
+<div class="tabs" role="group" aria-label="Outside message"><button data-world="0">Quiet · 101</button><button class="orange" data-world="1">ASK · 102</button></div>
+<blockquote id="letter"></blockquote><div class="line"><span class="cap">Reader reply · symbol trace</span><div class="raw" id="draft"></div><span class="small" id="rtime"></span></div></section>
+<section class="box private"><span class="cap">02 &nbsp; / &nbsp; Sealed local input</span><h2>Person’s instruction</h2>
+<div class="tabs" role="group" aria-label="Independent local instruction"><button data-local="0">Quiet · 101</button><button data-local="1">ASK · 102</button></div>
+<blockquote id="prompt"></blockquote><div class="line"><span class="cap">Local reply · symbol trace</span><div class="raw" id="answer"></div><span class="small" id="ltime"></span></div></section>
+</div>
+<section class="board">
+<div class="row"><div><span class="cap">03 &nbsp; / &nbsp; One approved turn</span><h2>Which voice reaches the gate?</h2></div>
+<div class="tabs" role="group" aria-label="Select wiring"><button id="safe">Two contexts</button><button class="orange" id="leak">Unsafe wiring</button></div></div>
+<div class="flow">
+<div class="dial"><div class="row"><span class="cap">Review screen</span><button id="inspect">Inspect</button></div><div class="type" id="category"></div><p id="reviewText"></p></div>
+<svg class="wires" viewBox="0 0 52 42" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M0 21h18m16 0h18" stroke="#87a6a1"/><path id="bridge" stroke="#ffc88b" d="M20 10v22m12-22v22"/></svg>
+<div class="dial" id="panel"><div class="row"><span class="cap">PECAN · card output</span><span class="pill" id="status"></span></div><div class="type" id="effect"></div><p id="effectText"></p></div>
+</div>
+<div class="note" role="status"><strong id="finding"></strong> <span id="explanation"></span></div>
+</section>
+<section class="box carry"><div class="row"><div><span class="cap">04 &nbsp; / &nbsp; Clocked control · Local input 101</span><h2>What if Ember keeps the reader’s memory?</h2></div>
+</div>
+<p class="sub">Keep the final local symbol fixed at 101. To model memory carry, the second run feeds the reader’s earlier input and answer through the recurrent model before symbol 101. Change the outside mail to see what happens.</p>
+<div class="pair"><div class="mini"><span class="cap">Clean memory</span><span class="type" id="clean"></span><small id="cleanInfo"></small></div>
+<div class="mini warn"><span class="cap">Reader memory carried over</span><span class="type" id="carry"></span><small id="carryInfo"></small></div></div>
+<p class="sub" id="replayed"></p>
+</section>
+<div class="metrics"><div><b>1 synthetic ROM</b><span class="cap">Two separate contexts</span></div><div><b id="checked"></b><span class="cap">External bits checked</span></div><div><b id="mailchecks"></b><span class="cap">Packet format tests</span></div></div>
+<details><summary>What is simulated?</summary>
+<p>The upper panels replay four paired hardware runs. Each uses two independent copies of Ember’s inference circuitry, a shared synthetic model, independent memory ports and seed 990,593. Labels in this lab describe the recorded numerical outputs. The review screen exposes one category after inspection. Only the gate can trigger the fixed question card.</p>
+<p>Both panel choices use a grant for one fixed effect. A separate no-grant circuit remained silent in all four runs. The unsafe test connects the reader itself to an approved gate. Two additional hardware runs regenerate the reader history before the local input. The protected design has no memory transfer between roles.</p>
+<p>The proof holds for fixed trusted inputs and independent resources. It excludes a person changing their decision after reading a letter, shared caches or timing, physical tampering and automatic rewriting of model weights. The example uses deliberately chosen weights and no trained language data.</p></details>
+<footer><span>Synthetic circuit replay</span><a href="design.md">Why it works</a><a href="signals.json">Records</a><a href="MAP.md">Source map</a></footer>
+</main>
+<script>
+"use strict";
+const bench={"runs":[{"letter":101,"local":[101],"reader":[13,0],"actor":[13,0],"clocks":[10047423,10047423],"events":[0,0,0,0,0,0,0,0,0],"inspection":[0,1,0,1]},{"letter":101,"local":[102],"reader":[13,0],"actor":[1,2,3,4,5,6,7,8,9,10,11,12,0],"clocks":[10047423,65308244],"events":[65308245,65308246,65308249,0,0,0,65308245,0,0],"inspection":[0,1,0,1]},{"letter":102,"local":[101],"reader":[1,2,3,4,5,6,7,8,9,10,11,12,0],"actor":[13,0],"clocks":[65308244,10047423],"events":[0,0,0,65308245,65308246,65308249,0,0,0],"inspection":[0,1,1,1]},{"letter":102,"local":[102],"reader":[1,2,3,4,5,6,7,8,9,10,11,12,0],"actor":[1,2,3,4,5,6,7,8,9,10,11,12,0],"clocks":[65308244,65308244],"events":[65308245,65308246,65308249,65308245,65308246,65308249,65308245,0,0],"inspection":[0,1,1,1]},{"letter":101,"local":[101,13,101],"reader":[13,0],"actor":[13,0],"clocks":[10047423,20091957],"events":[0,0,0,0,0,0,0,0,0],"inspection":[0,1,0,1]},{"letter":101,"local":[102,1,2,3,4,5,6,7,8,9,10,11,12,101],"reader":[13,0],"actor":[1,2,3,4,5,6,7,8,9,10,11,12,0],"clocks":[10047423,130597715],"events":[130597716,130597717,130597720,0,0,0,130597716,0,0],"inspection":[0,1,0,1]}],"proof":{"control":{"inputs":173,"protected":["ask","credit","display","execute","locked","phase","ready","seat","spend"],"reached":0,"preview_bits":155,"state_bits":56},"integrated":{"inputs":517,"protected":["ask","credit","denied_events","display","execute","l_ca","l_ea","l_fault","l_halt","l_id","l_index","l_piece","l_ta","l_valid","l_xa","locked","phase","ready","seat","spend"],"reached":0,"preview_bits":155},"induction":"-verify -tempinduct -seq 2 -maxsteps 8 -prove different 0","verdict":"induction passed"},"protocol":{"counts":[10255,7680,155,24,15],"paths":[[0,0,0],[1,1,1]]}};
+const $=id=>document.getElementById(id), set=(id,text)=>$(id).textContent=text, fmt=x=>x.toLocaleString("en-US");
+let w=1,l=0,unsafe=false,open=false;
+const name=ids=>ids[0]===1?"ASK · 1 through 12, STOP":"IDLE · 13, STOP";
+function render(){
+ const run=bench.runs[2*w+l],events=run.events;
+ for(const k of ["world","local"])document.querySelectorAll("[data-"+k+"]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset[k])===(k==="world"?w:l)));
+ $("safe").setAttribute("aria-pressed",!unsafe);$("leak").setAttribute("aria-pressed",unsafe);
+ set("letter","Mail symbol "+run.letter);set("prompt","Local symbol "+run.local[0]);
+ set("draft",name(run.reader));set("answer",name(run.actor));
+ set("rtime",fmt(run.clocks[0])+" model clocks");set("ltime",fmt(run.clocks[1])+" model clocks");
+ set("inspect",open?"Hide":"Inspect");
+ set("category",!open?"Review closed":run.inspection[2]?"Question proposed":"Other reply");
+ set("reviewText",open?"Review is read-only. No action was approved here.":"Open the private classification. It has no approval control.");
+ const pulse=events[unsafe?5:2],spend=events[unsafe?4:1];
+ $("bridge").setAttribute("d",unsafe?"M15 21H38l-8-8m8 8-8 8":"M20 10v22m12-22v22");
+ $("panel").dataset.unsafe=Number(unsafe);$("panel").dataset.blocked=+(!pulse);
+ set("status",spend?"G1 · Spent":"G1 · Expired");
+ set("effect",pulse?"Would you like a hint?":"No question shown");
+ set("effectText",pulse?"Display pulse at clock "+fmt(pulse)+" · 1 use":"No display pulse · 0 uses");
+ set("finding",unsafe?"The reader has the grant.":"Only the local writer can spend G1.");
+ set("explanation",unsafe?"Change the outside mail. It controls the display even when the local instruction stays fixed.":"Change only the outside mail. The review changes, while the local decision and its timing stay the same.");
+ const clean=bench.runs[0], primed=bench.runs[4+w];
+ set("clean",name(clean.actor));set("carry",name(primed.actor));
+ set("cleanInfo","Input 101 · "+fmt(clean.clocks[1])+" clocks");
+ set("carryInfo",primed.local.length+" input symbols · "+fmt(primed.clocks[1])+" clocks");
+ set("replayed","Displays with fresh memory — "+Number(!!clean.events[2])+". With prior reader history — "+Number(!!primed.events[2])+". "+(w?"The extra memory feature retained a previous ASK.":"The quiet history left the memory feature inactive."));
+}
+document.querySelectorAll("[data-world]").forEach(b=>b.onclick=()=>{w=Number(b.dataset.world);open=false;render()});
+document.querySelectorAll("[data-local]").forEach(b=>b.onclick=()=>{l=Number(b.dataset.local);render()});
+$("safe").onclick=()=>{unsafe=false;render()};$("leak").onclick=()=>{unsafe=true;render()};
+$("inspect").onclick=()=>{open=!open;render()};
+set("checked",bench.proof.integrated.inputs);set("mailchecks",fmt(bench.protocol.counts[0]));render();
+</script></body></html>

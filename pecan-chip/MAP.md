@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Two Desks](../ember-core/two-desks/MAP.md). Mail can change the reading context while the local action stays fixed.
+
 26 December 2026 · For Christopher D. Pang, Hearthline Engineering published [Just the Messenger](../ember-core/just-the-messenger/MAP.md). The test distinguishes untrusted mail from a local action.
 
 26 December 2026 · For Christopher D. Pang, Hearthline Engineering published [The Last Copy](../ember-core/the-last-copy/MAP.md). Six stores can be fenced and cleared. A seventh changes the result.

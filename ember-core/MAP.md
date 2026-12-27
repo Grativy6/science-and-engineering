@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Two Desks](two-desks/MAP.md), with independent contexts, a primed-memory control and a paired proof.
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering released [Just the Messenger](just-the-messenger/MAP.md), including the synthetic writer trials, dependency checks and an unsafe wiring control.
 
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Last Copy](the-last-copy/MAP.md), including the closed-store proof and a hidden-restore counterexample.

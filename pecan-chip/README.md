@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**Two Desks**](../ember-core/two-desks/README.md) · [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/two-desks/Two-Desks.html) · [Reading and action](../ember-core/two-desks/design.md)
+
 [**Just the Messenger**](../ember-core/just-the-messenger/README.md) · [Download the experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/just-the-messenger/Just-the-Messenger.html) · [Why the inbox cannot spend](../ember-core/just-the-messenger/design.md)
 
 [**The Last Copy**](../ember-core/the-last-copy/README.md) · [Download the experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-last-copy/The-Last-Copy.html) · [Can the gate exclude an old request?](../ember-core/the-last-copy/argument.md)

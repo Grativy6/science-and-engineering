@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Two Desks**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/two-desks/Two-Desks.html) · Can Ember read outside mail without letting it spend a local permission? [Rebuild both contexts](ember-core/two-desks/README.md)
+
 [**Just the Messenger**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/just-the-messenger/Just-the-Messenger.html) · Give the board a copy of every request. Can it spend the next grant? [Run the three-gate experiment](ember-core/just-the-messenger/README.md)
 
 [**The Last Copy**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-last-copy/The-Last-Copy.html) · Can six empty buffers rule out a seventh copy? [Inspect the gate and the counterexample](ember-core/the-last-copy/README.md)
