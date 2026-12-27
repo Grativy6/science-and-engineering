@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>No Catalog · Ember Core × PECAN</title>
+<style>
+:root{--bg:#f6f2e7;--paper:#fffef8;--ink:#143731;--quiet:#526761;--line:#d1d9ce;--green:#105c4b;--cream:#ffd4aa;--rust:#a14320;--mint:#b3f2cd;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.43 "Segoe UI",system-ui,sans-serif}
+main{width:min(1170px,94%);margin:auto;padding:18px 0 40px}
+h1,h2,h3,p{margin:0}h1,h2,.big{font:normal 27px/1.13 Georgia,serif;letter-spacing:-.03em}
+h1{font-size:clamp(49px,5vw,68px);letter-spacing:-.053em}h1 i{color:var(--rust)}
+button,select{color:var(--ink);background:var(--paper);border:1px solid #9db6ab;border-radius:8px;min-height:40px;padding:7px 13px;font:600 15px/1.3 "Segoe UI",system-ui;min-width:0;max-width:100%;cursor:pointer}
+button:hover{border-color:var(--green);background:#d9efe3}
+button:disabled,select:disabled{opacity:.52;cursor:wait}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #db7035;outline-offset:3px}
+.row,.mast,.brand,.title,.controls,.twins,.moves,.actions,.entry,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row,.mast,.title,.controls,.entry,footer{justify-content:space-between}
+.mast{border-bottom:1px solid #c9d1c3;padding-bottom:12px}.brand,.mono,.eyebrow,th,.chip{font:700 12px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.eyebrow,.muted,footer,.title p,details p{color:var(--quiet)}
+.title{margin:17px 0}.title p{font-size:17px;max-width:46ch}
+.controls{padding:14px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.moves,.actions,.twins{gap:6px}.moves button{font:600 16px var(--mono);min-width:45px}
+.plus{background:var(--green);color:white;border-color:var(--green)}.plus:hover{background:#073d33}
+.twins button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#example{min-width:160px}
+.grid{display:grid;grid-template-columns:1.09fr 1fr;gap:16px;margin-top:15px}
+.card{padding:clamp(17px,2vw,25px);border-radius:17px;border:1px solid var(--line);background:var(--paper);min-width:0;display:flex;flex-direction:column;gap:15px}
+.dark{background:#103631;color:#fffef6;border-color:#103631}
+.dark .eyebrow{color:#b1d1c4}
+.chip{color:var(--mint);border-radius:18px;padding:6px 10px;background:#264e43;letter-spacing:.05em}
+#hex{font:600 clamp(26px,3vw,40px) var(--mono);letter-spacing:.04em;color:var(--cream);overflow-wrap:anywhere}
+#decimal{color:#bdd5c9;font:14px var(--mono)}
+#bits{display:flex;gap:6px;margin-top:7px}
+.byte{display:flex;flex:8;gap:2px}.bit{flex:1;background:#284e46;color:#afccc1;text-align:center;font:14px/2.25 var(--mono);border-radius:3px}.on{background:var(--cream);color:#412a1c}
+.bit:first-child:last-child{background:#447364;color:var(--mint)}.byte.extra{flex:1}.byte.extra .on{color:#133e34;background:var(--mint)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid #3a5b51;border-bottom:1px solid #3a5b51;padding:14px 0}
+.stats p{font-size:22px;margin-top:5px}.stats small{color:#bbd5cb}
+.dark button{color:#fff;background:#204c40;border:1px solid #679383}.dark button:hover{background:#305b51}
+#progress{color:var(--mint);font:14px/1.5 var(--mono)}#message{font-size:15px;min-height:43px;color:#e0efe6}
+.actions{justify-content:space-between;margin-top:auto}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px 4px}th{color:var(--quiet);font-size:11px}td{font-size:15px}td:first-child,th:first-child{width:35%}td:last-child,th:last-child{text-align:right;width:14%}td:nth-child(2){font-weight:600;color:var(--green)}
+td:nth-child(2).held{color:var(--rust)}td:last-child{color:#26634f}
+#pass{font:700 12px var(--mono);letter-spacing:.04em;color:var(--green);background:#e2f0e1;border-radius:24px;padding:7px 10px}
+#caseNote{color:var(--quiet);font-size:15px;min-height:44px}
+.strip{display:grid;gap:16px;grid-template-columns:1.05fr 1fr;margin:14px 0;background:#f2e5d1;border-radius:13px;padding:14px 18px}
+.strip h3{font-size:15px;color:var(--rust);margin-bottom:5px}.strip p,details{font-size:15px}
+summary{font-weight:650;cursor:pointer}details p{max-width:94ch;margin-top:9px}
+footer{padding-top:12px;margin-top:15px;border-top:1px solid var(--line);font:13px var(--mono)}
+@media(max-width:1000px){.grid{gap:11px;grid-template-columns:1fr 1fr}.card{padding:18px 15px}#bits{gap:4px}.byte{gap:1px}.bit{font-size:12px}.title p{max-width:43ch}.controls{gap:10px}.moves button{min-width:40px}}
+@media(max-width:780px){.grid,.strip{grid-template-columns:1fr}.title{display:block}.title p{font-size:16px;margin-top:6px;max-width:65ch}.moves,.twins{gap:5px}.controls{padding:13px}.brand{font-size:11px}.mast .eyebrow{display:none}.moves button{min-width:32px;padding:7px 10px}#example{flex-grow:1}.card{gap:13px}.stats p{font-size:21px}#hex{font-size:28px}.bit{font-size:12px}}
+@media(max-width:480px){.bit{font-size:10px;line-height:2.6}.moves{width:100%}.moves button{flex:1}.twins{width:100%}.twins button{flex:1}.card{padding:15px 12px}#bits{gap:3px}.stats{gap:9px}td{font-size:14px}h2{font-size:24px}#decimal{font-size:12px}#progress{font-size:13px}#example{width:100%}}
+</style></head>
+<body>
+<main>
+<header class="mast"><div class="brand">
+<svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 13C4 4-4 25 19 37c2 1 5-1 8-3 16-12 7-29-6-21Z" fill="#f6a263" stroke="#703e2c" stroke-width="1.5"/><path d="M19 35q9-12 2-22" fill="none" stroke="#b14e28" stroke-width="1.6"/><path d="M22 11Q5 11 7 1q12 0 15 10M22 11Q23 0 34 2q-3 9-12 9" fill="#22674e"/></svg>Ember Core &nbsp;×&nbsp; PECAN</div>
+<span class="eyebrow">Engineering &nbsp; / &nbsp; Owner simulation</span></header>
+<div class="title"><h1>No <i>Catalog</i></h1><p>Turn the power off. Keep only the number. Can arithmetic bring back all seven answers?</p></div>
+<div class="controls">
+<select id="example" aria-label="Choose a starting history"></select>
+<div class="twins"><button id="slim" aria-pressed="true">32 bits · lab</button><button id="general" aria-pressed="false">33 bits · general</button></div>
+<div class="moves" aria-label="Change stock"><button data-step="-3">−3</button><button data-step="-2">−2</button><button data-step="-1">−1</button><button class="plus" data-step="1">+1</button><button class="plus" data-step="2">+2</button><button class="plus" data-step="3">+3</button></div>
+</div>
+<div class="grid"><section class="card dark">
+<div class="row"><h2>Retained word</h2><span class="chip" id="count">32 bits</span></div>
+<div><div class="entry"><div id="hex">—</div><div id="decimal"></div></div><div id="bits" aria-hidden="true"></div></div>
+<div class="stats"><div><div class="eyebrow">Private stock</div><p id="owner" class="big"></p><small id="capacity"></small></div><div><div class="eyebrow">Possible range</div><p id="range" class="big"></p><small>Limits can include gaps</small></div></div>
+<p id="message" role="status"></p>
+<div class="actions"><button id="reboot">↻ Cut power &amp; restore</button><button id="restart">Start over</button></div>
+<div id="progress"></div>
+</section>
+<section class="card">
+<div class="row"><h2>What Ember can say</h2><span id="pass">Checking</span></div>
+<table><thead><tr><th>Question</th><th>Reader reply</th><th>Match</th></tr></thead><tbody id="out"></tbody></table>
+<p id="caseNote"></p>
+</section></div>
+<div class="strip"><div><h3 id="kind"></h3><p id="math"></p></div><div><h3>What the check means</h3><p>The reader rebuilds its rules from the number. A separate check tries the original inventories and marks each matching reply. A refusal can be the correct result.</p></div></div>
+<details><summary>How to read the two sizes and the timer</summary>
+<p>32 bits fit every state from the two earlier lab families. The general reader also covers arbitrary sets of plausible counts and capacities under these same seven formulas. Choose Extra bit for an example outside the specialized format. The formats are separate builds. Switching keeps the modeled stock position and uses the equivalent saved number in the other format.</p>
+<p>Each lit square is a one. Once the reader has started, adding a peach adds one to the saved number. On a restart the browser discards the working rules and rebuilds them by counting possible arithmetic descriptions. The timer measures this browser’s decoding time. The chip tests use C++ startup firmware and a clocked SystemVerilog gate.</p>
+<p>The stock, limits, checks and record are private to the owner. The rows preview individually approved questions. This demonstration assumes a trusted input and an atomic save. No output is sent anywhere. The 24-bit design in the preceding experiment uses 1,145,612 bytes of shared lookup data. These two readers use none.</p>
+</details>
+<footer><span>Arithmetic reader &nbsp; / &nbsp; 27 DEC 2026</span><span>Local · synthetic examples</span></footer>
+</main>
+<script>
+%%DECODER%%
+const examples=%%EXAMPLES%%;
+const $=s=>document.getElementById(s);
+const questions=['Capacity','Packing','Trays','Spare places','Crates','Mass','Dispatch'];
+const notes=[
+ ['Always held','Every question distinguishes at least two inventories at every legal position. The owner still needs the actual count and the movement limits.'],
+ ['One capacity','Both limits use the same tray size. Compare the endpoints and remember that the spare counts differ.'],
+ ['One remainder','The counts differ by whole trays, so their spare places always agree.'],
+ ['Shared mass','At one stock position all inventories weigh the same. That weight and the capacities reconstruct the relative counts.'],
+ ['Two agreements','A common tray count and a common spare count can happen at different times. Their spacing reconstructs the possible inventories.'],
+ ['Periodic spare places','Only the spare places can agree. Count forward to the next common fill and test whether it lies inside the shortest tray.'],
+ ['Tray window','The lower and upper limits of a common tray answer move at different rates. When their intervals no longer overlap, withhold that answer.'],
+ ['Narrow range','Over a span of six peaches or less, small changes to two boundaries decide when the tray or shipping answers line up.'],
+ ['Shared crate','At a common crate count, each tray size can contribute at most two inventories with the same spare places. Test those possibilities directly.']
+];
+const counter=x=>x.toLocaleString('en-US');
+let record=null,size=32,selected=0,change=0;
+const label=(q,v)=>{
+ if(v<0)return 'Held';
+ const a=v>>8,b=v&255;
+ return [v+' per tray',a+(a===1?' tray · ':' trays · ')+b+' spare',v,v,a+(a===1?' crate · ':' crates · ')+b+' free',counter(v)+' g',a+(a===1?' crate · ':' crates · ')+b+' kg'][q].toString();
+};
+function screen(message){
+ const c=examples[selected];
+ $('count').textContent=size+' bits';
+ $('hex').textContent='0x'+record.id.toString(16).toUpperCase().padStart(Math.ceil(size/4),'0');
+ $('decimal').textContent=counter(record.id);
+ $('bits').replaceChildren();
+ let byte;
+ for(const [i,v] of [...record.id.toString(2).padStart(size,'0')].entries()){
+   if(i===0||(size-i)%8===0){
+     byte=document.createElement('span');byte.className='byte'+(i===0&&size===33?' extra':'');$('bits').append(byte)
+   }
+   const bit=document.createElement('span');bit.textContent=v;bit.className='bit'+(v==='1'?' on':'');byte.append(bit);
+ }
+ const n=record.rel+record.base;
+ $('owner').textContent=n+(n===1?' peach':' peaches');
+ $('capacity').textContent=record.k+' places per tray';
+ $('range').textContent=record.base+' – '+(record.base+record.width);
+ $('message').textContent=message;
+ $('caseNote').textContent=c.note;
+ $('kind').textContent=notes[record.mode][0];$('math').textContent=notes[record.mode][1];
+ $('out').replaceChildren();
+ let matches=0;
+ for(let q=0;q<7;q++){
+   const actual=release(record,q),possible=c.items.map(([stock,k])=>recipe(stock+change,k,q));
+   const expected=possible.every(x=>x===possible[0])?possible[0]:-1;
+   const tr=document.createElement('tr');
+   const td=t=>{let el=document.createElement('td');el.textContent=t;tr.append(el);return el};
+   td(questions[q]);td(label(q,actual)).className=actual<0?'held':'sent';
+   td(actual===expected?'✓':'×');if(actual===expected)matches++;
+   $('out').append(tr);
+ }
+ const ok=matches===7&&n===c.n+change&&record.k===c.k;
+ $('pass').textContent=ok?'All 7 agree':'Mismatch';
+ if(!ok)throw Error('owner or answer differs');
+}
+function restore(id,reason){
+ const bits=size;
+ record=null;
+ $('pass').textContent='Decoding';
+ $('bits').replaceChildren();$('out').replaceChildren();
+ for(const el of ['owner','capacity','hex','range','decimal'])$(el).textContent='—';
+ $('message').textContent='Recovering from '+counter(id)+'…';
+ $('progress').textContent='Rebuilding the rules by arithmetic';
+ document.querySelectorAll('button,select').forEach(b=>b.disabled=true);
+ $('slim').setAttribute('aria-pressed',String(bits===32));
+ $('general').setAttribute('aria-pressed',String(bits===33));
+ setTimeout(()=>{
+    const start=performance.now();
+    record=boot(id,bits);
+    const cost=performance.now()-start;
+    $('progress').textContent='Cold decode · '+Math.round(cost)+' ms in this browser';
+    document.querySelectorAll('button,select').forEach(b=>b.disabled=false);
+    $('slim').disabled=!examples[selected][32];
+    screen(reason);
+ },24);
+}
+function choose(i){
+ selected=i;change=0;
+ if(!examples[i][size])size=33;
+ $('example').value=i;
+ restore(examples[i][size],examples[i][32]?'Ready. Move the stock, then cut power.':'The 32-bit format rejects this set. Loaded 33 bits.');
+}
+examples.forEach((c,i)=>{
+  const opt=document.createElement('option');opt.value=i;opt.textContent=c.name;$('example').append(opt);
+});
+$('example').onchange=()=>choose(+$('example').value);
+$('restart').onclick=()=>choose(selected);
+$('reboot').onclick=()=>restore(record.id,'Power restored. All seven replies were recomputed from the saved number.');
+for(const [name,bits] of [['slim',32],['general',33]])$(name).onclick=()=>{
+  size=bits;restore(examples[selected][size]+change,'Format changed. The stock and the listener’s evidence stayed the same.');
+};
+document.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>{
+  const step=+el.dataset.step;
+  if(record.base+step<0||record.base+record.width+step>255){
+    screen('Held. At least one possible count would leave the allowed range.');return
+  }
+  record.base+=step;record.id+=step;change+=step;
+  screen('Stock and saved number moved by '+(step>0?'+':'')+step+'. The working rules stayed the same.');
+});
+choose(0);
+</script></body></html>

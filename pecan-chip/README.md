@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**No Catalog**](../ember-core/no-catalog/README.md) · [Offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/no-catalog/No-Catalog.html) · [The 33-bit argument](../ember-core/no-catalog/argument.md)
+
 [**Every Safe Answer**](../ember-core/every-safe-answer/README.md) · [Offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/every-safe-answer/Every-Safe-Answer.html) · [Record sizes and costs](../ember-core/every-safe-answer/design.md)
 
 [**The Same Listener**](../ember-core/the-same-listener/README.md) · [Offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-same-listener/The-Same-Listener.html) · [Transferring the record](../ember-core/the-same-listener/design.md)

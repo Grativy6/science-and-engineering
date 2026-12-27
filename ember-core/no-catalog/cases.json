@@ -1,0 +1,282 @@
+[
+ {
+  "name": "Three trays",
+  "n": 17,
+  "k": 6,
+  "items": [
+   [
+    5,
+    2
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    14,
+    5
+   ],
+   [
+    17,
+    6
+   ],
+   [
+    20,
+    7
+   ]
+  ],
+  "note": "These six inventories all needed three trays with one space to spare. Add two peaches. The tray counts still agree but the packing plans split.",
+  "32": 339781956,
+  "mode": 4,
+  "33": 538170886
+ },
+ {
+  "name": "Two neighbors",
+  "n": 17,
+  "k": 2,
+  "items": [
+   [
+    17,
+    2
+   ],
+   [
+    18,
+    2
+   ]
+  ],
+  "note": "A listener already knows the capacity and that nine trays were needed. Add one. The same two possibilities now straddle a tray boundary.",
+  "32": 19801873,
+  "mode": 1,
+  "33": 19801873
+ },
+ {
+  "name": "Two dates",
+  "n": 6,
+  "k": 7,
+  "items": [
+   [
+    6,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    7
+   ]
+  ],
+  "note": "One delivery left three plausible histories. The report can still give a safe crate count even when some other answers are held.",
+  "32": 4122738546,
+  "mode": 7,
+  "33": 6989876252
+ },
+ {
+  "name": "Same mass",
+  "n": 99,
+  "k": 1,
+  "items": [
+   [
+    99,
+    1
+   ],
+   [
+    115,
+    3
+   ],
+   [
+    119,
+    5
+   ]
+  ],
+  "note": "All three inventories weigh exactly 18,810 g with trays. Move by one and see whether they still do.",
+  "32": 62865922,
+  "mode": 3,
+  "33": 66828644
+ },
+ {
+  "name": "Twin A",
+  "n": 6,
+  "k": 7,
+  "items": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "note": "Both twins agree on all seven questions at the start. Add one peach and compare their packing replies.",
+  "32": 353656161,
+  "mode": 4,
+  "33": 561207809
+ },
+ {
+  "name": "Twin B",
+  "n": 6,
+  "k": 7,
+  "items": [
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "note": "The same starting stock, capacity and limits as Twin A. Add one peach. A future disagreement makes different saved numbers necessary.",
+  "32": 261461770,
+  "mode": 4,
+  "33": 411397889
+ },
+ {
+  "name": "Tray window",
+  "n": 6,
+  "k": 2,
+  "items": [
+   [
+    5,
+    2
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    14,
+    5
+   ]
+  ],
+  "note": "Three different counts agree on three trays. A second common tray count is possible only when all the tray intervals overlap.",
+  "32": 3880320783,
+  "mode": 6,
+  "33": 5732238448
+ },
+ {
+  "name": "Crate",
+  "n": 1,
+  "k": 1,
+  "items": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "note": "The tray counts never agree, but one crate billed at one kilogram is still safe. The spare count agrees only on some steps.",
+  "32": 4122970037,
+  "mode": 8,
+  "33": 6990269869
+ },
+ {
+  "name": "Quiet",
+  "n": 11,
+  "k": 2,
+  "items": [
+   [
+    0,
+    1
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    20,
+    2
+   ]
+  ],
+  "note": "This listener cannot receive an exact answer on any legal step. The owner still needs the stock and the reader must preserve both movement limits.",
+  "32": 374317,
+  "mode": 0,
+  "33": 374317
+ },
+ {
+  "name": "Remainder",
+  "n": 9,
+  "k": 3,
+  "items": [
+   [
+    9,
+    3
+   ],
+   [
+    12,
+    3
+   ]
+  ],
+  "note": "Both counts always leave the same spare spaces. The count itself remains hidden.",
+  "32": 39612620,
+  "mode": 2,
+  "33": 39612620
+ },
+ {
+  "name": "Extra bit",
+  "n": 1,
+  "k": 2,
+  "items": [
+   [
+    0,
+    1
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "note": "This valid prior falls outside the four-byte specialization. Add one peach. The spare-place answer comes back without any new information about which inventory is real.",
+  "33": 825350374,
+  "mode": 5
+ }
+]

@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [No Catalog](../ember-core/no-catalog/MAP.md). Software regenerates the volatile fields for a clocked permission gate.
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Every Safe Answer](../ember-core/every-safe-answer/MAP.md). Both adapters use the earlier permission controller.
 
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Same Listener](../ember-core/the-same-listener/MAP.md), including transcript, transfer and power interruption checks.

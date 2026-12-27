@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>No Catalog · Ember Core × PECAN</title>
+<style>
+:root{--bg:#f6f2e7;--paper:#fffef8;--ink:#143731;--quiet:#526761;--line:#d1d9ce;--green:#105c4b;--cream:#ffd4aa;--rust:#a14320;--mint:#b3f2cd;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.43 "Segoe UI",system-ui,sans-serif}
+main{width:min(1170px,94%);margin:auto;padding:18px 0 40px}
+h1,h2,h3,p{margin:0}h1,h2,.big{font:normal 27px/1.13 Georgia,serif;letter-spacing:-.03em}
+h1{font-size:clamp(49px,5vw,68px);letter-spacing:-.053em}h1 i{color:var(--rust)}
+button,select{color:var(--ink);background:var(--paper);border:1px solid #9db6ab;border-radius:8px;min-height:40px;padding:7px 13px;font:600 15px/1.3 "Segoe UI",system-ui;min-width:0;max-width:100%;cursor:pointer}
+button:hover{border-color:var(--green);background:#d9efe3}
+button:disabled,select:disabled{opacity:.52;cursor:wait}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #db7035;outline-offset:3px}
+.row,.mast,.brand,.title,.controls,.twins,.moves,.actions,.entry,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row,.mast,.title,.controls,.entry,footer{justify-content:space-between}
+.mast{border-bottom:1px solid #c9d1c3;padding-bottom:12px}.brand,.mono,.eyebrow,th,.chip{font:700 12px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.eyebrow,.muted,footer,.title p,details p{color:var(--quiet)}
+.title{margin:17px 0}.title p{font-size:17px;max-width:46ch}
+.controls{padding:14px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.moves,.actions,.twins{gap:6px}.moves button{font:600 16px var(--mono);min-width:45px}
+.plus{background:var(--green);color:white;border-color:var(--green)}.plus:hover{background:#073d33}
+.twins button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#example{min-width:160px}
+.grid{display:grid;grid-template-columns:1.09fr 1fr;gap:16px;margin-top:15px}
+.card{padding:clamp(17px,2vw,25px);border-radius:17px;border:1px solid var(--line);background:var(--paper);min-width:0;display:flex;flex-direction:column;gap:15px}
+.dark{background:#103631;color:#fffef6;border-color:#103631}
+.dark .eyebrow{color:#b1d1c4}
+.chip{color:var(--mint);border-radius:18px;padding:6px 10px;background:#264e43;letter-spacing:.05em}
+#hex{font:600 clamp(26px,3vw,40px) var(--mono);letter-spacing:.04em;color:var(--cream);overflow-wrap:anywhere}
+#decimal{color:#bdd5c9;font:14px var(--mono)}
+#bits{display:flex;gap:6px;margin-top:7px}
+.byte{display:flex;flex:8;gap:2px}.bit{flex:1;background:#284e46;color:#afccc1;text-align:center;font:14px/2.25 var(--mono);border-radius:3px}.on{background:var(--cream);color:#412a1c}
+.bit:first-child:last-child{background:#447364;color:var(--mint)}.byte.extra{flex:1}.byte.extra .on{color:#133e34;background:var(--mint)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid #3a5b51;border-bottom:1px solid #3a5b51;padding:14px 0}
+.stats p{font-size:22px;margin-top:5px}.stats small{color:#bbd5cb}
+.dark button{color:#fff;background:#204c40;border:1px solid #679383}.dark button:hover{background:#305b51}
+#progress{color:var(--mint);font:14px/1.5 var(--mono)}#message{font-size:15px;min-height:43px;color:#e0efe6}
+.actions{justify-content:space-between;margin-top:auto}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px 4px}th{color:var(--quiet);font-size:11px}td{font-size:15px}td:first-child,th:first-child{width:35%}td:last-child,th:last-child{text-align:right;width:14%}td:nth-child(2){font-weight:600;color:var(--green)}
+td:nth-child(2).held{color:var(--rust)}td:last-child{color:#26634f}
+#pass{font:700 12px var(--mono);letter-spacing:.04em;color:var(--green);background:#e2f0e1;border-radius:24px;padding:7px 10px}
+#caseNote{color:var(--quiet);font-size:15px;min-height:44px}
+.strip{display:grid;gap:16px;grid-template-columns:1.05fr 1fr;margin:14px 0;background:#f2e5d1;border-radius:13px;padding:14px 18px}
+.strip h3{font-size:15px;color:var(--rust);margin-bottom:5px}.strip p,details{font-size:15px}
+summary{font-weight:650;cursor:pointer}details p{max-width:94ch;margin-top:9px}
+footer{padding-top:12px;margin-top:15px;border-top:1px solid var(--line);font:13px var(--mono)}
+@media(max-width:1000px){.grid{gap:11px;grid-template-columns:1fr 1fr}.card{padding:18px 15px}#bits{gap:4px}.byte{gap:1px}.bit{font-size:12px}.title p{max-width:43ch}.controls{gap:10px}.moves button{min-width:40px}}
+@media(max-width:780px){.grid,.strip{grid-template-columns:1fr}.title{display:block}.title p{font-size:16px;margin-top:6px;max-width:65ch}.moves,.twins{gap:5px}.controls{padding:13px}.brand{font-size:11px}.mast .eyebrow{display:none}.moves button{min-width:32px;padding:7px 10px}#example{flex-grow:1}.card{gap:13px}.stats p{font-size:21px}#hex{font-size:28px}.bit{font-size:12px}}
+@media(max-width:480px){.bit{font-size:10px;line-height:2.6}.moves{width:100%}.moves button{flex:1}.twins{width:100%}.twins button{flex:1}.card{padding:15px 12px}#bits{gap:3px}.stats{gap:9px}td{font-size:14px}h2{font-size:24px}#decimal{font-size:12px}#progress{font-size:13px}#example{width:100%}}
+</style></head>
+<body>
+<main>
+<header class="mast"><div class="brand">
+<svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 13C4 4-4 25 19 37c2 1 5-1 8-3 16-12 7-29-6-21Z" fill="#f6a263" stroke="#703e2c" stroke-width="1.5"/><path d="M19 35q9-12 2-22" fill="none" stroke="#b14e28" stroke-width="1.6"/><path d="M22 11Q5 11 7 1q12 0 15 10M22 11Q23 0 34 2q-3 9-12 9" fill="#22674e"/></svg>Ember Core &nbsp;×&nbsp; PECAN</div>
+<span class="eyebrow">Engineering &nbsp; / &nbsp; Owner simulation</span></header>
+<div class="title"><h1>No <i>Catalog</i></h1><p>Turn the power off. Keep only the number. Can arithmetic bring back all seven answers?</p></div>
+<div class="controls">
+<select id="example" aria-label="Choose a starting history"></select>
+<div class="twins"><button id="slim" aria-pressed="true">32 bits · lab</button><button id="general" aria-pressed="false">33 bits · general</button></div>
+<div class="moves" aria-label="Change stock"><button data-step="-3">−3</button><button data-step="-2">−2</button><button data-step="-1">−1</button><button class="plus" data-step="1">+1</button><button class="plus" data-step="2">+2</button><button class="plus" data-step="3">+3</button></div>
+</div>
+<div class="grid"><section class="card dark">
+<div class="row"><h2>Retained word</h2><span class="chip" id="count">32 bits</span></div>
+<div><div class="entry"><div id="hex">—</div><div id="decimal"></div></div><div id="bits" aria-hidden="true"></div></div>
+<div class="stats"><div><div class="eyebrow">Private stock</div><p id="owner" class="big"></p><small id="capacity"></small></div><div><div class="eyebrow">Possible range</div><p id="range" class="big"></p><small>Limits can include gaps</small></div></div>
+<p id="message" role="status"></p>
+<div class="actions"><button id="reboot">↻ Cut power &amp; restore</button><button id="restart">Start over</button></div>
+<div id="progress"></div>
+</section>
+<section class="card">
+<div class="row"><h2>What Ember can say</h2><span id="pass">Checking</span></div>
+<table><thead><tr><th>Question</th><th>Reader reply</th><th>Match</th></tr></thead><tbody id="out"></tbody></table>
+<p id="caseNote"></p>
+</section></div>
+<div class="strip"><div><h3 id="kind"></h3><p id="math"></p></div><div><h3>What the check means</h3><p>The reader rebuilds its rules from the number. A separate check tries the original inventories and marks each matching reply. A refusal can be the correct result.</p></div></div>
+<details><summary>How to read the two sizes and the timer</summary>
+<p>32 bits fit every state from the two earlier lab families. The general reader also covers arbitrary sets of plausible counts and capacities under these same seven formulas. Choose Extra bit for an example outside the specialized format. The formats are separate builds. Switching keeps the modeled stock position and uses the equivalent saved number in the other format.</p>
+<p>Each lit square is a one. Once the reader has started, adding a peach adds one to the saved number. On a restart the browser discards the working rules and rebuilds them by counting possible arithmetic descriptions. The timer measures this browser’s decoding time. The chip tests use C++ startup firmware and a clocked SystemVerilog gate.</p>
+<p>The stock, limits, checks and record are private to the owner. The rows preview individually approved questions. This demonstration assumes a trusted input and an atomic save. No output is sent anywhere. The 24-bit design in the preceding experiment uses 1,145,612 bytes of shared lookup data. These two readers use none.</p>
+</details>
+<footer><span>Arithmetic reader &nbsp; / &nbsp; 27 DEC 2026</span><span>Local · synthetic examples</span></footer>
+</main>
+<script>
+"use strict";
+const mod=(x,m)=>(x%m+m)%m;
+const has=(mask,k)=>mask&(1<<(k-1));
+const gcd=(x,y)=>y?gcd(y,x%y):x;
+const lcm=(x,y)=>x*y/gcd(x,y);
+function period(mask){
+  let n=1;
+  for(let i=1;i<=7;i++)if(has(mask,i))n=lcm(n,i);
+  return n;
+}
+function maxPeriod(m){let n=1;for(let i=m;i<=7;i++)n=lcm(n,i);return n}
+function recipe(n,k,q){
+  const t=Math.ceil(n/k),c=Math.ceil(t/2),g=n*150+t*40;
+  if(q===0)return k;
+  if(q===1)return 256*t+t*k-n;
+  if(q===2)return t;
+  if(q===3)return t*k-n;
+  if(q===4)return 256*c+2*c-t;
+  if(q===5)return g;
+  return 256*c+Math.ceil((g+c*125)/1000);
+}
+// The walker uses bounded scratch arrays indexed by capacity or tray distance.
+// It reads no stored list of blocks, replies or directory addresses.
+function boot(id,bits){
+  const slim=bits===32;
+  let pos=1,blocks=0,result=null;
+  const a=Array(12).fill(0),b=Array(12).fill(0);
+  const l=Array(8).fill(0),h=Array(8).fill(0);
+  let mode=0,p=1,q=7,w=0,x=0,y=0,t=0,r=0;
+  const active=k=>l[k]<=h[k];
+  function take(n,span,bounded=false){
+    const next=pos+n*span;
+    if(pos<=id&&id<next){
+      let j=Math.floor((id-pos)/span),base=(id-pos)%span,k=0,rel=0,width=w;
+      if(bounded){
+        for(let c=1;c<=7;c++)if(active(c)){
+          const count=h[c]-l[c]+1;
+          if(j<count){k=c;rel=l[c]+j;break}
+          j-=count;
+        }
+      }else if(mode<=2||mode===7){
+        k=p+j%(q-p+1);rel=Math.floor(j/(q-p+1));
+      }else if(mode===5){
+        for(let c=p;c<=7;c++)if(x%c===0){
+          const start=mod(-y,c),count=start>w?0:1+Math.floor((w-start)/c);
+          if(j<count){k=c;rel=start+j*c;break}
+          j-=count;
+        }
+      }else if(mode===6){
+        for(let c=p;c<=q;c++){
+          if(j<c){k=c;rel=t*c-j-((t-1)*p+1+x);break}
+          j-=c;
+        }
+      }else{
+        for(let c=1;c<=7;c++)if(has(x,c)){
+          const count=l[c]===h[c]?1:2;
+          if(j<count){k=c;rel=j===0?l[c]:h[c];break}
+          j-=count;
+        }
+      }
+      if(mode===6)width=t*q-y-((t-1)*p+1+x);
+      if(!k||rel<0||rel>width||base+width>255)throw Error('Invalid trusted slot');
+      result={mode,p,q,width,x,y,t,r,a:a.slice(),b:b.slice(),l:l.slice(),h:h.slice(),base,rel,k,id};
+    }
+    pos=next;blocks++;
+  }
+  for(mode=0;mode<=2;mode++)for(w=1;w<=255;w++)take(7*(w+1),256-w);
+  for(x=1;x<128;x++){
+    let size=0,largest=0;
+    for(let k=1;k<=7;k++)if(has(x,k)){size++;largest=k}
+    if(size<2)continue;
+    function single(){
+      let lo=256,hi=0;
+      const mass=recipe(y,largest,5);
+      for(let k=1;k<=7;k++)if(has(x,k)){
+        const n=mode===3?(mass-40*Math.ceil(mass/(150*k+40)))/150:t*k-y%k;
+        if(!Number.isInteger(n)||n<0||n>255||(mode===3&&recipe(n,k,5)!==mass))return false;
+        l[k]=h[k]=n;
+        lo=Math.min(lo,n);hi=Math.max(hi,n);
+      }
+      if(hi<=lo)return false;
+      w=hi-lo;
+      for(let k=1;k<=7;k++)if(has(x,k)){l[k]-=lo;h[k]-=lo}
+      return true;
+    }
+    function anchor(){
+      if(slim){if(single())take(size,256-w)}
+      else {if(pos<=id&&id<pos+size*256&&!single())throw Error('unused anchor');take(size,256)}
+    }
+    mode=3;
+    for(y=0;y<256;y++)anchor();
+    const L=period(x);
+    mode=4;
+    for(t=1;t<=Math.ceil(255/largest);t++)for(y=0;y<L;y++)anchor();
+  }
+  mode=5;
+  for(p=1;p<=6;p++){
+    const top=maxPeriod(p);
+    for(x=2*p;x<=top;x+=p){
+      let z=1;for(let k=p;k<=7;k++)if(x%k===0)z=lcm(z,k);
+      if(z!==x)continue;
+      for(w=1;w<=255;w++)for(y=0;y<Math.min(x,255-w+p);y++){
+        if(x!==top&&y+x>=255-w+p)continue;
+        if(slim&&p===1&&w>6&&x%7===0&&x!==420&&y!==0&&(w+y)%7!==0)continue;
+        let first=false,end=false,count=0;
+        for(let k=p;k<=7;k++)if(x%k===0){
+          const start=mod(-y,k);
+          if(start<=w)count+=1+Math.floor((w-start)/k);
+          if(start===0)first=true;
+          if((y+w)%k===0)end=true;
+        }
+        if(first&&end)take(count,256-w);
+      }
+    }
+  }
+  function partitions(arr,n,top,step,callback,i=1){
+    if(i>n){callback();return}
+    for(let z=0;z<=Math.min(step,top-arr[i-1]);z++){
+      arr[i]=arr[i-1]+z;
+      partitions(arr,n,top,z,callback,i+1);
+    }
+  }
+  function extremes(j,span){
+    let u=100000,v=100000;
+    for(let k=p;k<=q;k++)if(active(k)){
+      u=Math.min(u,(q-k)*j+l[k]);v=Math.min(v,(k-p)*j+span-h[k]);
+    }
+    return [u,v];
+  }
+  function wide(){
+    const start=(t-1)*p+1+x,end=t*q-y;
+    w=end-start;
+    if(end>255||w<7)return;
+    l.fill(255);h.fill(0);
+    let lo=256,hi=-1,n=0;
+    for(let k=p;k<=q;k++){
+      let u=start,v=end;
+      for(let j=0;j<=r;j++){
+        u=Math.max(u,(t+j-1)*k+1-j*q+a[j]);
+        v=Math.min(v,(t+j)*k-j*p-b[j]);
+      }
+      if(u<=v){
+        l[k]=u-start;h[k]=v-start;lo=Math.min(lo,u);hi=Math.max(hi,v);n+=v-u+1;
+      }
+    }
+    if(!active(p)||!active(q)||lo!==start||hi!==end)return;
+    for(let j=0;j<=r;j++){
+      if(extremes(t-1+j,w)[0]+start-(t-1)*q-1!==a[j]||extremes(t+j,w)[1]+t*p-end!==b[j])return;
+    }
+    take(n,256-w,true);
+  }
+  function narrow(){
+    l.fill(255);h.fill(0);let n=0;
+    for(let k=p;k<=q;k++){
+      let u=Number(k>q-x),v=w-Number(k<p+y);
+      for(let j=1;j<=w;j++){
+        u=Math.max(u,a[j]-(q-k)*j);v=Math.min(v,w-b[j]+(k-p)*j);
+      }
+      if(u<=v){l[k]=u;h[k]=v;n+=v-u+1}
+    }
+    if(!active(p)||!active(q)||!active(q-x)||!active(p+y)||l[q-x]!==0||h[p+y]!==w)return;
+    for(let j=1;j<=w;j++){
+      const [u,v]=extremes(j,w);
+      if(u!==a[j]||v!==b[j])return;
+    }
+    take(n,256-w,true);
+  }
+  for(p=1;p<=6;p++)for(q=p+1;q<=7;q++){
+    const d=q-p;
+    mode=6;
+    for(r=0;r<=Math.floor((p+q-2)/d);r++){
+      a[0]=0;
+      function end(){
+        const u=a[r]+b[r];if(u<d*r||u>=d*(r+1))return;
+        for(x=0;x<p-b[r];x++)for(y=0;y<q-a[r];y++)
+          for(t=1;t<=Math.ceil(255/q);t++)slim?wide():take((p+q)*(d+1)/2,256);
+      }
+      partitions(a,r,q-1,d,()=>{for(let z=0;z<p;z++){b[0]=z;partitions(b,r,p-1,d,end)}});
+    }
+    mode=7;
+    for(w=1;w<=6;w++){
+      a[0]=b[0]=0;
+      const end=()=>{
+        for(x=a[1];x<=(a[1]?d:0);x++)for(y=b[1];y<=(b[1]?d:0);y++)
+          slim?narrow():take((w+1)*(d+1),256-w);
+      };
+      partitions(a,w,w,d,()=>partitions(b,w,w,d,end));
+    }
+  }
+  mode=8;
+  function rows(k,ph,sz,left,right){
+    if(k>7){
+      if(left!==0||right!==w)return;
+      if(slim){
+        for(let z=1;(z-1)*q+1<=z*p+w;z++){
+          let low=0,high=255-w;
+          for(let i=p;i<=q;i++)if(has(x,i)){
+            low=Math.max(low,(z-1)*i+1-l[i]);high=Math.min(high,z*i-h[i]);
+          }
+          if(low<=high)return;
+        }
+      }
+      for(let c=1;c<=9;c++){
+        let low=0,high=255-w;
+        for(let i=p;i<=q;i++)if(has(x,i)){
+          low=Math.max(low,2*i*(c-1)+1-l[i]);high=Math.min(high,2*c*i-h[i]);
+        }
+        if(low>high)continue;
+        if(!slim){take(sz,256-w);return}
+        for(let b=low;b<=high;b++){
+          let value=recipe(b+l[p],p,6),ok=true;
+          for(let i=p;i<=q;i++)if(has(x,i)&&
+              (recipe(b+l[i],i,6)!==value||recipe(b+h[i],i,6)!==value)){ok=false;break}
+          if(ok){take(sz,256-w);return}
+        }
+      }
+      return;
+    }
+    if(!has(x,k)){rows(k+1,ph,sz,left,right);return}
+    for(let u=mod(-ph,k);u<=w;u+=k)for(let v=u;v<=w&&v<=u+k;v+=k){
+      l[k]=u;h[k]=v;rows(k+1,ph,sz+1+Number(v!==u),Math.min(left,u),Math.max(right,v));
+    }
+  }
+  for(w=1;w<=6;w++)for(x=1;x<128;x++){
+    p=1;q=7;while(!has(x,p))p++;while(!has(x,q))q--;
+    if(q===p)continue;
+    const L=period(x);
+    for(let f=0;f<Math.min(L,255-w+p);f++){
+      let left=false,right=false;
+      for(let k=p;k<=q;k++)if(has(x,k)){
+        if(f%k===0)left=true;if((w+f)%k===0)right=true;
+      }
+      if(left&&right)rows(1,f,0,256,0);
+    }
+  }
+  if(!result)throw Error('No compatible record');
+  function layers(values,n){
+    let packed=values[0];
+    for(let level=1;level<=6;level++){
+      let length=0;
+      for(let i=1;i<=n;i++)if(values[i]-values[i-1]>=level)length++;
+      packed|=length<<(3*level);
+    }
+    return packed;
+  }
+  const last=result.mode===6?result.r:result.mode===7?result.width:0;
+  result.a=layers(result.a,last);result.b=layers(result.b,last);
+  result.visited=blocks;result.allocated=pos-1;
+  return result;
+}
+function boundary(x,j){
+  let v=x&7;
+  for(let i=0;i<6;i++){x>>>=3;v+=Math.min(j,x&7)}
+  return v;
+}
+function release(rec,job){
+  const {mode,p,q,width:w,x,y,t:anchor,r,a,b,l,h,base,rel,k}=rec;
+  const n=base+rel,out=recipe(n,k,job),t=Math.ceil(n/k),c=Math.ceil(t/2);
+  if(mode===0)return -1;
+  if(mode<=2){
+    if(job===3)return mode===2?out:-1;
+    return recipe(base,k,job)===recipe(base+w,k,job)?out:-1;
+  }
+  if(mode===5)return job===3&&mod(y-base,x)<p?out:-1;
+  if(mode===6){
+    const j=t-anchor,d=base-((anchor-1)*p+1+x);
+    return (job===2||job===4)&&j>=0&&j<=r&&d>=q*j-boundary(a,j)&&d<=p*j+boundary(b,j)?out:-1;
+  }
+  if(mode===7){
+    const i=job===6?2*c-2:t-1,j=job===6?2*c:t;
+    if(![2,4,6].includes(job)||c===0||base<i*q+1-boundary(a,i)||base>j*p-w+boundary(b,j))return -1;
+    if(job===6&&recipe(base,q-x,6)!==recipe(base+w,p+y,6))return -1;
+    return out;
+  }
+  for(let i=1;i<=7;i++)if(has(x,i)){
+    if(recipe(base+l[i],i,job)!==out||recipe(base+h[i],i,job)!==out)return -1;
+  }
+  return out;
+}
+
+const examples=[{"name":"Three trays","n":17,"k":6,"items":[[5,2],[8,3],[11,4],[14,5],[17,6],[20,7]],"note":"These six inventories all needed three trays with one space to spare. Add two peaches. The tray counts still agree but the packing plans split.","32":339781956,"mode":4,"33":538170886},{"name":"Two neighbors","n":17,"k":2,"items":[[17,2],[18,2]],"note":"A listener already knows the capacity and that nine trays were needed. Add one. The same two possibilities now straddle a tray boundary.","32":19801873,"mode":1,"33":19801873},{"name":"Two dates","n":6,"k":7,"items":[[6,6],[6,7],[7,7]],"note":"One delivery left three plausible histories. The report can still give a safe crate count even when some other answers are held.","32":4122738546,"mode":7,"33":6989876252},{"name":"Same mass","n":99,"k":1,"items":[[99,1],[115,3],[119,5]],"note":"All three inventories weigh exactly 18,810 g with trays. Move by one and see whether they still do.","32":62865922,"mode":3,"33":66828644},{"name":"Twin A","n":6,"k":7,"items":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]],"note":"Both twins agree on all seven questions at the start. Add one peach and compare their packing replies.","32":353656161,"mode":4,"33":561207809},{"name":"Twin B","n":6,"k":7,"items":[[0,4],[2,5],[4,6],[6,7]],"note":"The same starting stock, capacity and limits as Twin A. Add one peach. A future disagreement makes different saved numbers necessary.","32":261461770,"mode":4,"33":411397889},{"name":"Tray window","n":6,"k":2,"items":[[5,2],[6,2],[14,5]],"note":"Three different counts agree on three trays. A second common tray count is possible only when all the tray intervals overlap.","32":3880320783,"mode":6,"33":5732238448},{"name":"Crate","n":1,"k":1,"items":[[1,1],[2,1],[2,2]],"note":"The tray counts never agree, but one crate billed at one kilogram is still safe. The spare count agrees only on some steps.","32":4122970037,"mode":8,"33":6990269869},{"name":"Quiet","n":11,"k":2,"items":[[0,1],[11,2],[20,2]],"note":"This listener cannot receive an exact answer on any legal step. The owner still needs the stock and the reader must preserve both movement limits.","32":374317,"mode":0,"33":374317},{"name":"Remainder","n":9,"k":3,"items":[[9,3],[12,3]],"note":"Both counts always leave the same spare spaces. The count itself remains hidden.","32":39612620,"mode":2,"33":39612620},{"name":"Extra bit","n":1,"k":2,"items":[[0,1],[14,1],[1,2],[6,7]],"note":"This valid prior falls outside the four-byte specialization. Add one peach. The spare-place answer comes back without any new information about which inventory is real.","33":825350374,"mode":5}];
+const $=s=>document.getElementById(s);
+const questions=['Capacity','Packing','Trays','Spare places','Crates','Mass','Dispatch'];
+const notes=[
+ ['Always held','Every question distinguishes at least two inventories at every legal position. The owner still needs the actual count and the movement limits.'],
+ ['One capacity','Both limits use the same tray size. Compare the endpoints and remember that the spare counts differ.'],
+ ['One remainder','The counts differ by whole trays, so their spare places always agree.'],
+ ['Shared mass','At one stock position all inventories weigh the same. That weight and the capacities reconstruct the relative counts.'],
+ ['Two agreements','A common tray count and a common spare count can happen at different times. Their spacing reconstructs the possible inventories.'],
+ ['Periodic spare places','Only the spare places can agree. Count forward to the next common fill and test whether it lies inside the shortest tray.'],
+ ['Tray window','The lower and upper limits of a common tray answer move at different rates. When their intervals no longer overlap, withhold that answer.'],
+ ['Narrow range','Over a span of six peaches or less, small changes to two boundaries decide when the tray or shipping answers line up.'],
+ ['Shared crate','At a common crate count, each tray size can contribute at most two inventories with the same spare places. Test those possibilities directly.']
+];
+const counter=x=>x.toLocaleString('en-US');
+let record=null,size=32,selected=0,change=0;
+const label=(q,v)=>{
+ if(v<0)return 'Held';
+ const a=v>>8,b=v&255;
+ return [v+' per tray',a+(a===1?' tray · ':' trays · ')+b+' spare',v,v,a+(a===1?' crate · ':' crates · ')+b+' free',counter(v)+' g',a+(a===1?' crate · ':' crates · ')+b+' kg'][q].toString();
+};
+function screen(message){
+ const c=examples[selected];
+ $('count').textContent=size+' bits';
+ $('hex').textContent='0x'+record.id.toString(16).toUpperCase().padStart(Math.ceil(size/4),'0');
+ $('decimal').textContent=counter(record.id);
+ $('bits').replaceChildren();
+ let byte;
+ for(const [i,v] of [...record.id.toString(2).padStart(size,'0')].entries()){
+   if(i===0||(size-i)%8===0){
+     byte=document.createElement('span');byte.className='byte'+(i===0&&size===33?' extra':'');$('bits').append(byte)
+   }
+   const bit=document.createElement('span');bit.textContent=v;bit.className='bit'+(v==='1'?' on':'');byte.append(bit);
+ }
+ const n=record.rel+record.base;
+ $('owner').textContent=n+(n===1?' peach':' peaches');
+ $('capacity').textContent=record.k+' places per tray';
+ $('range').textContent=record.base+' – '+(record.base+record.width);
+ $('message').textContent=message;
+ $('caseNote').textContent=c.note;
+ $('kind').textContent=notes[record.mode][0];$('math').textContent=notes[record.mode][1];
+ $('out').replaceChildren();
+ let matches=0;
+ for(let q=0;q<7;q++){
+   const actual=release(record,q),possible=c.items.map(([stock,k])=>recipe(stock+change,k,q));
+   const expected=possible.every(x=>x===possible[0])?possible[0]:-1;
+   const tr=document.createElement('tr');
+   const td=t=>{let el=document.createElement('td');el.textContent=t;tr.append(el);return el};
+   td(questions[q]);td(label(q,actual)).className=actual<0?'held':'sent';
+   td(actual===expected?'✓':'×');if(actual===expected)matches++;
+   $('out').append(tr);
+ }
+ const ok=matches===7&&n===c.n+change&&record.k===c.k;
+ $('pass').textContent=ok?'All 7 agree':'Mismatch';
+ if(!ok)throw Error('owner or answer differs');
+}
+function restore(id,reason){
+ const bits=size;
+ record=null;
+ $('pass').textContent='Decoding';
+ $('bits').replaceChildren();$('out').replaceChildren();
+ for(const el of ['owner','capacity','hex','range','decimal'])$(el).textContent='—';
+ $('message').textContent='Recovering from '+counter(id)+'…';
+ $('progress').textContent='Rebuilding the rules by arithmetic';
+ document.querySelectorAll('button,select').forEach(b=>b.disabled=true);
+ $('slim').setAttribute('aria-pressed',String(bits===32));
+ $('general').setAttribute('aria-pressed',String(bits===33));
+ setTimeout(()=>{
+    const start=performance.now();
+    record=boot(id,bits);
+    const cost=performance.now()-start;
+    $('progress').textContent='Cold decode · '+Math.round(cost)+' ms in this browser';
+    document.querySelectorAll('button,select').forEach(b=>b.disabled=false);
+    $('slim').disabled=!examples[selected][32];
+    screen(reason);
+ },24);
+}
+function choose(i){
+ selected=i;change=0;
+ if(!examples[i][size])size=33;
+ $('example').value=i;
+ restore(examples[i][size],examples[i][32]?'Ready. Move the stock, then cut power.':'The 32-bit format rejects this set. Loaded 33 bits.');
+}
+examples.forEach((c,i)=>{
+  const opt=document.createElement('option');opt.value=i;opt.textContent=c.name;$('example').append(opt);
+});
+$('example').onchange=()=>choose(+$('example').value);
+$('restart').onclick=()=>choose(selected);
+$('reboot').onclick=()=>restore(record.id,'Power restored. All seven replies were recomputed from the saved number.');
+for(const [name,bits] of [['slim',32],['general',33]])$(name).onclick=()=>{
+  size=bits;restore(examples[selected][size]+change,'Format changed. The stock and the listener’s evidence stayed the same.');
+};
+document.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>{
+  const step=+el.dataset.step;
+  if(record.base+step<0||record.base+record.width+step>255){
+    screen('Held. At least one possible count would leave the allowed range.');return
+  }
+  record.base+=step;record.id+=step;change+=step;
+  screen('Stock and saved number moved by '+(step>0?'+':'')+step+'. The working rules stayed the same.');
+});
+choose(0);
+</script></body></html>
