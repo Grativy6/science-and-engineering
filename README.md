@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Skip Ahead**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/skip-ahead/Skip-Ahead.html) · Can a counter skip a family of 12,285 arrangements in one decision? [Check the crate search](ember-core/skip-ahead/README.md)
+
 [**First Light**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/first-light/First-Light.html) · How many clock ticks does PECAN need before it can answer? [Explore both startup circuits](ember-core/first-light/README.md)
 
 [**No Catalog**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/no-catalog/No-Catalog.html) · Save a single number and recover the reader by arithmetic. [Compare 32 and 33 bits](ember-core/no-catalog/README.md)

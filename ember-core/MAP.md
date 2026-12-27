@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Skip Ahead](skip-ahead/MAP.md) with the order-preserving crate search and independent checks.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [First Light](first-light/MAP.md), the two clocked decoders and their timing and interruption trials.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [No Catalog](no-catalog/MAP.md) with the arithmetic decoder and online controller checks.

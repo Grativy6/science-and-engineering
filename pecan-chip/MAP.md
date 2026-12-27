@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Skip Ahead](../ember-core/skip-ahead/MAP.md). The replacement crate counter preserves the earlier interval order.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [First Light](../ember-core/first-light/MAP.md). The simulation measures startup through the first possible public reply.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [No Catalog](../ember-core/no-catalog/MAP.md). Software regenerates the volatile fields for a clocked permission gate.

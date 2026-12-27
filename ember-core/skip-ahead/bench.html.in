@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Skip Ahead · Ember Core × PECAN</title>
+<style>
+:root{--bg:#f6f2e7;--ink:#143731;--green:#105c4b;--quiet:#4d655e;--rust:#993d1b;--cream:#ffdaae;--mint:#a7efc8;--paper:#fffef8;--line:#d0d7ca;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 "Segoe UI",system-ui,sans-serif}main{width:min(1170px,94%);margin:auto;padding:18px 0 32px}
+h1,h2,h3,p{margin:0}h1,h2,.big{font:normal 27px/1.13 Georgia,serif;letter-spacing:-.03em}
+h1{font-size:clamp(45px,5.2vw,69px);letter-spacing:-.055em}h1 i{color:var(--rust)}
+.row,.mast,.brand,.title,.switch,.route,.actions,footer,.legend,.entry{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mast,.row,.title,.entry,footer{justify-content:space-between}
+.mast{border-bottom:1px solid #c7cfc0;padding-bottom:11px}.brand,.mini,.cap,.tag,.legend,.key{font:700 12px/1.35 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.cap,.quiet,footer,.title p,details p{color:var(--quiet)}
+.title{margin:15px 0 19px}.title p{font-size:17px;max-width:44ch}
+button,select{cursor:pointer;font:600 14px/1.3 "Segoe UI",system-ui;color:inherit;min-height:38px;min-width:0;max-width:100%;padding:8px 13px;border-radius:9px;border:1px solid #acbdb0;background:var(--paper)}
+button:hover{border-color:var(--ink);background:#e5efe2}select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d7743e;outline-offset:3px}
+.switch{gap:5px}.switch button{border-radius:23px;background:transparent}
+.switch [aria-pressed=true],.actions [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:1fr 1.04fr;gap:14px;align-items:stretch}
+.card{min-width:0;border:1px solid var(--line);background:var(--paper);padding:20px 21px;border-radius:17px;display:flex;flex-direction:column;gap:14px}
+.dark{color:#fffef4;background:#103832;border-color:#103832}
+.dark .cap{color:#b8d8ce}.dark h2{color:#fffef4}
+.tag{font-size:11px;color:var(--mint);background:#214f43;padding:6px 10px;border-radius:22px}
+.tag.paper{color:var(--green);background:#dfefe1}
+#clock{font:normal clamp(44px,4.7vw,63px)/1 Georgia,serif;color:var(--cream);letter-spacing:-.042em}
+.metric{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#saved{margin-top:7px;color:var(--mint);font-weight:625}
+.compare{display:grid;gap:14px}
+.entry{font:14px var(--mono);margin-bottom:6px}
+.bar{background:#23463f;border-radius:5px;overflow:hidden;display:flex;height:20px}
+.bar i:first-child{background:#8bd9b7}.bar i:last-child{background:#f5b67c}
+.legend{display:flex;gap:14px;color:#c8e0d7;letter-spacing:0;font-size:13px;text-transform:none;font-weight:450}.legend i,.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.legend i{background:#8bd9b7}.legend span:last-child i{background:#f5b67c}
+#scope{font-size:15px;color:#e3ede7;border-top:1px solid #40635b;padding-top:11px;margin-top:auto}
+.extra{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+.extra p{font-size:22px;color:var(--cream);margin-top:4px}
+#family{flex:1;max-width:100%;font-size:14px}
+.selector label{font-size:14px;color:var(--quiet)}
+#canvas{display:block;width:100%;height:125px;border-radius:10px;background:#f2f1e6}
+.actions{gap:6px;align-items:stretch}
+.actions button{flex:1;padding:7px 6px;min-height:34px;font-size:13px}
+#step{font:600 17px var(--mono);color:var(--green)}
+#why{font-size:15px;min-height:3em;color:#415b54}
+.key{display:flex;gap:12px;flex-wrap:wrap;letter-spacing:0;text-transform:none;font-weight:450;font-size:13px}
+.key i{background:#0d6a57}.key span:nth-child(2) i{background:#eda258}.key span:nth-child(3) i{background:#d3d9ce}
+.numbers{margin:14px 0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #d5daca;border-radius:15px;background:#fffcf2}
+.numbers>div{padding:15px 18px;min-width:0}.numbers>div+div{border-left:1px solid #d5daca}.numbers b{display:block;font:normal 30px/1.25 Georgia,serif;color:var(--ink);letter-spacing:-.035em}.numbers p{font-size:14px;color:var(--quiet)}
+.word{display:grid;gap:17px;align-items:center;grid-template-columns:1.15fr 1fr 1fr;background:#f0e4d0;padding:17px 20px;border-radius:16px}
+.word h2{font-size:23px}.word p{font-size:14px;color:#664b36;margin-top:4px}.code{color:#8d3b1d;font:700 16px var(--mono);margin-top:6px}
+.result{padding:13px 14px;border:1px solid #cfbca2;background:#fff7e9;border-radius:12px}.result .big{font-size:22px;margin:6px 0 3px}
+.result[aria-current=true]{border-color:#367064;box-shadow:0 0 0 1px #367064}
+details{padding:14px 1px 2px}summary{cursor:pointer;font-size:15px;font-weight:650}details p{max-width:96ch;margin:9px 0;font-size:15px}
+a{color:var(--green);text-underline-offset:3px}
+footer{margin-top:12px;border-top:1px solid #c5ccbd;padding-top:14px;font:13px var(--mono)}
+@media(max-width:970px){.title .switch{width:100%}.grid{gap:11px}.card{padding:16px 14px}.word{gap:10px}.result .big{font-size:20px}.actions button{font-size:12px}.numbers>div{padding:13px}.numbers b{font-size:26px}.title p{max-width:41ch}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.mast .cap{display:none}.title p{max-width:60ch;font-size:16px}.switch{width:100%}.switch button{flex:1}.title{margin:14px 0}.brand{font-size:11px}.numbers{grid-template-columns:1fr 1fr}.numbers>div:nth-child(3){border-left:0}.numbers>div:nth-child(n+3){border-top:1px solid #d5daca}.word{grid-template-columns:1fr 1fr;padding:14px}.word>div:first-child{grid-column:1/-1}.card h2{font-size:25px}}
+@media(max-width:500px){.word{grid-template-columns:1fr}.entry{font-size:13px}.actions{display:grid;grid-template-columns:1fr 1fr}.selector label{flex-basis:100%}.legend{gap:8px;font-size:12px}.key{font-size:12px;gap:7px}.numbers b{font-size:24px}#why{min-height:auto}.cap{font-size:11px}.extra p{font-size:20px}}
+</style></head><body>
+<main><header class="mast"><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 13C4 4-4 25 19 37c2 1 5-1 8-3 16-12 7-29-6-21Z" fill="#f6a263" stroke="#703e2c" stroke-width="1.5"/><path d="M19 35q9-12 2-22" fill="none" stroke="#b14e28" stroke-width="1.6"/><path d="M22 11Q5 11 7 1q12 0 15 10M22 11Q23 0 34 2q-3 9-12 9" fill="#22674e"/></svg>Ember Core &nbsp;×&nbsp; PECAN</div><span class="cap">Engineering &nbsp; / &nbsp; Startup comparison</span></header>
+<div class="title"><h1>Skip <i>Ahead</i></h1><p>Can PECAN rule out a whole family of crates before it tries the first arrangement?</p>
+<div class="switch"><button id="lab" aria-pressed="true">32 bits · lab</button><button id="general" aria-pressed="false">33 bits · general</button></div>
+</div>
+<div class="grid">
+<section class="card dark">
+<div class="row"><h2>Ready after reset</h2><span class="tag">Clocked RTL</span></div>
+<div><div class="metric"><span id="clock"></span><span class="cap">ticks</span></div><p id="saved"></p></div>
+<div class="compare">
+<div><div class="entry"><span>First Light</span><span id="oldTicks"></span></div><div class="bar" id="old"><i></i><i></i></div></div>
+<div><div class="entry"><span>Skip Ahead</span><span id="newTicks"></span></div><div class="bar" id="new"><i></i><i></i></div></div>
+</div>
+<div class="legend"><span><i></i>All other work</span><span><i></i>Crate search</span></div>
+<div class="extra"><div><span class="cap">Old crate ticks</span><p class="big" id="before"></p></div><div><span class="cap">New crate ticks</span><p class="big" id="after"></p></div></div>
+<p id="scope"></p>
+</section>
+<section class="card">
+<div class="row"><h2>Inside one family</h2><span class="tag paper">Original order</span></div>
+<div class="row selector"><label for="family">Stock spread</label><select id="family"></select></div>
+<canvas id="canvas" width="950" height="246" role="img" aria-describedby="step why"></canvas>
+<div class="key"><span><i></i>In play</span><span><i></i>Removed here</span><span><i></i>Already skipped</span></div>
+<div class="actions"><button data-step="0">All rows</button><button data-step="1">Crate limit</button><button data-step="2">Both ends</button><button data-step="3">Billing</button><button data-step="4">Final test</button></div>
+<p id="step" role="status"></p><p id="why"></p>
+</section>
+</div>
+<section class="numbers" id="counts"></section>
+<section class="word">
+<div><h2>One number, two meanings</h2><div class="code">62,053,906</div><p>The same integer went into both circuits. The reader’s format determines which inventory comes back.</p></div>
+<div class="result" id="word32"></div><div class="result" id="word33"></div>
+</section>
+<details><summary>Where the Line and the Bar come in</summary>
+<p>IBM calls the 16 MiB and 2 GiB virtual address boundaries the Line and the Bar. The high bit of an MVS/XA address word selected the addressing mode. <a href="https://www.ibm.com/docs/en/zosbasics/com.ibm.zos.zconcepts/zconcepts_book.pdf#page=22" target="_blank" rel="noopener noreferrer">IBM’s diagram and history</a></p>
+<p>PECAN’s number describes a protected inventory. Each reader is built for one format. For each reader, both compatible counts give the same spare-place answer. Try changing the format and check the answers above. The owner sees both possible inventories. The recipient sees only the permitted reply.</p></details>
+<details><summary>How to read these measurements</summary>
+<p>The two bars compare rising edges from reset through the first neutral arming edge. Both designs count the same arithmetic code intervals in the same order. The plot models one family at a time, and each cell represents one original arrangement. The steps group reasons for skipping to make them visible. The hardware evaluates several conditions together. A surviving test is an internal candidate, not a public release.</p>
+<p>The width of the stock range is its largest count minus its smallest. Each tray capacity can have one possible offset or two consecutive offsets spaced by that capacity. The examples use phase zero. The two formats have distinct admission rules. The general reader keeps an arrangement if the crate count can agree. The lab reader also requires agreement on billed kilograms and excludes an arrangement if its tray count can already agree.</p>
+<p id="cost"></p>
+</details>
+<footer><span>Skip Ahead · 27 DEC 2026</span><span>Private bench · All inventories synthetic</span></footer></main>
+<script>
+"use strict";
+const trials=%%CHARTS%%;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US");
+const pct=(n,d)=>((1-n/d)*100).toFixed(2)+'%';
+const make=(el,tag,value,cls='')=>{let x=document.createElement(tag);x.textContent=value;x.className=cls;el.append(x);return x};
+let index=0,stage=1,leaves=[];
+function inventories(row,slim){
+  const w=row.width,ks=Array.from({length:7},(_,i)=>i+1).filter(k=>(row.mask>>(k-1))&1);
+  const offset=k=>(k-row.phase%k)%k;
+  const p=ks[0],q=ks[ks.length-1],single=2*q+1-w>4*p-offset(p);
+  const choices=ks.map(k=>{
+    const list=[];
+    for(let l=offset(k);l<=w;l+=k)for(let h=l;h<=Math.min(w,l+k);h+=k)list.push([l,h]);
+    return list;
+  });
+  const marks=[],chosen=[];
+  function evaluate(){
+    if(ks.some((k,j)=>chosen[j][1]>(single?2*k-1:Math.max(2*k-1,4*k-2*q+w-1))))return 1;
+    if(!chosen.some(pair=>pair[0]===0)||!chosen.some(pair=>pair[1]===w))return 2;
+    if(slim&&single&&(w===6||(w===5&&ks.some((k,j)=>chosen[j][1]+6>2*k))))return 3;
+    let aligned=false,shipped=false,crates=false;
+    for(let stock=0;stock<=255-w;stock++){
+      let tray=-1,crate=-1,invoice=-1,eq=true,eqC=true,eqB=true;
+      for(let j=0;j<ks.length&&eqC;j++)for(const extra of chosen[j]){
+        let n=stock+extra,t=Math.ceil(n/ks[j]),c=Math.ceil(t/2),kg=Math.ceil((150*n+40*t+125*c)/1000);
+        if(tray===-1){tray=t;crate=c;invoice=kg}
+        eq=eq&&tray===t;eqC=eqC&&crate===c;eqB=eqB&&invoice===kg;
+      }
+      if(eqC){crates=true;if(eq)aligned=true;if(eqB)shipped=true}
+      if(slim&&aligned)return 4;if(!slim&&crates)return 5;
+    }
+    return slim&&shipped&&!aligned?5:4;
+  }
+  function expand(i){
+    if(i===ks.length){marks.push(evaluate());return}
+    for(const item of choices[i]){chosen[i]=item;expand(i+1)}
+  }
+  expand(0);
+  const c=row.counts;
+  const oracle=[c.original,c.ceiling_skip,c.endpoint_skip,c.bill_skip,c.tested-c.emitted,c.emitted];
+  for(let i=0;i<=5;i++)if(oracle[i]!==(!i?marks.length:marks.filter(x=>x===i).length))throw Error('family mismatch');
+  return marks;
+}
+function draw(){
+ const canvas=$('canvas'),ctx=canvas.getContext('2d');
+ const total=leaves.length;
+ const ratio=canvas.getBoundingClientRect().width/125;
+ const cols=Math.round(Math.sqrt(total*ratio)),rows=Math.ceil(total/cols);
+ canvas.width=Math.max(2*cols,Math.round(2*canvas.getBoundingClientRect().width));canvas.height=Math.max(2*rows,250);
+ ctx.fillStyle='#eeeee4';ctx.fillRect(0,0,canvas.width,canvas.height);
+ const dx=canvas.width/cols,dy=canvas.height/rows,gap=Math.max(0,Math.min(4,Math.floor(Math.min(dx,dy)*.14)));
+ leaves.forEach((value,i)=>{
+   const col=i%cols,row=Math.floor(i/cols);
+   ctx.fillStyle=value>stage?'#0d6a57':value===stage?'#eda258':'#d3d9ce';
+   ctx.fillRect(Math.floor(col*dx),Math.floor(row*dy),Math.floor((col+1)*dx)-Math.floor(col*dx)-gap,Math.floor((row+1)*dy)-Math.floor(row*dy)-gap);
+ });
+}
+function setStep(s){
+ stage=s;document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===stage)));
+ const row=trials[index].product.examples[+$('family').value],c=row.counts;
+ const remaining=leaves.filter(x=>x>stage).length;
+ const removed=leaves.filter(x=>x===s).length;
+ $('step').textContent=fmt(remaining)+' of '+fmt(c.original)+(stage===4?' emitted':stage===3?' tested':' still possible');
+ const reasons=[
+ 'Each cell is an arrangement in the old search order. Step forward to see why some are impossible.',
+ 'Each tray size has a highest stock that could still fit the same number of crates. Try Both ends, then Billing.',
+ 'The selected ranges must include both extremes. As soon as neither the current choices nor a later tray can supply an end, skip the branch.',
+ index===1?'The general format keeps this step open. A common crate count is enough even if the billed weight differs.':
+ 'For a single crate, billing agrees only inside 1–5, 6–11 or 12–14 peaches. A spread of six cannot fit inside any of them.',
+ index===0?'Keep only rows admitting a common shipment but no common tray answer. These rows define saved codes.':
+ 'Keep all arrangements that can agree on a positive crate count. No extra billing test is required.'
+ ];
+ if(stage===3 && index===0 && row.width<5)reasons[3]='A spread of four or less can fit into the first weight band. The extra one-crate billing rule removes nothing here.';
+ if(stage===3 && index===0 && row.width===5)reasons[3]='A five-peach spread can fit only at 6–11 in a single crate. All the possible tray sizes have to support that range.';
+ if(stage===3 && index===0 && c.bill_skip===0 && row.width>=5)reasons[3]='The one-crate shortcut cannot eliminate any more rows here. The circuit checks the remaining choices directly.';
+ $('why').textContent=(s?fmt(removed)+' removed here. ':'')+reasons[stage];
+ $('canvas').setAttribute('aria-label',$('step').textContent+'. '+$('why').textContent);
+ draw();
+}
+function family(){
+ leaves=inventories(trials[index].product.examples[+$('family').value],!index);setStep(stage);
+}
+function render(i){
+ index=i;
+ const m=trials[i],old=m.original,common=old-m.crateBefore,stats=m.product.totals;
+ $('lab').setAttribute('aria-pressed',String(i===0));$('general').setAttribute('aria-pressed',String(i===1));
+ $('clock').textContent=fmt(m.ready);
+ $('saved').textContent=pct(m.ready,old)+' fewer ticks · '+fmt(old-m.ready)+' saved';
+ $('oldTicks').textContent=fmt(old);$('newTicks').textContent=fmt(m.ready);
+ for(const [id,n] of [['old',m.crateBefore],['new',m.crateAfter]]){
+    $(id).firstElementChild.style.width=(100*common/old)+'%';
+    $(id).lastElementChild.style.width=(100*n/old)+'%';
+ }
+ $('before').textContent=fmt(m.crateBefore);$('after').textContent=fmt(m.crateAfter);
+ $('scope').textContent='Crate search fell by '+pct(m.crateAfter,m.crateBefore)+'. The other '+fmt(common)+' ticks stayed the same. The new reader can respond at tick '+fmt(m.receipt)+' with immediate approval.';
+ $('counts').replaceChildren();
+ for(const [name,v,hint] of [['Original candidates',stats.original,'Enumerated by the checker'],['Skipped',stats.original-stats.tested,pct(stats.tested,stats.original)+' bypassed'],['Reached a test',stats.tested,fmt(stats.quick)+' on the fast path'],['Crate blocks',stats.emitted,'Same count and order']]){
+   const el=make($('counts'),'div','');make(el,'span',name,'cap');make(el,'b',fmt(v));make(el,'p',hint);
+ }
+ for(const [j,run] of trials.entries()){
+   const el=$('word'+run.bits),a=run.alias;el.replaceChildren();el.setAttribute('aria-current',String(j===index));
+   make(el,'span',run.bits+'-bit reader','cap');
+   make(el,'div',a.trace.stock+' peaches · '+a.trace.result+' spare','big');
+   make(el,'p',a.slots.map(([n,k])=>n+' at '+k+' per tray').join(' or '));
+ }
+ $('cost').textContent='At an assumed 100 MHz, readiness would take '+(m.ready/1e5).toFixed(3)+' ms instead of '+(old/1e5).toFixed(3)+' ms. Yosys reported '+fmt(m.opsAfter)+' abstract operations, up from '+fmt(m.opsBefore)+'. No physical clock rate or area has been measured.';
+ family();
+}
+trials[0].product.examples.forEach((a,i)=>{
+ const ks=Array.from({length:7},(_,j)=>j+1).filter(k=>a.mask&(1<<(k-1)));
+ const option=make($('family'),'option',a.width+' · tray sizes '+ks[0]+' to '+ks.at(-1));option.value=i;
+});
+$('family').selectedIndex=trials[0].product.examples.length-1;
+$('family').onchange=family;
+$('lab').onclick=()=>render(0);$('general').onclick=()=>render(1);
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>setStep(+b.dataset.step));
+window.addEventListener('resize',draw);
+render(0);
+</script></body></html>

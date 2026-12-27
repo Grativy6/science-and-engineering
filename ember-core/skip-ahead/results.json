@@ -1,0 +1,945 @@
+{
+ "compare": [
+  {
+   "bits": 32,
+   "walk_done": 4966242,
+   "blocks": 790311,
+   "positions": 4201456087,
+   "ticks": [
+    255,
+    255,
+    255,
+    30848,
+    424719,
+    471161,
+    2281637,
+    1514912,
+    242199
+   ],
+   "counts": [
+    255,
+    255,
+    255,
+    220,
+    418438,
+    191545,
+    79081,
+    50870,
+    49392
+   ],
+   "ends": [
+    256,
+    511,
+    766,
+    456333,
+    456332,
+    927494,
+    4722199,
+    4724043,
+    4966242
+   ]
+  },
+  {
+   "bits": 33,
+   "walk_done": 1970172,
+   "blocks": 1304749,
+   "positions": 7433170327,
+   "ticks": [
+    255,
+    255,
+    255,
+    30848,
+    424719,
+    471161,
+    473274,
+    237095,
+    332309
+   ],
+   "counts": [
+    255,
+    255,
+    255,
+    30720,
+    424719,
+    247204,
+    234394,
+    110787,
+    256160
+   ],
+   "ends": [
+    256,
+    511,
+    766,
+    456333,
+    456332,
+    927494,
+    1637446,
+    1637863,
+    1970172
+   ]
+  }
+ ],
+ "restart": [
+  {
+   "bits": 32,
+   "trials": [
+    {
+     "id": 339781956,
+     "mode": 4,
+     "stock": 17,
+     "capacity": 6,
+     "match": 425837,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 1,
+     "result": 769,
+     "case": "Three trays"
+    },
+    {
+     "id": 19801873,
+     "mode": 1,
+     "stock": 17,
+     "capacity": 2,
+     "match": 257,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 0,
+     "result": 2,
+     "case": "Two neighbors"
+    },
+    {
+     "id": 4122738546,
+     "mode": 7,
+     "stock": 6,
+     "capacity": 7,
+     "match": 4722210,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 2,
+     "result": 1,
+     "case": "Two dates"
+    },
+    {
+     "id": 62865922,
+     "mode": 3,
+     "stock": 99,
+     "capacity": 1,
+     "match": 12158,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 5,
+     "result": 18810,
+     "case": "Same mass"
+    },
+    {
+     "id": 353656161,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 440793,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin A"
+    },
+    {
+     "id": 261461770,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 330221,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin B"
+    },
+    {
+     "id": 3880320783,
+     "mode": 6,
+     "stock": 6,
+     "capacity": 2,
+     "match": 1795894,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 2,
+     "result": 3,
+     "case": "Tray window"
+    },
+    {
+     "id": 4122970037,
+     "mode": 8,
+     "stock": 1,
+     "capacity": 1,
+     "match": 4724065,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 3,
+     "result": 0,
+     "case": "Crate"
+    },
+    {
+     "id": 374317,
+     "mode": 0,
+     "stock": 11,
+     "capacity": 2,
+     "match": 21,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 2,
+     "result": 65535,
+     "case": "Quiet"
+    },
+    {
+     "id": 39612620,
+     "mode": 2,
+     "stock": 9,
+     "capacity": 3,
+     "match": 514,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 0,
+     "result": 3,
+     "case": "Remainder"
+    },
+    {
+     "id": 588834479,
+     "mode": 5,
+     "stock": 14,
+     "capacity": 1,
+     "match": 468482,
+     "scan": 4966242,
+     "decoded": 4966284,
+     "armed": 4966285,
+     "request": 4966286,
+     "reply": 4966294,
+     "job": 3,
+     "result": 0,
+     "case": "Periodic spare"
+    }
+   ],
+   "cuts": {
+    "bits": 32,
+    "abandoned_at": 425837,
+    "decoded": 4966284,
+    "delayed_arm": 4966294,
+    "recovery_arm": 4966285,
+    "identical_prefix": 8,
+    "at_last_edge": [
+     3,
+     null
+    ],
+    "stock": [
+     17,
+     18
+    ],
+    "writes": 1,
+    "fault_tick": 4966284
+   }
+  },
+  {
+   "bits": 33,
+   "trials": [
+    {
+     "id": 538170886,
+     "mode": 4,
+     "stock": 17,
+     "capacity": 6,
+     "match": 425837,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 1,
+     "result": 769,
+     "case": "Three trays"
+    },
+    {
+     "id": 19801873,
+     "mode": 1,
+     "stock": 17,
+     "capacity": 2,
+     "match": 257,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 0,
+     "result": 2,
+     "case": "Two neighbors"
+    },
+    {
+     "id": 6989876252,
+     "mode": 7,
+     "stock": 6,
+     "capacity": 7,
+     "match": 1637451,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 2,
+     "result": 1,
+     "case": "Two dates"
+    },
+    {
+     "id": 66828644,
+     "mode": 3,
+     "stock": 99,
+     "capacity": 1,
+     "match": 12158,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 5,
+     "result": 18810,
+     "case": "Same mass"
+    },
+    {
+     "id": 561207809,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 440793,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin A"
+    },
+    {
+     "id": 411397889,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 330221,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin B"
+    },
+    {
+     "id": 5732238448,
+     "mode": 6,
+     "stock": 6,
+     "capacity": 2,
+     "match": 1068584,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 2,
+     "result": 3,
+     "case": "Tray window"
+    },
+    {
+     "id": 6990269869,
+     "mode": 8,
+     "stock": 1,
+     "capacity": 1,
+     "match": 1637876,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 3,
+     "result": 0,
+     "case": "Crate"
+    },
+    {
+     "id": 374317,
+     "mode": 0,
+     "stock": 11,
+     "capacity": 2,
+     "match": 21,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 2,
+     "result": 65535,
+     "case": "Quiet"
+    },
+    {
+     "id": 39612620,
+     "mode": 2,
+     "stock": 9,
+     "capacity": 3,
+     "match": 514,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 0,
+     "result": 3,
+     "case": "Remainder"
+    },
+    {
+     "id": 825350374,
+     "mode": 5,
+     "stock": 1,
+     "capacity": 2,
+     "match": 468483,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 2,
+     "result": 65535,
+     "case": "Extra bit"
+    },
+    {
+     "id": 825343840,
+     "mode": 5,
+     "stock": 14,
+     "capacity": 1,
+     "match": 468482,
+     "scan": 1970172,
+     "decoded": 1970214,
+     "armed": 1970215,
+     "request": 1970216,
+     "reply": 1970224,
+     "job": 3,
+     "result": 0,
+     "case": "Periodic spare"
+    }
+   ],
+   "cuts": {
+    "bits": 33,
+    "abandoned_at": 425837,
+    "decoded": 1970214,
+    "delayed_arm": 1970224,
+    "recovery_arm": 1970215,
+    "identical_prefix": 8,
+    "at_last_edge": [
+     3,
+     null
+    ],
+    "stock": [
+     17,
+     18
+    ],
+    "writes": 1,
+    "fault_tick": 1970214
+   }
+  }
+ ],
+ "exhaust": [
+  {
+   "bits": 32,
+   "examples": [
+    {
+     "width": 2,
+     "mask": 3,
+     "phase": 0,
+     "counts": {
+      "original": 15,
+      "ceiling_skip": 6,
+      "endpoint_skip": 4,
+      "bill_skip": 0,
+      "tested": 5,
+      "quick": 0,
+      "emitted": 4
+     }
+    },
+    {
+     "width": 4,
+     "mask": 127,
+     "phase": 0,
+     "counts": {
+      "original": 405,
+      "ceiling_skip": 324,
+      "endpoint_skip": 27,
+      "bill_skip": 0,
+      "tested": 54,
+      "quick": 54,
+      "emitted": 54
+     }
+    },
+    {
+     "width": 5,
+     "mask": 7,
+     "phase": 0,
+     "counts": {
+      "original": 165,
+      "ceiling_skip": 90,
+      "endpoint_skip": 75,
+      "bill_skip": 0,
+      "tested": 0,
+      "quick": 0,
+      "emitted": 0
+     }
+    },
+    {
+     "width": 6,
+     "mask": 3,
+     "phase": 0,
+     "counts": {
+      "original": 91,
+      "ceiling_skip": 14,
+      "endpoint_skip": 73,
+      "bill_skip": 0,
+      "tested": 4,
+      "quick": 0,
+      "emitted": 0
+     }
+    },
+    {
+     "width": 6,
+     "mask": 15,
+     "phase": 0,
+     "counts": {
+      "original": 1365,
+      "ceiling_skip": 1140,
+      "endpoint_skip": 141,
+      "bill_skip": 0,
+      "tested": 84,
+      "quick": 0,
+      "emitted": 0
+     }
+    },
+    {
+     "width": 6,
+     "mask": 63,
+     "phase": 0,
+     "counts": {
+      "original": 12285,
+      "ceiling_skip": 11556,
+      "endpoint_skip": 244,
+      "bill_skip": 485,
+      "tested": 0,
+      "quick": 0,
+      "emitted": 0
+     }
+    }
+   ],
+   "by_width": [
+    {
+     "original": 1088,
+     "ceiling_skip": 0,
+     "endpoint_skip": 120,
+     "bill_skip": 0,
+     "tested": 968,
+     "quick": 920,
+     "emitted": 547
+    },
+    {
+     "original": 9347,
+     "ceiling_skip": 3242,
+     "endpoint_skip": 1308,
+     "bill_skip": 0,
+     "tested": 4797,
+     "quick": 4675,
+     "emitted": 3655
+    },
+    {
+     "original": 45424,
+     "ceiling_skip": 23736,
+     "endpoint_skip": 7051,
+     "bill_skip": 0,
+     "tested": 14637,
+     "quick": 13878,
+     "emitted": 13019
+    },
+    {
+     "original": 202925,
+     "ceiling_skip": 145124,
+     "endpoint_skip": 24270,
+     "bill_skip": 0,
+     "tested": 33531,
+     "quick": 31681,
+     "emitted": 31493
+    },
+    {
+     "original": 653827,
+     "ceiling_skip": 519164,
+     "endpoint_skip": 64048,
+     "bill_skip": 66013,
+     "tested": 4602,
+     "quick": 0,
+     "emitted": 311
+    },
+    {
+     "original": 2367275,
+     "ceiling_skip": 2084874,
+     "endpoint_skip": 149756,
+     "bill_skip": 122364,
+     "tested": 10281,
+     "quick": 0,
+     "emitted": 367
+    }
+   ],
+   "totals": {
+    "original": 3279886,
+    "ceiling_skip": 2776140,
+    "endpoint_skip": 246553,
+    "bill_skip": 188377,
+    "tested": 68816,
+    "quick": 51154,
+    "emitted": 49392
+   },
+   "phases": 54642,
+   "groups": 21574,
+   "empty_before_test": 13270,
+   "nonempty_output": 6707,
+   "largest_family_removed": 12285,
+   "ticks": 242199
+  },
+  {
+   "bits": 33,
+   "examples": [
+    {
+     "width": 2,
+     "mask": 3,
+     "phase": 0,
+     "counts": {
+      "original": 15,
+      "ceiling_skip": 6,
+      "endpoint_skip": 4,
+      "bill_skip": 0,
+      "tested": 5,
+      "quick": 0,
+      "emitted": 5
+     }
+    },
+    {
+     "width": 4,
+     "mask": 127,
+     "phase": 0,
+     "counts": {
+      "original": 405,
+      "ceiling_skip": 324,
+      "endpoint_skip": 27,
+      "bill_skip": 0,
+      "tested": 54,
+      "quick": 54,
+      "emitted": 54
+     }
+    },
+    {
+     "width": 5,
+     "mask": 7,
+     "phase": 0,
+     "counts": {
+      "original": 165,
+      "ceiling_skip": 90,
+      "endpoint_skip": 75,
+      "bill_skip": 0,
+      "tested": 0,
+      "quick": 0,
+      "emitted": 0
+     }
+    },
+    {
+     "width": 6,
+     "mask": 3,
+     "phase": 0,
+     "counts": {
+      "original": 91,
+      "ceiling_skip": 14,
+      "endpoint_skip": 73,
+      "bill_skip": 0,
+      "tested": 4,
+      "quick": 0,
+      "emitted": 4
+     }
+    },
+    {
+     "width": 6,
+     "mask": 15,
+     "phase": 0,
+     "counts": {
+      "original": 1365,
+      "ceiling_skip": 1140,
+      "endpoint_skip": 141,
+      "bill_skip": 0,
+      "tested": 84,
+      "quick": 0,
+      "emitted": 0
+     }
+    },
+    {
+     "width": 6,
+     "mask": 63,
+     "phase": 0,
+     "counts": {
+      "original": 12285,
+      "ceiling_skip": 11556,
+      "endpoint_skip": 244,
+      "bill_skip": 0,
+      "tested": 485,
+      "quick": 485,
+      "emitted": 485
+     }
+    }
+   ],
+   "by_width": [
+    {
+     "original": 1088,
+     "ceiling_skip": 0,
+     "endpoint_skip": 120,
+     "bill_skip": 0,
+     "tested": 968,
+     "quick": 920,
+     "emitted": 968
+    },
+    {
+     "original": 9347,
+     "ceiling_skip": 3242,
+     "endpoint_skip": 1308,
+     "bill_skip": 0,
+     "tested": 4797,
+     "quick": 4675,
+     "emitted": 4797
+    },
+    {
+     "original": 45424,
+     "ceiling_skip": 23736,
+     "endpoint_skip": 7051,
+     "bill_skip": 0,
+     "tested": 14637,
+     "quick": 13878,
+     "emitted": 14637
+    },
+    {
+     "original": 202925,
+     "ceiling_skip": 145124,
+     "endpoint_skip": 24270,
+     "bill_skip": 0,
+     "tested": 33531,
+     "quick": 31681,
+     "emitted": 33501
+    },
+    {
+     "original": 653827,
+     "ceiling_skip": 519164,
+     "endpoint_skip": 64048,
+     "bill_skip": 0,
+     "tested": 70615,
+     "quick": 66013,
+     "emitted": 70511
+    },
+    {
+     "original": 2367275,
+     "ceiling_skip": 2084874,
+     "endpoint_skip": 149756,
+     "bill_skip": 0,
+     "tested": 132645,
+     "quick": 122364,
+     "emitted": 131746
+    }
+   ],
+   "totals": {
+    "original": 3279886,
+    "ceiling_skip": 2776140,
+    "endpoint_skip": 246553,
+    "bill_skip": 0,
+    "tested": 257193,
+    "quick": 239531,
+    "emitted": 256160
+   },
+   "phases": 54642,
+   "groups": 21574,
+   "empty_before_test": 7864,
+   "nonempty_output": 13683,
+   "largest_family_removed": 4095,
+   "ticks": 332309
+  }
+ ],
+ "netlist": [
+  {
+   "bits": 32,
+   "tail_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "inputs": [
+    "clk",
+    "reset_n",
+    "start"
+   ],
+   "internal_bus": 253,
+   "register_expansion_warnings": 28,
+   "checks": "hierarchy, processes, connectivity and no memory cells",
+   "operations": {
+    "$adffe": 7,
+    "$logic_not": 177,
+    "$logic_and": 789,
+    "$logic_or": 209,
+    "$reduce_bool": 75,
+    "$mux": 1736,
+    "$add": 430,
+    "$sdff": 1,
+    "$sdffe": 78,
+    "$ne": 113,
+    "$not": 37,
+    "$reduce_and": 52,
+    "$div": 55,
+    "$eq": 471,
+    "$ge": 265,
+    "$gt": 89,
+    "$le": 294,
+    "$lt": 169,
+    "$mod": 40,
+    "$mul": 126,
+    "$pmux": 131,
+    "$shiftx": 8,
+    "$sub": 352,
+    "$and": 83,
+    "$adff": 3,
+    "$reduce_or": 229,
+    "$shl": 3
+   }
+  },
+  {
+   "bits": 33,
+   "tail_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "inputs": [
+    "clk",
+    "reset_n",
+    "start"
+   ],
+   "internal_bus": 253,
+   "register_expansion_warnings": 39,
+   "checks": "hierarchy, processes, connectivity and no memory cells",
+   "operations": {
+    "$adffe": 7,
+    "$logic_not": 172,
+    "$logic_and": 732,
+    "$logic_or": 189,
+    "$reduce_bool": 70,
+    "$mux": 1531,
+    "$add": 389,
+    "$sdff": 1,
+    "$sdffe": 61,
+    "$ne": 92,
+    "$not": 38,
+    "$reduce_and": 35,
+    "$div": 55,
+    "$eq": 410,
+    "$ge": 251,
+    "$gt": 66,
+    "$le": 281,
+    "$lt": 148,
+    "$mod": 40,
+    "$mul": 105,
+    "$pmux": 114,
+    "$shiftx": 6,
+    "$sub": 280,
+    "$and": 84,
+    "$adff": 3,
+    "$reduce_or": 230,
+    "$shl": 3
+   }
+  }
+ ],
+ "word": [
+  {
+   "bits": 32,
+   "slots": [
+    [
+     62,
+     1
+    ],
+    [
+     75,
+     5
+    ]
+   ],
+   "trace": {
+    "id": 62053906,
+    "mode": 4,
+    "stock": 62,
+    "capacity": 1,
+    "match": 9245,
+    "scan": 4966242,
+    "decoded": 4966284,
+    "armed": 4966285,
+    "request": 4966286,
+    "reply": 4966294,
+    "job": 3,
+    "result": 0
+   }
+  },
+  {
+   "bits": 33,
+   "slots": [
+    [
+     17,
+     3
+    ],
+    [
+     35,
+     4
+    ]
+   ],
+   "trace": {
+    "id": 62053906,
+    "mode": 4,
+    "stock": 17,
+    "capacity": 3,
+    "match": 5314,
+    "scan": 1970172,
+    "decoded": 1970214,
+    "armed": 1970215,
+    "request": 1970216,
+    "reply": 1970224,
+    "job": 3,
+    "result": 1
+   }
+  }
+ ]
+}
