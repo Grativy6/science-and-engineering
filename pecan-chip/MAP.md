@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Short List](../ember-core/the-short-list/MAP.md) with both one-lane readers, compact threshold arithmetic and a fixed two-source receipt guard.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Room to Spare](../ember-core/room-to-spare/MAP.md) with one-lane timings, full interval comparisons and 7,463 replay budgets per format.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Last Crate](../ember-core/the-last-crate/MAP.md) with one-lane cold boots, every pending reset and five examples of how a reader selects a rule.

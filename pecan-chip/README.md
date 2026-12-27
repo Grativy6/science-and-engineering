@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**The Short List**](../ember-core/the-short-list/README.md) · [Try both chip labels](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-short-list/The-Short-List.html) · [Receipt guard](../ember-core/the-short-list/receipts.md)
+
 [**Room to Spare**](../ember-core/room-to-spare/README.md) · [Offline comparison](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/room-to-spare/Room-to-Spare.html) · [Arithmetic and ordering](../ember-core/room-to-spare/design.md)
 
 [**The Last Crate**](../ember-core/the-last-crate/README.md) · [Offline comparison](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-last-crate/The-Last-Crate.html) · [Crate arithmetic](../ember-core/the-last-crate/design.md)

@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>The Short List · Ember Core × PECAN</title>
+<style>
+:root{--ink:#153b34;--soft:#536a60;--pine:#103c33;--dark:#0e302d;--mint:#b6e9bf;--green:#096345;--cream:#f5f1e5;--paper:#fffef7;--edge:#cdd7c9;--apricot:#ffba82;--rust:#98441f;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.46 "Segoe UI",system-ui,sans-serif}
+main{width:min(1150px,94%);margin:auto;padding:17px 0 36px}
+header,footer,.line,.row,.brand,.opts,.pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,.line,.pick{justify-content:space-between}
+header,footer,.cap,.badge{font:700 12px/1.34 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+header{border-bottom:1px solid #cbd4c6;padding-bottom:12px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.big,.value{font:normal 31px/1.12 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(49px,5.5vw,72px);letter-spacing:-.055em}h1 i{color:var(--rust)}h2{font-size:clamp(25px,2.7vw,33px)}h3{font-size:21px}
+.hero{padding:15px 0 17px;align-items:end}.hero p{max-width:500px;padding-bottom:4px}
+.cap,.muted,.hero p{color:var(--soft)}.mono{font:15px/1.4 var(--mono)}.small{font-size:14px}.cap{letter-spacing:.05em}.badge{padding:5px 8px;background:#e2f3da;color:var(--green);border-radius:7px}
+.scores{display:grid;grid-template-columns:1fr 1fr .81fr;gap:14px}
+article,.lab,details{border:1px solid var(--edge);border-radius:18px;background:var(--paper);padding:19px 21px;min-width:0}
+.scores article{padding:15px 19px}
+.big{font-size:clamp(37px,3.6vw,47px);font-variant-numeric:tabular-nums}
+.measure{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 9px}
+.note{background:#f6e0c7;border-color:#e8c7a9;color:#81391e}.note .cap{color:inherit}
+.stick{height:8px;border-radius:3px;background:#e1e8db;position:relative;margin-bottom:8px}.stick span{display:block;height:100%;background:#188261;border-radius:3px}.stick:after{content:"";position:absolute;left:83.3333%;top:-5px;bottom:-5px;border-left:2px solid #163d33}
+.lab{margin:15px 0;padding:21px 23px}.lab h2{margin:4px 0 6px}.lab p{max-width:930px}
+button,select{font:600 14px/1.25 "Segoe UI",system-ui,sans-serif;color:var(--ink);padding:8px 12px;min-height:38px;border:1px solid #aec0b1;border-radius:9px;background:var(--paper);cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+button:hover,select:hover{box-shadow:0 0 0 2px #83aa96}
+:focus-visible{outline:3px solid #d87836;outline-offset:3px}
+.opts{gap:6px}.pick{margin:16px 0 14px}.selector{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0}.selector select{min-width:0}
+.pcb{background-color:#0f3730;background-image:radial-gradient(#47716975 1px,transparent 1px);background-size:14px 14px;border:1px solid #153b32;color:var(--paper);border-radius:15px;padding:17px 23px}
+.pcb .cap{color:var(--mint)}.trace{display:grid;grid-template-columns:1fr .43fr 1fr .43fr 1fr;align-items:center;max-width:880px;margin:22px auto}
+.chip{--chip:#fbbc87;position:relative;padding:12px 10px;border:1.5px solid var(--chip);border-radius:10px;background:var(--dark);text-align:center;box-shadow:inset 0 0 0 4px #1c4940,0 5px 0 #0b2523;min-width:0}
+.chip:before,.chip:after{content:"";position:absolute;left:12%;width:76%;height:7px;background:repeating-linear-gradient(90deg,#decf9c 0 4px,transparent 4px 12px)}
+.chip:before{top:-8px}.chip:after{bottom:-8px}
+.chip b{display:block;font:normal 28px/1.1 Georgia,serif;margin:3px 0 5px}
+.chip em{font:700 13px var(--mono);font-style:normal;color:var(--chip)}
+.chip small{font:13px var(--mono);display:block;color:#f4f6dc}
+.chip.sink{--chip:var(--mint);background:#15483a}
+.wire{position:relative;height:10px;border-block:2px solid #d8af67}
+.wire:after{content:"";position:absolute;background:#d8af67;width:10px;height:10px;right:46%;top:-2px;transform:rotate(45deg);border:1px solid #375447}
+.pcb .hint{font-size:14px;color:#dae7da}.lamp{display:inline-flex;gap:6px;align-items:center;color:var(--mint);font:700 13px var(--mono)}
+.lamp:before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.lamp.off{color:var(--apricot)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+.tile{background:#e2efd9;color:var(--green);border-radius:12px;padding:12px 16px}
+.tile .cap{color:inherit}.tile.halt{background:#f7e9d9;color:#8d431c}.tile.wait{background:#e3ebef;color:#314e65}
+.value{font-size:26px;margin:4px 0}.tile small{font-size:13px}
+#meaning{margin:13px 0 1px;min-height:2.9em;max-width:none}
+details{margin-top:14px}summary{cursor:pointer;font-weight:650;font-size:17px}details p{margin-top:12px;max-width:90ch}
+table{margin:14px 0;border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:7px;border-bottom:1px solid var(--edge)}
+th:first-child,td:first-child{text-align:left}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.state{padding:12px;border:1px solid var(--edge);border-radius:10px;font-size:15px}
+.state strong{display:block;font:700 14px var(--mono);color:var(--rust);margin-bottom:5px}.state.active{background:#d6efda;border-color:#5c9778}
+#manual{margin-top:12px}footer{margin-top:20px}a{color:var(--pine);text-underline-offset:4px}
+@media(max-width:930px){.scores{grid-template-columns:1fr 1fr;gap:10px}.note{grid-column:1/-1;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}.note .measure{margin:0}.note .big{font-size:27px}
+.hero p{max-width:none}.hero{gap:6px}.lab,details{padding:16px}.chip small{font-size:12px}.scores article{padding:12px 14px}.pcb{padding:17px}.cards{gap:7px}.tile{padding:12px}.cap{font-size:11px}.trace{grid-template-columns:1fr .32fr 1fr .32fr 1fr}}
+@media(max-width:640px){header,footer,.cap,.badge{font-size:11px;letter-spacing:.025em}.states{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.tile{display:grid;grid-template-columns:1fr 1fr;gap:5px 6px;align-items:center}.tile small{grid-column:1/-1}.value{font-size:22px;margin:0}.chip b{font-size:21px}.chip{padding:12px 3px}.chip em,.chip small{font-size:11px}.trace{grid-template-columns:1fr .16fr 1fr .16fr 1fr}.wire:after{display:none}.pcb{padding:12px 10px}.pick{gap:8px}.selector{width:100%}.selector select{flex-grow:1}}
+@media(max-width:500px){.hero{padding:11px 0 14px}.big{font-size:clamp(26px,7.3vw,36px)}.measure{gap:4px}.measure .cap{display:block}.scores .small{font-size:13px}.scores article{padding:11px 9px;border-radius:13px}.note .big{font-size:24px}
+.lab,details{padding:13px 11px}.lab>p{font-size:15px}.opts{gap:5px}button,select{font-size:13px;padding:8px 9px}.chip b{font-size:18px}.chip small,.chip em{font-size:10px;line-height:1.4}.hint{font-size:13px!important}.chip:before,.chip:after{background-size:9px 7px}.pcb .line{gap:6px}th,td{font-size:12px;padding:7px 2px}footer{gap:15px}}
+</style></head>
+<body><main>
+<header><span class="brand"><svg width="36" height="31" viewBox="0 0 36 31" aria-hidden="true"><path fill="#174e42" d="M2 8h19l13 9-13 12H2z"/><circle cx="22" cy="18" r="3.5" fill="#f5f1e5"/><path d="M8 14h7M8 18h7M8 22h7" stroke="#e0e8c3" stroke-width="2"/><circle cx="29" cy="7" r="6" fill="#d9844e"/></svg> Ember Core × PECAN</span><span>One phase lane &nbsp; / &nbsp; Digital bench</span></header>
+<div class="line hero"><h1>The Short <i>List</i></h1><p>One lane brings both readers under <b>150,000 ticks</b>. Now try giving PECAN a nametag and a short list of which receipts it will accept next.</p></div>
+<div id="scores" class="scores"></div>
+<section class="lab">
+<div class="cap">01 &nbsp; / &nbsp; Recorded chip trials</div>
+<h2>Can a copied name ask a question?</h2>
+<p>Ember proposes a tray count. Cinder passes the request to PECAN. The owner still has to confirm. Compare a guard that reads only the labels with one that also checks the local chip ports.</p>
+<div class="pick">
+<div id="picks" class="opts"></div>
+<label class="selector"><span class="cap">All 28</span><select id="scenario" aria-label="Choose an observed trial"></select></label>
+</div>
+<div class="pcb">
+<div class="line"><b class="cap">Permitted route &nbsp; / &nbsp; Tray count only</b><span id="lamp" class="lamp"></span></div>
+<div class="trace">
+<div class="chip"><em>Chip 01</em><b>Ember</b><small>Propose</small></div><div class="wire"></div>
+<div class="chip"><em>Chip 02</em><b>Cinder</b><small>Pass on</small></div><div class="wire"></div>
+<div class="chip sink"><em>Reader 05</em><b>PECAN</b><small>Check</small></div>
+</div>
+<div class="line"><span class="hint" id="observed"></span><span class="cap" id="pulse"></span></div>
+</div>
+<div aria-live="polite"><div class="cards" id="result"></div><p id="meaning"></p></div>
+</section>
+<details open><summary>02 &nbsp; / &nbsp; Drive the two bits yourself</summary>
+<p>First close the window for one quiet tick. Open it, then tap the chips in order. The four states below show what the small guard remembers. A wrong receipt closes this turn. The output here is a proposal to the reader.</p>
+<div class="states" id="states"></div>
+<div class="opts" id="manual"><button id="quiet">Close window</button><button id="grant">Open window</button><button id="ember">Ember</button><button id="cinder">Cinder</button><button id="copy">Bus copy</button><button id="cut">Reset</button></div>
+<p id="step" aria-live="polite"></p>
+</details>
+<details><summary>03 &nbsp; / &nbsp; Where the ticks went</summary><div id="ledger"></div>
+<p>The narrow tray counter adds a rectangle in one step. The crate counter skips impossible phases and counts the single-crate exceptions at the stock levels where a row can change. Original address order returns during 7,424 private ticks on every startup.</p>
+<p>The compact reader rose from 7,438 to 8,735 abstract operations. The separate receipt guard uses two state bits and 33 abstract operations for one fixed route. Neither figure measures physical size. The ready times assume a stable saved word and neutral controls.</p>
+</details>
+<footer><a href="design.md">Counter arithmetic</a><a href="receipts.md">Nametag and trust</a><a href="README.md">Test results</a><a href="../room-to-spare/Room-to-Spare.html">Room to Spare</a></footer>
+</main>
+<script>
+const data={"builds":[{"bits":32,"previous":272472,"ready":132809,"reply":132818,"operations":8735,"prior_ops":7438,"before":[255,255,255,5388,30631,20659,8877,66392,132292],"after":[255,255,255,5388,30631,20659,8877,15522,43499]},{"bits":33,"previous":146687,"ready":146687,"reply":146696,"operations":6618,"prior_ops":6618,"before":[255,255,255,248,5260,20157,4486,15522,92778],"after":[255,255,255,248,5260,20157,4486,15522,92778]}],"rows":[{"test":"current","request":1,"names_only":1,"word":3,"visible":1,"tick":11},{"test":"again","request":0,"names_only":0,"word":-1,"visible":0,"tick":0},{"test":"bus","request":0,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"swapped","request":0,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"copied second","request":0,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"collision","request":0,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"wrong order","request":0,"names_only":0,"word":-1,"visible":0,"tick":0},{"test":"different destination","request":0,"names_only":0,"word":-1,"visible":0,"tick":0},{"test":"different action","request":0,"names_only":0,"word":-1,"visible":0,"tick":0},{"test":"duplicate first","request":0,"names_only":0,"word":-1,"visible":0,"tick":0},{"test":"withdrawn before second","request":0,"names_only":0,"word":-1,"visible":0,"tick":0},{"test":"old continuation","request":0,"names_only":0,"word":-1,"visible":0,"tick":0},{"test":"wrong confirmation","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"no confirmation","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"late confirmation","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"veto 1","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"veto 2","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"veto 3","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"veto 4","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"veto 5","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"veto 6","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"veto 7","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"veto 8","request":1,"names_only":1,"word":-1,"visible":0,"tick":0},{"test":"cut after first","request":0,"names_only":0,"word":-1,"visible":0,"tick":0},{"test":"cut after second","request":0,"names_only":0,"word":-1,"visible":0,"tick":0},{"test":"fresh grant","request":1,"names_only":1,"word":3,"visible":1,"tick":11},{"test":"stale marked live","request":1,"names_only":1,"word":3,"visible":1,"tick":11},{"test":"history holds","request":1,"names_only":1,"word":65535,"visible":1,"tick":11}]};
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+const c=data.builds[0];
+for(const v of data.builds){
+ $('scores').insertAdjacentHTML('beforeend',`<article><div class="line"><h3>${v.bits===32?'Compact':'General'}</h3><span class="badge">${v.bits} bits</span></div>
+ <div class="measure"><b class="big">${fmt(v.ready)}</b><span class="cap">ticks to ready</span></div>
+ <div class="stick"><span style="width:${v.ready/1800}%"></span></div>
+ <div class="line small"><span>${fmt(150000-v.ready)} under</span><span class="muted">Reply ${fmt(v.reply)}</span></div></article>`);
+}
+$('scores').insertAdjacentHTML('beforeend',`<article class="note"><div class="cap">Compact · ticks saved</div><div class="measure"><b class="big">${fmt(c.previous-c.ready)}</b><span class="cap">51.3%</span></div><p class="small">One lane, same private replay, no lookup table.</p></article>`);
+function td(name,b,a){return '<tr><td>'+name+'</td><td>'+fmt(b)+'</td><td>'+fmt(a)+'</td><td>'+fmt(b-a)+'</td></tr>'}
+$('ledger').innerHTML='<table><thead><tr><th>Compact</th><th>Before</th><th>After</th><th>Saved</th></tr></thead><tbody>'+td('Narrow trays',c.before[7],c.after[7])+td('Crates',c.before[8],c.after[8])+td('Other ticks',c.previous-c.before[7]-c.before[8],c.ready-c.after[7]-c.after[8])+td('Ready',c.previous,c.ready)+'</tbody></table>';
+const names={'current':'Live chips','again':'Same turn twice','bus':'Bus copy','swapped':'Swapped ports','copied second':'Copied second receipt','collision':'Port conflict','wrong order':'Out of order','different destination':'Wrong reader','different action':'Wrong action','duplicate first':'Repeated first step','withdrawn before second':'Early withdrawal','old continuation':'Yesterday’s second step','wrong confirmation':'Different owner action','no confirmation':'No confirmation','late confirmation':'Confirmation after close','cut after first':'Reset after Ember','cut after second':'Reset after Cinder','fresh grant':'Fresh grant after reset','stale marked live':'Stale marked live','history holds':'History holds'};
+const guide={
+ 'current':['Both local ports supplied the expected receipts.','This saved history allows the tray answer. The owner confirmed it and kept permission through the final edge.'],
+ 'again':['Both chips repeated the sequence in the same turn.','The first request consumed the opportunity. A second pair cannot spend it again.'],
+ 'bus':['The motherboard repeated both correct labels.','The labels pass the names-only check. The actual guard sees no live chip signals, so no request reaches the reader.'],
+ 'swapped':['The correct names arrived on opposite ports.','A name can match even when the source is wrong. The port check rejects this pair.'],
+ 'copied second':['Ember was live. The second label came from the bus.','Each step needs its own local source. A genuine first receipt cannot vouch for a copied second one.'],
+ 'collision':['The second event carried a conflicting port code.','The local interface must identify a single permitted source at each step.'],
+ 'wrong order':['Cinder arrived before Ember.','Both names belong to the route. The first receipt arrived in the wrong state, closing the turn.'],
+ 'different destination':['Ember named reader 04.','The message is for another reader. PECAN 05 rejects it even when the sender is live.'],
+ 'different action':['Cinder changed the action to a stock movement.','The only permitted action here is a tray question. No movement or write was issued.'],
+ 'duplicate first':['Ember arrived twice before Cinder.','A repeated proposal closes the current turn.'],
+ 'withdrawn before second':['Permission dropped between the two receipts.','Restoring permission does not restore the unfinished route.'],
+ 'old continuation':['Only Cinder arrived in a new window.','The new turn must begin with Ember. Yesterday’s first step cannot carry over.'],
+ 'wrong confirmation':['The owner confirmed a different action.','The requested tray question and the approved action must agree.'],
+ 'no confirmation':['Both chips passed. The owner stayed quiet.','A proposal can reach the reader without permission to publish a reply.'],
+ 'late confirmation':['The owner confirmed after the turn closed.','The earlier proposal was discarded when permission dropped. A new turn needs both chips again.'],
+ 'cut after first':['Reset followed the first receipt.','Only Cinder arrived after restart. The old open grant could not resume this route.'],
+ 'cut after second':['Reset followed the second receipt. The old grant stayed high.','The trace shows the restart. Even an entire pair after reset cannot open a new turn on the old high signal.'],
+ 'fresh grant':['After restart, the grant closed and reopened.','Both live receipts and a fresh owner confirmation permit a new answer.'],
+ 'stale marked live':['The local interface wrongly marked both old receipts as live.','This is the limit. The input pins look identical to the live trial. The guard accepts both. A trustworthy source has to tell PECAN which handoff is current.'],
+ 'history holds':['The same question used a different saved record.','The owner approved the question. The possible histories disagree on the tray count, so PECAN visibly answers Hold. Silence would produce no pulse.']
+};
+const vetoes=Array.from({length:8},(_,i)=>'veto '+(i+1));
+vetoes.forEach((v,i)=>{names[v]=i===7?'Final veto':'Withdraw at +'+(i+1);guide[v]=['Permission dropped '+(i+1)+' ticks after the proposal.',i===7?'Withdrawal wins on the very edge when the answer would have appeared. No visible pulse leaves the reader.':'Both receipts passed. Withdrawal before release suppressed the reader’s answer.']});
+for(const v of data.rows)$('scenario').add(new Option(names[v.test],v.test));
+for(const key of ['current','bus','veto 8','history holds','stale marked live']){
+ const b=document.createElement('button');b.textContent=names[key];b.dataset.code=key;b.onclick=()=>choose(key);$('picks').append(b);
+}
+const card=(title,value,hint,style)=>`<div class="tile ${style}"><span class="cap">${title}</span><div class="value">${value}</div><small>${hint}</small></div>`;
+function choose(id){
+ const t=data.rows.find(v=>v.test===id);
+ $('scenario').value=id;
+ for(const b of $('picks').children)b.setAttribute('aria-pressed',b.dataset.code===id);
+ $('lamp').textContent=t.request?'Request sent':'Route closed';
+ $('lamp').classList.toggle('off',!t.request);
+ $('observed').textContent=guide[id][0];
+ $('pulse').textContent=t.visible?'Reply · tick '+t.tick:'No reply pulse';
+ $('result').innerHTML=card('Names only',t.names_only?'Would pass':'Blocked','Comparison only',t.names_only?'':'halt')+
+  card('Names + ports',t.request?'Passed':'Blocked','Actual guard',t.request?'':'halt')+
+  card('Reader output',t.visible?t.word===65535?'Hold':t.word+' trays':'Silent',t.visible?'Visible reply':'No strobe',t.visible?(t.word===65535?'wait':''):'halt');
+ $('meaning').textContent=guide[id][1];
+}
+$('scenario').onchange=e=>choose(e.target.value);choose('bus');
+const states=['Locked','Ready','Expect Ember','Expect Cinder'];
+let phase=0;
+function set(n,text){
+ phase=n;$('states').innerHTML=states.map((s,i)=>`<div class="state ${n===i?'active':''}"><strong>${i.toString(2).padStart(2,'0')}</strong>${s}</div>`).join('');
+ $('step').textContent=phase.toString(2).padStart(2,'0')+' · '+text;
+}
+$('quiet').onclick=()=>set(1,'Quiet tick with the grant closed. Ready to open a new window.');
+$('grant').onclick=()=>phase===1?set(2,'New grant. Waiting for Ember.'):set(phase,phase===0?'A high grant cannot unlock the gate. First close the window.':'The grant is still open. No new receipt arrived.');
+$('ember').onclick=()=>phase===2?set(3,'Ember arrived on port 01. Cinder is next.'):set(0,'Unexpected Ember receipt. Open a fresh turn.');
+$('cinder').onclick=()=>phase===3?set(0,'Proposal sent once. The reader still needs independent owner approval.'):set(0,'No current Ember proposal. The turn is locked.');
+$('copy').onclick=()=>set(0,'The copy came from the motherboard. No local source vouched for it.');
+$('cut').onclick=()=>set(0,'Reset erased the unfinished pair. A high grant alone cannot reopen it.');
+set(0,'Close the window to start. The two-bit exercise assumes a valid destination, action and policy.');
+</script></body></html>
