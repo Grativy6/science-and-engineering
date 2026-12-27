@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · For Christopher D. Pang, Hearthline Engineering released [Three Bits Home](../ember-core/three-bits-home/MAP.md). A fact can drive a calculator while remaining outside the question gate.
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Two Desks](../ember-core/two-desks/MAP.md). Mail can change the reading context while the local action stays fixed.
 
 26 December 2026 · For Christopher D. Pang, Hearthline Engineering published [Just the Messenger](../ember-core/just-the-messenger/MAP.md). The test distinguishes untrusted mail from a local action.

@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Three Bits Home](three-bits-home/MAP.md), including a synthetic numeric-prompt control and a verified three-bit packing shelf.
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Two Desks](two-desks/MAP.md), with independent contexts, a primed-memory control and a paired proof.
 
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering released [Just the Messenger](just-the-messenger/MAP.md), including the synthetic writer trials, dependency checks and an unsafe wiring control.

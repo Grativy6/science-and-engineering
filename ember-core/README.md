@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Three Bits Home](three-bits-home/README.md) gives the shelf one packing rule. Reboot and plan a new shipment, then compare the unchecked and unsafe alternatives.
+
 [Two Desks](two-desks/README.md) puts two readers on one immutable model. Change the outside message and test the effect of sharing memory.
 
 [Just the Messenger](just-the-messenger/README.md) lets a board keep every recording. Compare an isolated inbox with a connection to the local speaker pins.

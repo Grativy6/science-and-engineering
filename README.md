@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Three Bits Home**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/three-bits-home/Three-Bits-Home.html) · Keep a packing rule from an outside letter. Can the sender also steer a local question? [Try the controls](ember-core/three-bits-home/README.md)
+
 [**Two Desks**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/two-desks/Two-Desks.html) · Can Ember read outside mail without letting it spend a local permission? [Rebuild both contexts](ember-core/two-desks/README.md)
 
 [**Just the Messenger**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/just-the-messenger/Just-the-Messenger.html) · Give the board a copy of every request. Can it spend the next grant? [Run the three-gate experiment](ember-core/just-the-messenger/README.md)

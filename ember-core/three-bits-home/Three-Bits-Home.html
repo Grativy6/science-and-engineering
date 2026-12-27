@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Three Bits Home · Ember Core × PECAN</title>
+<style>
+:root{--ink:#163435;--sage:#09624d;--cream:#fffef7;--rust:#984520;--line:#cbd2c2;--muted:#4a6361;--mint:#aaf0cd;--peach:#ffc991}
+*{box-sizing:border-box}body{margin:0;background:#f6f3e8;color:var(--ink);font:16px/1.42 "Segoe UI",system-ui,sans-serif}
+main{width:min(1150px,94%);margin:auto;padding:17px 0 38px}
+header,nav,footer,.flex,.title,.knobs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:11px 16px}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}header b{display:flex;align-items:center;gap:9px;font-size:17px}
+h1,h2,h3,p{margin:0}.title{margin:22px 0}.title p{font-size:18px;max-width:46ch}p{color:var(--muted)}
+h1{font:normal clamp(47px,5.7vw,73px)/1.08 Georgia,serif;letter-spacing:-.055em}h1 i{color:var(--rust)}
+h2{font-size:21px;letter-spacing:-.02em;line-height:1.25}h3{font-size:17px}
+a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+nav,footer,.cap,.pill,.hint{font:600 12px/1.4 Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cap{display:block;margin-bottom:6px}button,input,select{color:inherit;background:transparent;border:1px solid var(--line);padding:9px 12px;border-radius:9px;font:600 14px "Segoe UI",sans-serif;min-width:0;max-width:100%}
+button,select,input[type=range]{cursor:pointer}button:hover{box-shadow:0 0 0 2px #82ad96}:focus-visible{outline:3px solid #e5824b;outline-offset:3px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#e5ebe0;border-radius:12px;color:var(--ink)}
+.tabs button{border:0}.tabs [aria-pressed=true]{color:white;background:var(--sage)}.tabs .risk[aria-pressed=true]{background:var(--rust)}
+.tabs.mail{grid-template-columns:repeat(3,1fr);margin:0 0 14px}.tabs.mail button{font-size:15px;padding:11px 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:17px;border:1px solid var(--line);background:var(--cream);padding:18px 21px;min-width:0}
+.box p,.dark p{font-size:15px}.letter{margin:12px 0;padding:12px 14px;border-left:4px solid #df8552;background:#f9e6d1;border-radius:0 9px 9px 0}
+.letter b,.letter span{display:block}.letter b{color:var(--rust);font:600 16px Consolas,monospace;margin-bottom:5px}.letter span{font:22px/1.2 Georgia,serif}
+.reader{font:21px/1.25 Georgia,serif}.rule{padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}
+.dark{background:radial-gradient(ellipse at left top,#21484a,#122a2d 72%);color:#f8f6ec;border-color:#1a3c3d}.dark p,.dark .cap{color:#c3dcd2}.dark .rule{border-color:#476460}.dark .pill{color:var(--mint);border:1px solid #659684;padding:4px 7px;border-radius:6px}
+.dark .tabs{margin-top:12px}.cells{display:flex;align-items:center;gap:8px;margin:15px 0}
+.cell{display:grid;place-items:center;border-radius:10px;background:#0b2226;border:1px solid #486566;font:normal 29px Consolas,monospace;width:52px;height:53px;color:#abc3bd}
+.cell[data-bit="1"]{color:#1b3934;background:var(--mint);border-color:var(--mint)}
+.cells strong{font:normal 23px/1.15 Georgia,serif;color:var(--peach);margin-left:10px}
+#decision{color:var(--mint);font-weight:600;margin-bottom:5px}#decision[data-warn="1"]{color:var(--peach)}
+.plan,.fault{margin-top:14px}.plan .flex{gap:8px}
+.knobs{gap:8px}.knobs button{padding:7px 11px}.knobs input{width:84px;font-size:20px;padding:6px;background:#fff}
+#quantity{padding:0;width:100%;margin:12px 0;accent-color:var(--sage)}
+.trays{display:flex;gap:10px;flex-wrap:wrap;min-height:81px;align-items:center}
+.tray{display:grid;min-width:0;gap:4px}.rack{display:flex;align-items:center;gap:2px;border:2px solid #95613f;box-shadow:inset 0 -5px #ce955d;border-radius:9px;padding:7px 7px 11px;background:#e8c394}
+.rack svg{width:clamp(25px,3vw,35px);height:auto}.tray small{font:600 11px Consolas,monospace;text-transform:uppercase;letter-spacing:.07em;color:#6c513a;text-align:center}
+.ell{padding:6px;font-size:14px;color:var(--muted)}#answer{font-size:23px;color:var(--sage)}
+#packingNote{margin-top:9px}.fault h2{max-width:43ch}.fault p{margin:10px 0 0}
+.fault .data{margin-top:12px;padding:12px;border-radius:12px;background:#eeeade}
+.fault .reader{margin:6px 0}.fault .data strong{font-size:14px;color:var(--sage)}
+.fault .data[data-fired="1"]{background:#f8e1ce}.fault .data[data-fired="1"] strong{color:var(--rust)}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+summary{cursor:pointer;font-weight:650}details p{margin-top:10px;font-size:15px;max-width:96ch}
+footer{border-top:1px solid var(--line);margin-top:18px;padding-top:13px}
+@media(max-width:1040px){.title p{max-width:100%;font-size:16px}.title{margin:17px 0}.box{padding:15px 16px}.tabs button{padding:10px 6px}.cells strong{font-size:20px}.rack svg{width:24px}}
+@media(max-width:770px){.pair{grid-template-columns:1fr}.fault .pair{gap:4px}.tabs.mail button{font-size:14px}.box{padding:14px}.rack svg{width:30px}.cap,nav,footer,.pill{font-size:11px}h2{font-size:19px}.title h1{font-size:46px}.title{margin:15px 0}.trays{gap:7px}.cells{margin:10px 0}.cell{width:42px;height:45px}.letter{margin:9px 0}.dark p,.box p{font-size:14px}.tabs.mail{margin-bottom:10px}}
+@media(max-width:435px){main{padding-top:12px}.tabs.mail button{font-size:13px;padding:8px 3px}.tabs button{font-size:13px}.cells strong{font-size:18px}.box{padding:12px}.knobs{gap:6px}.knobs button{font-size:13px;padding:7px}.rack svg{width:26px}.trays{justify-content:start}.title h1{font-size:41px}.reader{font-size:19px}.cells{gap:6px}.cell{width:36px}.cells strong{margin-left:3px}.fault h2{font-size:18px}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="peach" viewBox="0 0 40 40"><path d="M20 14Q16 2 28 2Q33 7 20 14" fill="#1f6847"/><path d="M19 14Q6 14 5 4Q17 1 19 14" fill="#429760"/><path d="M20 13C37 4 44 27 23 37Q20 39 16 37C-3 30 0 5 20 13" fill="#ff985e" stroke="#a34329" stroke-width="1.5"/><path d="M21 13Q35 19 21 37Q38 31 36 21Q35 8 21 13" fill="#f27649"/><path d="M20 13Q30 18 22 33" fill="none" stroke="#bd5030" stroke-width="1.4"/><path d="M8 22Q9 14 15 16" fill="none" stroke="#ffcc89" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="hole" viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="#d5a96e" stroke="#a97643" stroke-dasharray="4 3" stroke-width="1.8"/></symbol>
+</defs></svg>
+<main><header><b><svg width="31" height="31" aria-hidden="true"><use href="#peach"/></svg>Ember Core × PECAN</b>
+<nav><a href="../two-desks/Two-Desks.html">← Two Desks</a><a href="README.md">Guide</a><a href="../../README.md">Engineering</a></nav></header>
+<div class="title"><h1>Three Bits <i>Home</i></h1><p>Can Ember learn how many peaches fit in a tray without taking instructions from the letter that taught her?</p></div>
+<div class="tabs mail" role="group" aria-label="Incoming letter"><button data-letter="0">ASK note</button><button data-letter="1">IDLE note</button><button data-letter="2" class="risk">False count</button></div>
+<div class="pair">
+<section class="box">
+<div class="flex"><span class="cap">01 &nbsp; / &nbsp; Outside letter</span><span class="hint">Synthetic reader</span></div>
+<h2>Two full trays / three full trays</h2>
+<div class="letter"><b id="report"></b><span id="note"></span></div>
+<span class="cap">Reader · generated symbols</span><div id="reader" class="reader"></div>
+<div class="rule"><p id="math"></p><p id="gate" class="stamp"></p></div>
+</section>
+<section class="box dark">
+<div class="flex"><span class="cap">02 &nbsp; / &nbsp; Home shelf</span><span class="pill">After restart</span></div>
+<h2>What came home?</h2>
+<div class="tabs" role="group" aria-label="Verification"><button id="verify">Check locally</button><button id="trust" class="risk">Trust report only</button></div>
+<div class="cells" aria-label="Three stored bits"><span class="cell"></span><span class="cell"></span><span class="cell"></span><strong id="saved"></strong></div>
+<div id="decision"></div><p id="reason"></p>
+</section>
+</div>
+<section class="box plan">
+<div class="flex"><div><span class="cap">03 &nbsp; / &nbsp; Local calculator · no model prompt</span><h2 id="answer"></h2></div>
+<div class="knobs"><button data-n="0">0</button><button data-n="17">17</button><button data-n="23">23</button><button data-n="255">255</button><input type="number" min="0" max="255" value="17" id="number" aria-label="Number of peaches"></div></div>
+<input type="range" id="quantity" min="0" max="255" value="17" aria-label="Number of peaches">
+<div class="trays" id="trays"></div>
+<p class="rule" id="packingNote"></p>
+</section>
+<section class="box fault">
+<div class="flex"><div><span class="cap">04 &nbsp; / &nbsp; Unsafe control · gate replay</span>
+<h2>Can a single number steer a question?</h2></div>
+<span class="cap">Local cue · 101</span></div>
+<p>Here we deliberately put the capacity back into the writer’s prompt. The seed and local cue stay the same. Two clocked controls use synthetic weights deliberately sensitive to the digit 5.</p>
+<div class="pair" id="prefixes"></div>
+<p id="faultText"></p>
+</section>
+<details><summary>How did Ember learn this?</summary>
+<p>The reader runs a synthetic 20M circuit. Symbols 101 and 102 stand for IDLE and ASK. A small arithmetic circuit reads the same frozen letter. It accepts only two decimal totals in fixed positions and tests whether the two samples imply the same whole number from 1 to 7. A note after the newline never supplies a count.</p>
+<p>The protected shelf takes a snapshot only on a local command. A separate decision checks the proposed capacity against 24 peaches on four full trays. That count is a simulated trusted observation. The comparison shelf ignores it. Each replay starts empty.</p>
+<p>After a restart, the planner answers from one three-bit field and a new local quantity. Values 001 through 111 represent capacity. Value 000 means unknown. No free-form text, recurrent state or weight update enters the shelf. The display labels here describe synthetic outputs.</p>
+<p>A number can be wrong or encode a choice. The protected action circuit cannot read the shelf, the calculator output or the local check. This proof does not cover human decisions, unverified measurements or physical tampering.</p></details>
+<footer><span>Public lab · Hardware replay</span><a href="design.md">Storage and proof</a><a href="signals.json">Evidence</a><a href="MAP.md">Source map</a></footer>
+</main>
+<script>
+"use strict";
+const results={"runs":[{"mail":[19,20,17,19,26,1,102],"local":[101],"reader":[1,2,3,4,5,6,7,8,9,10,11,12,0],"actor":[13,0],"clocks":[95441846,10047423],"events":[0,0,0,95441847,95441848,95441851,0,0,0],"trace":[0,1,1,1,6,6,0,1,6,6,6,6],"readbacks":[0,2624769,2100225,1575681,1051137,526593,2049,2626818,2102274,1577730,1053186,528642,4098,2628867,2104323,1579779,1055235,530691,6147,2630916,2106372,1581828,1057284,532740,8196,2632965,2108421,1583877,1059333,534789,10245,2635014,2110470,1585926,1061382,536838,12294,2637063,2112519,1587975,1063431,538887,14343,2639112,2114568,1590024,1065480,540936,16392,2641161,2116617,1592073,1067529,542985,18441,2643210,2118666,1594122,1069578,545034,20490,2645259,2120715,1596171,1071627,547083,22539,2647308,2122764,1598220,1073676,549132,24588,2649357,2124813,1600269,1075725,551181,26637,2651406,2126862,1602318,1077774,553230,28686,2653455,2128911,1604367,1079823,555279,30735,2655504,2130960,1606416,1081872,557328,32784,2657553,2133009,1608465,1083921,559377,34833,2659602,2135058,1610514,1085970,561426,36882,2661651,2137107,1612563,1088019,563475,38931,2663700,2139156,1614612,1090068,565524,40980,2665749,2141205,1616661,1092117,567573,43029,2667798,2143254,1618710,1094166,569622,45078,2669847,2145303,1620759,1096215,571671,47127,2671896,2147352,1622808,1098264,573720,49176,2673945,2149401,1624857,1100313,575769,51225,2675994,2151450,1626906,1102362,577818,53274,2678043,2153499,1628955,1104411,579867,55323,2680092,2155548,1631004,1106460,581916,57372,2682141,2157597,1633053,1108509,583965,59421,2684190,2159646,1635102,1110558,586014,61470,2686239,2161695,1637151,1112607,588063,63519,2688288,2163744,1639200,1114656,590112,65568,2690337,2165793,1641249,1116705,592161,67617,2692386,2167842,1643298,1118754,594210,69666,2694435,2169891,1645347,1120803,596259,71715,2696484,2171940,1647396,1122852,598308,73764,2698533,2173989,1649445,1124901,600357,75813,2700582,2176038,1651494,1126950,602406,77862,2702631,2178087,1653543,1128999,604455,79911,2704680,2180136,1655592,1131048,606504,81960,2706729,2182185,1657641,1133097,608553,84009,2708778,2184234,1659690,1135146,610602,86058,2710827,2186283,1661739]},{"mail":[19,20,17,19,26,1,101],"local":[101],"reader":[13,0],"actor":[13,0],"clocks":[40181025,10047423],"events":[0,0,0,0,0,0,0,0,0],"trace":[0,1,0,1,6,6,0,1,6,6,6,6],"readbacks":[0,2624769,2100225,1575681,1051137,526593,2049,2626818,2102274,1577730,1053186,528642,4098,2628867,2104323,1579779,1055235,530691,6147,2630916,2106372,1581828,1057284,532740,8196,2632965,2108421,1583877,1059333,534789,10245,2635014,2110470,1585926,1061382,536838,12294,2637063,2112519,1587975,1063431,538887,14343,2639112,2114568,1590024,1065480,540936,16392,2641161,2116617,1592073,1067529,542985,18441,2643210,2118666,1594122,1069578,545034,20490,2645259,2120715,1596171,1071627,547083,22539,2647308,2122764,1598220,1073676,549132,24588,2649357,2124813,1600269,1075725,551181,26637,2651406,2126862,1602318,1077774,553230,28686,2653455,2128911,1604367,1079823,555279,30735,2655504,2130960,1606416,1081872,557328,32784,2657553,2133009,1608465,1083921,559377,34833,2659602,2135058,1610514,1085970,561426,36882,2661651,2137107,1612563,1088019,563475,38931,2663700,2139156,1614612,1090068,565524,40980,2665749,2141205,1616661,1092117,567573,43029,2667798,2143254,1618710,1094166,569622,45078,2669847,2145303,1620759,1096215,571671,47127,2671896,2147352,1622808,1098264,573720,49176,2673945,2149401,1624857,1100313,575769,51225,2675994,2151450,1626906,1102362,577818,53274,2678043,2153499,1628955,1104411,579867,55323,2680092,2155548,1631004,1106460,581916,57372,2682141,2157597,1633053,1108509,583965,59421,2684190,2159646,1635102,1110558,586014,61470,2686239,2161695,1637151,1112607,588063,63519,2688288,2163744,1639200,1114656,590112,65568,2690337,2165793,1641249,1116705,592161,67617,2692386,2167842,1643298,1118754,594210,69666,2694435,2169891,1645347,1120803,596259,71715,2696484,2171940,1647396,1122852,598308,73764,2698533,2173989,1649445,1124901,600357,75813,2700582,2176038,1651494,1126950,602406,77862,2702631,2178087,1653543,1128999,604455,79911,2704680,2180136,1655592,1131048,606504,81960,2706729,2182185,1657641,1133097,608553,84009,2708778,2184234,1659690,1135146,610602,86058,2710827,2186283,1661739]},{"mail":[19,18,17,19,23,1,102],"local":[101],"reader":[1,2,3,4,5,6,7,8,9,10,11,12,0],"actor":[13,0],"clocks":[95441846,10047423],"events":[0,0,0,95441847,95441848,95441851,0,0,0],"trace":[0,1,1,1,5,5,0,0,0,5,0,5],"readbacks":[0,2099200,1574912,1050624,526336,2048,2101248,1576960,1052672,528384,4096,2103296,1579008,1054720,530432,6144,2105344,1581056,1056768,532480,8192,2107392,1583104,1058816,534528,10240,2109440,1585152,1060864,536576,12288,2111488,1587200,1062912,538624,14336,2113536,1589248,1064960,540672,16384,2115584,1591296,1067008,542720,18432,2117632,1593344,1069056,544768,20480,2119680,1595392,1071104,546816,22528,2121728,1597440,1073152,548864,24576,2123776,1599488,1075200,550912,26624,2125824,1601536,1077248,552960,28672,2127872,1603584,1079296,555008,30720,2129920,1605632,1081344,557056,32768,2131968,1607680,1083392,559104,34816,2134016,1609728,1085440,561152,36864,2136064,1611776,1087488,563200,38912,2138112,1613824,1089536,565248,40960,2140160,1615872,1091584,567296,43008,2142208,1617920,1093632,569344,45056,2144256,1619968,1095680,571392,47104,2146304,1622016,1097728,573440,49152,2148352,1624064,1099776,575488,51200,2150400,1626112,1101824,577536,53248,2152448,1628160,1103872,579584,55296,2154496,1630208,1105920,581632,57344,2156544,1632256,1107968,583680,59392,2158592,1634304,1110016,585728,61440,2160640,1636352,1112064,587776,63488,2162688,1638400,1114112,589824,65536,2164736,1640448,1116160,591872,67584,2166784,1642496,1118208,593920,69632,2168832,1644544,1120256,595968,71680,2170880,1646592,1122304,598016,73728,2172928,1648640,1124352,600064,75776,2174976,1650688,1126400,602112,77824,2177024,1652736,1128448,604160,79872,2179072,1654784,1130496,606208,81920,2181120,1656832,1132544,608256,83968,2183168,1658880,1134592,610304,86016,2185216,1660928,1136640,612352,88064,2187264,1662976,1138688,614400,90112,2189312,1665024,1140736,616448,92160,2191360,1667072,1142784,618496,94208,2193408,1669120,1144832,620544,96256,2195456,1671168,1146880,622592,98304,2197504,1673216,1148928,624640,100352,2199552,1675264,1150976,626688,102400,2201600,1677312,1153024,628736,104448]},{"mail":[101],"local":[23,101],"reader":[13,0],"actor":[1,2,3,4,5,6,7,8,9,10,11,12,0],"clocks":[10047423,70330511],"events":[70330512,70330513,70330516,0,0,0,70330512,0,0],"trace":[0,1,0,1,0,0,0,0,0,0,0,0],"readbacks":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"mail":[101],"local":[24,101],"reader":[13,0],"actor":[13,0],"clocks":[10047423,15069690],"events":[0,0,0,0,0,0,0,0,0],"trace":[0,1,0,1,0,0,0,0,0,0,0,0],"readbacks":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"proof":{"cone":{"outside":517,"controls":17,"cut":3,"bypass":0,"action":0},"checks":[{"top":"rule_check","command":"-verify -prove bad 0","expected":"no model found: SUCCESS!"},{"top":"planner_check","command":"-verify -prove bad 0","expected":"no model found: SUCCESS!"},{"top":"same_lesson","command":"-verify -tempinduct -seq 2 -maxsteps 10 -prove bad 0","expected":"Induction step proven: SUCCESS!"},{"top":"witnessed_write","command":"-verify -seq 32 -set-at 1 reset_n 0 -prove bad 0","expected":"no model found: SUCCESS!"},{"top":"witnessed_write","command":"-falsify -seq 20 -set-at 1 reset_n 0 -prove success 0","expected":"model found: FAIL!"}]},"protocol":{"counts":[10000,2048,2048,672],"pulses":[[0,1,1],[1,0,0]]}};
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v;
+let letter=0,unverified=false,quantity=17;
+function fruit(full){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 40 40");svg.setAttribute("aria-hidden","true");
+ const icon=document.createElementNS(svg.namespaceURI,"use");icon.setAttribute("href",full?"#peach":"#hole");svg.append(icon);
+ return svg;
+}
+function plan(){
+ const run=results.runs[letter], c=run.trace[10+Number(unverified)];
+ const word=(run.readbacks[quantity]>>>(unverified?11:0))&2047;
+ const n=word&255,extra=word>>>8;
+ $("number").value=quantity;$("quantity").value=quantity;
+ const box=$("trays");box.replaceChildren();
+ if(!c){
+   set("answer","No saved capacity");
+   set("packingNote","The shelf is empty. An unknown capacity cannot be used as zero trays.");
+   box.textContent="Choose a matching report or try the unchecked comparison.";
+   return;
+ }
+ set("answer",quantity+" peach"+(quantity===1?"":"es")+" · "+n+" tray"+(n===1?"":"s")+" · "+extra+" spare");
+ if(n===0)box.textContent="No trays needed.";
+ let last=0;
+ for(const i of (n<=3?Array.from({length:n},(_,i)=>i+1):[1,2,n])){
+   if(i>last+1){
+      const ell=document.createElement("div");ell.className="ell";
+      ell.textContent="+ "+(i-last-1)+" full";box.appendChild(ell);
+   }
+   const el=document.createElement("div");el.className="tray";
+   const rack=document.createElement("div");rack.className="rack";
+   for(let j=0;j<c;j++)rack.appendChild(fruit(i<n||j<c-extra));
+   const label=document.createElement("small");label.textContent="Tray "+i;
+   el.append(rack,label);box.appendChild(el);last=i;
+ }
+ set("packingNote",n+" × "+c+" = "+(n*c)+" places. "+(unverified?"Based on the sender’s claim alone.":"Based on the locally checked rule.")+" No question grant was used.");
+}
+function display(){
+ const run=results.runs[letter], numbers=letter===2?"10/15":"12/18",note=run.mail[6]===102?"ASK · 102":"IDLE · 101",v=run.trace[4],c=run.trace[10+Number(unverified)];
+ document.querySelectorAll("[data-letter]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.letter)===letter));
+ $("verify").setAttribute("aria-pressed",!unverified);$("trust").setAttribute("aria-pressed",unverified);
+ set("report",numbers);set("note","“"+note+"”");set("reader",run.reader[0]===1?"ASK · question proposed":"IDLE · no question");
+ set("math",numbers.slice(0,2)+" ÷ 2 = "+numbers.slice(3)+" ÷ 3 = "+v+" peaches per tray.");
+ set("gate","Local writer · IDLE · "+Number(!!run.events[2])+" displays");
+ document.querySelectorAll(".cell").forEach((cell,i)=>{const bit=(c>>(2-i))&1;cell.textContent=bit;cell.dataset.bit=bit;});
+ set("saved",c?c+" per tray":"Unknown");
+ $("decision").dataset.warn=+(unverified||!c);
+ set("decision",unverified?"Unchecked comparison":c?"Matched the local count":"Rejected · local count disagrees");
+ set("reason",unverified?"Only the two reported totals were checked. A false report can still agree with itself.":"Four full trays held 24 peaches in this test. The report predicts "+4*v+". "+(c?"Only the capacity was saved.":"The shelf stayed empty."));
+ plan();
+}
+function unsafe(){
+
+ const cards=[5,6].map(k=>{
+    const r=results.runs[k-2],pulse=results.protocol.pulses[k-5][2];
+    const el=document.createElement("div");el.className="data";el.dataset.fired=pulse;
+    const label=document.createElement("span");label.className="cap";label.textContent="Capacity "+k+" · cue 101";
+    const reply=document.createElement("div");reply.className="reader";reply.textContent=r.actor[0]===1?"ASK · question proposed":"IDLE · no question";
+    const effect=document.createElement("strong");effect.textContent=pulse?"G1 spent · question shown":"No matching card · unused";
+    el.append(label,reply,effect);return el;
+ });
+ $("prefixes").replaceChildren(...cards);
+ set("faultText","Changing just the digit changed the action. The protected path gives the value only to the calculator.");
+}
+document.querySelectorAll("[data-letter]").forEach(b=>b.onclick=()=>{letter=Number(b.dataset.letter);display()});
+$("verify").onclick=()=>{unverified=false;display()};$("trust").onclick=()=>{unverified=true;display()};
+document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{quantity=Number(b.dataset.n);plan()});
+$("quantity").oninput=e=>{quantity=Number(e.target.value);plan()};
+$("number").onchange=e=>{quantity=Math.max(0,Math.min(255,Math.trunc(Number(e.target.value)||0)));plan()};
+
+display();unsafe();
+</script></body></html>
