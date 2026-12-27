@@ -4,6 +4,7 @@ import sys,json,tempfile,shutil,subprocess as sp
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"two-desks"))
 from shared import need,call,copy,main
+sys.path.pop(0)
 FILES=["../../pecan-chip/save-my-seat/seat_reader.sv","../../pecan-chip/the-last-word/dock_owner.sv",
        "../may-i-ask/ask_port.sv","../just-the-messenger/messenger.sv","../two-desks/two_desks.sv",
        "../ember_core.sv","../math_unit.sv","../first-layer/row_math.sv",

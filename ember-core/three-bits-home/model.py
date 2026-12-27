@@ -4,6 +4,7 @@ import json,sys
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
 from simulate import SOURCES,execute
+sys.path.pop(0)
 
 def clock():
     files=SOURCES[:8]+["just-the-messenger/messenger.sv","two-desks/two_desks.sv",

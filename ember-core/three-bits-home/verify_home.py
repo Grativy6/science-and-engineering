@@ -39,6 +39,8 @@ def verify(data):
 
 def rebuild():
     import model,proof,protocol
+    for component in (model,proof,protocol):
+        need(Path(component.__file__).resolve().parent==HERE,"wrong module: "+component.__name__)
     cases=model.clock()
     with tempfile.TemporaryDirectory(prefix="trays-") as temp:
         tests=protocol.test(Path(temp),cases)
