@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Sixteen Doors · PECAN</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f1e6;--paper:#fffdf6;--ink:#192e2b;--pine:#15463d;--muted:#50635d;--rule:#d9d9c9;--gold:#f7c15b;--rust:#993a27;--font:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,94%);margin:auto}
+header,footer,.flex,.head,.key,nav,.track,.row,.numbers,.labels{display:flex;align-items:center}
+header,footer,.flex,.head,.key,.labels{justify-content:space-between;gap:12px}
+header{padding:23px 0 17px}
+footer{font-size:14px;padding:20px 0 36px;color:var(--muted)}
+b,strong{font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:normal;line-height:1.11;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.55vw,62px)}
+h2{font-size:clamp(27px,3.05vw,39px)}
+h3{font-size:24px}
+small,.hint,.result em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.label,header strong,.badge{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header strong{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--pine)}
+header .label{color:var(--muted)}
+button,select{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:inherit;border:0;background:none}
+nav{background:#ebe9dc;border:1px solid #d9d7c5;border-radius:12px;padding:4px;gap:3px}
+nav button{border-radius:8px;padding:10px 17px;white-space:nowrap}
+button:hover{background:#e2dac0}
+button[aria-pressed=true]{background:var(--pine);color:#fffdf3;box-shadow:0 2px 4px #05221c1f}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce621e;outline-offset:4px}
+.hero{position:relative;isolation:isolate;background:#103e36;border-radius:23px;padding:27px 34px;color:#fffaf0;overflow:hidden}
+.hero .label{color:#eec984}
+.hero nav{background:#092f29;border-color:#618177;color:#f8fcf2}
+.hero button:hover{background:#276557}
+.hero button[aria-pressed=true]{background:var(--gold);color:#193831}
+.hero h1{margin:5px 0 10px}
+.hero p,.hero small{color:#d2e5d7}
+.hero p{font-size:16px}
+.sun{width:216px;position:absolute;z-index:-1;top:-37px;right:26%;opacity:.15}
+.numbers{margin:22px 0 0;padding-top:17px;border-top:1px solid #62847b}
+.numbers>div{flex:1;padding:0 0 0 4%;border-left:1px solid #62847b}
+.numbers>div:first-child{padding-left:0;border:none}
+.numbers b{display:block;font-size:clamp(29px,3.3vw,46px);font-family:var(--font);line-height:1.15;font-weight:400}
+.numbers div:nth-child(2) b,.numbers div:nth-child(4) b{color:#ffd37a}
+.sheet{background:var(--paper);padding:26px 33px;border-radius:22px;border:1px solid var(--rule);margin-top:19px;box-shadow:0 4px 10px #523a1504}
+.sheet .label{color:var(--rust);margin-bottom:5px}
+.sheet p{color:var(--muted);max-width:79ch;margin:10px 0}
+.head{flex-wrap:wrap}
+.badge{color:var(--pine);background:#e2eee1;display:inline-block;border-radius:7px;padding:6px 9px}
+
+.buttons{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:18px 0 8px}
+.doors{display:grid;grid-template-columns:repeat(16,1fr);gap:8px}
+.door{position:relative;display:grid;grid-template-rows:78px 32px;place-items:center;background:#edeee3;border:1px solid #d5dbcf;border-radius:40px 40px 9px 9px;overflow:hidden;font:600 15px var(--mono);padding:0}
+.door[aria-pressed=true]{background:#0e4439;border-color:#0e4439;box-shadow:0 2px 0 #0b302e}
+.door i{background:repeating-linear-gradient(140deg,#d8dccd 0 3px,#eeeee3 3px 6px);width:34%;height:58px;position:relative;border-radius:20px 20px 4px 4px;overflow:hidden}
+.door i b{background:#408571;width:100%;position:absolute;bottom:0;left:0}
+.door[aria-pressed=true] i b{background:var(--gold)}
+.door[aria-pressed=true] i{background:#598479}
+.door::after{content:"";display:block;background:#113e35;width:5px;height:5px;position:absolute;top:59px;right:14%;border-radius:50%}
+.door[aria-pressed=true]::after{background:#ffc351}
+.door span{align-self:start}
+.door:hover{border-color:#477565}
+.pairs{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:21px}
+.detail{background:#f0f2e9;padding:17px 20px;border-radius:13px;min-width:0}
+.detail p,.small,details p{font-size:15px}
+.detail p:last-child{margin-bottom:0}
+select{border:1px solid #bbc6b9;border-radius:8px;padding:7px 10px;background:var(--paper);max-width:100%}
+.digits,code{font-family:var(--mono)}
+#clock{display:flex;height:16px;overflow:hidden;border-radius:5px;background:#eeeddc}
+#clock span{display:block}
+#clock span:nth-child(1){background:#1e7661}
+#clock span:nth-child(2){background:repeating-linear-gradient(125deg,#c7d7ca 0 4px,#e1e7df 4px 7px)}
+#clock span:nth-child(3){background:#e2a541}
+#clock span:nth-child(4){background:#a44531}
+.note{background:#faf0d7;color:#5b4223;border-left:4px solid #d89a35;border-radius:2px 10px 10px 2px;padding:12px 15px;margin-top:15px;font-size:15px}
+#residues{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:12px}
+#residues button{font:14px var(--mono);padding:7px 0;border:1px solid var(--rule);border-radius:6px}
+#residues button span{display:block}
+#residues button i{display:block;width:10px;height:10px;margin:5px auto;border:1px solid #a8bdaf;border-radius:100%}
+#residues .in{background:#32856f;border-color:#32856f}
+#residues .in.chosen{background:#ef9b41;border-color:#c36a27}
+#residues button[aria-pressed=true] i.in{background:var(--gold);border-color:#e5ad49}
+#residues button[aria-pressed=true] .in.chosen{background:#ffecc6}
+#residues .skip{opacity:0}
+#residues button:hover:not([aria-pressed=true]){background:#edf2e6}
+#residues .index{font-weight:bold;margin-top:5px}
+#position{width:100%;accent-color:var(--pine);margin:17px 0}
+.fit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+#walk{padding:14px 0 0}
+#math{font:18px/1.45 var(--mono);letter-spacing:-.04em;overflow-wrap:anywhere}
+.thin{font-size:14px}
+#verdict{font:normal 27px/1.2 var(--font);margin-top:8px}
+summary{font-weight:620;cursor:pointer}
+details{border-top:1px solid var(--rule);margin-top:17px;padding-top:14px}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero .flex{align-items:start;flex-direction:column}.sun{right:0}.doors{gap:4px}.pairs{gap:12px}.sheet{padding:25px 20px}.detail{padding:16px}.door i{width:38%}#residues{gap:2px}}
+@media(max-width:740px){
+ header{padding:14px 3px}.hero,.sheet{padding:19px}.sheet{margin-top:12px}
+ .numbers{flex-wrap:wrap;row-gap:14px;margin-top:14px;padding-top:13px}
+ .numbers>div{flex:0 0 50%}.numbers>div:nth-child(3){padding-left:0;border:none}
+ .numbers b{font-size:32px}.pairs{grid-template-columns:1fr}
+ .doors{grid-template-columns:repeat(8,1fr);gap:6px}.door{grid-template-rows:53px 24px;font-size:14px}.door i{height:37px}.door::after{top:37px}
+ .meta,footer{align-items:start;flex-direction:column}.head nav{width:100%}nav button{padding:10px 11px;flex:1}
+ .hint{font-size:13px}.label{font-size:11px}
+}
+@media(max-width:440px){
+ header strong{font-size:11px}header .label{font-size:10px;text-align:right}
+ main,header,footer{width:96%}.hero,.sheet{padding:18px 14px;border-radius:16px}
+ nav button{font-size:14px;padding:10px 7px}.numbers small{font-size:13px}
+ .doors{gap:4px}.door{font-size:13px}.door::after{right:9%;width:4px;height:4px}
+ #residues button{font-size:12px}.detail{padding:14px 12px}.digits{font-size:14px}
+ #math{font-size:16px}
+}
+</style></head>
+<body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#15463d" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h24M1 13h24M1 19h24M7 1v24M13 1v24M19 1v24"/><rect x="4" y="4" width="18" height="18" rx="4" fill="#f7c15b"/><ellipse cx="13" cy="13" rx="3.6" ry="6.2" transform="rotate(24 13 13)" fill="#15463d"/></g></svg>PECAN / Ember Core</strong><span class="label">One lane · 12-bit timer</span></header>
+<main>
+<section class="hero">
+<svg class="sun" viewBox="-100 -100 200 200" aria-hidden="true" fill="#ffcf67" id="flower"></svg>
+<div class="flex">
+<div><div class="label">Startup experiment &nbsp; / &nbsp; 4,096 tick limit</div>
+<h1>Sixteen Doors</h1><p>Pick one of sixteen routes. Every route shares one phase lane.</p></div>
+<nav id="format" aria-label="Reader format"><button>Compact · 32</button><button>General · 33</button></nav>
+</div>
+<div class="numbers" aria-live="polite">
+<div><small>Previous wake-up</small><b id="before"></b></div>
+<div><small>Ready now</small><b id="ready"></b></div>
+<div><small>First approved reply</small><b id="reply"></b></div>
+<div><small>Ticks to spare</small><b id="margin"></b></div>
+</div></section>
+
+<section class="sheet">
+<div class="head"><div><div class="label">01 &nbsp; / &nbsp; One route per boot</div><h2>Which door opens?</h2></div>
+<nav id="view" aria-label="Signal view"><button>Inside PECAN</button><button>Listener</button></nav></div>
+<p id="intro"></p>
+<div id="inside"><div id="doors" class="doors" role="group" aria-label="Select a private route"></div>
+<div class="meta"><b id="active"></b><span class="hint" id="wait"></span></div></div>
+<div id="clock" aria-hidden="true"></div>
+<div class="pairs" aria-live="polite">
+<div class="detail"><div class="label" id="route"></div>
+<h3 id="name"></h3><p id="ids" class="digits"></p><p id="exposure"></p></div>
+<div class="detail"><div class="fit"><b id="compare">Compare with</b><select id="second" aria-labelledby="compare"></select></div><p id="diff"></p><small id="summary"></small></div>
+</div>
+<div class="note" id="note"></div>
+</section>
+
+<section class="sheet">
+<div class="head"><div><div class="label">02 &nbsp; / &nbsp; The arithmetic shortcut</div><h2>Twelve ticks for a width</h2></div>
+<nav id="edge" aria-label="Saved word within the phase"><button>First owner</button><button>Last owner</button></nav></div>
+<p>Follow a real saved word through a long search. Divide the possible starting positions into twelve columns. Each tick counts one column using repeating patterns. Only the selected width needs a position-by-position search.</p>
+<div class="pairs">
+<div>
+<div class="fit"><label for="position"><b id="width"></b></label><span id="period" class="badge"></span></div>
+<input id="position" type="range" min="1" max="52" value="52" aria-label="Width under consideration">
+<div class="fit"><span class="hint">Choose a column below</span><span class="hint">Filled dots qualify</span></div>
+<div id="residues" role="group" aria-label="Twelve remainder classes"></div>
+<p class="thin" id="column"></p>
+</div>
+<div class="detail" aria-live="polite">
+<div class="label" id="id"></div>
+<h3 id="which"></h3>
+<p id="elapsed"></p><div id="math"></div><p id="action"></p>
+<div class="fit"><button class="badge" id="start">First width</button><button class="badge" id="next">Next width →</button><button class="badge" id="end">Find owner</button></div>
+<p id="answer"></p>
+</div></div>
+<details><summary>Why do twelve columns work?</summary>
+<p>Take any starting position and add twelve. The remainders for capacities 1, 2, 3, 4 and 6 stay the same. Only 5 and 7 change. Their corrections repeat every five and seven rows. One arithmetic unit counts the qualifying positions and their owner slots together.</p>
+<p>The dots expand this calculation for inspection. The viewer checks their sum against the circuit trace at every width. For short groups the reader still divides the width range in half.</p></details>
+</section>
+
+<section class="sheet">
+<div class="head"><div><div class="label">03 &nbsp; / &nbsp; A test-only deadline</div><h2>What if we stop one tick early?</h2></div><nav id="cap" aria-label="How much recovery time"><button>One short</button><button>Just enough</button><button>Full</button></nav></div>
+<div class="pairs">
+<div><label for="word" class="hint">Saved word</label><select id="word"></select>
+<div id="verdict" aria-live="polite"></div><p id="cold"></p></div>
+<div class="detail"><div class="label">The public timer</div><h3>The count alone can fool us</h3><p id="short"></p></div>
+</div>
+<details><summary>What did the shortcut cost?</summary><p id="measure"></p><p id="scope"></p></details>
+</section></main>
+<footer><span>PECAN · Clocked simulation on synthetic records</span><span>Offline lab &nbsp; / &nbsp; 27 Dec 2026</span></footer>
+<script>
+const data=@DATA@;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const put=(id,x)=>$(id).textContent=x,range=n=>Array.from({length:n},(_,i)=>i);
+const hex=i=>i.toString(16).toUpperCase();
+let format=0,route=15,pair=0,publicView=false,owner=0,col=2,deadline=0,example=4;
+$('flower').innerHTML=range(16).map(i=>'<ellipse cy="-63" rx="10" ry="33" transform="rotate('+i*22.5+')"/>').join('')+range(90).map(i=>'<circle cx="'+Math.sqrt(i)*3+'" r="1.9" transform="rotate('+i*137.508+')"/>').join('');
+function group(id,pick){
+  const bs=Array.from($(id).querySelectorAll('button'));
+  function mark(i){bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+  bs.forEach((b,i)=>b.onclick=()=>{mark(i);pick(i)});
+  mark(0);
+}
+
+function pathName(i){
+ const lead=format?7:8;
+ if(!i)return 'Opening rules and aligned owners';
+ if(i===1&&!format)return 'Aligned owners and first spare widths';
+ if(i<lead)return 'Spare widths';
+ if(i<lead+2)return 'Tray groups';
+ if(i===lead+2)return format?'Last trays and first crates':'Last tray groups';
+ return 'Crate groups';
+}
+function changePair(){
+ const s=data[format],row=s.pairs.find(v=>v[0].includes(route)&&v[0].includes(pair));
+ put('diff',fmt(row[1])+' internal differences. '+row[3]+' public differences across '+fmt(row[2])+' observations.');
+ put('summary','Both entry examples give four HOLD replies. Both also honor a veto and restart after a private write.');
+}
+function showRoute(){
+ const s=data[format],p=s.paths[route];
+ $('inside').hidden=publicView;$('second').hidden=publicView;
+ put('intro',publicView?'The listener sees readiness and authorized replies. All the private paths share this schedule.':
+   'Each door represents a different range of saved words. Its filled bar shows the work of scanning that range. The striped portion is waiting time.');
+ Array.from($('doors').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===route)));
+ put('active','Route '+hex(route)+' · '+fmt(p.active)+' active ticks');
+ put('wait',fmt(p.pad)+' waiting + 1 launch + '+s.budget+' recovery + '+(s.fixed-s.budget-1)+' to validate and reply');
+ $('clock').innerHTML=[publicView?s.search:p.active+1,publicView?0:p.pad,s.budget,s.fixed-s.budget-1].map(t=>'<span style="width:'+100*t/4096+'%"></span>').join('');
+ if(publicView){
+   put('route','Measured outward schedule');put('name','Ready at '+fmt(s.ready));
+   put('ids','First reply at '+fmt(s.reply));put('exposure','All sixteen routes wait for the same release time within this format.');
+   put('compare','Across all 120 route pairs');put('diff','No difference at any sampled public point for the matched examples.');
+   put('summary','Private probes distinguish the routes. The listener view hides those probes here.');
+ }else{
+   put('route','Private path '+route.toString(2).padStart(4,'0'));put('name',pathName(route));
+   put('ids',fmt(p.first)+' – '+fmt(p.last));
+   put('exposure',p.first===p.live?'The first address in this range can restore an owner.':fmt(p.live-p.first)+' reserved words come first. The first legal address is '+fmt(p.live)+'.');
+   if(pair===route)pair=(route+1)%16;
+   put('compare','Compare with');
+   $('second').innerHTML=range(16).filter(j=>j!==route).map(j=>'<option value="'+j+'">Door '+hex(j)+'</option>').join('');
+   $('second').value=pair;changePair();
+ }
+ put('note','The Eighth Turn needed at least '+fmt(s.bound)+' ticks for a reply under a perfect 16-way split. The new arithmetic cuts recovery from 1,368 to '+s.budget+' ticks and reduces total scan work by '+fmt(s.old_work-s.work)+' ticks across all routes.');
+}
+function follow(){
+ const s=data[format],trace=s.steps[owner],w=Number($('position').value),row=trace.halves[w-1];
+ const h=Math.min(105,255+s.m-105-w),ks=range(7).map(v=>v+1).filter(v=>v>=s.m&&105%v===0);
+ const touches=f=>ks.some(k=>f%k===0);
+ const groups=range(12).map(r=>({dots:[],sum:0}));
+ for(let f=0;f<h;f++){
+    const n=touches(f)&&touches(f+w)?ks.reduce((a,k)=>a+Math.floor((f+w)/k)-Math.ceil(f/k)+1,0):0;
+    groups[f%12].dots.push([f,n]);groups[f%12].sum+=n*(256-w);
+ }
+ if(groups.reduce((n,g)=>n+g.sum,0)!==row[4])throw Error('column total '+w);
+ put('width','Width '+w+' of 52 visited');
+ put('period','Period 105');
+ $('position').setAttribute('aria-valuetext','Width '+w);
+ $('residues').innerHTML=groups.map((g,i)=>'<button aria-label="Remainder '+i+'" aria-pressed="'+(i===col)+'">'+i+
+   range(9).map(j=>{const e=g.dots[j];return '<i class="'+(!e?'skip':!e[1]?'':e[0]===98&&w===52?'in chosen':'in')+'"></i>'}).join('')+'</button>').join('');
+ Array.from($('residues').children).forEach((b,i)=>b.onclick=()=>{col=i;follow();$('residues').children[i].focus({preventScroll:true})});
+ const g=groups[col],a=g.dots.filter(d=>d[1]>0);
+ put('column','Column '+col+' counts '+a.length+' of '+g.dots.length+' starting positions. Together they represent '+fmt(g.sum)+' saved addresses.');
+ put('id','Saved word '+fmt(trace.id));put('which',w===52?'Keep this width':'Skip this width');
+ put('elapsed','After '+row[0]+' recovery ticks, all twelve columns for width '+w+' sum to '+fmt(row[4])+' addresses.');
+ put('math',fmt(row[5])+(w===52?' < ':' − ')+fmt(row[4])+(w===52?'':' = '+fmt(row[5]-row[4])));
+ put('action',w===52?'The remaining offset fits. After 624 ticks for widths, 99 more find position 98.':'The offset is large enough to pass the whole group. Subtract its size and carry the rest into the next width.');
+ put('answer',w===52?'Found on tick '+trace.found+' with stock '+trace.stock+' and capacity '+trace.capacity+'.':'The owner is still private. No answer has been released.');
+ $('next').disabled=w===52;
+}
+function showCase(){
+ const s=data[format],rows=s.examples.slice(example*3,example*3+3),r=rows[deadline];
+ Array.from($('cap').children).forEach((el,i)=>{el.textContent=['One short','Exact','Full'][i]+' · '+rows[i].budget});
+ put('verdict',!r.armed?'Silent · no owner':r.tray===1?'Released · one tray':'HOLD · owner recovered');
+ put('cold',!r.armed?'The match would take tick '+r.depth+'. The reader refused at startup tick '+fmt(r.decision)+' without an owner or a reply.':
+    'The owner matched on private tick '+r.hit+'. The reader armed at '+fmt(r.decision)+(r.tray===1?' and answered the approved tray question.':' and withheld the count because the possible histories disagree.'));
+ put('short','Shorten the public scan by one tick instead. A faster route still arms at '+fmt(s.early.lower_ready)+'. The busiest route reaches the correct address total but has unfinished work. It refuses at '+fmt(s.early.upper_refused)+'.');
+}
+function render(){
+ const s=data[format];
+ for(const id of ['before','ready','reply'])put(id,fmt(s[id]));
+ put('margin',fmt(4096-s.reply));
+ $('doors').innerHTML=s.paths.map((p,i)=>'<button class="door" aria-label="Door '+hex(i)+', '+p.active+' active ticks"><i><b style="height:'+100*p.active/(s.search-1)+'%"></b></i><span>'+hex(i)+'</span></button>').join('');
+ Array.from($('doors').children).forEach((b,i)=>b.onclick=()=>{route=i;showRoute()});
+ const labels=format?['Tick 17','Spare','Tray','Crate','Aligned']:['Tick 17','Spare','Aligned','Crate','Tray'];
+ $('word').innerHTML=labels.map((name,i)=>'<option value="'+(i+1)+'">'+name+' · '+fmt(s.examples[(i+1)*3].id)+'</option>').join('');
+ $('word').value=example;
+ put('measure','Whole-reader operations rose from '+fmt(s.previous_ops)+' to '+fmt(s.ops)+' in synthesis. A longer logic path could slow the clock. The ticks are simulated, with no measured device speed or energy use.');
+ put('scope','The paired runs compare declared digital outputs under matched controls. The selector, arithmetic and saved word must remain private. '+fmt(s.checks)+' points were compared across 129 example pairs in this format.');
+ showRoute();follow();showCase();
+}
+group('format',i=>{format=i;route=i?0:15;pair=i?1:0;example=i?3:4;render()});
+group('edge',i=>{owner=i;follow()});
+group('view',i=>{publicView=Boolean(i);showRoute()});
+group('cap',i=>{deadline=i;showCase()});
+$('second').onchange=e=>{pair=+e.target.value;changePair()};
+$('word').onchange=e=>{example=+e.target.value;showCase()};
+$('position').oninput=follow;
+$('start').onclick=()=>{$('position').value=1;follow()};
+$('next').onclick=()=>{$('position').stepUp();follow()};
+$('end').onclick=()=>{$('position').value=52;col=2;follow()};
+render();
+</script></body></html>

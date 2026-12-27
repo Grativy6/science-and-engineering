@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Sixteen Doors](sixteen-doors/README.md) brings both first replies below 4,096 ticks. [Count a width in twelve steps](sixteen-doors/design.md).
+
 [The Eighth Turn](the-eighth-turn/README.md) brings both first replies below 8,192 ticks. [See why 17 appears twice](the-eighth-turn/design.md).
 
 [Four Paths](four-paths/README.md) takes both readers below 16,384 ticks. [See how the counter halves the width range](four-paths/design.md).
