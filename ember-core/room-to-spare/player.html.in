@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Room to Spare · PECAN</title>
+<style>
+:root{--paper:#fffef6;--ink:#123a32;--muted:#53675f;--rust:#9d401d;--coral:#ffb07e;--cream:#f5f1e6;--edge:#cdd6c5;--mint:#b6ebc1;--mutelight:#cae0d3;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{background:var(--cream);color:var(--ink);font:16px/1.46 "Segoe UI",system-ui,sans-serif;margin:0}
+main{width:min(1150px,94%);margin:auto;padding:17px 0 36px}h1,h2,h3,p,figure{margin:0}h1,h2,h3,.display{font:normal 31px/1.09 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(46px,5.4vw,72px);letter-spacing:-.055em}i{color:var(--rust)}h3{font-size:24px}
+header,footer,.line,.brand,.buttons,.legend,.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.line,header,footer,.title{justify-content:space-between}
+header,.smallcap,footer,.badge{font:700 12px/1.3 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+header{border-bottom:1px solid var(--edge);padding-bottom:13px}.title{padding:18px 0 20px;align-items:end}.title p{max-width:540px;padding-bottom:4px}
+.smallcap,.muted,.title p{color:var(--muted)}.small{font-size:14px}.num,.numval{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button{border-radius:9px;border:1px solid #abbeb1;padding:9px 13px;background:transparent;min-height:38px;color:var(--ink);font:600 14px/1.25 "Segoe UI",sans-serif;cursor:pointer}
+button:hover{box-shadow:0 0 0 2px #79a896}button[aria-pressed=true],.hot{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid #e18544;outline-offset:3px}
+article,.bench,details{background:var(--paper);border:1px solid var(--edge);border-radius:19px;padding:21px 23px;min-width:0}
+.pair,.sweep,.demo{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.pair article{padding:18px 22px;background:#103f35;border-color:transparent;color:var(--paper)}
+.pair article+article{background:#173632}.pair .smallcap{color:var(--mutelight)}.pair .left{color:var(--mint)}.pair .over{color:var(--coral)}
+.badge{background:var(--mint);padding:5px 8px;border-radius:6px;color:#123a32;font-size:11px}.badge.calc{background:#ffdcbb}
+.display{font-size:clamp(40px,3.9vw,51px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.stat{margin:9px 0 6px;align-items:baseline}.stat .small{color:var(--mutelight)}
+.bar{height:10px;border-radius:3px;background:#375e54;position:relative}.bar+.bar{margin-top:5px}
+.bar b{display:block;height:100%;background:var(--coral);border-radius:3px}.bar.new b{background:var(--mint)}
+.track{margin:11px 0;position:relative}.track:after{content:"";position:absolute;left:80%;top:-6px;bottom:-6px;border-left:2px dashed var(--paper)}
+.before{color:var(--coral)}.bottom{font-size:14px}
+.bench{margin-top:16px}.sweep{grid-template-columns:1fr 1.18fr;gap:32px;align-items:center}.sweep>div{min-width:0}
+h2{font-size:clamp(26px,2.35vw,33px);margin:5px 0 9px}p+p{margin-top:8px}
+#number{font-size:21px;color:var(--rust);font-weight:bold}.budget{margin-top:14px}.buttons{gap:7px;margin:8px 0}
+input{accent-color:#137358;cursor:pointer}input[type=range]{margin:6px 0 1px;width:100%;height:26px}input[type=checkbox]{margin:0;width:18px;height:18px;flex-shrink:0}.check{display:flex;align-items:center;gap:9px;margin-top:13px;font-size:15px}
+figure{background:#f2f3e7;border-radius:14px;padding:13px 16px 12px}
+figure svg{display:block;width:100%;height:auto}svg text{font:14px var(--mono);fill:var(--muted)}
+.legend{font-size:13px;color:var(--muted);gap:6px 16px}.legend span{display:flex;align-items:center;gap:6px}.key{width:17px;height:3px;display:inline-block;background:#0a6f53}.key.gen{background:#b25427}.key.target{background:transparent;border-top:2px dashed var(--muted)}
+#message{font-size:14px;padding-top:10px;border-top:1px solid var(--edge)}
+.demo{grid-template-columns:1.1fr 1fr;align-items:center;gap:28px}
+.diagram{border-radius:13px;background:#153e35;color:var(--paper);padding:15px 18px;min-width:0}
+.board{display:grid;grid-template-columns:23px repeat(8,1fr);gap:5px;font:14px var(--mono);margin:9px 0}
+.cell{display:flex;align-items:center;justify-content:center;color:#d6e7d9;background:#2a534a;min-height:25px;border-radius:4px}
+.cell.lab{background:transparent;color:var(--mint)}.cell.dead{background:#1a453b;color:#72958c}.cell.on{color:#0e342c;background:var(--coral);font-weight:bold}
+.diagram .smallcap{color:var(--mint)}.sticky{color:var(--rust);font:700 18px var(--mono)}
+hr{height:1px;border:0;background:var(--edge);margin:20px 0}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;margin:14px 0}th,td{border-bottom:1px solid var(--edge);padding:7px 3px}
+td:first-child,th:first-child{text-align:left}summary{font-weight:650;font-size:17px;cursor:pointer}details{margin-top:16px}details p{max-width:95ch}
+footer{padding:18px 3px 0}a{color:var(--ink);text-underline-offset:4px}
+@media(max-width:950px){.sweep,.demo{grid-template-columns:1fr 1fr;gap:15px}.bench,.pair article,details{padding:16px}.title p{max-width:none;padding:0}.line{gap:6px}.bottom{font-size:13px}.smallcap{letter-spacing:.035em}.diagram{padding:13px}.cell{font-size:12px}.board{gap:3px}.display{font-size:39px}}
+@media(max-width:790px){.sweep,.demo{grid-template-columns:1fr}.demo .diagram{order:2}.pair{gap:9px}.title{gap:8px;padding:13px 0 16px}.pair article{padding:12px}.badge{letter-spacing:.02em;font-size:10px}.pair h3{font-size:22px}figure{padding:12px}figure svg{max-width:610px;margin:auto}}
+@media(max-width:565px){header,.smallcap,footer{letter-spacing:.025em;font-size:11px}.pair article{padding:12px 10px;border-radius:13px}.pair h3{font-size:19px}.display{font-size:clamp(26px,7.3vw,37px)}.stat .smallcap{display:none}.line{gap:5px}.stat,.bottom{display:block}.bottom span{display:block;font-size:12px}.badge{font-size:10px;padding:4px 6px}.stat .small{display:block;font-size:12px}.bench,details{padding:14px 12px}.sweep{gap:10px}.buttons{gap:6px}button{font-size:13px;padding:8px 9px}.board{grid-template-columns:17px repeat(8,1fr)}.cell{min-height:24px}.small{font-size:13px}.diagram{padding:12px 10px}.legend{font-size:12px;gap:6px 10px}svg text{font-size:17px}th,td{font-size:12px}footer{gap:15px}}
+</style></head>
+<body><main>
+<header><span class="brand"><svg viewBox="0 0 36 31" width="36" height="31" aria-hidden="true"><path d="M1 27H35M1 18H35M1 9H35" stroke="#719687" stroke-width="2"/><g fill="#b14f22" stroke="#f5f1e6" stroke-width="1.6"><circle cx="27" cy="9" r="5.7"/><circle cx="18" cy="18" r="5.7"/><circle cx="9" cy="27" r="5.7"/></g></svg>Ember Core × PECAN</span><span>Startup lab &nbsp; / &nbsp; One phase lane</span></header>
+<div class="title"><h1>Room to <i>Spare</i></h1><p>How low can we go? Count bigger groups while the reader wakes, then spend a few more ticks finding the right address inside one group. The dashed line marks <b>400,000 ticks</b>.</p></div>
+<div class="pair" id="results" aria-live="polite"></div>
+<section class="bench">
+<div class="sweep"><div>
+<div class="smallcap">01 &nbsp; / &nbsp; Startup budget</div><h2>Spend ticks to save ticks</h2>
+<p>Choose how long the private decoder has to read one group. A small budget forces the public scanner to describe more groups. Too much time on the private pass eats up the savings.</p>
+<div class="line budget"><label for="range" class="smallcap">Private replay ticks</label><output class="num" for="range" id="number"></output></div>
+<input type="range" id="range" min="729" max="8191" step="1" value="7424">
+<div class="buttons"><button data-budget="729">Smallest</button><button data-budget="7424">Best in sweep</button><button data-budget="8191">Largest</button></div>
+<label class="check"><input type="checkbox" id="extra" checked>Also group long tray runs and single-crate families</label>
+</div>
+<figure><div class="line"><b class="smallcap">Total ticks to ready</b><span class="num small" id="tested"></span></div><svg viewBox="0 0 540 217" role="img" id="chart" aria-label="Ready times across replay budgets"></svg>
+<div class="legend"><span><b class="key"></b>Compact</span><span><b class="key gen"></b>General</span><span><b class="key target"></b>Target</span></div></figure></div>
+<hr><p id="message"></p>
+</section>
+<section class="bench demo">
+<div class="diagram">
+<div class="line"><span class="smallcap">Start ↓</span><span class="smallcap">Spread →</span></div>
+<div id="board" class="board"></div>
+<div class="line small"><span>Dots mark unavailable pairs</span><span class="num" id="sum"></span></div>
+</div>
+<div><div class="smallcap">02 &nbsp; / &nbsp; Inside one spare group</div><h2>Count along a diagonal</h2>
+<p>Each square shows how many owner slots fit. The start plus the spread gives the end. Highlight one end to see which squares the reader counts together.</p>
+<div class="line budget"><label for="diagonal" class="smallcap">End position</label><output for="diagonal" class="sticky" id="end"></output></div>
+<input id="diagonal" type="range" min="1" max="8" value="6" step="1">
+<p id="explain" class="small"></p><p class="muted small">This slice shows the first eight spreads of a period-six family with capacities 2, 3 and 6. The private reader still assigns addresses down each column, left to right.</p></div>
+</section>
+<details><summary>Measured clocks, costs and limits</summary><div id="ledger"></div><p>Startup includes every public scan tick, all 7,424 private replay ticks, validation and arming. A prompt authorized answer takes nine further ticks. Each reader assumes a stable stored word and neutral startup controls.</p><p>The compact circuit grew from 7,241 to 7,438 abstract operations. General grew from 6,062 to 6,618. These are whole-reader Yosys counts. Timing on a physical chip depends on implementation.</p></details>
+<footer><a href="design.md">Arithmetic and order</a><a href="README.md">Source and checks</a><a href="../the-last-crate/The-Last-Crate.html">The Last Crate</a><a href="../shorter-shifts/Shorter-Shifts.html">Shorter Shifts</a></footer>
+</main>
+<script>
+const data=@STATE@;
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const period=ks=>ks.reduce((a,k)=>a*k/gcd(a,k),1);
+const families=[];
+for(let m=1;m<7;m++){
+ const ks=Array.from({length:8-m},(_,i)=>i+m),max=period(ks);
+ for(let L=2*m;L<=max;L+=m){
+   if(period(ks.filter(k=>L%k===0))!==L)continue;
+   families.push([L,254+m-(L===max?0:L),m===1&&L%7===0&&L!==420]);
+ }
+}
+// Recompute every permitted budget from the geometry. These browser arrays
+// hold chart points only and have no place in the hardware.
+const first=729,last=8191,best=7424;
+function count(limit,compact){
+ let ticks=0;
+ for(const [L,T,seven] of families){
+   for(let a=1;a<=Math.min(T,255);){
+     const exp=Math.ceil(Math.log2(Math.min(L,T+1-a)));
+     let b=Math.min(T,255,a+(limit>>exp)-1);
+     if(compact&&seven&&a<=6)b=Math.min(b,6);
+     ticks+=Math.min(T,L-1+b)-a+1;
+     a=b+1;
+   }
+ }
+ return ticks;
+}
+const curves=data.map(r=>{
+ const q=new Int32Array(last+1);
+ for(let k=first;k<=last;k++)q[k]=count(k,r.bits===32)+k;
+ for(const [k,n,total] of r.samples)if(q[k]!==total||total!==n+k)throw Error('Clock mismatch');
+ if(q[best]!==Math.min(...q.subarray(first)))throw Error('Budget mismatch');
+ return q;
+});
+const x=k=>57+(k-first)*460/(last-first);
+const y=t=>188-158*(t-120000)/360000;
+function at(i,k){
+ const v=data[i];return v.ready+curves[i][k]-curves[i][best]+($('extra').checked?0:v.grouped);
+}
+const paints=['#087251','#b25427'];
+function plot(){
+ let svg='';
+ for(const n of [150000,250000,350000,400000,450000]){
+  svg+='<path d="M57 '+y(n)+'H517" stroke="'+(n===400000?'#486256':'#c9d4c6')+'" stroke-dasharray="'+(n===400000?'5 5':'none')+'"/><text x="48" y="'+(y(n)+5)+'" text-anchor="end">'+(n/1000)+'k</text>';
+ }
+ for(const k of [first,3000,5000,last])svg+='<text x="'+x(k)+'" y="208" text-anchor="middle">'+fmt(k)+'</text>';
+ for(const i of [0,1]){
+   let path='';
+   for(let k=first;k<=last;k++)path+=(k===first?'M':'L')+x(k).toFixed(2)+' '+y(at(i,k)).toFixed(2);
+   svg+='<path fill="none" stroke="'+paints[i]+'" stroke-width="3" stroke-linejoin="round" d="'+path+'"/>';
+ }
+ $('chart').innerHTML=svg+'<g id="picked"></g>';
+}
+function show(){
+ const k=+$('range').value, full=$('extra').checked, measured=k===best&&full;
+ $('number').textContent=fmt(k);
+ for(const b of document.querySelectorAll('[data-budget]'))b.setAttribute('aria-pressed',+b.dataset.budget===k);
+ let dots='<path d="M'+x(k)+' 16V186" stroke="#43594c" stroke-width="1.5"/>';
+ $('results').innerHTML=data.map((r,i)=>{
+  const t=at(i,k),gap=400000-t;
+  dots+='<circle cx="'+x(k)+'" cy="'+y(t)+'" r="6.2" fill="'+paints[i]+'" stroke="#fff" stroke-width="2"/>';
+  return `<article><div class="line"><h3>${i?'General':'Compact'} · ${r.bits} bits</h3><span class="badge ${measured?'':'calc'}">${measured?'RTL measured':'Prediction'}</span></div>
+  <div class="line stat"><span><span class="display">${fmt(t)}</span> <span class="smallcap">to ready</span></span><span class="small">Reply ${fmt(t+9)}</span></div>
+  <div class="track"><div class="bar"><b style="width:${r.old/5000}%"></b></div><div class="bar new"><b style="width:${t/5000}%"></b></div></div>
+  <div class="line bottom"><span class="before">Prior ${fmt(r.old)}</span><span class="${gap>0?'left':'over'}">${fmt(Math.abs(gap))} ${gap>0?'under':'over'}</span></div></article>`;
+ }).join('');
+ $('picked').innerHTML=dots;
+ $('message').textContent=(k===best?'The lowest ready time for both readers in this sweep. ':'Back at 7,424, compact saves '+fmt(at(0,k)-at(0,best))+' ticks and general saves '+fmt(at(1,k)-at(1,best))+'. ')+(full?'The second set of shortcuts saves another '+fmt(data[0].grouped)+' ticks on trays and '+fmt(data[1].grouped)+' on crates.':'Only the spare calculation has changed here. Turn on the other two shortcuts to compare.')+' Only the complete design at 7,424 was clocked for this experiment.';
+}
+$('tested').textContent=fmt(last-first+1)+' budgets';
+$('range').oninput=show;
+$('extra').onchange=()=>{plot();show()};
+for(const b of document.querySelectorAll('[data-budget]'))b.onclick=()=>{$('range').value=b.dataset.budget;show()};
+function demo(){
+ const ks=[2,3,6],g=+$('diagonal').value;
+ const hit=n=>ks.some(k=>n%k===0);
+ const cumulative=n=>ks.reduce((v,k)=>v+Math.ceil(n/k),0);
+ let table='',total=0,num=0,slots=0;
+ for(let f=-1;f<8;f++)for(let w=0;w<=8;w++){
+  const label=w===0||f===-1;
+  const valid=!label&&f<6&&hit(f)&&hit(w+f);
+  const count=valid?cumulative(w+f+1)-cumulative(f):0;
+  const selected=valid&&f+w===g;
+  if(selected){total+=count*(256-w);slots+=count;num++}
+  const value=label?(w===0?(f===-1?'':f):w):(valid?count:'·');
+  table+='<span class="cell '+(label?'lab':!valid?'dead':selected?'on':'')+'">'+value+'</span>';
+ }
+ $('board').innerHTML=table;$('end').textContent=g;
+ $('sum').textContent=fmt(total)+' addresses';
+ $('explain').textContent=num?num+' highlighted '+(num===1?'pair gives ':'pairs give ')+slots+' slots. Each slot takes 256 minus its spread in addresses. The counter gets all '+fmt(total)+' addresses in one tick.':'No capacity divides this end, so the entire diagonal contributes zero.';
+}
+$('ledger').innerHTML='<table><thead><tr><th>One lane</th><th>Previous</th><th>Ready</th><th>Reply</th></tr></thead><tbody>'+data.map(r=>'<tr><td>'+r.bits+' bits</td><td>'+fmt(r.old)+'</td><td>'+fmt(r.ready)+'</td><td>'+fmt(r.ready+9)+'</td></tr>').join('')+'</tbody></table>';
+$('diagonal').oninput=demo;
+plot();show();demo();
+</script></body></html>

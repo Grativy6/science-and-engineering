@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Room to Spare**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/room-to-spare/Room-to-Spare.html) · Can a longer private replay speed up the whole reader? [Explore the startup budget](ember-core/room-to-spare/README.md)
+
 [**The Last Crate**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-last-crate/The-Last-Crate.html) · When does an early shipping match lead to the wrong choice? [Try both one-lane readers](ember-core/the-last-crate/README.md)
 
 [**Shorter Shifts**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/shorter-shifts/Shorter-Shifts.html) · Can two equal groups of addresses require opposite replies? [Try both readers](ember-core/shorter-shifts/README.md)

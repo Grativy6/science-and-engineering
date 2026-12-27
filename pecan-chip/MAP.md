@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Room to Spare](../ember-core/room-to-spare/MAP.md) with one-lane timings, full interval comparisons and 7,463 replay budgets per format.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Last Crate](../ember-core/the-last-crate/MAP.md) with one-lane cold boots, every pending reset and five examples of how a reader selects a rule.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Shorter Shifts](../ember-core/shorter-shifts/MAP.md) with one- and two-lane timings, full interval checks and the mirror test.
