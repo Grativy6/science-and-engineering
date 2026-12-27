@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[The Second Answer](the-second-answer/README.md) tracks earlier replies, including refusals. Try giving a listener two clues and cutting power before the third.
+
 [The Lending Library](lending-library/README.md) connects ten facts to six outputs. Test permissions on a derived result and revoke one before it leaves the gate.
 
 [Three Bits Home](three-bits-home/README.md) gives the shelf one packing rule. Reboot and plan a new shipment, then compare the unchecked and unsafe alternatives.

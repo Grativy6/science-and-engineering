@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**The Second Answer**](../ember-core/the-second-answer/README.md) · [Offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-second-answer/The-Second-Answer.html) · [What a listener can infer](../ember-core/the-second-answer/design.md)
+
 [**The Lending Library**](../ember-core/lending-library/README.md) · [Offline owner view](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/lending-library/The-Lending-Library.html) · [Permissions on combined facts](../ember-core/lending-library/design.md)
 
 [**Three Bits Home**](../ember-core/three-bits-home/README.md) · [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/three-bits-home/Three-Bits-Home.html) · [Control the use of a fact](../ember-core/three-bits-home/design.md)

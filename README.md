@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**The Second Answer**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-second-answer/The-Second-Answer.html) · Could two allowed answers give away the exact peach count? [Run the experiment](ember-core/the-second-answer/README.md)
+
 [**The Lending Library**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/lending-library/The-Lending-Library.html) · May a fact used for packing also go into a courier label? [Change the permissions](ember-core/lending-library/README.md)
 
 [**Three Bits Home**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/three-bits-home/Three-Bits-Home.html) · Keep a packing rule from an outside letter. Can the sender also steer a local question? [Try the controls](ember-core/three-bits-home/README.md)

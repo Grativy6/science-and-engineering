@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Second Answer](the-second-answer/MAP.md). The finite replay covers seven questions, 4,117 states and both outcomes of a simulated power interruption at the write.
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Lending Library](lending-library/MAP.md), including synthetic model trials, permission checks and the offline replay.
 
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Three Bits Home](three-bits-home/MAP.md), including a synthetic numeric-prompt control and a verified three-bit packing shelf.

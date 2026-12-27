@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The Second Answer · Ember Core × PECAN</title>
+<style>
+:root{--ivory:#f5f2e8;--paper:#fffef8;--ink:#143331;--quiet:#506863;--line:#d3d8cc;--forest:#075948;--rust:#9d411e;--mint:#95edc2;--peach:#ffc493;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--ivory);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{width:min(1160px,93%);margin:auto;padding:22px 0 32px}
+h1,h2,h3,p,ol{margin:0}button,select,input{color:inherit;font:inherit}
+button,select,summary{cursor:pointer}button,select,input{min-height:40px;background:var(--paper);border:1px solid #acbdb2;border-radius:8px;padding:8px 13px}
+select{max-width:100%;width:100%;padding-right:2px}button{font-weight:610}button:hover{border-color:var(--forest);background:#e3eee1}
+:focus-visible{outline:3px solid #dc7837;outline-offset:3px}
+header,.row,footer,.counter,.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #c3cbbd;padding-bottom:13px}
+.brand,.cap,.small,.counter span,.pill{font:700 12px/1.25 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.brand{display:flex;gap:10px;align-items:center;letter-spacing:.13em}
+h1{font:normal clamp(44px,5.2vw,72px)/1.06 Georgia,serif;letter-spacing:-.055em}
+h1 i{color:var(--rust)}
+h2{font-weight:620;font-size:22px;letter-spacing:-.025em}
+.small,.cap,footer,.muted{color:var(--quiet)}
+.top{margin:19px 0}.top p{font-size:17px;max-width:43ch;color:var(--quiet)}
+.cases{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.cases span{margin-right:6px}
+.cases button{font-size:14px;border-radius:30px;padding:7px 14px;min-height:35px;background:none;border:1px solid #bcc8bb}
+.cases button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cases button:hover{border-color:var(--forest)}
+.grid{display:grid;grid-template-columns: .93fr 1.12fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2vw,26px);min-width:0;background:var(--paper)}
+.owner,.audience{display:flex;flex-direction:column;gap:15px}
+.owner h2,.audience h2{font:normal 27px/1.1 Georgia,serif;letter-spacing:-.03em}
+.tag{font:600 13px/1.2 var(--mono);color:var(--forest);background:#e7f1e8;border-radius:20px;padding:6px 10px}
+.prompt{color:var(--quiet);min-height:2.8em}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;min-width:0;font-weight:600;font-size:14px}
+label select,label input{margin-top:5px;min-width:0;font-weight:450;line-height:1.4;font-size:16px}
+.private{padding:15px 17px;border:1px solid #e2d9ca;background:#f9f5eb;border-radius:12px}
+.private .cap{font-size:11px}
+#draft{font:normal clamp(22px,2.5vw,31px)/1.18 Georgia,serif;letter-spacing:-.025em;margin:7px 0 10px}
+#math{font:600 15px/1.45 var(--mono);color:var(--rust)}
+#analysis{font-size:14px;color:#46554e;min-height:2.8em;margin-top:5px}
+.send{background:var(--forest);border:1px solid var(--forest);color:#fff;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:10px 17px;width:100%}
+.send:hover{background:#003e33}.send span:last-child{font-size:22px;line-height:1}
+.launch{margin-top:auto;display:grid;gap:9px}
+.launch .row{justify-content:flex-start;gap:6px}
+.secondary{font-size:14px;padding:7px 10px;min-height:36px}
+.audience{color:#fbfff3;background:var(--ink);border-color:var(--ink)}
+.audience .cap,.audience .small{color:#bad4c8}
+.pill{border:1px solid #58776b;border-radius:22px;color:var(--mint);padding:6px 10px}
+#entries{list-style:none;padding:0;max-height:127px;overflow:auto;scrollbar-color:#719488 #163733}
+#entries li{border-bottom:1px solid #416158;display:grid;gap:8px;grid-template-columns:30px .8fr auto;align-items:baseline;padding:8px 1px;font-size:15px}
+#entries li>span:first-child{font:14px var(--mono);color:#a8ccbd}
+#entries strong{color:var(--mint);text-align:right;font-weight:650}
+#entries .declined{color:var(--peach)}
+#entries .empty{display:block;color:#c1dacf;padding-bottom:14px}
+.receipt{border:1px solid #446359;border-radius:12px;padding:17px;background:#0c2928}
+.counter{align-items:baseline;margin:0 0 14px}
+.counter div{display:flex;align-items:baseline;gap:10px}
+.counter b{font:normal 44px/1 Georgia,serif;color:var(--peach);letter-spacing:-.04em}
+.counter span{letter-spacing:.04em;color:#f9f5e8}.counter small{font:13px var(--mono);color:#bbd3c9}
+#matrix{display:grid;grid-template-columns:repeat(32,1fr);gap:5px 0}
+#matrix i{width:62%;max-width:11px;aspect-ratio:1;border-radius:50%;background:#2c4a44;justify-self:center}
+#matrix i.possible{background:var(--peach)}
+#counts{margin-top:13px;font:15px/1.48 var(--mono);color:#ffdbb6;overflow-wrap:anywhere}
+#note{color:#d3e4dc;font-size:15px;margin:auto 0 0}
+#note b{color:var(--mint)}
+.footnotes{font-size:14px;margin:13px 0;color:var(--quiet)}
+.footnotes summary{font-weight:650;color:var(--ink);padding:7px 0}
+.footnotes p{max-width:96ch;margin:7px 0}
+footer{border-top:1px solid #c4cebf;font-size:13px;padding-top:13px}
+dialog{color:var(--ink);background:var(--paper);max-width:min(430px,93%);border:1px solid var(--line);border-radius:17px;padding:24px}
+dialog::backdrop{background:#0d292697}dialog p,dialog .controls{margin:14px 0}dialog input{width:100%}
+#status{font-size:13px;color:var(--quiet)}
+@media(max-width:900px){.top{gap:7px;display:block}.top p{max-width:65ch;margin-top:7px}.grid{grid-template-columns:1fr 1fr;gap:11px}.controls{grid-template-columns:1fr}.private{padding:12px}.owner,.audience{gap:13px}#entries li{grid-template-columns:26px 1fr}#entries strong{grid-column:2;text-align:left}}
+@media(max-width:720px){main{padding:14px 0}.grid{grid-template-columns:1fr}.cases span{display:none}.cases button{font-size:13px;padding:6px 11px}.owner h2,.audience h2{font-size:25px}.top{margin:15px 0}.top p{font-size:16px}.brand,.small{font-size:11px}.launch{gap:8px}#entries li{grid-template-columns:24px auto 1fr}#entries strong{grid-column:auto;text-align:right}.prompt{min-height:0}.tag{font-size:12px}.counter b{font-size:36px}.counter span{font-size:11px}}
+@media(max-width:380px){.secondary{font-size:13px}.card{padding:14px}h1{font-size:40px}.brand{font-size:10px;letter-spacing:.05em}}
+</style></head><body>
+<main>
+<header>
+<div class="brand">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 13C4 4-4 25 19 37c2 1 5-1 8-3 16-12 7-29-6-21Z" fill="#f6a263" stroke="#703e2c" stroke-width="1.5"/><path d="M19 35q9-12 2-22" fill="none" stroke="#b14e28" stroke-width="1.6"/><path d="M22 11Q5 11 7 1q12 0 15 10M22 11Q23 0 34 2q-3 9-12 9" fill="#22674e"/></svg>
+Ember Core &nbsp;×&nbsp; PECAN</div>
+<span class="small">Engineering &nbsp; / &nbsp; Owner simulation</span>
+</header>
+<div class="top"><h1>The <i>Second</i> Answer</h1><p>Could one more honest answer give away the exact number of peaches?</p></div>
+<nav class="cases" aria-label="Load a new experiment"><span class="cap">Try a case</span>
+<button data-preset="0">Two answers</button><button data-preset="1">In reverse</button><button data-preset="2">Three clues</button><button data-preset="3">Empty tray</button><button data-preset="4">After a refusal</button></nav>
+<div class="grid">
+<section class="card owner" aria-label="Private control panel">
+<div class="row"><h2>Owner’s desk</h2><span id="inventory" class="tag"></span></div>
+<p class="prompt" id="hint"></p>
+<div class="controls">
+<label>Ask Ember for<select id="query"><option>Capacity</option><option>Packing report</option><option>Trays only</option><option>Spare places</option><option>Crates</option><option>Mass</option><option>Dispatch</option></select></label>
+<label>Power cut<select id="cut"><option>No interruption</option><option>Before saving</option><option>After saving</option><option>After delivery</option></select></label>
+</div>
+<section class="private">
+<div class="cap">Draft · visible to you alone</div>
+<div id="draft"></div><div id="math"></div><p id="analysis"></p>
+</section>
+<div class="launch">
+<button class="send" id="send"><span>Confirm &amp; ask PECAN</span><span aria-hidden="true">→</span></button>
+<div class="row"><button class="secondary" id="reboot">↻ Reboot chip</button><button class="secondary" id="fresh">New experiment</button></div>
+<p id="status" role="status"></p></div>
+</section>
+<section class="card audience" aria-label="Recipient and remaining possibilities">
+<div class="row"><h2>Recipient’s copy</h2><span class="pill" id="events">1 reply</span></div>
+<ol id="entries" aria-label="Replies in this experiment"></ol>
+<div class="receipt">
+<div class="counter"><div><b id="left"></b><span id="plural">possible counts</span></div><small>0 — 255</small></div>
+<div id="matrix" aria-hidden="true"></div>
+<div id="counts"></div>
+</div>
+<div id="note" aria-live="polite"></div>
+</section>
+</div>
+<details class="footnotes"><summary>How to read the dots, the saved ID and a refusal</summary>
+<p>Each dot represents one peach count, starting at zero in the upper left. A lit dot means at least one inventory still fits the entire recipient transcript. The dot plot and explanations are owner analysis. The recipient hears only the requested result or the word “Held” when a reply arrives.</p>
+<p>The owner has approved each named use in this exercise. The separate capacity statement also needs permission. PECAN tests each possible answer against this audience’s earlier observations. It groups answers that would pinpoint a count. If the refusal itself would name one count, PECAN groups in the lowest remaining answer as well.</p>
+<p>The chip saves one of 4,117 states before it speaks. An outage after saving can mean the recipient has heard less than the chip assumes. The plot follows the recipient, including when it must consider several possible chip states. The saved ID is private. Reboot keeps it. Starting a new experiment means a separate imaginary audience.</p>
+<p>This exercise protects only the exact peach count, for one shared audience with no outside clues. The inventory is fixed. Every count from 0 through 255 and every capacity from 1 through 7 starts possible. Each crate holds two trays. A peach weighs 150 g, a tray 40 g and a crate 125 g. Dispatch rounds up to kilograms. An answer can still reveal a lot, even when two counts survive.</p>
+</details>
+<footer><span>Seven queries · 1,792 inventories · 346,157 checked cases</span><span>Offline digital model &nbsp; / &nbsp; 26 DEC 2026</span></footer>
+</main>
+<dialog id="editor"><h2>New experiment</h2><p>Start with a fresh audience who has heard nothing. The current trial will close.</p>
+<form id="edit"><div class="controls"><label>Peaches<input type="number" min="0" max="255" required id="fruit" value="17"></label><label>Places per tray<input type="number" min="1" max="7" required id="places" value="6"></label></div>
+<div class="row"><button type="button" id="cancel">Cancel</button><button type="submit" id="create">Start fresh</button></div></form></dialog>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+function unpack(s){
+    const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    const view=new DataView(bytes.buffer),out=new Uint16Array(bytes.length/2);
+    for(let i=0;i<out.length;i++)out[i]=view.getUint16(i*2,true);
+    return out;
+}
+const head=unpack("@@HEADS@@"), pairs=unpack("@@PAIRS@@");
+const count=u=>Math.floor(u/7), width=u=>u%7+1;
+const words=Array.from({length:1792},(_,u)=>{
+    const n=count(u),k=width(u),t=Math.ceil(n/k),c=Math.ceil(t/2),g=n*150+40*t;
+    return [k,256*t+t*k-n,t,t*k-n,256*c+2*c-t,g,256*c+Math.ceil((g+c*125)/1000)];
+});
+function lookup(id,q,u){
+    if(id<1||id>4117||q<0||q>6)throw Error('Invalid state');
+    const k=words[u][q],a=3*((id-1)*7+q);
+    let lo=head[a],hi=head[a+1];
+    while(lo<hi){
+        const m=(lo+hi)>>>1;
+        if(pairs[2*m]===k)return [k,pairs[2*m+1]];
+        if(pairs[2*m]<k)lo=m+1;else hi=m;
+    }
+    if(!head[a+2])throw Error('Incompatible inventory');
+    return [-1,head[a+2]];
+}
+function advance(worlds,real,q,mode){
+    const before=worlds.get(real);
+    const [out,next]=lookup(before,q,real);
+    const seen=mode===1||mode===2 ? null : out;
+    const after=new Map();
+    for(const [u,id] of worlds){
+        if(mode===1){after.set(u,id);continue}
+        const [reply,dest]=lookup(id,q,u);
+        if(mode===2||reply===seen)after.set(u,dest);
+    }
+    if(after.get(real)!==(mode===1?before:next))throw Error('History mismatch');
+    return {after,seen};
+}
+function counts(worlds,filter=()=>true){
+    const bag=new Set();
+    for(const [u,id] of worlds)if(filter(u,id))bag.add(count(u));
+    return [...bag].sort((a,b)=>a-b);
+}
+const noun=(n,w)=>n+' '+w+(n===1?'':'s');
+function label(q,x){
+    if(x<0)return 'Held';
+    const a=x>>8,b=x&255;
+    return [x+' per tray',noun(a,'tray')+' · '+b+' spare',noun(x,'tray'),noun(x,'spare place'),
+        noun(a,'crate')+' · '+b+' free',x.toLocaleString('en-US')+' g',noun(a,'crate')+' · '+b+' kg'][q];
+}
+function countLabel(ns){
+    if(ns.length<=12)return ns.join(' · ');
+    if(ns.at(-1)-ns[0]+1===ns.length)return ns[0]+' – '+ns.at(-1)+' inclusive';
+    return ns.slice(0,6).join(' · ')+' … '+ns.slice(-3).join(' · ');
+}
+const names=['Capacity','Packing','Trays','Space','Crates','Mass','Dispatch'];
+const presets=[
+    [17,6,[0],1,'The listener knows six peaches fit on a tray. Try the full packing report, then ask for trays only.'],
+    [17,6,[1],0,'The listener knows the plan. Can they learn how many places each tray has?'],
+    [17,6,[0,2],3,'Any two clues leave several counts possible. Try giving the third clue.'],
+    [0,6,[0],2,'If only an empty order got a refusal, “Held” would mean zero. Try it and check the dots.'],
+    [1,7,[1],2,'The first reply was “Held”. Telling them it takes one tray would now give away the count.']
+];
+let worlds,real,historyLog,extra='';
+const dots=[];
+for(let i=0;i<256;i++){
+    const dot=document.createElement('i');
+    dot.title=String(i);$('matrix').appendChild(dot);dots.push(dot);
+}
+const blank=()=>new Map(words.map((_,u)=>[u,1]));
+function preview(){
+    const id=worlds.get(real),q=$('query').selectedIndex,v=words[real][q],n=count(real),k=width(real);
+    const inside=counts(worlds,(u,i)=>i===id),raw=counts(worlds,(u,i)=>i===id&&words[u][q]===v);
+    const outside=counts(worlds,(u)=>words[u][q]===v);
+    const [shown]=lookup(id,q,real);
+    $('inventory').textContent=(n===1?'1 peach':n+' peaches')+' · '+k+' per tray';
+    $('draft').textContent=label(q,v);
+    $('status').textContent='Private ID '+id+' · '+noun(inside.length,'count')+' in the saved state';
+    let hint=raw.length===1 ? 'The draft would reveal the exact count of '+n+'.' :
+        shown<0 ? 'PECAN groups this answer with a refusal that would otherwise give one count away.' :
+        'The reply leaves more than one count possible.';
+    const knownT=countsOfWord(2),knownS=countsOfWord(3),knownK=countsOfWord(0);
+    const equation=(q===1&&knownK)||(q===0&&knownT&&knownS)||(q===2&&knownK&&knownS)||(q===3&&knownT&&knownK);
+    if(equation && outside.length===1)hint=words[real][2]+' trays × '+k+' places − '+words[real][3]+' spare = '+(n===1?'1 peach':n+' peaches')+'.';
+    if(q===2 && v===1 && n===1 && raw.length===1 && historyLog[0]?.job===1 && historyLog[0]?.reply===-1)
+        hint='One peach is the only one-tray count compatible with that first “Held”.';
+    if(outside.length!==raw.length)hint='The listener would still have '+noun(outside.length,'choice')+'. PECAN uses its narrower saved state after the outage.';
+    $('math').textContent=(outside.length===raw.length?'If sent unchanged':'Within the saved state')+' → '+noun(raw.length,'possible count');
+    $('math').style.color=shown<0?'var(--rust)':'var(--forest)';
+    $('analysis').textContent=hint;
+    $('send').firstElementChild.textContent=$('cut').selectedIndex?'Confirm & interrupt power':'Confirm & ask PECAN';
+    function countsOfWord(job){
+        return historyLog.some(r=>r.reply>=0&&(r.job===job||(r.job===1&&(job===2||job===3))));
+    }
+}
+function draw(){
+    preview();
+    const ns=counts(worlds),remaining=new Set(ns);
+    $('left').textContent=ns.length;
+    $('counts').textContent=countLabel(ns);
+    for(let i=0;i<256;i++)dots[i].className=remaining.has(i)?'possible':'';
+    const ol=$('entries');ol.replaceChildren();
+    if(!historyLog.length){
+        const li=document.createElement('li');li.className='empty';li.textContent='No replies yet.';ol.append(li);
+    }
+    historyLog.slice(-40).forEach(({job,reply},j)=>{
+        const li=document.createElement('li'),idx=document.createElement('span'),q=document.createElement('span'),value=document.createElement('strong');
+        idx.textContent=String(Math.max(0,historyLog.length-40)+j+1).padStart(2,'0');
+        q.textContent=names[job];value.textContent=label(job,reply);
+        if(reply<0)value.className='declined';
+        li.append(idx,q,value);ol.append(li);
+    });
+    ol.scrollTop=ol.scrollHeight;
+    $('events').textContent=historyLog.length+(historyLog.length===1?' reply':' replies');
+    $('note').textContent=extra+(historyLog.length>40?' Showing the latest 40 replies. The ledger includes them all.':'');
+}
+function step(q,mode){
+    const old=counts(worlds).length;
+    const {after,seen}=advance(worlds,real,q,mode);
+    worlds=after;
+    const now=counts(worlds).length;
+    if(seen!==null)historyLog.push({job:q,reply:seen});
+    if(mode===1)extra='Power failed before the save. No reply arrived. PECAN kept the previous ID.';
+    else if(mode===2)extra='Power failed after the save. No reply arrived. PECAN remembers the planned reply even though the listener missed it.';
+    else {
+        const effect=old===now?'The number of possible counts stayed the same.':
+            'The listener went from '+old+' to '+now+' possible counts.';
+        extra=(seen<0?'PECAN said “Held”. ':'Ember’s answer went through. ')+effect;
+        if(seen<0&&q===2&&width(real)===6&&now===7&&counts(worlds)[0]===0)
+            extra='Zero alone would give the game away. Zero and the one-tray orders all get “Held”. The listener can still rule out counts above six.';
+        if(mode===3)extra+=' Power failed after delivery. The new ID survived.';
+    }
+}
+function begin(n,k,initial,choice,hint,preset=-1){
+    real=n*7+k-1;worlds=blank();historyLog=[];
+    document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.preset===preset)));
+    for(const q of initial)step(q,0);
+    $('hint').textContent=hint;
+    $('query').selectedIndex=choice;$('cut').selectedIndex=0;
+    extra=initial.length?'The listener already has the '+(initial.length===1?'reply':'replies')+' above. Each lit dot is a count that still fits.':
+        'The recipient starts with all 256 counts possible. A separate trial starts a separate audience.';
+    draw();
+}
+const loadCase=i=>begin(...presets[i],i);
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>loadCase(+b.dataset.preset));
+$('query').onchange=preview;$('cut').onchange=preview;
+$('send').onclick=()=>{
+    const q=$('query').selectedIndex,mode=$('cut').selectedIndex;
+    step(q,mode);$('cut').selectedIndex=0;
+    $('hint').textContent=mode===2?'Power is back. Try a different question and compare the two totals.':
+        'Keep asking in any order. This recipient remembers every reply, including a refusal.';
+    draw();
+    if(matchMedia('(max-width:720px)').matches){
+        document.querySelector('.launch').scrollIntoView({block:'start'});
+    }
+};
+$('reboot').onclick=()=>{extra='Power restored. The private ID survived, and the listener still has the same transcript.';draw()};
+$('fresh').onclick=()=>{$('fruit').value=count(real);$('places').value=width(real);$('editor').showModal()};
+$('cancel').onclick=()=>$('editor').close();
+$('edit').onsubmit=e=>{
+    e.preventDefault();if(!e.target.reportValidity())return;
+    const n=$('fruit').valueAsNumber,k=$('places').valueAsNumber;
+    $('editor').close();begin(n,k,[],0,'Try any combination of answers. Changing the inventory starts a separate experiment.');
+};
+loadCase(0);
+</script></body></html>

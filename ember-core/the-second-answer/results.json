@@ -1,0 +1,627 @@
+{
+ "closure": {
+  "stats": {
+   "worlds": 1792,
+   "states": 4117,
+   "choices": 28819,
+   "checks": 346157,
+   "exact": 163953,
+   "holds": 182204,
+   "observations": 45723,
+   "held_edges": 16542,
+   "informative_holds": 1416,
+   "repaired_rows": 2239,
+   "min_count_choices": 2,
+   "longest_shortest_path": 6,
+   "bits": 13,
+   "header_bytes": 172914,
+   "pair_bytes": 116724,
+   "max_entries": 407
+  },
+  "profile": [
+   {
+    "name": "Capacity",
+    "releases": 39755,
+    "holds": 9696
+   },
+   {
+    "name": "Packing",
+    "releases": 14737,
+    "holds": 34714
+   },
+   {
+    "name": "Trays",
+    "releases": 24476,
+    "holds": 24975
+   },
+   {
+    "name": "Spare",
+    "releases": 40573,
+    "holds": 8878
+   },
+   {
+    "name": "Crates",
+    "releases": 24476,
+    "holds": 24975
+   },
+   {
+    "name": "Mass",
+    "releases": 946,
+    "holds": 48505
+   },
+   {
+    "name": "Dispatch",
+    "releases": 18990,
+    "holds": 30461
+   }
+  ],
+  "examples": {
+   "Capacity-Trays-Spare": [
+    {
+     "before": 1,
+     "query": "Capacity",
+     "raw": 6,
+     "if_disclosed": 256,
+     "shown": 6,
+     "after": 7,
+     "remaining": 256,
+     "examples": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "before": 7,
+     "query": "Trays",
+     "raw": 3,
+     "if_disclosed": 6,
+     "shown": 3,
+     "after": 1472,
+     "remaining": 6,
+     "examples": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "before": 1472,
+     "query": "Spare",
+     "raw": 1,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 1472,
+     "remaining": 6,
+     "examples": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ],
+   "Capacity-Spare-Trays": [
+    {
+     "before": 1,
+     "query": "Capacity",
+     "raw": 6,
+     "if_disclosed": 256,
+     "shown": 6,
+     "after": 7,
+     "remaining": 256,
+     "examples": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "before": 7,
+     "query": "Spare",
+     "raw": 1,
+     "if_disclosed": 42,
+     "shown": 1,
+     "after": 1514,
+     "remaining": 42,
+     "examples": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      35,
+      41,
+      47
+     ]
+    },
+    {
+     "before": 1514,
+     "query": "Trays",
+     "raw": 3,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 1514,
+     "remaining": 42,
+     "examples": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      35,
+      41,
+      47
+     ]
+    }
+   ],
+   "Trays-Capacity-Spare": [
+    {
+     "before": 1,
+     "query": "Trays",
+     "raw": 3,
+     "if_disclosed": 18,
+     "shown": 3,
+     "after": 419,
+     "remaining": 18,
+     "examples": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "before": 419,
+     "query": "Capacity",
+     "raw": 6,
+     "if_disclosed": 6,
+     "shown": 6,
+     "after": 1472,
+     "remaining": 6,
+     "examples": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "before": 1472,
+     "query": "Spare",
+     "raw": 1,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 1472,
+     "remaining": 6,
+     "examples": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ],
+   "Trays-Spare-Capacity": [
+    {
+     "before": 1,
+     "query": "Trays",
+     "raw": 3,
+     "if_disclosed": 18,
+     "shown": 3,
+     "after": 419,
+     "remaining": 18,
+     "examples": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "before": 419,
+     "query": "Spare",
+     "raw": 1,
+     "if_disclosed": 6,
+     "shown": 1,
+     "after": 22,
+     "remaining": 6,
+     "examples": [
+      5,
+      8,
+      11,
+      14,
+      17,
+      20
+     ]
+    },
+    {
+     "before": 22,
+     "query": "Capacity",
+     "raw": 6,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 22,
+     "remaining": 6,
+     "examples": [
+      5,
+      8,
+      11,
+      14,
+      17,
+      20
+     ]
+    }
+   ],
+   "Spare-Capacity-Trays": [
+    {
+     "before": 1,
+     "query": "Spare",
+     "raw": 1,
+     "if_disclosed": 197,
+     "shown": 1,
+     "after": 547,
+     "remaining": 197,
+     "examples": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "before": 547,
+     "query": "Capacity",
+     "raw": 6,
+     "if_disclosed": 42,
+     "shown": 6,
+     "after": 1514,
+     "remaining": 42,
+     "examples": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      35,
+      41,
+      47
+     ]
+    },
+    {
+     "before": 1514,
+     "query": "Trays",
+     "raw": 3,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 1514,
+     "remaining": 42,
+     "examples": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      35,
+      41,
+      47
+     ]
+    }
+   ],
+   "Spare-Trays-Capacity": [
+    {
+     "before": 1,
+     "query": "Spare",
+     "raw": 1,
+     "if_disclosed": 197,
+     "shown": 1,
+     "after": 547,
+     "remaining": 197,
+     "examples": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "before": 547,
+     "query": "Trays",
+     "raw": 3,
+     "if_disclosed": 6,
+     "shown": 3,
+     "after": 22,
+     "remaining": 6,
+     "examples": [
+      5,
+      8,
+      11,
+      14,
+      17,
+      20
+     ]
+    },
+    {
+     "before": 22,
+     "query": "Capacity",
+     "raw": 6,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 22,
+     "remaining": 6,
+     "examples": [
+      5,
+      8,
+      11,
+      14,
+      17,
+      20
+     ]
+    }
+   ],
+   "first-capacity": [
+    {
+     "before": 1,
+     "query": "Capacity",
+     "raw": 6,
+     "if_disclosed": 256,
+     "shown": 6,
+     "after": 7,
+     "remaining": 256,
+     "examples": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "before": 7,
+     "query": "Packing",
+     "raw": 769,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 7,
+     "remaining": 256,
+     "examples": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "before": 7,
+     "query": "Trays",
+     "raw": 3,
+     "if_disclosed": 6,
+     "shown": 3,
+     "after": 1472,
+     "remaining": 6,
+     "examples": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "before": 1472,
+     "query": "Spare",
+     "raw": 1,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 1472,
+     "remaining": 6,
+     "examples": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ],
+   "first-pack": [
+    {
+     "before": 1,
+     "query": "Packing",
+     "raw": 769,
+     "if_disclosed": 6,
+     "shown": 769,
+     "after": 22,
+     "remaining": 6,
+     "examples": [
+      5,
+      8,
+      11,
+      14,
+      17,
+      20
+     ]
+    },
+    {
+     "before": 22,
+     "query": "Capacity",
+     "raw": 6,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 22,
+     "remaining": 6,
+     "examples": [
+      5,
+      8,
+      11,
+      14,
+      17,
+      20
+     ]
+    },
+    {
+     "before": 22,
+     "query": "Dispatch",
+     "raw": 515,
+     "if_disclosed": 3,
+     "shown": 515,
+     "after": 1606,
+     "remaining": 3,
+     "examples": [
+      11,
+      14,
+      17
+     ]
+    },
+    {
+     "before": 1606,
+     "query": "Mass",
+     "raw": 2670,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 1606,
+     "remaining": 3,
+     "examples": [
+      11,
+      14,
+      17
+     ]
+    }
+   ],
+   "empty": [
+    {
+     "before": 1,
+     "query": "Capacity",
+     "raw": 6,
+     "if_disclosed": 256,
+     "shown": 6,
+     "after": 7,
+     "remaining": 256,
+     "examples": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "before": 7,
+     "query": "Trays",
+     "raw": 0,
+     "if_disclosed": 1,
+     "shown": -1,
+     "after": 1512,
+     "remaining": 7,
+     "examples": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  "naive_hold": [
+   0
+  ],
+  "safe_hold": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "reset_would_reveal": 17
+ },
+ "hardware": {
+  "bench": {
+   "clear": 163953,
+   "held": 182204,
+   "edges_from_confirm": 14,
+   "withdrawals": 320,
+   "stops": 112,
+   "binding_losses": 112,
+   "wrong_confirmations": 49,
+   "invalid_memory_ids": 4075,
+   "cuts": 4165,
+   "committed_without_strobe": 245
+  },
+  "cut_fixtures": [
+   [
+    0,
+    6
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    17,
+    6
+   ],
+   [
+    255,
+    1
+   ],
+   [
+    255,
+    7
+   ]
+  ],
+  "header_bytes": 172914,
+  "entry_bytes": 116724
+ }
+}

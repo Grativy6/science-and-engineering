@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [The Second Answer](../ember-core/the-second-answer/MAP.md). The simulated guard records disclosures before speaking.
+
 26 December 2026 · For Christopher D. Pang, Hearthline Engineering published [The Lending Library](../ember-core/lending-library/MAP.md). Six distinct output paths enforce the permissions of every source.
 
 26 December 2026 · For Christopher D. Pang, Hearthline Engineering released [Three Bits Home](../ember-core/three-bits-home/MAP.md). A fact can drive a calculator while remaining outside the question gate.
