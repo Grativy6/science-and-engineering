@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**The Last Copy**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-last-copy/The-Last-Copy.html) · Can six empty buffers rule out a seventh copy? [Inspect the gate and the counterexample](ember-core/the-last-copy/README.md)
+
 [**The Sixteenth Turn**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/sixteenth-turn/The-Sixteenth-Turn.html) · Two requests carry G1. Which one spends it? [Race them and interrupt the writes](ember-core/sixteenth-turn/README.md)
 
 [**This Turn Only**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/this-turn-only/This-Turn-Only.html) · Cut power before a quiet reply ends. Can the next turn use the old approval? [Run the tests](ember-core/this-turn-only/README.md)

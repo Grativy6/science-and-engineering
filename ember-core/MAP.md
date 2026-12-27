@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Last Copy](the-last-copy/MAP.md), including the closed-store proof and a hidden-restore counterexample.
+
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering shared [The Sixteenth Turn](sixteenth-turn/MAP.md) with a full grant walk, cut tests and a bounded clock check.
 
 26 December 2026 · At Christopher D. Pang’s request Hearthline Engineering added [This Turn Only](this-turn-only/MAP.md). Both experiments share the [public ROM](whole-model/rom.hpp).

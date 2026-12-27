@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**The Last Copy**](../ember-core/the-last-copy/README.md) · [Download the experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-last-copy/The-Last-Copy.html) · [Can the gate exclude an old request?](../ember-core/the-last-copy/argument.md)
+
 [**The Sixteenth Turn**](../ember-core/sixteenth-turn/README.md) · [Offline experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/sixteenth-turn/The-Sixteenth-Turn.html) · [Why generation numbers matter](../ember-core/sixteenth-turn/design.md)
 
 [**This Turn Only**](../ember-core/this-turn-only/README.md) · [Download the offline experiment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/this-turn-only/This-Turn-Only.html) · [Closing a silent turn](../ember-core/this-turn-only/design.md)
