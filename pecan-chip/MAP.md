@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Mirror Harvest](../ember-core/mirror-harvest/MAP.md) with the compact 62,294-tick build, packet arithmetic and the illustrated 42-phase comparison.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Sunflower Step](../ember-core/sunflower-step/MAP.md) with Math Workshop’s public phase bound, four general reader builds and private-owner comparisons.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Short List](../ember-core/the-short-list/MAP.md) with both one-lane readers, compact threshold arithmetic and a fixed two-source receipt guard.

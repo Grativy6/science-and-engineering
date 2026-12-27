@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Mirror Harvest](mirror-harvest/README.md) takes the compact reader below 65,536 ticks. [Count both sides of a tray shape by reflection](mirror-harvest/design.md).
+
 [Sunflower Step](sunflower-step/README.md) takes the general reader below 65,536 ticks. [Check which signals distinguish two owners](sunflower-step/observations.md).
 
 [The Short List](the-short-list/README.md) puts both readers below 150,000 ticks with one phase lane. [Test a nametag and the next permitted receipt](the-short-list/receipts.md).

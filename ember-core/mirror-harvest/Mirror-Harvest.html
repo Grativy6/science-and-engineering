@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Mirror Harvest · PECAN</title>
+<style>
+:root{--paper:#fffef7;--cream:#f4f1e4;--ink:#133932;--pine:#0f4036;--dark:#102f2b;--rust:#a54a25;--sage:#badabf;--edge:#ced8c9;--mint:#b9edc3;--muted:#52685e;--peach:#ffb477;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.46 "Segoe UI",system-ui,sans-serif}
+main{width:min(1160px,94%);margin:auto;padding:18px 0 36px}
+header,footer,.line,.row,.hero,.legend,.opts,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.line,.hero,header,footer{justify-content:space-between}header,.cap,.badge,footer{font:700 12px/1.35 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+header{border-bottom:1px solid var(--edge);padding-bottom:12px}
+h1,h2,h3,.big,.key{font:normal 30px/1.12 Georgia,serif;letter-spacing:-.035em}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(46px,5.5vw,72px);letter-spacing:-.055em}h1 i{color:var(--rust)}h2{font-size:clamp(26px,2.7vw,34px)}h3{font-size:23px}
+.hero{align-items:end;padding:17px 0 18px}.hero p{max-width:480px;color:var(--muted);padding-bottom:3px}
+.small{font-size:14px}.mono{font:15px/1.35 var(--mono)}.cap,.muted{color:var(--muted)}
+button{background:transparent;color:var(--ink);cursor:pointer;padding:9px 13px;font:600 14px/1.3 "Segoe UI",sans-serif;border:1px solid #aabfb3;border-radius:9px;min-height:39px}
+button[aria-pressed=true]{background:var(--pine);color:var(--paper);border-color:var(--pine)}
+button:hover{box-shadow:0 0 0 2px #83a998}:focus-visible{outline:3px solid #d86c37;outline-offset:3px}
+.stats,.demo,.answers{display:grid;gap:15px;grid-template-columns:1fr 1fr .84fr}
+article,section,details{background:var(--paper);border:1px solid var(--edge);border-radius:19px;padding:19px 22px;min-width:0}
+article{padding:16px 19px}
+.badge{padding:5px 8px;color:#145139;background:#e1f2da;border-radius:7px;font-size:11px}
+.big{font-size:clamp(39px,3.8vw,48px);font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.align{align-items:baseline;gap:8px;margin:4px 0 9px}.align .cap{letter-spacing:.035em}
+.bar{height:8px;background:#e1e8db;margin:11px 0 9px;border-radius:5px;position:relative}.bar b{display:block;height:100%;background:#16825f;border-radius:5px}.bar:after{content:"";position:absolute;left:93.62286%;top:-4px;bottom:-4px;border-left:2px solid var(--pine)}
+.save{background:#f9dec5;color:#803415;border-color:#eec6a0}.save .cap{color:var(--rust)}
+section{margin-top:15px;padding:22px 23px}.intro{margin-top:5px;max-width:920px}
+.demo{margin-top:16px;grid-template-columns:1.12fr 1fr;gap:24px;align-items:stretch}
+.panel{background:var(--dark);padding:19px 20px;border-radius:15px;min-width:0;color:var(--paper)}
+.panel .cap{color:var(--mint)}.panel p{color:#d0e5d5}.panel .mono{font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:15px 0}
+#grid button{min-height:39px;font:700 16px/1 var(--mono);padding:8px 1px;color:#e5f9dd;border-color:#42675e;background:#1d4b41;position:relative}
+#grid button.same{color:#132f29;background:#a8dcb2;border-color:transparent}
+#grid button.tie{background:#503629;border:1px dashed #eba975;color:#ffbb89}
+#grid button[aria-pressed=true]{background:var(--peach);color:#47260f;outline:2px solid white;outline-offset:1px;border-color:transparent}
+#grid button:focus-visible{box-shadow:0 0 0 4px #ffd85d}
+.legend{font-size:13px;gap:6px 15px}.legend span{display:flex;gap:6px;align-items:center}.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;background:#a8dcb2}
+.legend span:nth-child(2) b{background:#503629;border:1px dashed #eba975}.legend span:last-child b{background:var(--peach)}
+#batch{font-size:14px;margin-top:12px;border-top:1px solid #42675e;padding-top:10px}
+.detail{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#fruit{display:grid;gap:8px}.tray{display:grid;grid-template-columns:100px auto;gap:10px;align-items:center}
+.tray .mono{font-size:14px}.tray svg{width:100%;max-width:336px;display:block}
+#answer{background:#e4f0de;border-radius:11px;padding:13px 16px;color:#125640;min-height:118px}
+#answer.tied{background:#fbe5cf;color:#873b1c}#answer .cap{color:inherit}.key{font-size:26px;margin:4px 0 6px}
+.opts{gap:6px}.opts button{flex-grow:1}#phase{font-size:26px}
+.answers{margin:14px 0;grid-template-columns:1fr 1fr}.answers>div{border-radius:12px;background:#f1f1e5;padding:14px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:650;font-size:17px}details p{margin-top:11px;max-width:94ch}.answers p{margin-top:5px}
+table{width:100%;text-align:right;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 4px;border-bottom:1px solid var(--edge)}th:first-child,td:first-child{text-align:left}
+tr:last-child{font-weight:700}
+footer{padding:18px 3px 0}a{color:var(--pine);text-underline-offset:4px}
+@media(max-width:980px){.stats,.demo{gap:12px}.hero p{max-width:none}.hero{gap:6px}.cap{letter-spacing:.035em}article,section,details{padding:15px}.panel{padding:15px}#grid{gap:5px}.tray{grid-template-columns:91px auto}.opts button{padding:8px 9px}.stats .line{gap:5px}.stats article{padding:14px}}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.save{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px}.save .align{margin:0}.save .big{font-size:26px}.demo{grid-template-columns:1fr;gap:18px}.tray{grid-template-columns:110px 1fr}.tray svg{max-width:360px}#answer{min-height:0}}
+@media(max-width:560px){.stats{gap:8px}.stats article{padding:12px 10px;border-radius:13px}.line{gap:5px}.stats .small{font-size:13px}.stats h3{font-size:20px}.big{font-size:34px}.stats .badge,.stats .cap{font-size:10px;letter-spacing:.01em}
+header,footer,.cap{font-size:11px;letter-spacing:.025em}.hero{padding:13px 0}.hero p,.intro{font-size:15px}.panel{padding:12px 10px}section,details{padding:14px 11px}
+#grid button{min-height:36px;font-size:14px}#grid{margin:11px 0;gap:5px}.legend{gap:6px 9px;font-size:12px}
+.tray{grid-template-columns:73px 1fr;gap:6px}.tray .mono{font-size:12px}.opts button{font-size:13px;padding:8px}.answers{grid-template-columns:1fr}th,td{font-size:12px;padding:7px 1px}.key{font-size:23px}footer{gap:15px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M19 0v30" stroke="#626f61" stroke-dasharray="3 3" stroke-width="1.6"/><circle cx="9" cy="17" r="8.5" fill="#e2884e"/><circle cx="29" cy="17" r="8.5" fill="#bd542c"/><path d="M9 10Q5 2 1 4Q2 11 9 10M29 10Q33 2 37 4Q36 11 29 10" fill="#167653"/></svg>Ember Core × PECAN</div><span>Compact reader &nbsp; / &nbsp; 1 phase lane</span></header>
+<div class="hero"><h1>Mirror <i>Harvest</i></h1><p>Both readers can now wake before tick <b>65,536</b>. The marks below show that limit. Compare the measured startup times, then try a case where two positions disappear.</p></div>
+<div class="stats" id="scores"></div>
+<section>
+<div class="cap">01 &nbsp; / &nbsp; Inside a real address group</div>
+<h2>Which phases get an address?</h2>
+<p class="intro">One tray can hold 2, 3 or 7 peaches. Each phase gives a possible stock for each tray size. Pick a number and look for a tie. The compact format skips this entry when all three stocks agree.</p>
+<div class="demo">
+<div class="panel"><div class="line"><span class="cap">42 phases · 6 groups of 7</span><span class="mono">40 live · 2 ties</span></div>
+<div id="grid" role="group" aria-label="Choose a phase"></div>
+<div class="legend"><span><b></b>Same row</span><span><b></b>Tie</span><span><b></b>Selected</span></div>
+<p id="batch"></p></div>
+<div class="detail"><div class="line"><h3 id="phase"></h3><span class="cap" id="live"></span></div>
+<div id="fruit"></div>
+<div id="answer" aria-live="polite"></div>
+<div class="opts"><button data-id="39">Phase 39</button><button data-id="40">First tie</button><button data-id="41">Second tie</button><button id="next">Next phase →</button></div>
+</div></div></section>
+<details open><summary>02 &nbsp; / &nbsp; Crossing the two skipped positions</summary>
+<p>Pick 39, 40 and 41 in order. The two ties use zero addresses. These consecutive saved numbers should land on different sides of the gap.</p>
+<div class="answers" id="seam"></div>
+<p class="small muted">Both numbers went through a fresh simulated boot and all seven questions. The stock and capacity shown here are private test measurements.</p>
+</details>
+<details open><summary>03 &nbsp; / &nbsp; Where 70,515 ticks went</summary><div id="times"></div>
+<p>The same single lane counts complete periods, skips impossible shipping bills and uses reflection to summarize one side of each narrow tray shape. Every saved word still gets 7,424 private replay ticks.</p><p id="price"></p></details>
+<details><summary>04 &nbsp; / &nbsp; Resets and the private boundary</summary>
+<div id="audit"></div>
+<p>These are digital simulations. Timing assumes stable protected memory, neutral startup controls and prompt approval for the first reply. The synthetic owners are examples in the qualified compact format.</p></details>
+<footer><a href="design.md">How the arithmetic works</a><a href="README.md">Rebuild and verify</a><a href="../the-short-list/The-Short-List.html">The Short List</a><a href="../sunflower-step/Sunflower-Step.html">Sunflower Step</a></footer>
+</main>
+<script>
+const info={"ready":62294,"was":132809,"general":64815,"before":[255,255,255,5388,30631,20659,8877,15522,43499],"after":[255,255,255,592,4561,20659,8877,2179,17193],"ops":10015,"was_ops":8735,"samples":{"rows":[{"phase":0,"stock":[2,3,7],"span":753,"first":100662303,"key":100662807,"tray":1,"match":2539},{"phase":1,"stock":[1,2,6],"span":753,"first":100663056,"key":100663559,"tray":1,"match":2539},{"phase":2,"stock":[2,1,5],"span":756,"first":100663809,"key":100664314,"tray":1,"match":2539},{"phase":3,"stock":[1,3,4],"span":759,"first":100664565,"key":100665072,"tray":1,"match":2539},{"phase":4,"stock":[2,2,3],"span":765,"first":100665324,"key":100665836,"tray":1,"match":2539},{"phase":5,"stock":[1,1,2],"span":765,"first":100666089,"key":100666600,"tray":1,"match":2539},{"phase":6,"stock":[2,3,1],"span":762,"first":100666854,"key":100667363,"tray":1,"match":2539},{"phase":7,"stock":[1,2,7],"span":750,"first":100667616,"key":100668117,"tray":1,"match":2539},{"phase":8,"stock":[2,1,6],"span":753,"first":100668366,"key":100668869,"tray":1,"match":2539},{"phase":9,"stock":[1,3,5],"span":756,"first":100669119,"key":100669624,"tray":1,"match":2539},{"phase":10,"stock":[2,2,4],"span":762,"first":100669875,"key":100670385,"tray":1,"match":2539},{"phase":11,"stock":[1,1,3],"span":762,"first":100670637,"key":100671146,"tray":1,"match":2539},{"phase":12,"stock":[2,3,2],"span":765,"first":100671399,"key":100671911,"tray":1,"match":2539},{"phase":13,"stock":[1,2,1],"span":765,"first":100672164,"key":100672675,"tray":1,"match":2539},{"phase":14,"stock":[2,1,7],"span":750,"first":100672929,"key":100673430,"tray":1,"match":2539},{"phase":15,"stock":[1,3,6],"span":753,"first":100673679,"key":100674182,"tray":1,"match":2539},{"phase":16,"stock":[2,2,5],"span":759,"first":100674432,"key":100674940,"tray":1,"match":2539},{"phase":17,"stock":[1,1,4],"span":759,"first":100675191,"key":100675698,"tray":1,"match":2539},{"phase":18,"stock":[2,3,3],"span":765,"first":100675950,"key":100676462,"tray":1,"match":2539},{"phase":19,"stock":[1,2,2],"span":765,"first":100676715,"key":100677226,"tray":1,"match":2539},{"phase":20,"stock":[2,1,1],"span":765,"first":100677480,"key":100677991,"tray":1,"match":2539},{"phase":21,"stock":[1,3,7],"span":750,"first":100678245,"key":100678746,"tray":1,"match":2539},{"phase":22,"stock":[2,2,6],"span":756,"first":100678995,"key":100679501,"tray":1,"match":2539},{"phase":23,"stock":[1,1,5],"span":756,"first":100679751,"key":100680256,"tray":1,"match":2539},{"phase":24,"stock":[2,3,4],"span":762,"first":100680507,"key":100681017,"tray":1,"match":2539},{"phase":25,"stock":[1,2,3],"span":762,"first":100681269,"key":100681778,"tray":1,"match":2539},{"phase":26,"stock":[2,1,2],"span":765,"first":100682031,"key":100682542,"tray":1,"match":2539},{"phase":27,"stock":[1,3,1],"span":762,"first":100682796,"key":100683305,"tray":1,"match":2539},{"phase":28,"stock":[2,2,7],"span":753,"first":100683558,"key":100684062,"tray":1,"match":2539},{"phase":29,"stock":[1,1,6],"span":753,"first":100684311,"key":100684814,"tray":1,"match":2539},{"phase":30,"stock":[2,3,5],"span":759,"first":100685064,"key":100685572,"tray":1,"match":2539},{"phase":31,"stock":[1,2,4],"span":759,"first":100685823,"key":100686330,"tray":1,"match":2539},{"phase":32,"stock":[2,1,3],"span":762,"first":100686582,"key":100687091,"tray":1,"match":2539},{"phase":33,"stock":[1,3,2],"span":762,"first":100687344,"key":100687853,"tray":1,"match":2539},{"phase":34,"stock":[2,2,1],"span":765,"first":100688106,"key":100688617,"tray":1,"match":2539},{"phase":35,"stock":[1,1,7],"span":750,"first":100688871,"key":100689372,"tray":1,"match":2539},{"phase":36,"stock":[2,3,6],"span":756,"first":100689621,"key":100690127,"tray":1,"match":2539},{"phase":37,"stock":[1,2,5],"span":756,"first":100690377,"key":100690882,"tray":1,"match":2539},{"phase":38,"stock":[2,1,4],"span":759,"first":100691133,"key":100691640,"tray":1,"match":2539},{"phase":39,"stock":[1,3,3],"span":762,"first":100691892,"key":100692401,"tray":1,"match":2539},{"phase":40,"stock":[2,2,2],"span":0},{"phase":41,"stock":[1,1,1],"span":0}],"seam":[{"key":100692653,"match":2539,"capacity":7,"stock":255},{"key":100692654,"match":2540,"capacity":2,"stock":0}]},"cuts":398,"pairs":[{"same_group":true,"ids":[192554432,192554686],"edges":217652,"samples":435304,"replies":4,"holds":2,"writes":1,"match_ticks":[3461,3461],"match_differences":0,"owner_differences":127,"storage_differences":2,"public_differences":0},{"same_group":false,"ids":[192554432,62139421],"edges":217652,"samples":435304,"replies":4,"holds":2,"writes":1,"match_ticks":[3461,1094],"match_differences":16,"owner_differences":127,"storage_differences":2,"public_differences":0}]};
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const r=info.samples.rows;
+const score=(name,bits,t)=>`<article><div class="line"><h3>${name}</h3><span class="badge">${bits} bits</span></div>
+<div class="row align"><span class="big">${fmt(t)}</span><span class="cap">Ready</span></div>
+<div class="bar"><b style="width:${t/700}%"></b></div><div class="line small"><span>${fmt(65536-t)} under</span><span class="muted">Reply ${fmt(t+9)}</span></div></article>`;
+$('scores').innerHTML=score('Compact',32,info.ready)+score('General',33,info.general)+`<article class="save"><div class="cap">Compact · ticks saved</div><div class="row align"><span class="big">${fmt(info.was-info.ready)}</span><span class="cap">${((1-info.ready/info.was)*100).toFixed(1)}%</span></div><p class="small">From ${fmt(info.was)} ticks. Same saved IDs, no lookup table.</p></article>`;
+let selected=40;
+for(let i=0;i<6;i++)for(let j=0;j<7;j++){
+ const f=i+6*j,v=r[f],b=document.createElement('button');
+ b.dataset.f=f;b.className=v.span?'':'tie';b.textContent=f;
+ b.setAttribute('aria-label','Phase '+f+(v.span?', '+fmt(v.span)+' addresses':', tie'));
+ b.onclick=()=>choose(f);$('grid').append(b);
+}
+function draw(k,n){
+ const width=k*46+8;
+ let fruit='<rect x="2" y="6" rx="10" width="'+width+'" height="46" fill="#e9ce9e" stroke="#bc9661" stroke-width="1.6"/>';
+ for(let j=0;j<k;j++){
+   const x=29+j*46;
+   fruit+='<g transform="translate('+x+' 29)">';
+   if(j<n){
+    fruit+='<ellipse cx="0" cy="11" rx="17" ry="5" fill="#a06c45" opacity=".38"/><path d="M0 -12 C-16 -21 -26 5 -6 15 Q0 19 6 15 C25 3 17 -20 0 -12Z" fill="#f29a52" stroke="#bd5829" stroke-width="1.3"/><path d="M0 -12 Q-9 0 0 14" fill="none" stroke="#c7562c" stroke-width="2"/><path d="M0 -13 Q2 -24 16 -22 Q11 -11 0 -13" fill="#2d784d"/><ellipse cx="8" cy="-4" rx="3" ry="5" fill="#ffdc8b" transform="rotate(-28)"/>';
+   }else fruit+='<circle r="16" fill="#cfb687" stroke="#8a724a" stroke-width="1.5" stroke-dasharray="4 3"/>';
+   fruit+='</g>';
+ }
+ return `<div class="tray"><span class="mono">${n} of ${k} full</span><svg role="img" aria-label="${n} peaches in a ${k}-place tray" viewBox="0 0 338 56">${fruit}</svg></div>`;
+}
+function choose(f){
+ selected=f;
+ const v=r[f],items=v.stock,spread=Math.max(...items)-Math.min(...items);
+ const row=r.filter(a=>a.phase%6===f%6);
+ for(const b of $('grid').children){
+    const value=+b.dataset.f;
+    b.setAttribute('aria-pressed',value===f);
+    b.classList.toggle('same',value%6===f%6);
+ }
+ for(const b of document.querySelectorAll('[data-id]'))b.setAttribute('aria-pressed',+b.dataset.id===f);
+ $('phase').textContent='Phase '+f;$('live').textContent=v.span?'Simulated boot':'No entry';
+ $('fruit').innerHTML=items.map((n,j)=>draw([2,3,7][j],n)).join('');
+ $('answer').classList.toggle('tied',!v.span);
+ $('answer').innerHTML=v.span?`<div class="cap">3 × (256 − ${spread})</div><div class="key">${fmt(v.span)} addresses</div><p class="small">Saved ID <b>${fmt(v.key)}</b> restores ${items[2]} in the seven-place tray. The approved answer is <b>${v.tray} tray</b>.</p>`:`<div class="cap">All three stocks agree</div><div class="key">Zero addresses</div><p class="small">This entry belongs outside the alignment rule. Counting it here would shift every later ID by <b>768</b>.</p>`;
+ $('batch').textContent='Step by six across this row. The first two stocks stay at '+items[0]+' and '+items[1]+'. The seven-place stock visits 1 through 7 in some order. One tick counts all '+fmt(row.reduce((s,x)=>s+x.span,0))+' addresses.';
+}
+$('next').onclick=()=>choose((selected+1)%42);
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>choose(+b.dataset.id);
+$('seam').innerHTML=info.samples.seam.map((a,i)=>`<div><span class="cap">${i?'First word after the gap':'Last word in phase 39'}</span>
+<div class="key">${fmt(a.key)}</div><p>${a.stock} peaches · capacity ${a.capacity}</p><p class="muted small">Matched privately on tick ${fmt(a.match)}</p></div>`).join('');
+const tr=(s,u,v)=>'<tr><td>'+s+'</td><td>'+fmt(u)+'</td><td>'+fmt(v)+'</td><td>'+fmt(u-v)+'</td></tr>';
+const parts=[3,4,7,8];
+const other=(n,arr)=>n-parts.reduce((s,j)=>s+arr[j],0);
+$('times').innerHTML='<table><thead><tr><th>Compact</th><th>Before</th><th>After</th><th>Saved</th></tr></thead><tbody>'+
+ parts.map((v,i)=>tr(['Mass & masks','Alignment','Narrow trays','Crates'][i],info.before[v],info.after[v])).join('')+
+ tr('Other work',other(info.was,info.before),other(info.ready,info.after))+tr('Ready',info.was,info.ready)+'</tbody></table>';
+$('price').textContent='The compact reader grew from '+fmt(info.was_ops)+' to '+fmt(info.ops)+' abstract operations. The smaller tick count does not establish the fastest physical clock.';
+$('audit').innerHTML='<p>All '+info.cuts+' pending invoice states restarted correctly under sampled reset. The optional nametag guard reproduced 28 earlier trials.</p><p>Two different private groups matched at ticks '+fmt(info.pairs[1].match_ticks[0])+' and '+fmt(info.pairs[1].match_ticks[1])+'. The public signals still agreed over '+fmt(info.pairs[1].edges)+' rising edges. This checks those owner pairs only.</p>';
+choose(selected);
+</script></body></html>

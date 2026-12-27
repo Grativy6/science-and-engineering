@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**Mirror Harvest**](../ember-core/mirror-harvest/README.md) · [Follow 42 phases](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/mirror-harvest/Mirror-Harvest.html) · [Counting rules](../ember-core/mirror-harvest/design.md)
+
 [**Sunflower Step**](../ember-core/sunflower-step/README.md) · [Follow the jumps](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/sunflower-step/Sunflower-Step.html) · [Public and private signals](../ember-core/sunflower-step/observations.md)
 
 [**The Short List**](../ember-core/the-short-list/README.md) · [Try both chip labels](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-short-list/The-Short-List.html) · [Receipt guard](../ember-core/the-short-list/receipts.md)

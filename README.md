@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Mirror Harvest**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/mirror-harvest/Mirror-Harvest.html) · Two phases disappear. Do the saved numbers still work? [Try the compact reader](ember-core/mirror-harvest/README.md)
+
 [**Sunflower Step**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/sunflower-step/Sunflower-Step.html) · How far can a single phase lane jump? [Compare four general readers](ember-core/sunflower-step/README.md)
 
 [**The Short List**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-short-list/The-Short-List.html) · Can a copied label ask a question? [Try the two-bit receipt guard and both readers](ember-core/the-short-list/README.md)
