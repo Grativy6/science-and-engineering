@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**The Fork**](../ember-core/the-fork/README.md) · [Reveal the routes](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-fork/The-Fork.html) · [Boundary and deadline](../ember-core/the-fork/design.md)
+
 [**Mirror Harvest**](../ember-core/mirror-harvest/README.md) · [Follow 42 phases](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/mirror-harvest/Mirror-Harvest.html) · [Counting rules](../ember-core/mirror-harvest/design.md)
 
 [**Sunflower Step**](../ember-core/sunflower-step/README.md) · [Follow the jumps](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/sunflower-step/Sunflower-Step.html) · [Public and private signals](../ember-core/sunflower-step/observations.md)

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>The Fork · PECAN</title>
+<style>
+:root{--paper:#fffef7;--cream:#f5f1e5;--ink:#113b32;--forest:#0e4b3b;--muted:#526a61;--edge:#ced8ca;--gold:#f6d477;--peach:#ffb982;--mint:#acf1c3;--rust:#9b461f;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{background:var(--cream);color:var(--ink);font:16px/1.46 "Segoe UI",system-ui,sans-serif;margin:0}
+main{width:min(1140px,94%);margin:auto;padding:16px 0 36px}
+header,footer,.row,.line,.intro,.legend,.brand,.options{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.line,.intro{justify-content:space-between}header,footer,.cap,.badge{font:700 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.075em}
+header{padding-bottom:11px;border-bottom:1px solid var(--edge)}h1,h2,h3,p{margin:0}
+h1,h2,h3,.big,.key{font:normal 31px/1.1 Georgia,serif;letter-spacing:-.04em}h1{font-size:clamp(49px,6vw,72px);letter-spacing:-.055em}i{color:var(--rust)}
+h2{font-size:clamp(25px,2.55vw,32px);margin:4px 0 7px}h3{font-size:24px}.key{font-size:28px}
+.intro{padding:15px 0 18px;align-items:end}.intro p{max-width:604px;color:var(--muted);margin-bottom:3px}
+.cap,.muted{color:var(--muted)}.small{font-size:14px}.num,output{font:15px/1.38 var(--mono);font-variant-numeric:tabular-nums}.badge{font-size:11px;padding:5px 8px;background:#e0efda;color:#135b43;border-radius:7px}
+button{border:1px solid #b6c7b8;background:var(--paper);color:var(--ink);font:600 14px/1.3 "Segoe UI",sans-serif;min-height:39px;border-radius:9px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:var(--paper)}
+button:hover{box-shadow:0 0 0 2px #82a797}:focus-visible{outline:3px solid #d27137;outline-offset:3px}
+.cards,.fork,.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section,.choice,details,article{border:1px solid var(--edge);background:var(--paper);border-radius:19px;min-width:0;padding:19px 22px}
+button.choice{text-align:left;font-weight:400;font-size:16px;padding:15px 20px}
+button.choice[aria-pressed=true]{background:#f0fae9;color:var(--ink);border-color:#1b6a4d;box-shadow:inset 0 0 0 1px #1b6a4d}
+.choice[aria-pressed=true] .badge{background:var(--forest);color:var(--paper)}
+.big{font-size:clamp(37px,4vw,51px);font-variant-numeric:tabular-nums}
+.scores{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:9px;align-items:end;margin:9px 0 7px}
+.scores .num{font-size:19px;display:block}.scores .cap{font-size:11px;letter-spacing:.05em}.below{margin-top:9px;border-top:1px solid var(--edge);padding-top:10px}
+.dot{width:14px;height:14px;border:1px solid #77a88f;border-radius:100%}.choice[aria-pressed=true] .dot{background:#187557;border:3px solid #eff6e9;box-shadow:0 0 0 1px #187557}
+section,details{margin-top:15px}section p{max-width:94ch}
+.scope{background:#103832;color:var(--paper);padding:22px 25px;border:none}
+.scope .cap{color:var(--mint)}.scope .options button{background:transparent;color:#fcf9e9;border-color:#679480}.scope .options button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.scope p{color:#ddece3}.legend{gap:7px 16px;color:#dceddf;font-size:14px}.legend span{display:flex;align-items:center;gap:6px}.legend b{display:inline-block;width:13px;height:10px;border-radius:2px}
+.scan{background:#7ad3ae}.restore{background:#efb37a}.idle{background:repeating-linear-gradient(125deg,#a3adad 0px 2px,#496965 2px 5px)}
+.board{display:grid;grid-template-columns:155px 1fr 98px;gap:13px 18px;align-items:center;margin:15px 0;border-block:1px solid #42665b;padding:14px 0 18px}
+.board .num{font-size:14px}.board .name{font-weight:600}.name small,.end small{display:block;font:12px/1.45 var(--mono);color:#c8e4d6}.end{text-align:right}.end b{font:700 18px var(--mono);color:var(--mint)}
+.end.fail b{color:var(--peach)}.scale,.track{position:relative;min-width:0}
+.scale{height:15px;font:12px var(--mono);color:#c8e4d6}.scale span{position:absolute;transform:translateX(-50%)}.scale span:first-child{transform:none}.scale span:last-child{transform:translateX(-100%)}
+.track{height:36px;background:#496762;border-radius:6px;display:flex}
+.track>span{display:block;height:100%}.track>span:first-child{border-radius:6px 0 0 6px}
+.track>span:last-of-type{border-radius:0 5px 5px 0}
+.match,.hair{display:block;position:absolute;height:47px;top:-5px;width:0;pointer-events:none}
+.match{border-left:2px solid #242827}.match:before{content:"";display:block;width:10px;height:10px;background:var(--gold);transform:translate(-6px,-1px) rotate(45deg);border:1px solid #383f22}.hair{border-left:2px solid white}
+#clock{width:100%;margin:9px 0 3px;accent-color:var(--mint);cursor:pointer}.tools{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}.tools>div:first-child{flex:1 1 280px}.tools button{background:transparent;border-color:#689485;color:var(--paper)}
+#where{font-size:14px;color:var(--gold);font-weight:600;min-height:22px}#caption{margin-top:9px;font-size:15px;max-width:none}
+#at{font-weight:700;color:var(--paper)}.options{gap:6px}
+.fork{align-items:center}.fork svg{width:100%;max-height:224px;display:block}.fork .row{margin-top:12px}
+.box{background:#f0f2e6;padding:13px 16px;border-radius:12px;margin-top:12px}
+#saved{font:700 17px var(--mono)}.box .badge.closed{color:#8c3d18;background:#ffdfca}
+svg text{font-family:var(--mono);text-anchor:middle;dominant-baseline:middle}
+#outcome{margin-top:6px;font-size:15px}
+#choices button{padding-inline:10px}summary{font-size:17px;font-weight:650;cursor:pointer}
+details p{max-width:98ch;margin-top:11px}table{width:100%;border-collapse:collapse;text-align:right;margin-top:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 5px;border-bottom:1px solid var(--edge)}th:first-child,td:first-child{text-align:left}
+footer{margin-top:17px}a{color:var(--forest);text-underline-offset:4px}
+@media(max-width:965px){.intro p{max-width:none}.intro{gap:8px}.cards{gap:10px}.choice,section,details,.scope{padding:15px}.board{grid-template-columns:121px 1fr 89px;gap:14px}.cap{letter-spacing:.04em}.badge{font-size:10px}.scope .options{margin:0 0 8px}.scope .options button{font-size:13px}.fork{grid-template-columns:1fr 1fr}}
+@media(max-width:790px){.fork{grid-template-columns:1fr}.fork svg{max-width:500px;margin:auto}button.choice{padding:13px}.scores{grid-template-columns:1fr 1fr}.scores .big{grid-column:1/-1}.scores .num{font-size:16px}.below{font-size:13px}h3{font-size:20px}.board{grid-template-columns:105px 1fr 75px;gap:12px 8px}.board .end b{font-size:16px}}
+@media(max-width:560px){main{padding-top:12px}header,footer,.cap{font-size:11px}.intro{padding:10px 0 14px}.intro p{font-size:15px}button.choice{padding:11px 10px}.choice .row{gap:6px}.cards{gap:7px}.scores{gap:6px}.scores .cap{font-size:10px;letter-spacing:0}.scores .num{font-size:14px}.big{font-size:33px}.below{display:block}.below span{display:block}.badge{letter-spacing:.025em}.choice .badge{display:none}
+section,details,.scope{padding:15px 12px}.board{grid-template-columns:1fr auto;gap:7px 4px}.board .track{grid-column:1/-1;grid-row:var(--line);height:24px;margin:1px 0 8px}.match,.hair{height:35px}
+.scale{grid-column:1/-1;grid-row:1;margin-bottom:2px}.board .cap{display:none}.board .name small{font-size:12px}.end small{display:inline;margin-right:6px}.end{white-space:nowrap}.legend{font-size:12px;gap:6px 11px}.tools button,button,.scope .options button{min-height:37px;font-size:13px;padding:7px 9px}.tools{gap:8px}.scope .options{margin:0}.fork .box{padding:10px 11px}th,td{font-size:12px;padding:6px 2px}footer{gap:12px}}
+</style></head>
+<body><main>
+<header><span class="brand"><svg width="42" height="31" viewBox="0 0 42 31" aria-hidden="true"><path d="M5 16H14Q20 16 23 11T36 5M14 16Q20 16 23 21T36 26" stroke="#0e5649" stroke-width="3" fill="none"/><circle cx="5" cy="16" r="5" fill="#b55327"/><circle cx="36" cy="5" r="5" fill="#168264"/><circle cx="36" cy="26" r="5" fill="#168264"/></svg> PECAN × Ember Core</span><span>1 phase lane &nbsp; / &nbsp; Digital bench</span></header>
+<div class="intro"><h1>The <i>Fork</i></h1><p>One dividing point splits the address range in two. PECAN searches only the side containing the saved word. Both sides have the same deadline. Pick a reader to trace it.</p></div>
+<div class="cards" id="cards"></div>
+<section class="scope">
+<div class="line"><div><div class="cap">01 &nbsp; / &nbsp; Two simulated owners</div><h2>Same reply, different paths</h2></div>
+<div class="options" id="mode"><button data-mode="0">Public timing</button><button data-mode="1">Reveal routes</button><button data-mode="2">Cut one tick</button></div></div>
+<p id="summary"></p>
+<div class="board" id="board"></div>
+<div class="legend" id="legend"></div>
+<div class="tools"><div><div class="line"><label class="cap" for="clock">Follow a rising edge</label><output id="at"></output></div>
+<input type="range" id="clock" min="0" max="32768" step="1" value="0"><div id="where"></div></div>
+<div class="row"><button id="match">First match</button><button id="deadline">Deadline</button><button id="finish">Decision</button></div></div>
+<p id="caption"></p>
+</section>
+<section class="fork"><div>
+<div class="cap">02 &nbsp; / &nbsp; The boundary test</div><h2>One address farther</h2>
+<p>Choose a saved number on either side. The dividing point comes from the format’s arithmetic. It takes one comparison to pick the route.</p>
+<div class="row" id="choices"></div>
+<div class="box"><div class="line"><span id="saved"></span><span class="badge" id="state"></span></div><p id="outcome"></p></div>
+</div><div id="diagram"></div></section>
+<details><summary>03 &nbsp; / &nbsp; What the timer costs</summary><div id="ledger"></div>
+<p>The shorter route waits for the same public deadline. Both then spend 7,424 ticks recovering the original position, followed by validation and arming. One lane processes one phase at a time. No address lookup memory is used.</p>
+<p>Clock counts assume stable protected memory, neutral controls and immediate approval. The branch, matching edge, memory traffic and completion of the private search must stay internal. The exposed route colors in this lab are for inspection. Synthesis counts do not establish the speed or energy use of a physical chip.</p></details>
+<footer><a href="design.md">Why it works</a><a href="README.md">Tests and replay</a><a href="../mirror-harvest/Mirror-Harvest.html">Mirror Harvest</a><a href="../sunflower-step/Sunflower-Step.html">Sunflower Step</a></footer>
+</main>
+<script>
+const rows=[{"bits":32,"ready":32547,"reply":32556,"before":62294,"scan":25080,"times":[24922,25079],"pad":[157,0],"split":3711194685,"limit":4201456087,"gap":0,"cases":[{"test":"last lower","id":3711194684,"live":1,"decision":32547,"match":24922,"first_replay":25082},{"test":"first upper","id":3711194685,"live":1,"decision":32547,"match":3,"first_replay":25082},{"test":"first valid upper","id":3711194685,"live":1,"decision":32547,"match":3,"first_replay":25082}],"pair":{"same_group":false,"ids":[192554432,3912190872],"edges":112158,"samples":224316,"replies":4,"holds":2,"writes":1,"match_ticks":[3461,1461],"match_differences":16,"owner_differences":127,"storage_differences":2,"route_differences":186480,"drain_differences":942,"public_differences":0},"early":{"bits":32,"lower_ready":32546,"upper_refused":32545,"upper_final_count":true,"upper_drain":false,"upper_strobes":0},"ops":10064,"oldops":10015},{"bits":33,"ready":31812,"reply":31821,"before":64815,"scan":24342,"times":[19660,24341],"pad":[4681,0],"split":5136516993,"limit":7433170327,"gap":4608,"cases":[{"test":"last lower","id":5136516992,"live":1,"decision":31812,"match":19660,"first_replay":24344},{"test":"first upper","id":5136516993,"live":0,"decision":31811,"match":2,"first_replay":24344},{"test":"first valid upper","id":5136521601,"live":1,"decision":31812,"match":2,"first_replay":24344}],"pair":{"same_group":false,"ids":[293320210,5843149364],"edges":110688,"samples":221376,"replies":4,"holds":2,"writes":1,"match_ticks":[1050,1266],"match_differences":16,"owner_differences":127,"storage_differences":2,"route_differences":182052,"drain_differences":28086,"public_differences":0},"early":{"bits":33,"lower_ready":31811,"upper_refused":31810,"upper_final_count":true,"upper_drain":false,"upper_strobes":0},"ops":7281,"oldops":7086}];
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const names=['Compact','General'];
+let ix=0,mode=1,example=0,r=rows[0];
+for(const [i,v] of rows.entries()){
+ const b=document.createElement('button');
+ b.className='choice';
+ b.innerHTML=`<div class="line"><div class="row"><div class="dot"></div><h3>${names[i]}</h3><span class="badge">${v.bits} bits</span></div>
+ <span class="small">−${((1-v.ready/v.before)*100).toFixed(1)}%</span></div>
+ <div class="scores"><div class="big">${fmt(v.ready)}</div><div><span class="cap">Previous</span><span class="num">${fmt(v.before)}</span></div>
+ <div><span class="cap">First reply</span><span class="num">${fmt(v.reply)}</span></div></div>
+ <div class="line small below"><span>Ticks to ready</span><span>${fmt(32768-v.ready)} under 32,768</span></div>`;
+ b.onclick=()=>select(i);$('cards').append(b);
+}
+function select(i){
+ ix=i;r=rows[i];
+ [...$('cards').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('choices').innerHTML='';
+ ['Last lower','First upper','First live upper'].forEach((v,j)=>{
+  if(!r.gap&&j===2)return;
+  const b=document.createElement('button');b.textContent=v;b.onclick=()=>pick(j);$('choices').append(b);
+ });
+ pick(i===1?1:0);trace(mode);
+}
+const pct=t=>100*t/32768+'%';
+const clock=() => r.scan-Number(mode===2);
+const matchAt=j=>mode===2?r.cases[j===0?0:2].match:r.pair.match_ticks[j];
+const decision=j=>mode===2?(j===0?r.early.lower_ready:r.early.upper_refused):r.ready;
+function trace(m){
+ mode=m;
+ for(const b of $('mode').children)b.setAttribute('aria-pressed',+b.dataset.mode===m);
+ $('match').hidden=m===0;
+ $('summary').textContent=[
+ 'Both owners receive the same public replies. The startup timer gives no clue about which side the reader searched.',
+ 'Same two owners, with private signals revealed. The gold marks show when PECAN found each packet. The shorter path waits.',
+ 'Fault injection with two valid boundary words. The timer ends one edge early. The upper path has found the answer but has not finished its last step.'
+ ][m];
+ let html='<div class="cap">Clock ticks</div><div class="scale">'+[0,8192,16384,24576,32768].map(v=>'<span style="left:'+pct(v)+'">'+fmt(v)+'</span>').join('')+'</div><div class="cap end">Decision</div>';
+ for(const j of [0,1]){
+  const failed=m===2&&j===1, done=decision(j), span=clock(), wait=m?Math.max(0,span-r.times[j]-1):0;
+  html+=`<div class="name">${m?['Lower route','Upper route'][j]:'Owner '+(j?'B':'A')}<small>${m?'Match '+fmt(matchAt(j)):'Private path hidden'}</small></div>
+  <div class="track" style="--line:${j?5:3}"><span class="scan" style="width:${pct(span-wait)}"></span><span class="idle" style="width:${pct(wait)}"></span><span class="restore" style="width:${pct(done-span)}"></span>
+  ${m?'<i class="match" style="left:'+pct(matchAt(j))+'"></i>':''}<i class="hair"></i></div>
+  <div class="end ${failed?'fail':''}"><small>${failed?'Refused':'Ready'}</small><b>${fmt(done)}</b></div>`;
+ }
+ $('board').innerHTML=html;
+ $('legend').innerHTML='<span><b class="scan"></b>'+(m?'Search':'Search window')+'</span>'+(m?'<span><b class="idle"></b>Padding</span><span style="color:#f6d477">◆ Match</span>':'')+'<span><b class="restore"></b>Replay and validation</span>';
+ $('caption').textContent=[
+  'No public difference in '+fmt(r.pair.edges)+' paired edges, including resets, a veto and an update. This tests one pair across the split. The timer bars represent one clean boot.',
+  'The matches are '+fmt(Math.abs(matchAt(0)-matchAt(1)))+' ticks apart. The lower search pads for '+fmt(r.pad[0])+' ticks. Both finish at the same time. Exposing either private signal would reveal information about the owner.',
+  'The longer route reached the correct address total. Its completion signal was still low. PECAN blocked the load and issued no reply or write. The normal build includes this last tick.'
+ ][m];
+ seek(m===0?r.ready:m===1?Math.min(...r.pair.match_ticks):clock());
+}
+function seek(t){
+ $('clock').value=t;$('at').textContent=fmt(t);
+ for(const v of document.querySelectorAll('.hair'))v.style.left=pct(t);
+ function state(j){
+  if(t===0)return 'reset';
+  if(t>=decision(j))return mode===2&&j===1?'refused':'ready';
+  if(t>clock())return t<=clock()+7424?'private replay':'validation';
+  if(!mode)return 'search window';
+  if(t===matchAt(j))return 'match';
+  if(t>1+r.times[j])return 'padding';
+  return t>matchAt(j)?'finishing scan':'searching';
+ }
+ $('where').textContent=mode?'Lower · '+state(0)+'     /     Upper · '+state(1):'Both · '+state(0);
+}
+function pick(j){
+ example=j;
+ [...$('choices').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+ const v=r.cases[j],high=j!==0;
+ $('saved').textContent='ID '+fmt(v.id);
+ $('state').textContent=v.live?'Owner restored':'Reserved';
+ $('state').classList.toggle('closed',!v.live);
+ $('outcome').textContent=v.live?'Matched on tick '+fmt(v.match)+'. Ready at '+fmt(v.decision)+'. All seven questions agreed with the prior arithmetic.':
+   'This is the first of '+fmt(r.gap)+' reserved positions. All failed quietly at tick '+fmt(v.decision)+'. Try First live upper.';
+ const path=(on,y)=>`<path d="M106 110 H130 Q150 110 156 ${y>100?134:86} T198 ${y} H230" stroke="${on?'#167653':'#bfcec1'}" stroke-width="${on?5:3}" stroke-dasharray="${on?'none':'5 6'}" fill="none"/>`;
+ const box=(on,y,name,text)=>`<rect x="210" y="${y-34}" width="273" height="68" rx="13" fill="${on?'#124e40':'#e6ebdf'}"/><text x="346" y="${y-10}" font-size="16" font-weight="bold" fill="${on?'#ceefc7':'#485c52'}">${name}</text><text x="346" y="${y+13}" font-size="16" fill="${on?'#fffef7':'#485c52'}">${text}</text>`;
+ $('diagram').innerHTML=`<svg viewBox="0 0 495 220" role="img" aria-label="Address below ${r.split} goes to lower rules, otherwise upper rules"><text x="245" y="17" fill="#546a60" font-size="16">First upper ID · ${fmt(r.split)}</text>
+ ${path(!high,65)}${path(high,159)}
+ <path d="M61 67 L119 110 L61 153 L3 110 Z" fill="#ffe0bd" stroke="#c17642" stroke-width="2"/><text x="61" y="110" font-size="15" fill="#703518">ID &lt; cut</text>
+ ${box(!high,65,'LOWER','Basic · Align · Spare')}${box(high,159,'UPPER','Trays · Crates')}
+ <text x="246" y="212" font-size="15" fill="#546a60">One route enabled per boot</text></svg>`;
+}
+for(const b of $('mode').children)b.onclick=()=>trace(+b.dataset.mode);
+$('clock').oninput=e=>seek(+e.target.value);
+$('match').onclick=()=>seek(Math.min(matchAt(0),matchAt(1)));
+$('deadline').onclick=()=>seek(clock());
+$('finish').onclick=()=>seek(decision(0));
+$('ledger').innerHTML='<table><thead><tr><th>Active ticks</th><th>Compact</th><th>General</th></tr></thead><tbody>'+
+ ['Lower scan','Upper scan','Padding on lower','Launch + search','Private replay','Final checks','Ready','First reply','Abstract ops'].map((k,i)=>'<tr><td>'+k+'</td>'+rows.map(x=>'<td>'+fmt([x.times[0],x.times[1],x.pad[0],x.scan,7424,x.ready-x.scan-7424,x.ready,x.reply,x.ops][i])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+select(0);
+</script></body></html>

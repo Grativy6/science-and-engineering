@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[The Fork](the-fork/README.md) puts both readers under 32,768 ticks. [Compare public timing with the private route](the-fork/design.md).
+
 [Mirror Harvest](mirror-harvest/README.md) takes the compact reader below 65,536 ticks. [Count both sides of a tray shape by reflection](mirror-harvest/design.md).
 
 [Sunflower Step](sunflower-step/README.md) takes the general reader below 65,536 ticks. [Check which signals distinguish two owners](sunflower-step/observations.md).
