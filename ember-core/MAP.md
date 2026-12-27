@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Last Crate](the-last-crate/MAP.md) with one-lane cold boots, every pending reset and five examples of how a reader selects a rule.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Shorter Shifts](shorter-shifts/MAP.md) with one- and two-lane timings, full interval checks and the mirror test.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Under a Million](under-a-million/MAP.md) with grouped phase arithmetic, circuit comparisons and interruption checks.

@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**The Last Crate**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-last-crate/The-Last-Crate.html) · When does an early shipping match lead to the wrong choice? [Try both one-lane readers](ember-core/the-last-crate/README.md)
+
 [**Shorter Shifts**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/shorter-shifts/Shorter-Shifts.html) · Can two equal groups of addresses require opposite replies? [Try both readers](ember-core/shorter-shifts/README.md)
 
 [**Under a Million**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/under-a-million/Under-a-Million.html) · Can one arithmetic lane recover either saved format in fewer than a million ticks? [Compare the four builds](ember-core/under-a-million/README.md)
