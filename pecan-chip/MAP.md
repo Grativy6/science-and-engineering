@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Four Paths](../ember-core/four-paths/MAP.md) with the 14-bit timer comparison, width selection, boundary probes and paired owner traces.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Fork](../ember-core/the-fork/MAP.md) with both one-lane builds, boundary probes and the one-tick deadline test.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Mirror Harvest](../ember-core/mirror-harvest/MAP.md) with the compact 62,294-tick build, packet arithmetic and the illustrated 42-phase comparison.

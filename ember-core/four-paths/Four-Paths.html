@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Four Paths · PECAN</title>
+<style>
+:root{--ink:#123b31;--soft:#53695e;--pine:#0f473a;--paper:#fffef7;--cream:#f5f1e5;--edge:#ccd6c8;--mint:#b6ecc1;--peach:#ffb47d;--gold:#fae2a1;--rust:#9d431e;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{background:var(--cream);color:var(--ink);font:16px/1.46 "Segoe UI",system-ui,sans-serif;margin:0}
+main{width:min(1140px,94%);margin:auto;padding:17px 0 34px}
+header,footer,.line,.row,.hero,.brand,.legend,.opts{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.line,.hero{justify-content:space-between}
+header,footer,.cap,.tag{font:700 12px/1.34 var(--mono);letter-spacing:.065em;text-transform:uppercase}header{padding-bottom:11px;border-bottom:1px solid var(--edge)}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3,.big,.stamp{font:normal 31px/1.11 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(48px,5.5vw,70px);letter-spacing:-.055em}h2{font-size:clamp(25px,2.7vw,33px);margin:5px 0 8px}h3{font-size:23px}i{color:var(--rust)}
+.hero{padding:15px 0 20px;align-items:end}.hero p{max-width:555px;padding-bottom:4px}.hero p,.cap,.muted{color:var(--soft)}
+.num{font:15px/1.4 var(--mono);font-variant-numeric:tabular-nums}.small{font-size:14px}.stamp{font-size:25px}
+button,select{background:var(--paper);font:600 14px/1.35 "Segoe UI",system-ui,sans-serif;cursor:pointer;padding:8px 12px;min-height:39px;color:var(--ink);border:1px solid #aec3b1;border-radius:9px;max-width:100%}
+button[aria-pressed=true],button.solid{background:var(--pine);border-color:var(--pine);color:var(--paper)}
+button:hover{box-shadow:0 0 0 2px #82aa94}:focus-visible{outline:3px solid #d07641;outline-offset:3px}
+.cards,.board,.lab{display:grid;grid-template-columns:1fr 1fr;gap:15px}section,details,.pick{background:var(--paper);min-width:0;border:1px solid var(--edge);border-radius:19px;padding:19px 22px}
+button.pick{text-align:left;padding:15px 19px;font-weight:400;font-size:16px}
+button.pick[aria-pressed=true]{background:#eef9e7;border-color:#145e4a;box-shadow:inset 0 0 0 1px #145e4a;color:var(--ink)}
+.pick .tag{color:#175b42;background:#e0efd7;padding:5px 8px;border-radius:6px;font-size:11px}
+.pick[aria-pressed=true] .tag{color:var(--paper);background:var(--pine)}
+.radio{width:14px;height:14px;border:1px solid #75a489;border-radius:50%}.pick[aria-pressed=true] .radio{background:#137956;border:3px solid #edf9e6;outline:1px solid #137956}
+.totals{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;margin-top:10px;align-items:end}
+.big{font-size:clamp(37px,4.05vw,52px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.totals .num{display:block;font-size:19px}.totals .cap{font-size:11px}
+.pick .foot{border-top:1px solid #c8dac9;margin-top:10px;padding-top:10px}
+section,details{margin-top:15px}.board,.lab{grid-template-columns:1fr 1.15fr;align-items:center;gap:24px}
+.dark{background:#123a33;border-color:transparent;color:var(--paper);padding:21px 23px}
+.dark .cap{color:var(--mint)}.dark p{color:#d4e6db}.dark h2{margin-top:7px}
+.dark button{background:transparent;border-color:#6c9684;color:var(--paper)}.dark button[aria-pressed=true]{background:#efdc9a;color:var(--ink);border-color:#efdc9a}
+.routeinfo{border-top:1px solid #537469;padding-top:12px;margin:13px 0 12px}
+.routeinfo .stamp{color:var(--gold);margin:3px 0 6px}
+.routeinfo .num{font-size:14px}.legend{font-size:13px;gap:6px 16px;margin:10px 0 0;color:#e4efe2}
+.legend span{display:flex;gap:5px;align-items:center}.legend b{display:inline-block;width:13px;height:10px;border-radius:2px}
+.routes{display:grid;gap:8px}
+.routes button{text-align:left;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:9px;align-items:center;padding:10px 14px}
+.routes button[aria-pressed=true]{background:#214e42;color:var(--paper);border-color:var(--peach)}
+.routes button strong{font:700 17px var(--mono);color:var(--peach);grid-row:span 2}.routes .num{font-size:13px}
+.track{display:flex;border-radius:4px;overflow:hidden;margin-top:7px;width:100%;height:12px;background:#20312c}
+.active{background:#8de0b2}.wait{background:repeating-linear-gradient(125deg,#577871 0 4px,#aec3bd 4px 6px)}.replay{background:var(--peach)}
+#signal{font-size:14px;margin-top:11px;max-width:none}.demo{margin-top:14px}
+.lab{grid-template-columns:1.05fr 1fr}
+#numbers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0}
+.cell{border-radius:7px;text-align:center;padding:10px 0;background:#eeefe5;font:700 16px var(--mono);color:#79857e}
+.cell.test{background:#ffdcba;color:#803c1c}.cell.keep{background:var(--pine);color:var(--paper)}
+.lab figure{padding:17px;background:#f2f2e8;border-radius:15px;min-width:0}.lab figure .cap{color:var(--soft)}
+.lab .legend{color:var(--soft)}.lab .legend span:first-child b{background:#ffd1aa}.lab .legend span:last-child b{background:var(--pine)}
+#halves{padding:13px 0}.opts{gap:7px}.opts button{flex-grow:1}
+#owner{font:14px var(--mono);color:var(--soft)}#result{min-height:90px}#result p{margin-top:8px}
+.pill{color:var(--rust);font:700 14px var(--mono)}
+summary{font-weight:650;cursor:pointer;font-size:17px}details p{margin-top:11px;max-width:96ch}table{border-collapse:collapse;width:100%;text-align:right;margin:12px 0;font-variant-numeric:tabular-nums}td,th{padding:7px 3px;border-bottom:1px solid var(--edge)}th:first-child,td:first-child{text-align:left}
+a{color:var(--pine);text-underline-offset:4px}footer{margin-top:17px}
+@media(max-width:950px){.hero p{max-width:none}.hero{gap:6px}.board,.lab{gap:16px}.cards{gap:10px}.dark,section,details{padding:16px}button.pick{padding:13px}.line{gap:6px}.cap{letter-spacing:.02em}.totals{gap:8px}.routes button{padding:9px}.routes button strong{font-size:14px}.routes button{grid-template-columns:30px 1fr}.options button,button{font-size:13px}}
+@media(max-width:780px){.board,.lab{grid-template-columns:1fr}.totals{grid-template-columns:1fr 1fr}.big{grid-column:1/-1}.totals .num{font-size:16px}.lab .line{gap:7px}.routeinfo{margin-bottom:10px}h3{font-size:20px}#result{min-height:0}.routes button{grid-template-columns:30px 1fr}}
+@media(max-width:500px){header,footer,.cap,.tag{font-size:11px;letter-spacing:.02em}.hero{padding:12px 0}.hero p{font-size:15px}.cards{gap:7px}button.pick{padding:11px 9px}.pick .tag{display:none}.row{gap:6px}.totals{gap:5px}.totals .cap{font-size:10px}.totals .num{font-size:14px}.big{font-size:33px}.foot{font-size:13px}.dark,section,details{padding:14px 12px}.lab figure{padding:12px 10px}.cell{padding:8px 0;font-size:14px}.legend{font-size:12px;gap:6px 11px}.routeinfo .num{font-size:13px}.routes button .num{font-size:12px}.opts button{padding:8px 9px}.routes button{grid-template-columns:23px 1fr;column-gap:6px}th,td{font-size:12px;padding:6px 1px}footer{gap:14px}}
+</style></head><body><main>
+<header><span class="brand"><svg width="42" height="32" viewBox="0 0 42 32" aria-hidden="true"><path d="M3 16H11Q17 16 19 12L24 5H37M19 12H37M11 16Q17 16 19 20L24 27H37M19 20H37" fill="none" stroke="#17694e" stroke-width="2"/><circle cx="3" cy="16" r="3" fill="#163932"/><g fill="#c46736"><circle cx="37" cy="5" r="3"/><circle cx="37" cy="12" r="3"/><circle cx="37" cy="20" r="3"/><circle cx="37" cy="27" r="3"/></g></svg>PECAN × Ember Core</span><span>1 phase lane &nbsp; / &nbsp; Clocked simulation</span></header>
+<div class="hero"><h1>Four <i>Paths</i></h1><p>Another bit off the timer. Both readers wake before tick <b>16,384</b>. Choose a format, then follow a saved word through its private search.</p></div>
+<div class="cards" id="cards"></div>
+<section class="dark">
+<div class="board">
+<div><div class="cap">01 &nbsp; / &nbsp; Route selection</div><h2>Four choices. One lane.</h2>
+<p>Three fixed boundaries divide the address space. Only the selected route runs. It waits out any spare time before recovery.</p>
+<div class="routeinfo" id="routeInfo"></div>
+<button id="privacy" aria-pressed="false">Hide internal signals</button></div>
+<div><div class="routes" id="routes"></div>
+<div class="legend" id="legend"><span><b class="active"></b>Search</span><span><b class="wait"></b>Wait</span><span><b class="replay"></b>Recovery + checks</span></div>
+<p id="signal"></p>
+</div></div></section>
+<section>
+<div class="cap">02 &nbsp; / &nbsp; Longest spare search</div><h2>Cut the widths in half</h2>
+<p>In this measured run, 28 widths could contain the saved word. The chip counts the addresses in the lower half and compares that count with the word’s position, starting at zero.</p>
+<div class="lab demo">
+<figure><div class="line"><label for="example" class="cap">Saved word</label><select id="example" aria-label="Choose sample ID"></select></div>
+<div id="numbers"></div>
+<div class="legend"><span><b></b>Discarded widths</span><span><b></b>Retained widths</span></div></figure>
+<div><div class="line"><div class="cap" id="step"></div><div id="owner"></div></div>
+<div id="halves" class="opts"><button id="earlier">Previous</button><button class="solid" id="later">Halve again →</button><button id="start">Restart</button></div>
+<div id="result" aria-live="polite"></div>
+</div></div></section>
+<details><summary>03 &nbsp; / &nbsp; A tick too early</summary><div id="negative"></div></details>
+<details><summary>04 &nbsp; / &nbsp; Cost and limits</summary><div id="cost"></div>
+<p>The timers assume stable protected storage, normal controls and immediate approval for the first reply. The private selector and search activity would need to stay inside the implementation. Matching the tested digital outputs does not establish resistance to physical leakage.</p></details>
+<footer><a href="design.md">Arithmetic and timing</a><a href="README.md">Results and replay</a><a href="../the-fork/The-Fork.html">The Fork</a><a href="../mirror-harvest/Mirror-Harvest.html">Mirror Harvest</a></footer>
+</main>
+<script>
+const records=[{"bits":32,"paths":[{"path":0,"pad":211,"active":13024,"first":1,"last":2413681712,"live":1,"id":369390063},{"path":1,"pad":1217,"active":12018,"first":2413681713,"last":3711194684,"live":2413681713,"id":2415880413},{"path":2,"pad":1391,"active":11844,"first":3711194685,"last":4128899304,"live":3711194685,"id":4122969016},{"path":3,"pad":0,"active":13235,"first":4128899305,"last":4201456087,"live":4128899305,"id":4149103219}],"before":32547,"ready":15583,"reply":15592,"search":13236,"ops":10219,"prior_ops":10064,"trace_edges":53930,"samples":[{"id":3581492311,"match":9512,"found":1547,"initial":95394,"width":2,"phase":256,"stock":0,"capacity":4,"halves":[[258,1,14,258,1806485,95394],[516,1,7,258,561694,95394],[774,1,4,258,243269,95394],[1032,1,2,258,95902,95394],[1290,1,1,258,36720,95394]]},{"id":3581492818,"match":9512,"found":1547,"initial":95901,"width":2,"phase":256,"stock":255,"capacity":6,"halves":[[258,1,14,258,1806485,95901],[516,1,7,258,561694,95901],[774,1,4,258,243269,95901],[1032,1,2,258,95902,95901],[1290,1,1,258,36720,95901]]}],"bands":117,"checks":12596,"high":28,"early":{"bits":32,"lower_ready":15582,"upper_refused":15581,"upper_final_count":true,"upper_drain":false,"upper_strobes":0}},{"bits":33,"paths":[{"path":0,"pad":4737,"active":7758,"first":1,"last":3839004020,"live":1,"id":589083553},{"path":1,"pad":477,"active":12018,"first":3839004021,"last":5136516992,"live":3839004021,"id":3841202721},{"path":2,"pad":649,"active":11846,"first":5136516993,"last":7019986049,"live":5136521601,"id":6990268338},{"path":3,"pad":0,"active":12495,"first":7019986050,"last":7433170327,"live":7019986050,"id":7020033930}],"before":31812,"ready":14846,"reply":14855,"search":12496,"ops":7421,"prior_ops":7281,"trace_edges":52456,"samples":[{"id":5006814619,"match":9512,"found":1547,"initial":95394,"width":2,"phase":256,"stock":0,"capacity":4,"halves":[[258,1,14,258,1806485,95394],[516,1,7,258,561694,95394],[774,1,4,258,243269,95394],[1032,1,2,258,95902,95394],[1290,1,1,258,36720,95394]]},{"id":5006815126,"match":9512,"found":1547,"initial":95901,"width":2,"phase":256,"stock":255,"capacity":6,"halves":[[258,1,14,258,1806485,95901],[516,1,7,258,561694,95901],[774,1,4,258,243269,95901],[1032,1,2,258,95902,95901],[1290,1,1,258,36720,95901]]}],"bands":106,"checks":12607,"high":28,"early":{"bits":33,"lower_ready":14845,"upper_refused":14844,"upper_final_count":true,"upper_drain":false,"upper_strobes":0}}];
+const $=id=>document.getElementById(id),num=v=>v.toLocaleString('en-US');
+const codes=['00','01','10','11'];
+const names=['Basic & early spare','Later spare','Trays & small crates','Larger crates'];
+let i=0,r=records[0],route=1,hidden=false,step=0;
+function choose(n){
+ i=n;r=records[n];step=0;
+ [...$('cards').children].forEach((b,j)=>b.setAttribute('aria-pressed',n===j));
+ $('example').innerHTML='';
+ for(const [j,s] of r.samples.entries())$('example').add(new Option(num(s.id),j));
+ $('negative').innerHTML='<p>In a deliberately shortened build, the first route woke on tick <b>'+num(r.early.lower_ready)+'</b>. The fourth had found its address and reached the correct final count, but it still owed the last transition. It refused the load on tick <b>'+num(r.early.upper_refused)+'</b> and produced no output or write.</p><p>The normal build keeps that edge. Both observed outcomes above come from the shortened test only.</p>';
+ drawRoutes();halve();
+}
+for(const [j,x] of records.entries()){
+ const b=document.createElement('button');b.className='pick';
+ b.innerHTML=`<div class="line"><span class="row"><span class="radio"></span><h3>${j?'General':'Compact'}</h3><span class="tag">${x.bits} bits</span></span><span class="small">−${((1-x.ready/x.before)*100).toFixed(1)}%</span></div>
+ <div class="totals"><div class="big">${num(x.ready)}</div><div><span class="cap">Previous</span><span class="num">${num(x.before)}</span></div><div><span class="cap">First reply</span><span class="num">${num(x.reply)}</span></div></div>
+ <div class="line small foot"><span>Ticks to ready</span><span>${num(16384-x.ready)} under 16,384</span></div>`;
+ b.onclick=()=>choose(j);$('cards').append(b);
+}
+function drawRoutes(){
+ $('routes').innerHTML='';
+ const range=r.paths[route];
+ const desc=['Basic, mass, alignment and spare groups with minimum capacity one.','Spare groups with minimum capacity two through six.','Wide and narrow trays, then crates of spread one through '+(i?'three.':'two.'),'Crates of spread '+(i?'four':'three')+' through six.'];
+ $('routeInfo').innerHTML=hidden?`<span class="cap">Public result after the turn</span><div class="stamp">0 spare places</div><p class="small">All four sample records answer the same approved question. Each pair agreed across ${num(r.trace_edges)} simulated edges.</p>`:
+ `<span class="cap">Private path ${codes[route]}</span><div class="stamp">ID ${num(range.id)}</div><p class="num">${num(range.first)} – ${num(range.last)}</p><p class="small">${desc[route]}</p>`;
+ for(const [j,p] of r.paths.entries()){
+    const b=document.createElement('button');b.setAttribute('aria-pressed',route===j);b.onclick=()=>{route=j;drawRoutes()};
+    const pct=v=>100*v/r.ready;
+    b.innerHTML=`<strong>${hidden?'ABCD'[j]:codes[j]}</strong><span class="line"><span>${hidden?'Same approved reply':names[j]}</span><span class="num">${hidden?num(r.ready)+' ticks':num(p.active)+' + '+num(p.pad)}</span></span>
+    <span class="track"><span class="active" style="width:${pct(hidden?r.scan:1+p.active)}%"></span><span class="wait" style="width:${pct(hidden?0:p.pad)}%"></span><span class="replay" style="flex:1"></span></span>`;
+    $('routes').append(b);
+ }
+ $('legend').children[1].style.display=hidden?'none':'flex';
+ $('signal').textContent=hidden?'One public schedule. The recipient sees the reply. The status wires reveal no route in these paired trials.':'Search + wait, in ticks. Each bar includes one launch edge, then 2,304 recovery ticks and '+(i?46:43)+' final checks.';
+ $('privacy').textContent=hidden?'Reveal internal signals':'Hide internal signals';
+ $('privacy').setAttribute('aria-pressed',hidden);
+}
+$('privacy').onclick=()=>{hidden=!hidden;drawRoutes()};
+function halve(){
+ const sample=r.samples[+$('example').value];
+ const log=sample.halves,finished=step===log.length;
+ let a=1,b=r.high;
+ for(const v of log.slice(0,step)){
+  if(v[5]<v[4])b=v[2];else a=v[2]+1;
+ }
+ const now=log[step],m=finished?0:now[2];
+ const left=finished||now[5]<now[4];
+ let boxes='';
+ for(let j=1;j<=r.high;j++){
+   const considered=a<=j&&j<=b;
+   const kept=considered&&(finished||(left?j<=m:j>m));
+   boxes+='<span class="cell '+(kept?'keep':considered?'test':'')+'">'+j+'</span>';
+ }
+ $('numbers').innerHTML=boxes;
+ $('step').textContent=finished?'Owner found':'Decision '+(step+1)+' of '+log.length;
+ $('owner').textContent='Tick '+num(finished?sample.found:now[0])+' of 2,304';
+ $('earlier').disabled=step===0;
+ $('later').textContent=finished?'Start again':step===log.length-1?'Find the owner →':'Halve again →';
+ if(finished){
+   $('result').innerHTML=`<div class="stamp">Width ${sample.width} · phase ${sample.phase}</div><p>The last 257 checks find ${sample.stock} peaches with capacity ${sample.capacity}. The chip waits ${num(2304-sample.found)} more ticks before ending recovery.</p>`;
+ }else{
+   const after=left?now[5]:now[5]-now[4];
+   $('result').innerHTML=`<div class="stamp">${num(now[5])} ${left?'&lt;':'≥'} ${num(now[4])}</div><p>${a===m?'Width '+a+' has':'Widths '+a+'–'+m+' have'} ${num(now[4])} addresses. Keep the <b>${left?'lower':'upper'} half</b> in green. ${left?'The position stays at ':'Subtract the count. The new position is '}${num(after)}.</p>`;
+ }
+}
+$('earlier').onclick=()=>{step=Math.max(0,step-1);halve()};
+$('later').onclick=()=>{step=(step+1)%6;halve()};
+$('start').onclick=()=>{step=0;halve()};
+$('example').onchange=halve;
+$('cost').innerHTML='<table><thead><tr><th>Reader</th><th>Prior ops</th><th>New ops</th><th>Width tests</th></tr></thead><tbody>'+records.map((x,j)=>'<tr><td>'+(j?'General':'Compact')+'</td><td>'+num(x.prior_ops)+'</td><td>'+num(x.ops)+'</td><td>'+num(x.checks)+'</td></tr>').join('')+'</tbody></table><p>Operations are abstract Yosys counts for each whole circuit. The width tests compare the counter with every possible split in these two formats. Physical timing has not been measured.</p>';
+choose(0);
+</script></body></html>
