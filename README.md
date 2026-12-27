@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**First Light**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/first-light/First-Light.html) · How many clock ticks does PECAN need before it can answer? [Explore both startup circuits](ember-core/first-light/README.md)
+
 [**No Catalog**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/no-catalog/No-Catalog.html) · Save a single number and recover the reader by arithmetic. [Compare 32 and 33 bits](ember-core/no-catalog/README.md)
 
 [**Every Safe Answer**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/every-safe-answer/Every-Safe-Answer.html) · Can seven bytes or even three preserve the replies of a sixteen-byte reader? [Try both designs](ember-core/every-safe-answer/README.md)

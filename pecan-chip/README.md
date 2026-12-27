@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**First Light**](../ember-core/first-light/README.md) · [Offline trace](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/first-light/First-Light.html) · [Clock count](../ember-core/first-light/design.md)
+
 [**No Catalog**](../ember-core/no-catalog/README.md) · [Offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/no-catalog/No-Catalog.html) · [The 33-bit argument](../ember-core/no-catalog/argument.md)
 
 [**Every Safe Answer**](../ember-core/every-safe-answer/README.md) · [Offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/every-safe-answer/Every-Safe-Answer.html) · [Record sizes and costs](../ember-core/every-safe-answer/design.md)

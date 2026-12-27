@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[First Light](first-light/README.md) runs the arithmetic decoder in hardware simulation. Scrub the startup trace and try withdrawing permission at the release edge.
+
 [No Catalog](no-catalog/README.md) rebuilds the answer rules by arithmetic. Test a four-byte lab format and a 33-bit format for general inventory sets.
 
 [Every Safe Answer](every-safe-answer/README.md) compares a direct seven-byte record and a three-byte catalog index. Test two histories that agree today but diverge on the next delivery.

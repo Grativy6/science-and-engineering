@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>First Light · PECAN startup</title>
+<style>
+:root{--bg:#f6f2e7;--ink:#143731;--green:#105c4b;--quiet:#4e665f;--rust:#9e421f;--cream:#ffdaae;--mint:#a7efc8;--paper:#fffef8;--line:#d0d7ca;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.43 "Segoe UI",system-ui,sans-serif}main{width:min(1170px,94%);margin:auto;padding:17px 0 38px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal 27px/1.14 Georgia,serif;letter-spacing:-.03em}h1{font-size:clamp(48px,5.2vw,69px);letter-spacing:-.055em}h1 i{color:var(--rust)}
+.row,.mast,.brand,.title,.options,.actions,.route,.jump,footer,.stats,.axis{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mast,.row,.title,.options,footer,.axis,.stats{justify-content:space-between}
+.mast{border-bottom:1px solid #c4cfc1;padding-bottom:11px}
+.brand,.mono,.cap,.tag{font:700 12px/1.35 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.cap,footer,.title p,details p,.quiet{color:var(--quiet)}
+.title{margin:14px 0 18px}.title p{max-width:46ch;font-size:17px}
+button,select{font:600 14px/1.3 "Segoe UI",system-ui;color:inherit;border:1px solid #aebdb1;background:var(--paper);padding:8px 13px;min-height:39px;min-width:0;max-width:100%;border-radius:8px}
+button,select,input,summary{cursor:pointer}button:hover{background:#e2eedf;border-color:var(--green)}:focus-visible{outline:3px solid #dc753c;outline-offset:3px}
+.route{gap:5px}.route button{border-radius:25px}.route [aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:#fff}.primary:hover{background:var(--green)}
+.options{margin-bottom:15px}.options label{font-size:14px;color:var(--quiet);display:flex;align-items:center;gap:8px}.options select{color:var(--ink)}
+.grid{display:grid;grid-template-columns:1.07fr 1fr;gap:14px}.panel{background:var(--paper);border:1px solid var(--line);padding:20px 22px;min-width:0;border-radius:17px}
+.dark{background:#113732;color:#fffef4;border-color:#113732}
+.dark .cap{color:#b5d5c9}
+.tag{font-size:11px;padding:6px 10px;border-radius:20px;color:var(--mint);background:#254d44}
+.stats{margin:10px 0 13px;gap:4px;align-items:baseline}
+#clock{font:normal clamp(41px,4.5vw,62px)/1 Georgia,serif;letter-spacing:-.043em;color:var(--cream);font-variant-numeric:lining-nums tabular-nums}
+#millis{font:600 18px var(--mono);color:var(--mint)}#hint{font-size:14px;color:#d3e6dc}
+#bars{margin:20px 0 8px}
+.barbox{margin-top:13px}.barline{display:flex;align-items:center;gap:12px}.lane{flex:1;min-height:15px}
+.barlabel{width:52px;flex-shrink:0;font:600 14px var(--mono)}
+.bar{height:17px;display:flex;overflow:hidden;border-radius:4px}
+.bar i,.legend i{display:block;background:#7aceaf}.bar i:nth-child(2){background:#89a9db}.bar i:nth-child(3){background:#f2b37c}
+.value{font:14px var(--mono);min-width:87px;text-align:right}
+.barbox.idle{opacity:.68}
+.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:#daede5;margin:15px 0}.legend span{display:flex;gap:6px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:2px}.legend span:nth-child(2) i{background:#89a9db}.legend span:nth-child(3) i{background:#f2b37c}
+#bottleneck{font-size:15px;line-height:1.4;color:#fff2d9;padding-top:14px;border-top:1px solid #466760}
+.next{display:flex;flex-direction:column;gap:10px}.tag.pale{color:#155f49;background:#dfefdf}
+.events{display:grid;gap:0;margin-bottom:2px}
+.event{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.event i{border-radius:50%;width:10px;height:10px;background:#c3d0c5;flex:none}
+.event.past i{background:var(--green)}.event.here i{background:#db7038;box-shadow:0 0 0 3px #f8e0c5}
+.event b{margin-left:auto;font:600 15px var(--mono);white-space:nowrap}
+#owner{color:var(--quiet);font-size:14px}
+.jump{gap:6px;margin-top:auto}.jump button{flex:1;padding:8px 6px;min-height:36px}
+#pin{padding:9px 12px;background:#f3ecde;border-radius:9px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+#recipient{font-size:16px;text-align:right;font-weight:650;color:var(--rust)}
+.scope{margin:14px 0 8px}
+#tick{font:600 16px var(--mono);color:var(--green)}
+.track{position:relative;height:34px;margin:21px 9px 1px}
+.track:before{content:"";position:absolute;height:6px;top:13px;left:0;right:0;border-radius:6px;background:#ccd9cf}
+#elapsed{height:6px;position:absolute;top:13px;left:0;background:var(--green);border-radius:6px}
+#mark{height:26px;width:3px;background:#d7743e;position:absolute;top:2px}
+#slider{position:absolute;appearance:none;left:-9px;top:0;margin:0;width:calc(100% + 18px);height:32px;background:transparent;accent-color:var(--green)}
+#slider::-webkit-slider-thumb{appearance:none;width:18px;height:18px;background:var(--paper);border-radius:50%;border:4px solid var(--ink);box-shadow:0 0 0 2px #fffef7}
+.axis{font:13px var(--mono);color:var(--quiet)}
+#stage{margin:9px 0 13px;min-height:23px;font-size:15px}
+.actions{gap:6px}.actions button{min-height:35px;padding:6px 11px}
+.actions label{display:flex;gap:6px;align-items:center;font-size:14px;margin-left:auto;font-weight:600}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
+.compare{padding:16px 20px;background:#f2e6d3;display:grid;grid-template-columns:1fr 1.2fr;gap:16px;border-radius:14px;align-items:center;margin:14px 0}
+.compare h3{font-size:17px;color:#853d20}.compare p,details{font-size:15px}
+.pins{display:grid;grid-template-columns:105px repeat(9,minmax(0,1fr));align-items:center;gap:4px;font:13px var(--mono)}
+.pins div{text-align:center;background:#e1d5c3;border-radius:4px;line-height:1.85}.pins strong{color:var(--green)}.pins .yes{background:var(--green);color:white}
+.pins .muted{background:none;color:#685748}
+summary{font-weight:620}details p{margin-top:9px;max-width:99ch}footer{border-top:1px solid #c4cfc1;padding-top:14px;margin-top:14px;font:13px var(--mono)}
+@media(max-width:995px){.title{display:block}.title p{max-width:66ch;margin-top:7px}.options label{font-size:13px}.options{justify-content:flex-start}.panel{padding:17px 15px}.compare{grid-template-columns:1fr 1fr}.actions label{margin-left:0}.jump{flex-wrap:wrap}}
+@media(max-width:800px){.grid,.compare{grid-template-columns:1fr}.mast .cap{display:none}.title p{font-size:16px}.brand{font-size:11px}.options label,.route{width:100%;justify-content:space-between}.route button{flex-grow:1}.title{margin:12px 0}.panel{padding:17px 14px}h2{font-size:25px}#clock{font-size:44px}.pins{grid-template-columns:94px repeat(9,minmax(0,1fr));font-size:12px}.compare{padding:14px}.event{font-size:14px}.legend{gap:10px}.value{font-size:13px}.scope{margin-top:12px}}
+@media(max-width:418px){.legend{font-size:12px;gap:6px}.jump button{font-size:13px}.barline{gap:6px}.event b{font-size:13px}.pins{gap:2px}.actions button{font-size:13px}.actions label{font-size:13px}.options select{font-size:13px;padding:7px}.tag{font-size:10px}.axis{font-size:11px}}
+</style></head><body>
+<main>
+<header class="mast">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 13C4 4-4 25 19 37c2 1 5-1 8-3 16-12 7-29-6-21Z" fill="#f6a263" stroke="#703e2c" stroke-width="1.5"/><path d="M19 35q9-12 2-22" fill="none" stroke="#b14e28" stroke-width="1.6"/><path d="M22 11Q5 11 7 1q12 0 15 10M22 11Q23 0 34 2q-3 9-12 9" fill="#22674e"/></svg>Ember Core &nbsp;×&nbsp; PECAN</div>
+<span class="cap">Engineering &nbsp; / &nbsp; Simulated clock traces</span>
+</header>
+<div class="title"><h1>First <i>Light</i></h1><p>When does PECAN find its saved word, when can it take a request, and when may it answer?</p></div>
+<div class="options"><div class="route"><button id="compact" aria-pressed="true">32 bits · lab</button><button id="broad" aria-pressed="false">33 bits · general</button></div>
+<label>Saved example<select id="sample"></select></label>
+<label>Assumed clock<select id="speed"><option value="1">1 MHz</option><option value="10">10 MHz</option><option value="25">25 MHz</option><option value="50">50 MHz</option><option value="100" selected>100 MHz</option></select></label></div>
+<div class="grid">
+<section class="panel dark">
+<div class="row"><h2>Ready for a request</h2><span class="tag">RTL replay</span></div>
+<div class="stats"><div><span id="clock"></span> <span class="cap">ticks</span></div><div id="millis"></div></div>
+<p id="hint"></p><div id="bars"></div>
+<div class="legend"><span><i></i>Initial rules</span><span><i></i>Tray intervals</span><span><i></i>Crate search</span></div>
+<p id="bottleneck"></p>
+</section>
+<section class="panel next">
+<div class="row"><h2>Inside the reader</h2><span class="tag pale" id="family"></span></div>
+<p id="owner"></p><div id="events" class="events"></div>
+<div id="pin"><span class="cap">Recipient sees</span><span id="recipient"></span></div>
+<div class="jump"><button id="find">Find word</button><button id="arm">Ready</button><button id="ask">Request</button><button id="answer" class="primary">Reply</button></div>
+</section></div>
+<section class="panel scope">
+<div class="row"><h2>Clock trace</h2><span id="tick"></span></div>
+<div class="track"><div id="elapsed"></div><div id="mark"></div><input id="slider" type="range" min="0" max="100" aria-label="Scrub simulation by tick" step="1"></div>
+<div class="axis"><span>0 · reset</span><span id="match"></span><span id="end"></span></div>
+<div id="stage"></div>
+<div class="actions"><button id="reset">Reset</button><button id="back">−1 tick</button><button id="forward">+1 tick</button><button id="last">One tick left</button><label><input type="checkbox" id="veto">Withdraw permission at release</label></div>
+</section>
+<section class="compare"><div><h3>Same first eight ticks</h3>
+<p>In two runs the owner confirms the same tray request. Withdrawing permission on the final edge changes just the last public pulse.</p></div>
+<div class="pins" id="pins" aria-label="Measured public valid pulses for a separate three-tray trial"></div></section>
+<details><summary>What was measured, and what stays private?</summary>
+<p>The page replays compiled SystemVerilog results. A stable retained number enters the hardware at startup. The scanner counts possible rule descriptions independently of that number. The private selector remembers one matching interval. The divider and owner selector then rebuild the working fields. There is no startup firmware in the simulated device.</p>
+<p>Tick 0 samples reset low. The first rising edge after releasing reset starts the scan. Readiness follows one neutral edge. The next edge accepts a request, followed by confirmation and seven checks. A fresh owner veto at the release edge wins. Only the final reply or refusal pulse is routed to the recipient. A refusal produces a visible pulse. Withdrawal leaves the public pins silent.</p>
+<p>The two bars share one scale. Initial rules include anchor and periodic checks. The short final arithmetic and arming steps are too small to distinguish at that scale. A decimal time is the measured tick count divided by an assumed frequency. The rate menu is a calculator. No physical clock limit has been measured.</p>
+<p id="interrupted"></p></details>
+<footer><span>First Light · 27 DEC 2026</span><span>Private bench · Synthetic inventory</span></footer>
+</main>
+<script>
+"use strict";
+const clocks=%%TIMES%%;
+const $=s=>document.getElementById(s);
+const num=t=>t.toLocaleString('en-US');
+const modes=['Quiet','One capacity','One remainder','Shared mass','Shared tray','Periodic spare','Wide interval','Narrow interval','Shared crate'];
+const jobs=['Capacity','Packing','Trays','Spare places','Crates','Mass','Dispatch'];
+function textRow(parent,tag,value,cls=''){
+ const x=document.createElement(tag);x.textContent=value;x.className=cls;parent.append(x);return x;
+}
+function word(t){
+ if(t.result===65535)return 'Held';
+ const a=t.result>>8,b=t.result&255;
+ return [t.result+' per tray',a+' trays · '+b+' spare',t.result+' trays',b+' spare',a+' crates · '+b+' free',num(t.result)+' g',a+' crates · '+b+' kg'][t.job];
+}
+const cuts=clocks[0].cuts;
+for(const [name,final] of [['Edge',null],['Granted',cuts.at_last_edge[0]!==null],['Withdrawn',cuts.at_last_edge[1]!==null]]){
+ textRow($('pins'),'strong',name);
+ for(let i=0;i<=cuts.identical_prefix;i++){
+   const value=i===cuts.identical_prefix&&final;
+   textRow($('pins'),'div',final===null?i+1:value?1:0,final===null?'muted':value?'yes':'');
+ }
+}
+let ix=0,data=clocks[0],current=data.tests[0],cursor=0;
+function formatTime(t){
+ const ms=t/(1000*Number($('speed').value));
+ return ms>0&&ms<0.01?(ms*1e6).toFixed(0)+' ns':ms>=1000?(ms/1000).toFixed(4)+' s':ms.toFixed(3)+' ms';
+}
+function bars(){
+ $('bars').replaceChildren();
+ for(const [i,c] of clocks.entries()){
+  const z=c.scan.ticks,barspace=textRow($('bars'),'div','',i===ix?'barbox':'barbox idle');
+  const lane=textRow(barspace,'div','','barline');
+  textRow(lane,'span',c.scan.bits+' bit','barlabel');
+  const line=textRow(lane,'div','','lane');
+  const plot=textRow(line,'div','','bar');
+  const ticks=c.tests[0].armed,first=1+z.slice(0,6).reduce((a,b)=>a+b,0);
+  plot.style.width=(ticks*100/clocks[0].tests[0].armed)+'%';
+  for(const count of [first,z[6]+z[7],z[8]]){
+     const g=document.createElement('i');g.title=num(count)+' ticks';g.style.width=100*count/ticks+'%';plot.append(g);
+  }
+  textRow(lane,'span',num(ticks),'value');
+ }
+}
+function describe(t){
+ const z=data.scan.ticks,q=current;
+ if(t===0)return 'Reset sampled. The retained word is available. Public output is silent.';
+ if(t===q.match)return 'Private match. The selector catches this interval and the scan keeps running.';
+ if(t<q.scan){
+    let what='crate search';
+    if(t<=766)what='simple rules';
+    else if(t<=data.scan.ends[3])what='mass and tray anchors';
+    else if(t<=data.scan.ends[5])what='periodic spare places';
+    else if(t<=data.scan.ends[7])what='tray intervals';
+    return 'Scanning '+what+'. '+(t<q.match?'No match yet.':'The matched interval is waiting privately.');
+ }
+ if(t===q.scan)return 'Scan complete. All '+num(data.scan.blocks)+' intervals have been counted.';
+ if(t===q.scan+1)return 'Check the final code count and begin decoding the private offset.';
+ if(t<=q.scan+34)return 'Restoring division · bit '+(t-q.scan-1)+' of 33. Derive the owner ordinal and the position within its interval.';
+ if(t<=q.scan+41)return 'Resolve owner lane '+(t-q.scan-34)+' of 7. All seven lanes get a clock tick.';
+ if(t===q.decoded)return 'Decoded. The private working fields are latched. The gate still needs neutral controls.';
+ if(t===q.armed)return 'Ready after a neutral edge. The next rising edge can accept a request.';
+ if(t===q.request)return jobs[q.job]+' requested. A request carries no permission by itself.';
+ if(t===q.request+1)return 'The owner confirms this request. Permission can still be withdrawn.';
+ if(t<q.reply)return 'Capacity check '+(t-q.request-1)+' of 7. The public pins are still quiet.';
+ if(t===q.reply)return $('veto').checked?'Final edge. The owner withdraws permission. No reply pulse.':
+    'Final edge. The gate issues one '+(q.result===65535?'refusal':'answer')+' pulse for '+jobs[q.job].toLowerCase()+'.';
+ return 'The pulse window is closed. No second reply is issued.';
+}
+function seek(t){
+ cursor=Math.max(0,Math.min(current.reply+1,Math.round(t)));
+ $('slider').value=cursor;
+ $('tick').textContent='Tick '+num(cursor)+' · '+formatTime(cursor);
+ $('elapsed').style.width=100*cursor/(current.reply+1)+'%';
+ $('stage').textContent=describe(cursor);
+ $('slider').setAttribute('aria-valuetext','Tick '+num(cursor));
+ $('recipient').textContent=cursor===current.reply&&!$('veto').checked?word(current):'Silence';
+ let latest=null;
+ for(const e of $('events').children){
+   const after=cursor>=Number(e.dataset.tick);
+   e.className=after?'event past':'event';
+   if(after)latest=e;
+ }
+ if(latest)latest.classList.add('here');
+}
+function render(){
+ const c=current,z=data.scan;
+ $('clock').textContent=num(c.armed);$('millis').textContent=formatTime(c.armed);
+ $('hint').textContent='At an assumed '+$('speed').value+' MHz. Measured ticks, hypothetical clock rate.';
+ bars();
+ const share=z.ticks[8]*100/c.armed;
+ $('bottleneck').textContent='Crate search took '+num(z.ticks[8])+' ticks ('+share.toFixed(1)+'%). '+(ix?'The general circuit skips the lab format’s extra pruning.':'The smaller word needs extra arithmetic to exclude impossible descriptions.');
+ $('owner').textContent='Word '+num(c.id)+' · '+c.stock+' peaches · '+c.capacity+' per tray';
+ $('family').textContent=modes[c.mode];
+ $('events').replaceChildren();
+ for(const [name,t] of [['Private match',c.match],['Scan complete',c.scan],['Decoded',c.decoded],['Ready',c.armed],['First request',c.request],['Reply edge',c.reply]]){
+   const row=textRow($('events'),'div','','event');row.dataset.tick=t;
+   row.append(document.createElement('i'));textRow(row,'span',name);textRow(row,'b',num(t));
+ }
+ $('slider').max=c.reply+1;$('mark').style.left=100*c.match/(c.reply+1)+'%';
+ $('match').textContent='Match · '+num(c.match);$('end').textContent=num(c.reply+1);
+ const f=data.cuts;
+ $('interrupted').textContent='A separate three-tray test cut power after a match at tick '+num(f.abandoned_at)+'. Holding stale controls for nine extra ticks delayed arming by nine. A later cut between a +1 save and its acknowledgment recovered '+f.stock[1]+' peaches from '+f.stock[0]+' with one write. A transient word swap after matching blocked release.';
+ seek(cursor);
+}
+function size(i){
+ const selected=current.case;ix=i;data=clocks[i];
+ $('compact').setAttribute('aria-pressed',String(i===0));$('broad').setAttribute('aria-pressed',String(i===1));
+ $('sample').replaceChildren();
+ for(const v of data.tests)textRow($('sample'),'option',v.case).value=v.case;
+ current=data.tests.find(v=>v.case===selected)||data.tests[0];
+ $('sample').value=current.case;cursor=current.armed;render();
+}
+$('sample').onchange=()=>{current=data.tests[$('sample').selectedIndex];cursor=current.match;render()};
+$('speed').onchange=render;
+$('compact').onclick=()=>size(0);$('broad').onclick=()=>size(1);
+$('slider').oninput=()=>seek(+$('slider').value);
+$('find').onclick=()=>seek(current.match);$('arm').onclick=()=>seek(current.armed);
+$('ask').onclick=()=>seek(current.request);$('answer').onclick=()=>seek(current.reply);
+$('reset').onclick=()=>seek(0);$('back').onclick=()=>seek(cursor-1);$('forward').onclick=()=>seek(cursor+1);
+$('last').onclick=()=>seek(current.reply-1);$('veto').onchange=()=>seek(current.reply);
+size(0);
+</script></body></html>
