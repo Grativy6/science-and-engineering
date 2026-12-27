@@ -1,0 +1,1997 @@
+{
+ "count": {
+  "table": [
+   {
+    "bits": 32,
+    "lanes": 1,
+    "fixed": 400858,
+    "old_align": 79858,
+    "align": 30631,
+    "old_spare": 471161,
+    "spare": 146256,
+    "before": 951877,
+    "ready": 577745,
+    "reply": 577754
+   },
+   {
+    "bits": 32,
+    "lanes": 2,
+    "fixed": 400858,
+    "old_align": 42229,
+    "align": 17752,
+    "old_spare": 237950,
+    "spare": 77536,
+    "before": 681037,
+    "ready": 496146,
+    "reply": 496155
+   },
+   {
+    "bits": 32,
+    "lanes": 3,
+    "fixed": 400858,
+    "old_align": 29716,
+    "align": 13475,
+    "old_spare": 160846,
+    "spare": 54697,
+    "before": 591420,
+    "ready": 469030,
+    "reply": 469039
+   },
+   {
+    "bits": 32,
+    "lanes": 4,
+    "fixed": 400858,
+    "old_align": 23539,
+    "align": 11415,
+    "old_spare": 122552,
+    "spare": 43325,
+    "before": 546949,
+    "ready": 455598,
+    "reply": 455607
+   },
+   {
+    "bits": 32,
+    "lanes": 5,
+    "fixed": 400858,
+    "old_align": 19769,
+    "align": 10130,
+    "old_spare": 99191,
+    "spare": 36371,
+    "before": 519818,
+    "ready": 447359,
+    "reply": 447368
+   },
+   {
+    "bits": 32,
+    "lanes": 6,
+    "fixed": 400858,
+    "old_align": 17179,
+    "align": 9189,
+    "old_spare": 83173,
+    "spare": 31592,
+    "before": 501210,
+    "ready": 441639,
+    "reply": 441648
+   },
+   {
+    "bits": 32,
+    "lanes": 7,
+    "fixed": 400858,
+    "old_align": 15412,
+    "align": 8569,
+    "old_spare": 72123,
+    "spare": 28686,
+    "before": 488393,
+    "ready": 438113,
+    "reply": 438122
+   },
+   {
+    "bits": 32,
+    "lanes": 8,
+    "fixed": 400858,
+    "old_align": 14318,
+    "align": 8258,
+    "old_spare": 65536,
+    "spare": 26193,
+    "before": 480712,
+    "ready": 435309,
+    "reply": 435318
+   },
+   {
+    "bits": 33,
+    "lanes": 1,
+    "fixed": 353797,
+    "old_align": 5260,
+    "align": 5260,
+    "old_spare": 471161,
+    "spare": 136986,
+    "before": 830218,
+    "ready": 496043,
+    "reply": 496052
+   },
+   {
+    "bits": 33,
+    "lanes": 2,
+    "fixed": 353797,
+    "old_align": 5260,
+    "align": 5260,
+    "old_spare": 237950,
+    "spare": 73378,
+    "before": 597007,
+    "ready": 432435,
+    "reply": 432444
+   },
+   {
+    "bits": 33,
+    "lanes": 3,
+    "fixed": 353797,
+    "old_align": 5260,
+    "align": 5260,
+    "old_spare": 160846,
+    "spare": 52235,
+    "before": 519903,
+    "ready": 411292,
+    "reply": 411301
+   },
+   {
+    "bits": 33,
+    "lanes": 4,
+    "fixed": 353797,
+    "old_align": 5260,
+    "align": 5260,
+    "old_spare": 122552,
+    "spare": 41727,
+    "before": 481609,
+    "ready": 400784,
+    "reply": 400793
+   },
+   {
+    "bits": 33,
+    "lanes": 5,
+    "fixed": 353797,
+    "old_align": 5260,
+    "align": 5260,
+    "old_spare": 99191,
+    "spare": 35208,
+    "before": 458248,
+    "ready": 394265,
+    "reply": 394274
+   },
+   {
+    "bits": 33,
+    "lanes": 6,
+    "fixed": 353797,
+    "old_align": 5260,
+    "align": 5260,
+    "old_spare": 83173,
+    "spare": 30844,
+    "before": 442230,
+    "ready": 389901,
+    "reply": 389910
+   },
+   {
+    "bits": 33,
+    "lanes": 7,
+    "fixed": 353797,
+    "old_align": 5260,
+    "align": 5260,
+    "old_spare": 72123,
+    "spare": 28210,
+    "before": 431180,
+    "ready": 387267,
+    "reply": 387276
+   },
+   {
+    "bits": 33,
+    "lanes": 8,
+    "fixed": 353797,
+    "old_align": 5260,
+    "align": 5260,
+    "old_spare": 65536,
+    "spare": 25808,
+    "before": 424593,
+    "ready": 384865,
+    "reply": 384874
+   }
+  ],
+  "align": {
+   "groups": 5260,
+   "direct_phases": 424719,
+   "shorter_period": 189,
+   "closed_groups": 4808,
+   "positions": 309845586
+  },
+  "spare": {
+   "period_ticks": 924,
+   "periods": 60,
+   "width_visits": 12767,
+   "phases": 470183,
+   "dense": 4942,
+   "kept_32": 191545,
+   "positions_32": 3341834222,
+   "kept_33": 247204,
+   "positions_33": 4547463040,
+   "two": 30888,
+   "fixed": 3201,
+   "outside": 44829
+  },
+  "examples": {
+   "trim": [
+    1,
+    14,
+    8,
+    14,
+    13,
+    7,
+    15
+   ],
+   "two": [
+    2,
+    4,
+    2,
+    4,
+    0,
+    2,
+    3
+   ],
+   "fixed": [
+    2,
+    4,
+    4,
+    4,
+    0,
+    0,
+    5
+   ],
+   "outside": [
+    2,
+    6,
+    248,
+    3,
+    0,
+    4,
+    250
+   ]
+  }
+ },
+ "checked-streams": [
+  {
+   "bits": 32,
+   "walk_done": 495683,
+   "blocks": 790311,
+   "positions": 4201456087,
+   "tray_batches": 129951,
+   "largest": 1,
+   "owner_checks": 1769971,
+   "holes": 0,
+   "prefix_groups": 17612,
+   "largest_batch": 420,
+   "prefix_checks": 610203,
+   "omitted_phases": 281383,
+   "physical": [
+    255,
+    255,
+    255,
+    152,
+    5260,
+    12200,
+    79081,
+    50870,
+    49392
+   ],
+   "ticks": [
+    255,
+    255,
+    255,
+    5388,
+    17752,
+    77536,
+    85650,
+    66392,
+    242199
+   ],
+   "counts": [
+    255,
+    255,
+    255,
+    220,
+    418438,
+    191545,
+    79081,
+    50870,
+    49392
+   ],
+   "ends": [
+    256,
+    511,
+    766,
+    23906,
+    23905,
+    101442,
+    253205,
+    253484,
+    495683
+   ],
+   "lanes": 2
+  },
+  {
+   "bits": 33,
+   "walk_done": 495577,
+   "blocks": 1304749,
+   "positions": 7433170327,
+   "tray_batches": 16413,
+   "largest": 1554,
+   "owner_checks": 7323401,
+   "holes": 22297,
+   "prefix_groups": 17580,
+   "largest_batch": 420,
+   "prefix_checks": 702643,
+   "omitted_phases": 219443,
+   "physical": [
+    255,
+    255,
+    255,
+    120,
+    5260,
+    12200,
+    892,
+    15521,
+    256160
+   ],
+   "ticks": [
+    255,
+    255,
+    255,
+    248,
+    5260,
+    136986,
+    4486,
+    15522,
+    332309
+   ],
+   "counts": [
+    255,
+    255,
+    255,
+    30720,
+    424719,
+    247204,
+    234394,
+    110787,
+    256160
+   ],
+   "ends": [
+    256,
+    511,
+    766,
+    6274,
+    6273,
+    143260,
+    163128,
+    163268,
+    495577
+   ],
+   "lanes": 1
+  },
+  {
+   "bits": 32,
+   "walk_done": 577282,
+   "blocks": 790311,
+   "positions": 4201456087,
+   "tray_batches": 129951,
+   "largest": 1,
+   "owner_checks": 1769971,
+   "holes": 0,
+   "prefix_groups": 17612,
+   "largest_batch": 420,
+   "prefix_checks": 610203,
+   "omitted_phases": 281383,
+   "physical": [
+    255,
+    255,
+    255,
+    152,
+    5260,
+    12200,
+    79081,
+    50870,
+    49392
+   ],
+   "ticks": [
+    255,
+    255,
+    255,
+    5388,
+    30631,
+    146256,
+    85650,
+    66392,
+    242199
+   ],
+   "counts": [
+    255,
+    255,
+    255,
+    220,
+    418438,
+    191545,
+    79081,
+    50870,
+    49392
+   ],
+   "ends": [
+    256,
+    511,
+    766,
+    36785,
+    36784,
+    183041,
+    334804,
+    335083,
+    577282
+   ],
+   "lanes": 1
+  },
+  {
+   "bits": 33,
+   "walk_done": 431969,
+   "blocks": 1304749,
+   "positions": 7433170327,
+   "tray_batches": 16413,
+   "largest": 1554,
+   "owner_checks": 7323401,
+   "holes": 22297,
+   "prefix_groups": 17580,
+   "largest_batch": 420,
+   "prefix_checks": 702643,
+   "omitted_phases": 219443,
+   "physical": [
+    255,
+    255,
+    255,
+    120,
+    5260,
+    12200,
+    892,
+    15521,
+    256160
+   ],
+   "ticks": [
+    255,
+    255,
+    255,
+    248,
+    5260,
+    73378,
+    4486,
+    15522,
+    332309
+   ],
+   "counts": [
+    255,
+    255,
+    255,
+    30720,
+    424719,
+    247204,
+    234394,
+    110787,
+    256160
+   ],
+   "ends": [
+    256,
+    511,
+    766,
+    6274,
+    6273,
+    79652,
+    99520,
+    99660,
+    431969
+   ],
+   "lanes": 2
+  }
+ ],
+ "boots": [
+  {
+   "bits": 32,
+   "lanes": 2,
+   "trials": [
+    {
+     "id": 339781956,
+     "mode": 4,
+     "stock": 17,
+     "capacity": 6,
+     "match": 23374,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 1,
+     "result": 769,
+     "case": "Three trays"
+    },
+    {
+     "id": 19801873,
+     "mode": 1,
+     "stock": 17,
+     "capacity": 2,
+     "match": 257,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 0,
+     "result": 2,
+     "case": "Two neighbors"
+    },
+    {
+     "id": 4122738546,
+     "mode": 7,
+     "stock": 6,
+     "capacity": 7,
+     "match": 253209,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 2,
+     "result": 1,
+     "case": "Two dates"
+    },
+    {
+     "id": 62865922,
+     "mode": 3,
+     "stock": 99,
+     "capacity": 1,
+     "match": 2971,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 5,
+     "result": 18810,
+     "case": "Same mass"
+    },
+    {
+     "id": 353656161,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 23702,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin A"
+    },
+    {
+     "id": 261461770,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 20081,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin B"
+    },
+    {
+     "id": 3880320783,
+     "mode": 6,
+     "stock": 6,
+     "capacity": 2,
+     "match": 140723,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 2,
+     "result": 3,
+     "case": "Tray window"
+    },
+    {
+     "id": 4122970037,
+     "mode": 8,
+     "stock": 1,
+     "capacity": 1,
+     "match": 253506,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 3,
+     "result": 0,
+     "case": "Crate"
+    },
+    {
+     "id": 374317,
+     "mode": 0,
+     "stock": 11,
+     "capacity": 2,
+     "match": 21,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 2,
+     "result": 65535,
+     "case": "Quiet"
+    },
+    {
+     "id": 39612620,
+     "mode": 2,
+     "stock": 9,
+     "capacity": 3,
+     "match": 514,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 0,
+     "result": 3,
+     "case": "Remainder"
+    },
+    {
+     "id": 588834479,
+     "mode": 5,
+     "stock": 14,
+     "capacity": 1,
+     "match": 25938,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 3,
+     "result": 0,
+     "case": "Periodic spare"
+    }
+   ],
+   "cuts": {
+    "bits": 32,
+    "abandoned_at": 23374,
+    "decoded": 496145,
+    "delayed_arm": 496155,
+    "recovery_arm": 496146,
+    "identical_prefix": 8,
+    "at_last_edge": [
+     3,
+     null
+    ],
+    "stock": [
+     17,
+     18
+    ],
+    "writes": 1,
+    "fault_tick": 496145
+   }
+  },
+  {
+   "bits": 33,
+   "lanes": 1,
+   "trials": [
+    {
+     "id": 538170886,
+     "mode": 4,
+     "stock": 17,
+     "capacity": 6,
+     "match": 6200,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 1,
+     "result": 769,
+     "case": "Three trays"
+    },
+    {
+     "id": 19801873,
+     "mode": 1,
+     "stock": 17,
+     "capacity": 2,
+     "match": 257,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 0,
+     "result": 2,
+     "case": "Two neighbors"
+    },
+    {
+     "id": 6989876252,
+     "mode": 7,
+     "stock": 6,
+     "capacity": 7,
+     "match": 163130,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 2,
+     "result": 1,
+     "case": "Two dates"
+    },
+    {
+     "id": 66828644,
+     "mode": 3,
+     "stock": 99,
+     "capacity": 1,
+     "match": 1838,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 5,
+     "result": 18810,
+     "case": "Same mass"
+    },
+    {
+     "id": 561207809,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 6237,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin A"
+    },
+    {
+     "id": 411397889,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 5964,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin B"
+    },
+    {
+     "id": 5732238448,
+     "mode": 6,
+     "stock": 6,
+     "capacity": 2,
+     "match": 149839,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 2,
+     "result": 3,
+     "case": "Tray window"
+    },
+    {
+     "id": 6990269869,
+     "mode": 8,
+     "stock": 1,
+     "capacity": 1,
+     "match": 163281,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 3,
+     "result": 0,
+     "case": "Crate"
+    },
+    {
+     "id": 374317,
+     "mode": 0,
+     "stock": 11,
+     "capacity": 2,
+     "match": 21,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 2,
+     "result": 65535,
+     "case": "Quiet"
+    },
+    {
+     "id": 39612620,
+     "mode": 2,
+     "stock": 9,
+     "capacity": 3,
+     "match": 514,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 0,
+     "result": 3,
+     "case": "Remainder"
+    },
+    {
+     "id": 825350374,
+     "mode": 5,
+     "stock": 1,
+     "capacity": 2,
+     "match": 8300,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 2,
+     "result": 65535,
+     "case": "Extra bit"
+    },
+    {
+     "id": 825343840,
+     "mode": 5,
+     "stock": 14,
+     "capacity": 1,
+     "match": 8300,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 3,
+     "result": 0,
+     "case": "Periodic spare"
+    }
+   ],
+   "cuts": {
+    "bits": 33,
+    "abandoned_at": 6200,
+    "decoded": 496042,
+    "delayed_arm": 496052,
+    "recovery_arm": 496043,
+    "identical_prefix": 8,
+    "at_last_edge": [
+     3,
+     null
+    ],
+    "stock": [
+     17,
+     18
+    ],
+    "writes": 1,
+    "fault_tick": 496042
+   }
+  },
+  {
+   "bits": 32,
+   "lanes": 1,
+   "trials": [
+    {
+     "id": 339781956,
+     "mode": 4,
+     "stock": 17,
+     "capacity": 6,
+     "match": 35823,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 1,
+     "result": 769,
+     "case": "Three trays"
+    },
+    {
+     "id": 19801873,
+     "mode": 1,
+     "stock": 17,
+     "capacity": 2,
+     "match": 257,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 0,
+     "result": 2,
+     "case": "Two neighbors"
+    },
+    {
+     "id": 4122738546,
+     "mode": 7,
+     "stock": 6,
+     "capacity": 7,
+     "match": 334808,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 2,
+     "result": 1,
+     "case": "Two dates"
+    },
+    {
+     "id": 62865922,
+     "mode": 3,
+     "stock": 99,
+     "capacity": 1,
+     "match": 3087,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 5,
+     "result": 18810,
+     "case": "Same mass"
+    },
+    {
+     "id": 353656161,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 36410,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin A"
+    },
+    {
+     "id": 261461770,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 29655,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin B"
+    },
+    {
+     "id": 3880320783,
+     "mode": 6,
+     "stock": 6,
+     "capacity": 2,
+     "match": 222322,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 2,
+     "result": 3,
+     "case": "Tray window"
+    },
+    {
+     "id": 4122970037,
+     "mode": 8,
+     "stock": 1,
+     "capacity": 1,
+     "match": 335105,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 3,
+     "result": 0,
+     "case": "Crate"
+    },
+    {
+     "id": 374317,
+     "mode": 0,
+     "stock": 11,
+     "capacity": 2,
+     "match": 21,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 2,
+     "result": 65535,
+     "case": "Quiet"
+    },
+    {
+     "id": 39612620,
+     "mode": 2,
+     "stock": 9,
+     "capacity": 3,
+     "match": 514,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 0,
+     "result": 3,
+     "case": "Remainder"
+    },
+    {
+     "id": 588834479,
+     "mode": 5,
+     "stock": 14,
+     "capacity": 1,
+     "match": 39029,
+     "scan": 577282,
+     "decoded": 577744,
+     "armed": 577745,
+     "request": 577746,
+     "reply": 577754,
+     "job": 3,
+     "result": 0,
+     "case": "Periodic spare"
+    }
+   ],
+   "cuts": {
+    "bits": 32,
+    "abandoned_at": 35823,
+    "decoded": 577744,
+    "delayed_arm": 577754,
+    "recovery_arm": 577745,
+    "identical_prefix": 8,
+    "at_last_edge": [
+     3,
+     null
+    ],
+    "stock": [
+     17,
+     18
+    ],
+    "writes": 1,
+    "fault_tick": 577744
+   }
+  },
+  {
+   "bits": 33,
+   "lanes": 2,
+   "trials": [
+    {
+     "id": 538170886,
+     "mode": 4,
+     "stock": 17,
+     "capacity": 6,
+     "match": 6200,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 1,
+     "result": 769,
+     "case": "Three trays"
+    },
+    {
+     "id": 19801873,
+     "mode": 1,
+     "stock": 17,
+     "capacity": 2,
+     "match": 257,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 0,
+     "result": 2,
+     "case": "Two neighbors"
+    },
+    {
+     "id": 6989876252,
+     "mode": 7,
+     "stock": 6,
+     "capacity": 7,
+     "match": 99522,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 2,
+     "result": 1,
+     "case": "Two dates"
+    },
+    {
+     "id": 66828644,
+     "mode": 3,
+     "stock": 99,
+     "capacity": 1,
+     "match": 1838,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 5,
+     "result": 18810,
+     "case": "Same mass"
+    },
+    {
+     "id": 561207809,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 6237,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin A"
+    },
+    {
+     "id": 411397889,
+     "mode": 4,
+     "stock": 6,
+     "capacity": 7,
+     "match": 5964,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 2,
+     "result": 65535,
+     "case": "Twin B"
+    },
+    {
+     "id": 5732238448,
+     "mode": 6,
+     "stock": 6,
+     "capacity": 2,
+     "match": 86231,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 2,
+     "result": 3,
+     "case": "Tray window"
+    },
+    {
+     "id": 6990269869,
+     "mode": 8,
+     "stock": 1,
+     "capacity": 1,
+     "match": 99673,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 3,
+     "result": 0,
+     "case": "Crate"
+    },
+    {
+     "id": 374317,
+     "mode": 0,
+     "stock": 11,
+     "capacity": 2,
+     "match": 21,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 2,
+     "result": 65535,
+     "case": "Quiet"
+    },
+    {
+     "id": 39612620,
+     "mode": 2,
+     "stock": 9,
+     "capacity": 3,
+     "match": 514,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 0,
+     "result": 3,
+     "case": "Remainder"
+    },
+    {
+     "id": 825350374,
+     "mode": 5,
+     "stock": 1,
+     "capacity": 2,
+     "match": 8300,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 2,
+     "result": 65535,
+     "case": "Extra bit"
+    },
+    {
+     "id": 825343840,
+     "mode": 5,
+     "stock": 14,
+     "capacity": 1,
+     "match": 8300,
+     "scan": 431969,
+     "decoded": 432434,
+     "armed": 432435,
+     "request": 432436,
+     "reply": 432444,
+     "job": 3,
+     "result": 0,
+     "case": "Periodic spare"
+    }
+   ],
+   "cuts": {
+    "bits": 33,
+    "abandoned_at": 6200,
+    "decoded": 432434,
+    "delayed_arm": 432444,
+    "recovery_arm": 432435,
+    "identical_prefix": 8,
+    "at_last_edge": [
+     3,
+     null
+    ],
+    "stock": [
+     17,
+     18
+    ],
+    "writes": 1,
+    "fault_tick": 432434
+   }
+  }
+ ],
+ "cost": [
+  {
+   "bits": 32,
+   "lanes": 2,
+   "front_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "window_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "tail_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "inputs": [
+    "clk",
+    "reset_n",
+    "start"
+   ],
+   "internal_bus": 253,
+   "register_expansion_warnings": 32,
+   "checks": "hierarchy, processes, connectivity and no memory cells",
+   "operations": {
+    "$adffe": 7,
+    "$logic_not": 211,
+    "$logic_and": 807,
+    "$logic_or": 233,
+    "$reduce_bool": 84,
+    "$mux": 2384,
+    "$add": 583,
+    "$sdffe": 107,
+    "$sdff": 1,
+    "$ne": 83,
+    "$not": 48,
+    "$reduce_and": 69,
+    "$div": 74,
+    "$eq": 443,
+    "$ge": 274,
+    "$gt": 237,
+    "$le": 321,
+    "$lt": 250,
+    "$mod": 74,
+    "$mul": 217,
+    "$pmux": 99,
+    "$shiftx": 7,
+    "$sub": 515,
+    "$reduce_or": 236,
+    "$and": 104,
+    "$adff": 3,
+    "$shl": 5,
+    "$or": 1
+   },
+   "depth": 146
+  },
+  {
+   "bits": 33,
+   "lanes": 1,
+   "front_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "window_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "tail_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "inputs": [
+    "clk",
+    "reset_n",
+    "start"
+   ],
+   "internal_bus": 253,
+   "register_expansion_warnings": 48,
+   "checks": "hierarchy, processes, connectivity and no memory cells",
+   "operations": {
+    "$adffe": 7,
+    "$logic_not": 194,
+    "$logic_and": 753,
+    "$logic_or": 205,
+    "$reduce_bool": 82,
+    "$mux": 1776,
+    "$add": 496,
+    "$sdffe": 93,
+    "$sdff": 1,
+    "$ne": 79,
+    "$not": 48,
+    "$reduce_and": 68,
+    "$div": 69,
+    "$eq": 428,
+    "$ge": 258,
+    "$gt": 91,
+    "$le": 297,
+    "$lt": 174,
+    "$mod": 57,
+    "$mul": 128,
+    "$pmux": 99,
+    "$shiftx": 9,
+    "$sub": 318,
+    "$reduce_or": 231,
+    "$and": 95,
+    "$adff": 3,
+    "$shl": 3
+   },
+   "depth": 76
+  },
+  {
+   "bits": 32,
+   "lanes": 1,
+   "front_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "window_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "tail_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "inputs": [
+    "clk",
+    "reset_n",
+    "start"
+   ],
+   "internal_bus": 253,
+   "register_expansion_warnings": 32,
+   "checks": "hierarchy, processes, connectivity and no memory cells",
+   "operations": {
+    "$adffe": 7,
+    "$logic_not": 204,
+    "$logic_and": 796,
+    "$logic_or": 233,
+    "$reduce_bool": 84,
+    "$mux": 2241,
+    "$add": 558,
+    "$sdffe": 107,
+    "$sdff": 1,
+    "$ne": 83,
+    "$not": 48,
+    "$reduce_and": 69,
+    "$div": 74,
+    "$eq": 443,
+    "$ge": 273,
+    "$gt": 229,
+    "$le": 313,
+    "$lt": 234,
+    "$mod": 58,
+    "$mul": 216,
+    "$pmux": 99,
+    "$shiftx": 7,
+    "$sub": 495,
+    "$reduce_or": 232,
+    "$and": 96,
+    "$adff": 3,
+    "$shl": 5,
+    "$or": 1
+   },
+   "depth": 139
+  },
+  {
+   "bits": 33,
+   "lanes": 2,
+   "front_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "window_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "tail_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "inputs": [
+    "clk",
+    "reset_n",
+    "start"
+   ],
+   "internal_bus": 253,
+   "register_expansion_warnings": 48,
+   "checks": "hierarchy, processes, connectivity and no memory cells",
+   "operations": {
+    "$adffe": 7,
+    "$logic_not": 200,
+    "$logic_and": 762,
+    "$logic_or": 205,
+    "$reduce_bool": 82,
+    "$mux": 1852,
+    "$add": 518,
+    "$sdffe": 93,
+    "$sdff": 1,
+    "$ne": 79,
+    "$not": 48,
+    "$reduce_and": 68,
+    "$div": 69,
+    "$eq": 428,
+    "$ge": 259,
+    "$gt": 92,
+    "$le": 304,
+    "$lt": 183,
+    "$mod": 69,
+    "$mul": 129,
+    "$pmux": 99,
+    "$shiftx": 9,
+    "$sub": 331,
+    "$reduce_or": 234,
+    "$and": 101,
+    "$adff": 3,
+    "$shl": 3
+   },
+   "depth": 90
+  },
+  {
+   "bits": 32,
+   "lanes": 8,
+   "front_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "window_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "tail_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "inputs": [
+    "clk",
+    "reset_n",
+    "start"
+   ],
+   "internal_bus": 253,
+   "register_expansion_warnings": 32,
+   "checks": "hierarchy, processes, connectivity and no memory cells",
+   "operations": {
+    "$adffe": 7,
+    "$logic_not": 295,
+    "$logic_and": 818,
+    "$logic_or": 208,
+    "$reduce_bool": 99,
+    "$mux": 2862,
+    "$add": 598,
+    "$sdffe": 105,
+    "$sdff": 1,
+    "$ne": 83,
+    "$not": 48,
+    "$reduce_and": 68,
+    "$div": 70,
+    "$eq": 428,
+    "$ge": 271,
+    "$gt": 264,
+    "$le": 361,
+    "$lt": 256,
+    "$mod": 134,
+    "$mul": 186,
+    "$pmux": 98,
+    "$shiftx": 7,
+    "$sub": 559,
+    "$reduce_or": 250,
+    "$and": 133,
+    "$adff": 3,
+    "$shl": 3
+   },
+   "depth": 89
+  },
+  {
+   "bits": 33,
+   "lanes": 8,
+   "front_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "window_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "tail_inputs": [
+    "clk",
+    "reset_n",
+    "run"
+   ],
+   "inputs": [
+    "clk",
+    "reset_n",
+    "start"
+   ],
+   "internal_bus": 253,
+   "register_expansion_warnings": 48,
+   "checks": "hierarchy, processes, connectivity and no memory cells",
+   "operations": {
+    "$adffe": 7,
+    "$logic_not": 283,
+    "$logic_and": 766,
+    "$logic_or": 206,
+    "$reduce_bool": 81,
+    "$mux": 2505,
+    "$add": 541,
+    "$sdffe": 91,
+    "$sdff": 1,
+    "$ne": 79,
+    "$not": 48,
+    "$reduce_and": 67,
+    "$div": 65,
+    "$eq": 427,
+    "$ge": 256,
+    "$gt": 135,
+    "$le": 346,
+    "$lt": 217,
+    "$mod": 133,
+    "$mul": 118,
+    "$pmux": 98,
+    "$shiftx": 9,
+    "$sub": 396,
+    "$reduce_or": 249,
+    "$and": 132,
+    "$adff": 3,
+    "$shl": 3
+   },
+   "depth": 88
+  }
+ ],
+ "edges": [
+  {
+   "bits": 32,
+   "first": 359706343,
+   "past_end": 360291403,
+   "enrolled": 360289798,
+   "trials": [
+    {
+     "test": "first",
+     "id": 359706343,
+     "live": 1,
+     "decision": 496146,
+     "match": 23875,
+     "first_replay": 495685
+    },
+    {
+     "test": "enrolled-418",
+     "id": 360289798,
+     "live": 1,
+     "decision": 496146,
+     "match": 23875,
+     "first_replay": 495685
+    },
+    {
+     "test": "final-419",
+     "id": 360291402,
+     "live": 1,
+     "decision": 496146,
+     "match": 23875,
+     "first_replay": 495685
+    },
+    {
+     "test": "neighbor",
+     "id": 360291403,
+     "live": 1,
+     "decision": 496146,
+     "match": 23876,
+     "first_replay": 495685
+    },
+    {
+     "test": "spare-7",
+     "id": 588837383,
+     "live": 1,
+     "decision": 496146,
+     "match": 25938,
+     "first_replay": 495685
+    },
+    {
+     "test": "changed-during-replay",
+     "id": 360291402,
+     "live": 0,
+     "decision": 496145,
+     "match": 23875,
+     "first_replay": 495685
+    },
+    {
+     "test": "pair left final",
+     "id": 2413682474,
+     "live": 1,
+     "decision": 496146,
+     "match": 33451,
+     "first_replay": 495685
+    },
+    {
+     "test": "pair right first",
+     "id": 2413682475,
+     "live": 1,
+     "decision": 496146,
+     "match": 33451,
+     "first_replay": 495685
+    },
+    {
+     "test": "self mirror",
+     "id": 2413683237,
+     "live": 1,
+     "decision": 496146,
+     "match": 33453,
+     "first_replay": 495685
+    },
+    {
+     "test": "clipped partner",
+     "id": 2423390380,
+     "live": 1,
+     "decision": 496146,
+     "match": 34074,
+     "first_replay": 495685
+    },
+    {
+     "test": "seven survivor",
+     "id": 588757390,
+     "live": 1,
+     "decision": 496146,
+     "match": 25927,
+     "first_replay": 495685
+    },
+    {
+     "test": "short dense tail",
+     "id": 459654358,
+     "live": 1,
+     "decision": 496146,
+     "match": 25168,
+     "first_replay": 495685
+    },
+    {
+     "test": "reduced period phase 419",
+     "id": 357188079,
+     "live": 1,
+     "decision": 496146,
+     "match": 23870,
+     "first_replay": 495685
+    },
+    {
+     "test": "capped period phase 419",
+     "id": 369360183,
+     "live": 1,
+     "decision": 496146,
+     "match": 23905,
+     "first_replay": 495685
+    }
+   ],
+   "lanes": 2
+  },
+  {
+   "bits": 33,
+   "first": 567980033,
+   "past_end": 568732673,
+   "enrolled": 568730635,
+   "trials": [
+    {
+     "test": "first",
+     "id": 567980033,
+     "live": 1,
+     "decision": 496043,
+     "match": 6246,
+     "first_replay": 495579
+    },
+    {
+     "test": "enrolled-418",
+     "id": 568730635,
+     "live": 1,
+     "decision": 496043,
+     "match": 6246,
+     "first_replay": 495579
+    },
+    {
+     "test": "final-419",
+     "id": 568732618,
+     "live": 1,
+     "decision": 496043,
+     "match": 6246,
+     "first_replay": 495579
+    },
+    {
+     "test": "neighbor",
+     "id": 568732619,
+     "live": 0,
+     "decision": 496042,
+     "match": 6246,
+     "first_replay": 495579
+    },
+    {
+     "test": "spare-7",
+     "id": 825382318,
+     "live": 1,
+     "decision": 496043,
+     "match": 8300,
+     "first_replay": 495579
+    },
+    {
+     "test": "changed-during-replay",
+     "id": 568732618,
+     "live": 0,
+     "decision": 496042,
+     "match": 6246,
+     "first_replay": 495579
+    },
+    {
+     "test": "reserved-mass",
+     "id": 59404801,
+     "live": 0,
+     "decision": 496042,
+     "match": 770,
+     "first_replay": 495579
+    },
+    {
+     "test": "next-group",
+     "id": 568732673,
+     "live": 1,
+     "decision": 496043,
+     "match": 6247,
+     "first_replay": 495579
+    },
+    {
+     "test": "pair left final",
+     "id": 3839004782,
+     "live": 1,
+     "decision": 496043,
+     "match": 11661,
+     "first_replay": 495579
+    },
+    {
+     "test": "pair right first",
+     "id": 3839004783,
+     "live": 1,
+     "decision": 496043,
+     "match": 11661,
+     "first_replay": 495579
+    },
+    {
+     "test": "self mirror",
+     "id": 3839005545,
+     "live": 1,
+     "decision": 496043,
+     "match": 11665,
+     "first_replay": 495579
+    },
+    {
+     "test": "clipped partner",
+     "id": 3848712688,
+     "live": 1,
+     "decision": 496043,
+     "match": 12656,
+     "first_replay": 495579
+    },
+    {
+     "test": "seven survivor",
+     "id": 825002581,
+     "live": 1,
+     "decision": 496043,
+     "match": 8294,
+     "first_replay": 495579
+    },
+    {
+     "test": "general partner",
+     "id": 824977038,
+     "live": 1,
+     "decision": 496043,
+     "match": 8294,
+     "first_replay": 495579
+    },
+    {
+     "test": "short dense tail",
+     "id": 679347848,
+     "live": 1,
+     "decision": 496043,
+     "match": 7536,
+     "first_replay": 495579
+    },
+    {
+     "test": "reduced period phase 419",
+     "id": 564967681,
+     "live": 1,
+     "decision": 496043,
+     "match": 6241,
+     "first_replay": 495579
+    },
+    {
+     "test": "capped period phase 419",
+     "id": 589052161,
+     "live": 1,
+     "decision": 496043,
+     "match": 6273,
+     "first_replay": 495579
+    }
+   ],
+   "lanes": 1
+  }
+ ],
+ "twins": [
+  {
+   "bits": 32,
+   "lanes": 2,
+   "length": 762,
+   "observed": [
+    {
+     "id": 2413682474,
+     "mode": 5,
+     "stock": 253,
+     "capacity": 4,
+     "match": 33451,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 3,
+     "result": 65535
+    },
+    {
+     "id": 2413683236,
+     "mode": 5,
+     "stock": 255,
+     "capacity": 4,
+     "match": 33451,
+     "scan": 495683,
+     "decoded": 496145,
+     "armed": 496146,
+     "request": 496147,
+     "reply": 496155,
+     "job": 3,
+     "result": 1
+    }
+   ]
+  },
+  {
+   "bits": 33,
+   "lanes": 1,
+   "length": 762,
+   "observed": [
+    {
+     "id": 3839004782,
+     "mode": 5,
+     "stock": 253,
+     "capacity": 4,
+     "match": 11661,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 3,
+     "result": 65535
+    },
+    {
+     "id": 3839005544,
+     "mode": 5,
+     "stock": 255,
+     "capacity": 4,
+     "match": 11661,
+     "scan": 495577,
+     "decoded": 496042,
+     "armed": 496043,
+     "request": 496044,
+     "reply": 496052,
+     "job": 3,
+     "result": 1
+    }
+   ]
+  }
+ ],
+ "order": [
+  {
+   "bits": 32,
+   "first": 2413681713,
+   "past": 2413683237,
+   "changed": 1524,
+   "stock_changed": 508,
+   "hold_to_value": 762,
+   "value_to_hold": 762,
+   "last_replies": [
+    65535,
+    1
+   ]
+  },
+  {
+   "bits": 33,
+   "first": 3839004021,
+   "past": 3839005545,
+   "changed": 1524,
+   "stock_changed": 508,
+   "hold_to_value": 762,
+   "value_to_hold": 762,
+   "last_replies": [
+    65535,
+    1
+   ]
+  }
+ ]
+}

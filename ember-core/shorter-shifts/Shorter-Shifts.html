@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Shorter Shifts · Ember Core × PECAN</title>
+<style>
+:root{--ink:#133832;--forest:#0e5146;--teal:#09785f;--mint:#b7efca;--straw:#ecebdc;--rust:#99411d;--peach:#ffb67d;--paper:#fffef8;--rule:#cfd7c9;--muted:#506761;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:#f5f2e8;color:var(--ink);font:16px/1.46 "Segoe UI",sans-serif}main{width:min(1140px,93%);margin:auto;padding:17px 0 38px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.read{font:normal 30px/1.1 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(48px,5.55vw,73px);letter-spacing:-.055em}h1 i{color:var(--rust)}h3{font-size:23px}p+ p{margin-top:7px}
+.row,header,footer,.pillset,.intro,.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row,header,footer,.intro{justify-content:space-between}
+.k,.flag,header,footer,button{font:700 12px/1.35 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+header{border-bottom:1px solid var(--rule);padding-bottom:13px}.mark{display:flex;align-items:center;gap:10px}
+.intro{margin:20px 0 17px;align-items:end}.intro p{max-width:530px;color:var(--muted);margin-bottom:4px}.muted,.k{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,section,details{border-radius:19px;border:1px solid var(--rule);background:var(--paper);padding:20px 22px;min-width:0}
+article{display:flex;flex-direction:column;gap:12px}
+.flag{color:var(--forest);background:#d8f3de;border-radius:6px;padding:6px 9px;font-size:11px}.warn{background:#ffe1cd;color:var(--rust)}
+button{letter-spacing:.02em;text-transform:none;border:1px solid #bccbbf;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;min-height:36px;padding:7px 12px;font-size:14px}
+button[aria-pressed=true]{color:var(--paper);background:var(--forest);border-color:var(--forest)}
+button:hover{box-shadow:0 0 0 2px #799f8e}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d77031;outline-offset:3px}
+.figure{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.read{font-variant-numeric:tabular-nums;font-size:clamp(38px,3.7vw,50px)}
+.lanes{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.lanes .k{margin-right:6px}.lanes button{flex:1;min-width:27px;padding:5px}
+.num,.num td{font:14px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.scale{margin:6px 0 0;position:relative;width:100%}.bar{height:13px;border-radius:3px;background:linear-gradient(90deg,#e5e8dd 0 99%,#ced6c9 99%);background-size:10% 100%}
+.bar i{height:100%;display:block;background:var(--teal);border-radius:3px}.bar.old i{background:#db8b5b}.bar+.bar{margin-top:5px}
+.scale:after{content:"";position:absolute;top:-4px;bottom:-5px;left:50%;border-left:2px dashed var(--ink)}
+.axis{font:12px/1 var(--mono);display:grid;grid-template-columns:1fr auto 1fr;color:var(--muted);margin-top:9px}.axis span:last-child{text-align:right}
+.legend,.small{font-size:14px}.legend{gap:6px 12px}.legend span{display:flex;align-items:center;gap:6px}.dot{border-radius:2px;height:10px;width:10px;display:inline-block;background:var(--teal)}.was{background:#db8b5b}
+.note{padding:12px 2px 16px;color:var(--muted)}.note button{font-size:13px}
+section{background:var(--ink);border-color:transparent;color:#fffef4;padding:22px 24px}
+section .k{color:var(--mint)}section h2{font-size:clamp(25px,2.7vw,34px);margin:5px 0 4px}section p{max-width:710px;color:#d4e3d9}
+section button{color:#f9faee;border-color:#6f9f90}section button[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.ledger{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:19px;align-items:stretch}
+.mirror{border-radius:13px;background:#0c2926;position:relative;padding:17px 18px}
+.mirror svg{width:100%;display:block;height:auto}svg text{font:15px var(--mono);text-anchor:middle;fill:#e6f4e4}
+.darknum{font:700 14px/1.35 var(--mono)}.equal{letter-spacing:0;color:#f6d7b8;font:14px/1.3 var(--mono)}
+#view{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.outbox{background:#fff9ea;border-radius:11px;color:var(--ink);padding:12px;min-width:0}.outbox .k{color:var(--muted)}.outbox strong{display:block;font:normal 25px/1.18 Georgia,serif;letter-spacing:-.035em;color:var(--forest);margin-top:6px}.outbox .no{color:var(--rust)}.outbox b{display:block;font:700 15px var(--mono);margin:4px 0}
+.toggles{display:flex;gap:8px;flex-wrap:wrap}.toggles [aria-pressed=true]{background:var(--peach);border-color:var(--peach)}
+.alignEnd{margin-top:10px;color:#ebf4ea;font-size:15px}details{margin-top:16px}summary{cursor:pointer;font-weight:650;font-size:17px}details p{max-width:86ch;margin-top:12px}
+table{border-collapse:collapse;width:100%;margin:12px 0;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:8px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}
+footer{padding:18px 2px 0;gap:12px 20px}a{color:var(--forest);text-underline-offset:4px}a:hover{color:var(--rust)}
+@media(max-width:865px){.grid,.ledger{grid-template-columns:1fr}.intro{gap:8px}.intro p{max-width:none}.read{font-size:44px}.ledger{gap:14px}}
+@media(max-width:530px){main{width:94%}header,.k,.flag,footer{letter-spacing:.025em;font-size:11px}article,section,details{padding:15px 13px}.mirror{padding:11px}.grid{gap:12px}.lanes{gap:4px}.lanes .k{flex-basis:100%}.read{font-size:40px}h3{font-size:21px}.outbox{padding:10px 8px}.outbox strong{font-size:21px}.outbox b{font-size:13px}.darknum,.equal,.small{font-size:13px}th,td{padding:6px 2px;font-size:12px}button{font-size:13px;min-height:40px}.pillset{gap:6px}.mirror svg text{font-size:19px}.alignEnd{font-size:14px}}
+</style></head>
+<body><main>
+<header><span class="mark"><svg width="34" height="29" viewBox="0 0 34 29" aria-hidden="true"><path d="M2 23Q16 -10 32 23" stroke="#114b3f" stroke-width="2.6" fill="none"/><circle cx="5" cy="22" r="5" fill="#cc6d3e"/><circle cx="29" cy="22" r="5" fill="#107961"/><path d="M17 1v27" stroke="#114b3f" stroke-dasharray="3 3"/></svg> Ember Core × PECAN</span><span>Startup lab &nbsp; / &nbsp; Digital simulation</span></header>
+<div class="intro"><h1>Shorter <i>Shifts</i></h1><p>Can both readers wake before tick <b>500,000</b>? Give each reader a lane for the phase arithmetic. Add a second lane where it helps. The old address order stays intact.</p></div>
+<div class="grid" id="readers"></div>
+<div class="row note small"><span>New builds measured at 1 and 2 lanes. Old builds measured at 1 and 8. Other settings are predictions. The dashed line marks the deadline.</span><button id="reset">Reset both readers</button></div>
+<section>
+<div class="row"><span class="k">The mirror test &nbsp; / &nbsp; Synthetic saved words</span>
+<div class="pillset" id="formats"><button data-b="32">32-bit · 2 lanes</button><button data-b="33">33-bit · 1 lane</button></div></div>
+<h2>Two equal groups. Two different answers.</h2>
+<p>Ask how many places are empty in the last tray. In each group we saved the last address. Reverse their order and watch what each saved address gets.</p>
+<div class="ledger">
+<div class="mirror">
+<div class="row"><span class="k">Each group</span><span class="equal">3 owners × 254 = 762</span></div>
+<svg id="diagram" role="img" aria-label="Phases zero and two have opposite arrangements of stock. Both groups fit in the same packet." viewBox="0 0 480 168"></svg>
+<div class="row darknum"><span id="addrL"></span><span class="k">Saved IDs</span><span id="addrR"></span></div>
+</div>
+<div>
+<div class="toggles"><button id="swap" aria-pressed="false">Reverse the groups</button><button id="stop" aria-pressed="false">Withdraw on tick 9</button></div>
+<div id="view" aria-live="polite"></div>
+<p class="alignEnd" id="lesson"></p>
+</div>
+</div>
+</section>
+<details><summary>Where the ticks went and what the circuit costs</summary>
+<p>The new scanner skips capacities that cannot change the highest or lowest counts. It counts mirror partners together when the rule preserves both. The private decoder still walks the original order for 420 ticks. These lanes count phases. The tray, crate and permission circuits remain in the reader.</p>
+<table><thead><tr><th>Reader</th><th>Lanes</th><th>Ready</th><th>Operations</th><th>Depth</th></tr></thead><tbody id="cost"></tbody></table>
+<p>Operations count abstract cells in the whole reader. Depth counts operations on the longest path through the front scanner alone. Those operations have different costs. Dividing ticks by an assumed clock rate cannot tell us what clock the chip could actually sustain.</p>
+<p>The simulated memory is already available, the saved word stays stable and the controls start neutral. A live reply takes nine more ticks with immediate approval. Withholding (“Hold”) is a reply. Withdrawal leaves the output silent.</p>
+</details>
+<footer><a href="design.md">How the arithmetic works</a><a href="walk.md">Eight papers and a test</a><a href="../under-a-million/Under-a-Million.html">Under a Million</a><a href="README.md">Source and evidence</a></footer>
+</main>
+<script>
+const data={"table":[{"bits":32,"lanes":1,"fixed":400858,"old_align":79858,"align":30631,"old_spare":471161,"spare":146256,"before":951877,"ready":577745,"reply":577754},{"bits":32,"lanes":2,"fixed":400858,"old_align":42229,"align":17752,"old_spare":237950,"spare":77536,"before":681037,"ready":496146,"reply":496155},{"bits":32,"lanes":3,"fixed":400858,"old_align":29716,"align":13475,"old_spare":160846,"spare":54697,"before":591420,"ready":469030,"reply":469039},{"bits":32,"lanes":4,"fixed":400858,"old_align":23539,"align":11415,"old_spare":122552,"spare":43325,"before":546949,"ready":455598,"reply":455607},{"bits":32,"lanes":5,"fixed":400858,"old_align":19769,"align":10130,"old_spare":99191,"spare":36371,"before":519818,"ready":447359,"reply":447368},{"bits":32,"lanes":6,"fixed":400858,"old_align":17179,"align":9189,"old_spare":83173,"spare":31592,"before":501210,"ready":441639,"reply":441648},{"bits":32,"lanes":7,"fixed":400858,"old_align":15412,"align":8569,"old_spare":72123,"spare":28686,"before":488393,"ready":438113,"reply":438122},{"bits":32,"lanes":8,"fixed":400858,"old_align":14318,"align":8258,"old_spare":65536,"spare":26193,"before":480712,"ready":435309,"reply":435318},{"bits":33,"lanes":1,"fixed":353797,"old_align":5260,"align":5260,"old_spare":471161,"spare":136986,"before":830218,"ready":496043,"reply":496052},{"bits":33,"lanes":2,"fixed":353797,"old_align":5260,"align":5260,"old_spare":237950,"spare":73378,"before":597007,"ready":432435,"reply":432444},{"bits":33,"lanes":3,"fixed":353797,"old_align":5260,"align":5260,"old_spare":160846,"spare":52235,"before":519903,"ready":411292,"reply":411301},{"bits":33,"lanes":4,"fixed":353797,"old_align":5260,"align":5260,"old_spare":122552,"spare":41727,"before":481609,"ready":400784,"reply":400793},{"bits":33,"lanes":5,"fixed":353797,"old_align":5260,"align":5260,"old_spare":99191,"spare":35208,"before":458248,"ready":394265,"reply":394274},{"bits":33,"lanes":6,"fixed":353797,"old_align":5260,"align":5260,"old_spare":83173,"spare":30844,"before":442230,"ready":389901,"reply":389910},{"bits":33,"lanes":7,"fixed":353797,"old_align":5260,"align":5260,"old_spare":72123,"spare":28210,"before":431180,"ready":387267,"reply":387276},{"bits":33,"lanes":8,"fixed":353797,"old_align":5260,"align":5260,"old_spare":65536,"spare":25808,"before":424593,"ready":384865,"reply":384874}],"costs":[[32,1,7209,139],[32,2,7477,146],[32,8,8215,89],[33,1,6062,76],[33,2,6228,90],[33,8,7262,88]],"pairs":[{"bits":32,"lanes":2,"length":762,"observed":[{"id":2413682474,"mode":5,"stock":253,"capacity":4,"match":33451,"scan":495683,"decoded":496145,"armed":496146,"request":496147,"reply":496155,"job":3,"result":65535},{"id":2413683236,"mode":5,"stock":255,"capacity":4,"match":33451,"scan":495683,"decoded":496145,"armed":496146,"request":496147,"reply":496155,"job":3,"result":1}]},{"bits":33,"lanes":1,"length":762,"observed":[{"id":3839004782,"mode":5,"stock":253,"capacity":4,"match":11661,"scan":495577,"decoded":496042,"armed":496043,"request":496044,"reply":496052,"job":3,"result":65535},{"id":3839005544,"mode":5,"stock":255,"capacity":4,"match":11661,"scan":495577,"decoded":496042,"armed":496043,"request":496044,"reply":496052,"job":3,"result":1}]}]};
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+const bases={32:2,33:1};
+const row=(b,n)=>data.table.find(v=>v.bits===b&&v.lanes===n);
+for(const bits of [32,33]){
+ const title=bits===32?'Compact':'General';
+ const a=document.createElement('article');
+ a.id='reader'+bits;
+ a.innerHTML=`<div class="row"><h3>${bits}-bit · ${title}</h3><span class="flag"></span></div>
+ <div class="row"><div class="figure"><span class="read"></span><span class="k">ticks to ready</span></div><span class="small reply"></span></div>
+ <div><div class="scale"><div class="bar old"><i></i></div><div class="bar"><i></i></div></div>
+ <div class="axis"><span>0</span><span>500k</span><span>1M</span></div></div>
+ <div class="legend"><span><i class="dot was"></i>Old &nbsp;<b class="num prior"></b></span><span><i class="dot"></i>New &nbsp;<b class="num now"></b></span><span class="k evidence"></span></div>
+ <div class="lanes" role="group" aria-label="${bits}-bit phase lanes"><span class="k">Lanes</span></div>`;
+ $('readers').append(a);
+ for(let n=1;n<=8;n++){
+   const b=document.createElement('button');b.textContent=n;
+   b.addEventListener('click',()=>change(bits,n));
+   a.querySelector('.lanes').append(b);
+ }
+}
+function change(bits,n){
+ const r=row(bits,n), a=$('reader'+bits), find=s=>a.querySelector(s), gap=500000-r.ready;
+ find('.read').textContent=fmt(r.ready);
+ find('.reply').textContent='First reply '+fmt(r.reply);
+ find('.flag').textContent=(gap>0?'Under by ':'Over by ')+fmt(Math.abs(gap));
+ find('.flag').classList.toggle('warn',gap<=0);
+ find('.prior').textContent=fmt(r.before);
+ find('.now').textContent=fmt(r.ready);
+ find('.evidence').textContent=n<=2?'New · RTL measured':'New · prediction';
+ a.querySelectorAll('.bar i').forEach((v,i)=>{v.style.width=([r.before,r.ready][i]/10000)+'%';});
+ a.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',Number(v.textContent)===n));
+}
+let bits=32,reverse=false,stop=false;
+function pair(){
+ const p=data.pairs.find(v=>v.bits===bits), actual=p.observed;
+ const list=reverse?[...actual].reverse():actual;
+ $('addrL').textContent=fmt(actual[0].id); $('addrR').textContent=fmt(actual[1].id);
+ for(const b of $('formats').children)b.setAttribute('aria-pressed',b.dataset.b==bits);
+ $('swap').setAttribute('aria-pressed',reverse); $('stop').setAttribute('aria-pressed',stop);
+ const colors=['#ffbb85','#a6ebcb'];
+ let svg='<path d="M166 29 Q240 -9 314 29" fill="none" stroke="#9db9ad" stroke-width="1.8" stroke-dasharray="5 6"/><path d="M240 12V162" stroke="#98b7a5" stroke-dasharray="4 6"/>';
+ let out='';
+ list.forEach((v,i)=>{
+   const x=116+i*248, id=v.stock===253?0:1,col=colors[id],held=v.result===65535;
+   svg+=`<text x="${x}" y="40" style="font-weight:bold;fill:${col}">PHASE ${id*2}</text>
+   <rect x="${x-101}" y="54" width="202" height="66" rx="15" stroke="${col}" stroke-width="2" fill="#102e29"/>`;
+   for(let j=0;j<4;j++){
+     const cx=x-72+j*48;
+     svg+=`<circle cx="${cx}" cy="87" r="17" stroke="${col}" stroke-width="1.8" stroke-dasharray="${j<v.stock%4?'none':'4 4'}" fill="${j<v.stock%4?col:'none'}"/>`;
+     if(j<v.stock%4)svg+=`<path d="M${cx} 79q-8 7 -1 16" fill="none" stroke="#133832" opacity=".3" stroke-width="2"/>`;
+   }
+   svg+=`<text x="${x}" y="149">${v.stock} peaches</text>`;
+   out+=`<div class="outbox"><span class="k">${i?'Right':'Left'} word</span><strong class="${held||stop?'no':''}">${stop?'Silent':held?'Hold':'1 place'}</strong><b>${stop?'No strobe':'Tick '+fmt(v.reply)}</b></div>`;
+ });
+ $('view').innerHTML=out;
+ $('diagram').innerHTML=svg;
+ $('lesson').textContent=stop?'The last-tick veto suppresses both strobes. A withheld answer would still have produced a strobe.':reverse?'Deliberate swap. The total still looks right. In the software test all 1,524 answers flip. 762 holds turn into values and 762 values into holds.':'The reader finds both words in the same packet on tick '+fmt(actual[0].match)+'. Order tells it which owner to restore. The dots show the private last tray.';
+}
+for(const b of $('formats').children)b.onclick=()=>{bits=+b.dataset.b;pair()};
+$('stop').onclick=()=>{stop=!stop;pair()};
+$('swap').onclick=()=>{reverse=!reverse;pair()};
+$('reset').onclick=()=>{for(const k of [32,33])change(k,bases[k]);bits=32;reverse=stop=false;pair()};
+for(const [b,n,ops,d] of data.costs.sort((a,b)=>a[0]-b[0]||a[1]-b[1])){
+ const t=row(b,n);
+ $('cost').insertAdjacentHTML('beforeend',`<tr><td>${b} · ${n===8?'Old':'New'}</td><td>${n}</td><td>${fmt(n===8?t.before:t.ready)}</td><td>${fmt(ops)}</td><td>${d}</td></tr>`);
+}
+$('reset').click();
+</script></body></html>

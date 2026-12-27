@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**Shorter Shifts**](../ember-core/shorter-shifts/README.md) · [Offline comparison](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/shorter-shifts/Shorter-Shifts.html) · [The mirror test](../ember-core/shorter-shifts/walk.md)
+
 [**Under a Million**](../ember-core/under-a-million/README.md) · [Offline comparison](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/under-a-million/Under-a-Million.html) · [Arithmetic and verification](../ember-core/under-a-million/design.md)
 
 [**Tray Windows**](../ember-core/tray-windows/README.md) · [Offline explorer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/tray-windows/Tray-Windows.html) · [Boundary rules](../ember-core/tray-windows/design.md)

@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Shorter Shifts](shorter-shifts/README.md) gets both readers below 500,000 ticks with two phase lanes. The general reader needs just one. [See why order matters](shorter-shifts/walk.md).
+
 [Under a Million](under-a-million/README.md) counts complete cycles arithmetically and expands only the selected group. Try the one-lane and eight-lane startup traces.
 
 [Tray Windows](tray-windows/README.md) checks tray boundaries by arithmetic. Try an empty family and two neighboring words straddling a stock limit.
