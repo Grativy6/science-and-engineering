@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 
+import device
 import census
 import check_log
 from profiles import HERE, require
@@ -19,7 +20,7 @@ def main():
         require(json.loads(json.dumps(fn()))==expected[key],key+" replay differs")
     print("PASS observation graph and transcript import",flush=True)
     if args.clock:
-        import device
+        require(Path(device.__file__).resolve()==HERE/"device.py","wrong reader module")
         with tempfile.TemporaryDirectory(prefix="listener-") as td:
             actual = device.experiment(Path(td))
         require(expected["device"]==actual,"clock results differ")
