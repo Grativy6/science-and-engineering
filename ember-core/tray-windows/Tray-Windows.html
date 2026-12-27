@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Tray Windows · Ember Core × PECAN</title>
+<style>
+:root{--bg:#f6f2e7;--ink:#143731;--green:#105c4b;--quiet:#4d655e;--rust:#993d1b;--cream:#ffdaae;--mint:#a7efc8;--paper:#fffef8;--line:#d0d7ca;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 "Segoe UI",system-ui,sans-serif}main{width:min(1170px,94%);margin:auto;padding:18px 0 32px}
+h1,h2,h3,p{margin:0}h1,h2,.big{font:normal 27px/1.13 Georgia,serif;letter-spacing:-.03em}
+h1{font-size:clamp(45px,5.2vw,69px);letter-spacing:-.055em}h1 i{color:var(--rust)}
+.row,.mast,.brand,.title,.switch,.route,.actions,footer,.legend,.entry{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mast,.row,.title,.entry,footer{justify-content:space-between}
+.mast{border-bottom:1px solid #c7cfc0;padding-bottom:11px}.brand,.mini,.cap,.tag,.legend,.key{font:700 12px/1.35 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.cap,.quiet,footer,.title p,details p{color:var(--quiet)}
+.title{margin:15px 0 19px}.title p{font-size:17px;max-width:44ch}
+button,select{cursor:pointer;font:600 14px/1.3 "Segoe UI",system-ui;color:inherit;min-height:38px;min-width:0;max-width:100%;padding:8px 13px;border-radius:9px;border:1px solid #acbdb0;background:var(--paper)}
+button:hover{border-color:var(--ink);background:#e5efe2}select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d7743e;outline-offset:3px}
+.switch{gap:5px}.switch button{border-radius:23px;background:transparent}
+.switch [aria-pressed=true],.actions [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:14px;margin-top:16px}
+.card{display:flex;min-width:0;flex-direction:column;gap:14px;padding:21px 22px;border:1px solid var(--line);background:var(--paper);border-radius:17px}
+.dark{color:#fffef5;background:#103831;border-color:#103831}.dark .cap{color:#bddcd1}.tag{background:#e2f0e7;color:#125941;padding:6px 9px;border-radius:23px;font-size:11px}.dark .tag{background:#285049;color:var(--mint)}
+#time{font:normal clamp(43px,4.8vw,65px)/1 Georgia,serif;letter-spacing:-.045em;color:var(--cream)}
+#delta{font-weight:650;color:var(--mint);margin-top:5px}
+.calcs{display:grid;gap:14px;margin:1px 0 4px}
+.entry{font:14px var(--mono);margin-bottom:6px}.bar{display:flex;height:19px;background:#284e46;border-radius:5px;overflow:hidden}
+.bar i:first-child{background:#8ed7ba}.bar i:last-child{background:#f3b67b}
+.key{display:flex;align-items:center;gap:11px;flex-wrap:wrap;font:13px var(--mono);color:#d4e7dc}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#scope{border-top:1px solid #42635b;padding-top:13px;font-size:15px;color:#e2ede7;margin-top:auto}
+.subnav{display:flex;gap:5px;flex-wrap:wrap}.subnav button{flex-grow:1}
+button[aria-pressed=true]{background:var(--ink);color:#fffef7;border-color:var(--ink)}
+#window{width:100%;height:125px;background:#f3efe6;display:block;border-radius:9px}
+#diagram{margin:0;position:relative}
+#legend{font-size:12px;color:var(--quiet);margin-top:8px}
+#explain{font-size:15px;color:#435b54;min-height:62px}
+#middle{font:650 17px var(--mono);color:var(--green)}
+#choice{width:100%}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;background:#fffdf5;border-radius:15px;border:1px solid var(--line)}
+.numbers>div{padding:13px 18px;min-width:0}.numbers>div+div{border-left:1px solid var(--line)}
+.numbers b{font:normal 29px/1.25 Georgia,serif;display:block;margin:2px 0}.numbers p{color:var(--quiet);font-size:14px}
+.edge{border-radius:16px;padding:15px 19px;background:#f2e5d1;display:grid;gap:13px;grid-template-columns:.9fr 1.1fr;align-items:center}
+.edge h3{font-size:16px;color:#893f21;margin-bottom:6px}.edge p{font-size:15px}.edge select{width:100%;background:#fffaf1}
+#boundary{margin-top:6px;font:600 14px/1.5 var(--mono);color:#633a20}
+summary{cursor:pointer;font-size:15px;font-weight:650}details{padding:14px 1px 0}details p{max-width:96ch;margin-top:9px;font-size:15px}
+footer{border-top:1px solid var(--line);padding-top:12px;margin-top:13px;font:13px var(--mono)}
+@media(max-width:1000px){.title p{max-width:42ch}.grid{gap:12px}.card{padding:17px 15px}.numbers>div{padding:14px}.numbers b{font-size:26px}.subnav button{padding:7px}.tag{font-size:10px}}
+@media(max-width:805px){.title p{max-width:60ch;font-size:16px}.grid,.edge{grid-template-columns:1fr}.numbers{grid-template-columns:1fr 1fr}.numbers>div:nth-child(3){border-left:0}.numbers>div:nth-child(n+3){border-top:1px solid var(--line)}
+.brand{font-size:11px}.mast .cap{display:none}.title{margin:13px 0}.switch,.switch button{flex-grow:1}.card{gap:13px}h2{font-size:24px}.edge{padding:14px}.tag{font-size:11px}}
+@media(max-width:430px){.key,.entry{font-size:12px}.card{padding:15px 13px}.numbers>div{padding:10px}.numbers b{font-size:23px}.numbers .cap{font-size:10px}.numbers p{font-size:13px}.subnav button,select{font-size:13px}.switch button{font-size:13px;padding:8px 10px}.title h1{font-size:43px}}
+</style></head>
+<body><main>
+<header class="mast"><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 13C4 4-4 25 19 37c2 1 5-1 8-3 16-12 7-29-6-21Z" fill="#f6a263" stroke="#703e2c" stroke-width="1.5"/><path d="M19 35q9-12 2-22" fill="none" stroke="#b14e28" stroke-width="1.6"/><path d="M22 11Q5 11 7 1q12 0 15 10M22 11Q23 0 34 2q-3 9-12 9" fill="#22674e"/></svg>Ember Core &nbsp;×&nbsp; PECAN</div><span class="cap">Engineering &nbsp; / &nbsp; Startup comparison</span></header>
+<div class="title"><h1>Tray <i>Windows</i></h1><p>Which tray counts can still work? Find the first and last in one step, then skip everything outside.</p>
+<div class="switch"><button id="lab" aria-pressed="true">32 bits · lab</button><button id="general" aria-pressed="false">33 bits · general</button></div></div>
+<div class="grid">
+<section class="card dark">
+<div class="row"><h2>Ready after reset</h2><span class="tag">Clocked RTL</span></div>
+<div><span id="time"></span> <span class="cap">ticks</span><p id="delta"></p></div>
+<div class="calcs">
+<div><div class="entry"><span>Skip Ahead</span><span id="oldTime"></span></div><div class="bar" id="old"><i></i><i></i></div></div>
+<div><div class="entry"><span>Tray Windows</span><span id="newTime"></span></div><div class="bar" id="new"><i></i><i></i></div></div>
+</div>
+<div class="key"><span><i style="background:#8ed7ba"></i>Other work</span><span><i style="background:#f3b67b"></i>Tray search</span></div>
+<div class="entry"><span>Tray ticks</span><span><b id="before"></b> → <b id="after"></b></span></div>
+<p id="scope"></p>
+</section>
+<section class="card">
+<div class="row"><h2 id="which">One family</h2><span class="tag" id="badge"></span></div>
+<div class="subnav"><button id="wide">Wide window</button><button id="narrow">Narrow window</button><button id="group">Largest group</button></div>
+<figure id="diagram"><canvas id="window" width="1000" height="245" role="img" aria-describedby="middle explain"></canvas>
+<figcaption id="legend" class="key"></figcaption></figure>
+<div id="middle" role="status"></div>
+<select id="choice" aria-label="Change the family constraints"></select>
+<p id="explain"></p>
+</section></div>
+<div class="numbers" id="totals"></div>
+<section class="edge">
+<div><h3>One step over the limit</h3><p>The largest 33-bit group covers 5,171,712 positions. Try the two neighboring words at the stock boundary.</p></div>
+<div><select id="probes" aria-label="Choose a tested 33-bit word"></select><p id="boundary" role="status"></p></div>
+</section>
+<details><summary>Where did the three extra ticks go?</summary>
+<p>The general format reserves space for every original description. Some positions cannot represent a valid inventory. Removing those positions would change the meaning of later saved numbers. The scanner counts an entire group in one operation. The private selector spends three fixed ticks recovering the owner slot, tray number and boundary offsets. Every word pays the same three ticks.</p>
+<p>The 32-bit reader uses a different numbering rule. It can jump to the first feasible tray count, stop at the last, and exclude whole rows or columns of endpoint choices. The clocks above include the earlier crate shortcut and the neutral arming edge. An immediate request and confirmation lead to a possible public reply nine ticks later.</p>
+<p id="cost"></p></details>
+<footer><span>Private bench · 27 DEC 2026</span><span>Offline simulation · Synthetic inventory</span></footer>
+</main>
+<script>
+"use strict";
+const data={"hardware":[{"bits":32,"old":4966285,"ready":1321778,"reply":1321787,"first":927494,"crate":242199,"wide":85650,"narrow":66392,"trayBefore":3796549,"trayAfter":152042,"logical":129951,"physical":129951,"holes":0,"ops0":6022,"ops1":6251},{"bits":33,"old":1970215,"ready":1279857,"reply":1279866,"first":927494,"crate":332309,"wide":4486,"narrow":15522,"trayBefore":710369,"trayAfter":20008,"logical":345181,"physical":16413,"holes":22297,"ops0":5393,"ops1":5534}],"proof":{"wide":{"candidates":234394,"kept":79081,"families":5784,"empty":3701,"whole":0,"original_geometry":212097,"original_range_skip":22297,"lower_reject":56324,"upper_reject_after_lower":35011},"narrow":{"candidates":110787,"kept":50870,"families":15521,"empty":0,"whole":7156,"original_geometry":110787,"original_range_skip":0,"lower_reject":35871,"upper_reject_after_lower":24046},"absent_lanes":126},"edges":{"start":6796797723,"blocks":1554,"positions":5171712,"witness":6796802338,"trials":[{"id":6796797723,"match":946110,"live":0,"tick":1279856},{"id":6796801051,"match":946110,"live":1,"tick":1279857},{"id":6796802338,"match":946110,"live":1,"tick":1279857},{"id":6796801299,"match":946110,"live":1,"tick":1279857},{"id":6796801300,"match":946110,"live":0,"tick":1279856},{"id":6796917531,"match":946110,"live":0,"tick":1279856},{"id":6801969403,"match":946110,"live":1,"tick":1279857},{"id":6801969434,"match":946110,"live":0,"tick":1279856}]}};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US'),percent=(a,b)=>((1-a/b)*100).toFixed(2)+'%';
+function tag(node,kind,text,cl=''){
+  const a=document.createElement(kind);a.textContent=text;a.className=cl;node.append(a);return a;
+}
+let hardware=0,scene='group',matrix=[],line=0;
+const ids=['wide','narrow','group'];
+const r=i=>Array.from({length:i},(_,j)=>j);
+function descriptor(scene,choice,row,col){
+ if(scene==='narrow'){
+   const a=[0,1],b=[0,1];
+   for(let j=2;j<=6;j++){a.push(choice&1?1:j);b.push(choice&2?1:j)}
+   return {p:1,q:7,w:6,t:0,x:col+1,y:row+1,a,b};
+ }
+ if(scene==='group')return {p:6,q:7,t:col+1,x:Math.floor(row/7),y:row%7,a:[0],b:[0]};
+ return {p:2,q:5,t:col+1,x:Math.floor(choice/2),y:choice%2,a:[0,3],b:[0,0]};
+}
+function test({p,q,t,x,y,a,b,w}){
+ if(!t)return (a[2]!==2*a[1]||x===a[1])&&(b[2]!==2*b[1]||y===b[1]);
+ const d=q-p,u=(a[1]??0),v=(b[1]??b[0])-b[0],A=(t-1)*p+1+x,B=t*q-y;
+ return B-A>=7&&B<=255&&y>=b[0]&&x<=(t-1)*(d-u)&&y<=b[0]+t*(d-v);
+}
+// Independent reference for the visible examples, using the original row intersections.
+function oldTest({p,q,t,x,y,a,b,w}){
+ const start=t?(t-1)*p+1+x:0,end=t?q*t-y:w,rows=[];
+ if(t&&(end>255||end-start<7))return false;
+ for(let k=p;k<=q;k++){
+  let left=start+Number(!t&&k>q-x),right=end-Number(!t&&k<p+y);
+  for(let j=0;j<a.length;j++){
+    left=Math.max(left,(t?(t-1)*k+1:0)+a[j]-(q-k)*j);
+    right=Math.min(right,(t?t*k:w)-b[j]+(k-p)*j);
+  }
+  if(left<=right)rows.push({k,left,right});
+ }
+ if(!rows.some(o=>o.k===p)||!rows.some(o=>o.k===q))return false;
+ if(!rows.some(o=>o.left===start&&(t||o.k===q-x))||!rows.some(o=>o.right===end&&(t||o.k===p+y)))return false;
+ for(let j=0;j<a.length;j++){
+    if(!rows.some(o=>o.left===(t?(t-1)*o.k+1:0)+a[j]-(q-o.k)*j))return false;
+    if(!rows.some(o=>o.right===(t?t*o.k:w)-b[j]+(o.k-p)*j))return false;
+ }
+ return true;
+}
+function plot(){
+ if(!matrix.length)return;
+ const el=$('window'),ctx=el.getContext('2d');
+ el.width=Math.max(300,Math.round(el.clientWidth*2));el.height=250;
+ const width=el.width,height=el.height;
+ const ys=matrix.length,xs=matrix[0].length;
+ const dx=(width-24)/xs,dy=(height-24)/ys;
+ ctx.fillStyle='#f2efe5';ctx.fillRect(0,0,width,height);
+ const gap=ys>10?0.8:3;
+ for(let y=0;y<ys;y++)for(let x=0;x<xs;x++){
+   const good=matrix[y][x];
+   ctx.fillStyle=good?'#16715d':(hardware?'#c49056':'#dbd8ca');
+   ctx.fillRect(12+dx*x,12+dy*y,Math.max(1,dx-gap),dy-gap);
+   if(ys===6){
+     ctx.fillStyle=good?'#fffef5':'#51473e';ctx.font='bold 22px Consolas,monospace';
+     ctx.textAlign='center';ctx.textBaseline='middle';
+     ctx.fillText((x+1)+','+(y+1),12+dx*(x+.5),12+dy*(y+.5));
+   }
+ }
+ if(ys>10){
+   ctx.fillStyle='#ffad5d';ctx.fillRect(2,11+dy*line,8,dy+2);
+   ctx.strokeStyle='#ffb85b';ctx.lineWidth=2.7;ctx.strokeRect(10,11+dy*line,width-20,dy+1);
+ }
+}
+function preview(){
+ const selection=$('choice').selectedIndex;
+ const rows=scene==='group'?42:scene==='wide'?1:6;
+ const cols=scene==='group'?37:scene==='wide'?51:6;
+ matrix=r(rows).map(y=>r(cols).map(x=>{
+    const s=descriptor(scene,selection,y,x),good=test(s);
+    if(good!==oldTest(s))throw Error("Example disagrees with original bounds");
+    return good;
+ }));
+ const left=matrix.flat().filter(Boolean).length,total=rows*cols;
+ line=scene==='group'?selection:0;
+ const row=matrix[line],first=row.indexOf(true)+1,last=row.lastIndexOf(true)+1;
+ const general=hardware===1;
+ $('badge').textContent=general?'Count together':'Skip impossible';
+ $('middle').textContent=general?fmt(total)+' positions in one group':fmt(left)+' of '+fmt(total)+' intervals kept';
+ $('legend').replaceChildren();
+ for(const [color,name] of [['#16715d','Pass lab bounds'],[general?'#c49056':'#dbd8ca',general?'Still counted':'Skipped']]){
+    const span=tag($('legend'),'span',name);
+    const i=document.createElement('i');i.style.background=color;span.prepend(i);
+ }
+ if(scene==='group'){
+   $('which').textContent='Largest wide group';
+   $('explain').textContent='Each of 42 rows has 37 tray counts. The outlined row passes the lab test from '+first+' through '+last+'. '+(general?'The general reader counts every position, including the gaps.':'PECAN jumps straight to the first valid count and stops at the last.');
+ }else if(scene==='wide'){
+   $('which').textContent='A whole family';
+   $('explain').textContent=(first?'The valid tray counts run from '+first+' to '+last+'.':'No tray count can reach the lower boundary. One comparison rules out all 51.')+(general?' This format preserves their address space.':' Change the lower offset and compare.');
+ }else{
+   $('which').textContent='Narrow boundaries';
+   $('explain').textContent='Each square is a pair of endpoint offsets. Repeating the first rise fixes an offset at one. '+(general?'The general reader also counts the other pairs.':'Change which boundary repeats and watch a row or column open.');
+ }
+ plot();
+}
+function region(next){
+ scene=next;
+ ids.forEach(id=>$(id).setAttribute('aria-pressed',String(id===scene)));
+ const opt=$('choice');opt.replaceChildren();
+ if(next==='group'){
+    for(let i=0;i<42;i++)tag(opt,'option','Row '+(i+1)+' · lower offset '+Math.floor(i/7)+' · upper '+i%7);
+    opt.selectedIndex=21;
+ }else if(next==='wide'){
+    for(let i=0;i<4;i++)tag(opt,'option','Lower offset '+Math.floor(i/2)+' · upper '+i%2+' · sizes 2–5');
+    opt.selectedIndex=2;
+ }else for(const x of ['Both repeat','Upper repeats','Lower repeats','Neither repeats'])tag(opt,'option',x+' · sizes 1–7');
+ preview();
+}
+function showEdge(){
+ const entry=data.edges.trials[$('probes').selectedIndex];
+ $('boundary').textContent='Match '+fmt(entry.match)+' · '+(entry.live?'Ready at ':'Rejected at ')+fmt(entry.tick);
+}
+function render(i){
+ hardware=i;
+ const c=data.hardware[i],p=data.proof,old=c.old;
+ $('lab').setAttribute('aria-pressed',String(i===0));$('general').setAttribute('aria-pressed',String(i===1));
+ $('time').textContent=fmt(c.ready);$('delta').textContent=percent(c.ready,old)+' fewer ticks · '+fmt(old-c.ready)+' saved';
+ $('oldTime').textContent=fmt(old);$('newTime').textContent=fmt(c.ready);
+ for(const [id,n,other] of [['old',c.trayBefore,old-c.trayBefore],['new',c.trayAfter,c.ready-c.trayAfter]]){
+    $(id).firstElementChild.style.width=(100*other/old)+'%';$(id).lastElementChild.style.width=(100*n/old)+'%';
+ }
+ $('before').textContent=fmt(c.trayBefore);$('after').textContent=fmt(c.trayAfter);
+ $('scope').textContent='Tray search took '+percent(c.trayAfter,c.trayBefore)+' fewer ticks. '+(i?'Unpacking the saved entry takes three additional ticks. ':'')+'With immediate approval, the first reply can arrive at tick '+fmt(c.reply)+'.';
+ $('totals').replaceChildren();
+ const stats=i?[
+ ['Tray intervals',c.logical,'Original numbering'],
+ ['Groups emitted',c.physical,'One per slope pattern'],
+ ['Largest group',data.edges.blocks,'Logical intervals'],
+ ['Reserved gaps',c.holes,'Wide intervals kept in place']]:[
+ ['Tray candidates',p.wide.candidates+p.narrow.candidates,'Original search'],
+ ['Skipped',p.wide.candidates+p.narrow.candidates-c.logical,'Never tested separately'],
+ ['Kept',c.logical,'In the original order'],
+ ['Empty families',p.wide.empty,'Of '+fmt(p.wide.families)+' wide families']];
+ for(const [label,num,hint] of stats){
+    const node=tag($('totals'),'div','');tag(node,'span',label,'cap');tag(node,'b',fmt(num));tag(node,'p',hint);
+ }
+ $('cost').textContent='At an assumed 100 MHz the new reader would be ready in '+(c.ready/1e5).toFixed(3)+' ms. The simulation found '+fmt(c.ops1)+' abstract logic operations, up from '+fmt(c.ops0)+'. This comparison does not establish the clock rate of a physical device.';
+ preview();
+}
+$('lab').onclick=()=>render(0);$('general').onclick=()=>render(1);
+for(const id of ids)$(id).onclick=()=>region(id);
+$('choice').onchange=preview;
+const labels=['First interval','Next interval','Enrolled example','Last allowed base','One step too far','Stock overflow','Final owner, last base','End of group'];
+for(const [i,e] of data.edges.trials.entries())tag($('probes'),'option',fmt(e.id)+' · '+labels[i]);
+$('probes').selectedIndex=3;$('probes').onchange=showEdge;
+region('group');render(0);showEdge();window.addEventListener('resize',plot);
+</script></body></html>

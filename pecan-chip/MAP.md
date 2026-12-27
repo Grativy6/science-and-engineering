@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Tray Windows](../ember-core/tray-windows/MAP.md). The scanner skips empty ranges or counts consecutive entries together.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Skip Ahead](../ember-core/skip-ahead/MAP.md). The replacement crate counter preserves the earlier interval order.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [First Light](../ember-core/first-light/MAP.md). The simulation measures startup through the first possible public reply.

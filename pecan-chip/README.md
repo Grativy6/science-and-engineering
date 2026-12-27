@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**Tray Windows**](../ember-core/tray-windows/README.md) · [Offline explorer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/tray-windows/Tray-Windows.html) · [Boundary rules](../ember-core/tray-windows/design.md)
+
 [**Skip Ahead**](../ember-core/skip-ahead/README.md) · [Offline comparison](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/skip-ahead/Skip-Ahead.html) · [Crate bounds](../ember-core/skip-ahead/design.md)
 
 [**First Light**](../ember-core/first-light/README.md) · [Offline trace](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/first-light/First-Light.html) · [Clock count](../ember-core/first-light/design.md)

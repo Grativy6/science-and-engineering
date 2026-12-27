@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Tray Windows](tray-windows/README.md) checks tray boundaries by arithmetic. Try an empty family and two neighboring words straddling a stock limit.
+
 [Skip Ahead](skip-ahead/README.md) eliminates impossible crate arrangements during startup. Compare the two formats and see how a single integer can have two meanings.
 
 [First Light](first-light/README.md) runs the arithmetic decoder in hardware simulation. Scrub the startup trace and try withdrawing permission at the release edge.
