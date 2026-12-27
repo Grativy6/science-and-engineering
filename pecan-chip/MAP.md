@@ -6,6 +6,8 @@
 
 ## Routes
 
+26 December 2026 · For Christopher D. Pang, Hearthline Engineering published [Just the Messenger](../ember-core/just-the-messenger/MAP.md). The test distinguishes untrusted mail from a local action.
+
 26 December 2026 · For Christopher D. Pang, Hearthline Engineering published [The Last Copy](../ember-core/the-last-copy/MAP.md). Six stores can be fenced and cleared. A seventh changes the result.
 
 26 December 2026 · For Christopher D. Pang, Hearthline Engineering released [The Sixteenth Turn](../ember-core/sixteenth-turn/MAP.md). An old G1 arrives before a current one.

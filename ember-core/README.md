@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Just the Messenger](just-the-messenger/README.md) lets a board keep every recording. Compare an isolated inbox with a connection to the local speaker pins.
+
 [The Last Copy](the-last-copy/README.md) takes the counter back to zero. Interrupt the sweep, then restore a hidden copy and watch which request wins.
 
 [The Sixteenth Turn](sixteenth-turn/README.md) tests what happens when G1 comes around again. Try the short-number control, then compare it with the full label.

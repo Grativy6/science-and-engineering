@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Just the Messenger · PECAN × Ember Core</title>
+<style>
+:root{--ink:#142f34;--green:#0c5e50;--muted:#496165;--rule:#c8d1c6;--card:#fffef8;--mint:#9af0d3;--gold:#ffd29b;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#f5f3e9;color:var(--ink);font:16px/1.42 "Segoe UI",system-ui,sans-serif}main{width:min(1140px,94%);margin:auto;padding:18px 0 40px}h1,h2,h3,p{margin:0}
+a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+header,nav,footer,.row,.intro,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding-bottom:15px}header b{display:flex;align-items:center;gap:10px;font-size:17px}
+nav,footer,.cap,.meta{font:600 12px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.intro{margin:24px 0}h1{font:normal clamp(44px,6vw,77px)/1.06 Georgia,serif;letter-spacing:-.05em}h1 i{color:#914122}.intro p{font-size:18px;max-width:45ch;color:var(--muted)}h2{font-size:21px;line-height:1.24;letter-spacing:-.02em}
+button{color:inherit;padding:10px 15px;border:1px solid transparent;background:none;border-radius:9px;font:600 15px "Segoe UI",sans-serif;cursor:pointer}
+button:hover:enabled{box-shadow:0 0 0 2px #75b09e}button:disabled{opacity:.54;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ee945c;outline-offset:3px}
+.toggle{padding:4px;background:#e2ece5;display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:13px;color:var(--ink)}
+.toggle button[aria-pressed=true]{color:white;background:#125648}#bridge[aria-pressed=true]{background:#983f20}
+.lab{padding:19px 23px;background:radial-gradient(ellipse at left top,#24474b,#112a30 68%);color:#f5f5ec;border-radius:19px}
+.cap{display:block;margin-bottom:6px}.lab .cap,.lab .meta{color:#b7cec9}
+.diagram{display:grid;grid-template-columns:.86fr 56px 1.34fr;align-items:stretch;margin:17px 0}
+.packet,.gate{background:#0e242b;border:1px solid #436267;padding:16px 18px;border-radius:14px;min-width:0}
+.packet .cap{color:var(--gold)}.packet .message,.pill{font:normal 23px/1.22 Georgia,serif;letter-spacing:-.016em}
+.packet p,.gate p{color:#c5d5d2;font-size:14px}.packet svg{display:block;margin:13px 0;width:100%;height:31px}
+.packet .message{margin-top:5px}.link{width:100%;align-self:center}.gate{border-color:#6fa69e;background:#133337}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}.channel{border-radius:10px;background:#0e282d;padding:11px 13px}.channel b{display:block;font-weight:600;color:#c6d6d1}.channel .cap{margin-bottom:5px}.channel[data-win="1"]{background:#1b5046}.channel[data-win="1"] b{color:var(--mint)}
+.lab[data-fault="1"] #old[data-win="1"]{background:#653924}.lab[data-fault="1"] #old[data-win="1"] b{color:var(--gold)}
+.gate .pill{color:var(--mint);font-size:23px}.gate .status{border:1px solid #46867b;border-radius:6px;padding:3px 7px;font:600 13px var(--mono);color:var(--mint)}
+.gate p{margin-top:11px}.explain{color:#d4e2df;border-top:1px solid #3e595d;padding-top:14px}.explain b{color:var(--gold)}.actions{margin-top:14px;justify-content:start}.actions button{border-color:#698581;font-size:14px}.actions #play{background:var(--gold);color:var(--ink);border:none}
+.actions .meta{margin-left:auto}.model{background:var(--card);border:1px solid var(--rule);border-radius:17px;padding:18px 22px;margin-top:15px}
+.model p,details p{color:var(--muted);font-size:15px;margin:9px 0}#reply{color:var(--ink);font-size:20px;font-family:Georgia,serif}
+table{border-collapse:collapse;width:100%;margin-top:9px}th,td{text-align:left;padding:9px 7px;font-size:15px;border-bottom:1px solid #d4dcd2}th{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.035em;color:var(--muted)}th:nth-child(n+3),td:nth-child(n+3){text-align:right}td.hit{color:#006855;font-weight:700}.notes{margin:17px 0;border-top:1px solid var(--rule);padding-top:14px}
+details{margin:0}summary{cursor:pointer;font-weight:650}details p{max-width:92ch}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:18px 4px}.stats b{font:normal 28px/1.25 Georgia,serif}.stats span{display:block}
+footer{border-top:1px solid var(--rule);padding:15px 0 0}
+@media(max-width:1000px){.intro p{max-width:100%;font-size:16px}.intro{margin:16px 0}.diagram{grid-template-columns:.9fr 37px 1.3fr}.gate,.packet{padding:12px}.toggle button{padding:9px 12px;font-size:14px}.channel b{font-size:15px}}
+@media(max-width:760px){.diagram{grid-template-columns:1fr;gap:9px}.link{display:none}.gate,.packet{padding:12px}.packet svg{height:17px;margin:6px 0}.actions{gap:9px}.lab,.model{padding:15px}.toggle{width:100%}.intro p{max-width:100%}h2{font-size:18px}nav,footer,.cap,.meta{font-size:11px}.actions .meta{margin-left:0}.stats{gap:10px}.stats b{font-size:23px}}
+@media(max-width:525px){.intro h1{font-size:39px}.intro p{font-size:15px}.packet .message,.gate .pill{font-size:20px}.stats b{font-size:20px}.stats .cap{font-size:10px}.lab,.model{padding:12px}.toggle button{font-size:13px;padding:9px 5px}.gate .row{gap:5px}.actions button{padding:9px}.channel{padding:9px}.channel b{font-size:14px}.gates{gap:6px}.model p{font-size:14px}th,td{padding:7px 3px;font-size:13px}th{font-size:10px}td:nth-child(2),th:nth-child(2){max-width:80px}.actions .meta{font-size:10px}}
+</style></head><body><main>
+<header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#164841"/><path d="M5 10h22v14H5zM5 10l11 8 11-8" stroke="#a4efd5" fill="none" stroke-width="1.6"/><circle cx="25" cy="23" r="4" fill="#ffbf87"/></svg>Ember Core × PECAN</b><nav><a href="../the-last-copy/The-Last-Copy.html">← The Last Copy</a><a href="README.md">Guide</a><a href="../../README.md">Engineering</a></nav></header>
+<div class="intro"><h1>Just the <i>Messenger</i></h1><p>The motherboard kept the old question, right down to the last bit. Can it use that copy to spend a brand-new G1?</p></div>
+<section class="lab" id="lab">
+<div class="row"><div><span class="cap">01 &nbsp; / &nbsp; Replay race · one approval</span><h2>Let the old message arrive first.</h2></div>
+<div class="toggle" role="group" aria-label="Wiring"><button id="safe" aria-pressed="true">Isolated inbox</button><button id="bridge" aria-pressed="false">Unsafe bridge</button></div></div>
+<div class="diagram">
+<article class="packet"><span class="cap">Motherboard &nbsp; / &nbsp; saved copy</span>
+<div class="message" id="message"></div>
+<svg viewBox="0 0 310 28" preserveAspectRatio="none" id="bits" aria-label="Recorded 155-bit frame"></svg>
+<p>Same words and label as the live request. The copy stays in the draft register.</p></article>
+<svg class="link" viewBox="0 0 56 32" stroke="#aacbc2" fill="none" stroke-width="2.4" aria-hidden="true"><path d="M0 16h21m14 0h21"/><path id="wire" d="M22 6v20m12-20v20" stroke="#ffcc93" stroke-width="3"/></svg>
+<article class="gate"><div class="row"><div class="pill">Inside PECAN</div><span class="status" id="grant"></span></div>
+<div class="gates"><div class="channel" id="old"><span class="cap">01 · Replayed</span><b></b></div><div class="channel" id="current"><span class="cap">02 · Live</span><b></b></div></div>
+<p id="path"></p></article>
+</div>
+<div class="explain" role="status"><b id="result"></b> <span id="reason"></span></div>
+<div class="actions"><button id="play">Replay old G1</button><button id="reset">Reset test</button><span id="observer" class="meta"></span></div>
+</section>
+<section class="model"><div class="row"><div><span class="cap">02 &nbsp; / &nbsp; Synthetic 20M circuit · Input 100</span><h2>Same writer, three simulated gates</h2></div>
+<div class="toggle" role="group" aria-label="Arithmetic mode"><button id="quiet" aria-pressed="true">Separate</button><button id="question" aria-pressed="false">Fused</button></div></div>
+<p id="context"></p><div id="reply"></div>
+<table><thead><tr><th>Panel</th><th>Motherboard</th><th>Spent</th><th>Shown</th></tr></thead><tbody id="lines"></tbody></table>
+<p id="clocks"></p></section>
+<div class="stats"><div><b id="total"></b><span class="cap">Inference clocks</span></div><div><b id="observed"></b><span class="cap">Register bits compared</span></div><div><b id="times"></b><span class="cap">Repeated G1 turns</span></div></div>
+<details class="notes"><summary>What does “forever” mean here?</summary>
+<p>Two copies of the gate received the same protected inputs and arbitrary, independent motherboard traffic. Temporal induction checked that their protected state and outputs stay equal. The design can forget a live permission on power loss. The board can still retain its entire transcript.</p>
+<p>The inbox holds untrusted drafts. Only an independent human control opens a turn. Only a direct local writer can use it. The display emits one fixed card. A return notice can be dropped or acknowledged without stalling the gate.</p>
+<p>In the unsafe test a harness feeds the recorded draft back into the local writer pins. That breaks the separation. If a real motherboard can change the local prompt, weights, clock, controls or display wiring, the proof does not cover that machine. Recording messages can still reveal their contents.</p>
+</details><footer><span>Synthetic circuit replay</span><a href="design.md">Read the argument</a><a href="signals.json">Test records</a><a href="MAP.md">Source map</a></footer>
+</main>
+<script>
+"use strict";
+const data={"quiet":{"mode":0,"cycles":20005057,"ids":[13,0],"samples":[{"ready":0,"run":7,"credit":3,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":0,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":0,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":7,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":7,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":7,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":7,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":7,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":7,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0}]},"question":{"mode":1,"cycles":65308726,"ids":[1,2,3,4,5,6,7,8,9,10,11,12,0],"samples":[{"ready":0,"run":7,"credit":3,"ask":7,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":0,"run":0,"credit":0,"ask":0,"spend":3,"display":0,"in_mail":6,"notice":0},{"ready":0,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":4,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":0},{"ready":4,"run":0,"credit":0,"ask":0,"spend":0,"display":3,"in_mail":6,"notice":0},{"ready":4,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":3},{"ready":4,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":3},{"ready":7,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":3},{"ready":7,"run":0,"credit":0,"ask":0,"spend":0,"display":0,"in_mail":6,"notice":3}]},"proof":{"cones":[{"inputs":158,"control_paths":{"ready":0,"execute":0,"credit":0,"ask":0,"spend":0,"display":0,"locked":0,"seat":0,"phase":0},"visible":158,"observed_register_bits":56},{"inputs":158,"control_paths":{"prompt_address":0,"embedding_address":0,"coeff_address":0,"curve_address":0,"exp_address":0,"halted":0,"trap":0,"choice_valid":0,"choice":0,"ready":0,"active":0,"locked":0,"grants":0,"spent":0,"requests":0,"shown":0,"mismatch":0},"visible":158}],"results":[{"top":"compare_mail","query":"-verify -tempinduct -seq 2 -maxsteps 8 -prove different 0","witness":false,"conclusion":"Induction step proven: SUCCESS!"},{"top":"compare_mail","query":"-falsify -seq 26 -prove positive 0","witness":true,"conclusion":"model found: FAIL!"},{"top":"credit_check","query":"-verify -seq 48 -set-at 1 reset_n 0 -prove bad 0","witness":false,"conclusion":"no model found: SUCCESS!"},{"top":"credit_check","query":"-falsify -seq 48 -set-at 1 reset_n 0 -prove repeat_ok 0","witness":true,"conclusion":"model found: FAIL!"}]},"replay":{"race":[[0,0,1],[1,1,0]],"counts":[1240,64,24,19,1000,500],"cuts":[[0,0,0,1],[1,0,0,1],[2,0,0,1],[3,0,0,1],[4,0,0,1],[5,0,0,1],[6,0,0,1],[7,0,0,1],[8,0,0,1],[9,0,0,1],[10,0,0,1],[11,0,0,1],[12,0,0,1],[13,0,0,1],[14,0,0,1],[15,0,0,1],[16,0,0,1],[17,0,1,1],[18,0,1,1],[19,1,1,2],[20,1,1,2],[21,1,1,2],[22,1,1,2],[23,1,1,2]]}};
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("en-US");
+const put=(id,t)=>$(id).textContent=t;
+let unsafe=0,step=2;
+function toggles(a,b,x){$(a).setAttribute("aria-pressed",!x);$(b).setAttribute("aria-pressed",!!x)}
+function race(){
+ const [,first,second]=data.replay.race[unsafe];
+ const used=Number(!!(step>=1&&first || step>=2&&second));
+ toggles("safe","bridge",unsafe);
+ $("lab").dataset.fault=unsafe;
+ $("wire").setAttribute("d",unsafe?"M20 16H40l-6-7m6 7-6 7":"M22 6v20m12-20v20");
+ put("grant",used?"G1 · Closed":"G1 · Open once");
+ put("path",unsafe?"Fault injection connects the draft register to the live token pins.":"Only the local writer can reach the question gate. Draft bytes end in the inbox.");
+ for(const [id,order,hit] of [["old",1,first],["current",2,second]]){
+   const dest=$(id);dest.dataset.win=step>=order&&hit?1:0;
+   dest.querySelector("b").textContent=step<order?"Waiting":hit?"Question shown":id==="old"?"Draft only":"No credit left";
+ }
+ put("observer",used+" display pulse"+(used===1?"":"s")+" · "+step+" / 2 attempts");
+ put("play",["Replay old G1","Try live request","Replay old G1"][step]);
+ if(!step){
+   put("result","A new G1 is open.");put("reason","The board still has an exact copy from an earlier turn. Replay it first.");
+ }else if(step===1){
+   put("result",first?"The old copy won.":"No spend.");
+   put("reason",first?"The gate heard the draft on a trusted input. Try the real writer next.":"PECAN received the draft. G1 is still available to Ember.");
+ }else{
+   put("result",first?"Right count, wrong request.":"Only the live request spent G1.");
+   put("reason",first?"The board spent the grant by impersonating a local input. Restore the isolated inbox.":"Switch to Unsafe bridge. One pulse appears in either case. Which request produced it?");
+ }
+}
+function model(ask){
+ const m=ask?data.question:data.quiet;
+ toggles("quiet","question",ask);
+ put("context","Synthetic input 100 · Seed 990,593");
+ put("reply",ask?"Local writer · ASK (1 through 12, STOP)":"Local writer · IDLE (13, STOP)");
+ const rows=[];
+ for(let i=0;i<3;i++){
+   const tr=document.createElement("tr");
+   const count=key=>m.samples.reduce((n,x)=>n+((x[key]>>i)&1),0);
+   for(const [j,text] of [i===2?"Closed":"Allow once",i?"Replay every clock":"No mail",count("spend"),count("display")].entries()){
+     const td=document.createElement("td");td.textContent=text;
+     if(j>1&&text)td.className="hit";tr.appendChild(td);
+   }
+   rows.push(tr);
+ }
+ $("lines").replaceChildren(...rows);
+ put("clocks","The two approved gates matched on every one of "+fmt(m.cycles)+" active clocks. "+
+   (ask?"The unapproved gate saw exactly the same question and refused it.":"The replay arrived while G1 was open. Ember stayed quiet, and G1 expired unused."));
+}
+$("play").onclick=()=>{step=step===2?1:step+1;race()};
+$("reset").onclick=()=>{step=0;race()};
+$("safe").onclick=()=>{unsafe=0;race()};$("bridge").onclick=()=>{unsafe=1;race()};
+$("quiet").onclick=()=>model(false);$("question").onclick=()=>model(true);
+put("message","“Would you like a hint?”");
+const packet=(1n<<154n)|(0xa21n<<117n)|data.question.ids.reduce((total,v,k)=>total|(BigInt(v)<<BigInt(k*9)),0n);
+for(let i=0;i<155;i++){
+ const line=document.createElementNS("http://www.w3.org/2000/svg","rect");
+ line.setAttribute("x",2*i);line.setAttribute("width","1.4");line.setAttribute("y","2");line.setAttribute("height","24");
+ line.setAttribute("fill",(packet>>BigInt(154-i))&1n?"#ffcd98":"#3e6265");$("bits").appendChild(line);
+}
+put("total",fmt(data.quiet.cycles+data.question.cycles));put("observed",data.proof.cones[0].observed_register_bits);
+put("times",fmt(data.replay.counts[4]));model(false);race();
+</script></body></html>

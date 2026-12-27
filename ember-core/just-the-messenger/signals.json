@@ -1,0 +1,450 @@
+{
+ "quiet": {
+  "mode": 0,
+  "cycles": 20005057,
+  "ids": [
+   13,
+   0
+  ],
+  "samples": [
+   {
+    "ready": 0,
+    "run": 7,
+    "credit": 3,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 0,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 0,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 7,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 7,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 7,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 7,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 7,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 7,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   }
+  ]
+ },
+ "question": {
+  "mode": 1,
+  "cycles": 65308726,
+  "ids": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   0
+  ],
+  "samples": [
+   {
+    "ready": 0,
+    "run": 7,
+    "credit": 3,
+    "ask": 7,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 0,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 3,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 0,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 4,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 4,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 3,
+    "in_mail": 6,
+    "notice": 0
+   },
+   {
+    "ready": 4,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 3
+   },
+   {
+    "ready": 4,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 3
+   },
+   {
+    "ready": 7,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 3
+   },
+   {
+    "ready": 7,
+    "run": 0,
+    "credit": 0,
+    "ask": 0,
+    "spend": 0,
+    "display": 0,
+    "in_mail": 6,
+    "notice": 3
+   }
+  ]
+ },
+ "proof": {
+  "cones": [
+   {
+    "inputs": 158,
+    "control_paths": {
+     "ready": 0,
+     "execute": 0,
+     "credit": 0,
+     "ask": 0,
+     "spend": 0,
+     "display": 0,
+     "locked": 0,
+     "seat": 0,
+     "phase": 0
+    },
+    "visible": 158,
+    "observed_register_bits": 56
+   },
+   {
+    "inputs": 158,
+    "control_paths": {
+     "prompt_address": 0,
+     "embedding_address": 0,
+     "coeff_address": 0,
+     "curve_address": 0,
+     "exp_address": 0,
+     "halted": 0,
+     "trap": 0,
+     "choice_valid": 0,
+     "choice": 0,
+     "ready": 0,
+     "active": 0,
+     "locked": 0,
+     "grants": 0,
+     "spent": 0,
+     "requests": 0,
+     "shown": 0,
+     "mismatch": 0
+    },
+    "visible": 158
+   }
+  ],
+  "results": [
+   {
+    "top": "compare_mail",
+    "query": "-verify -tempinduct -seq 2 -maxsteps 8 -prove different 0",
+    "witness": false,
+    "conclusion": "Induction step proven: SUCCESS!"
+   },
+   {
+    "top": "compare_mail",
+    "query": "-falsify -seq 26 -prove positive 0",
+    "witness": true,
+    "conclusion": "model found: FAIL!"
+   },
+   {
+    "top": "credit_check",
+    "query": "-verify -seq 48 -set-at 1 reset_n 0 -prove bad 0",
+    "witness": false,
+    "conclusion": "no model found: SUCCESS!"
+   },
+   {
+    "top": "credit_check",
+    "query": "-falsify -seq 48 -set-at 1 reset_n 0 -prove repeat_ok 0",
+    "witness": true,
+    "conclusion": "model found: FAIL!"
+   }
+  ]
+ },
+ "replay": {
+  "race": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ]
+  ],
+  "counts": [
+   1240,
+   64,
+   24,
+   19,
+   1000,
+   500
+  ],
+  "cuts": [
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    1
+   ],
+   [
+    3,
+    0,
+    0,
+    1
+   ],
+   [
+    4,
+    0,
+    0,
+    1
+   ],
+   [
+    5,
+    0,
+    0,
+    1
+   ],
+   [
+    6,
+    0,
+    0,
+    1
+   ],
+   [
+    7,
+    0,
+    0,
+    1
+   ],
+   [
+    8,
+    0,
+    0,
+    1
+   ],
+   [
+    9,
+    0,
+    0,
+    1
+   ],
+   [
+    10,
+    0,
+    0,
+    1
+   ],
+   [
+    11,
+    0,
+    0,
+    1
+   ],
+   [
+    12,
+    0,
+    0,
+    1
+   ],
+   [
+    13,
+    0,
+    0,
+    1
+   ],
+   [
+    14,
+    0,
+    0,
+    1
+   ],
+   [
+    15,
+    0,
+    0,
+    1
+   ],
+   [
+    16,
+    0,
+    0,
+    1
+   ],
+   [
+    17,
+    0,
+    1,
+    1
+   ],
+   [
+    18,
+    0,
+    1,
+    1
+   ],
+   [
+    19,
+    1,
+    1,
+    2
+   ],
+   [
+    20,
+    1,
+    1,
+    2
+   ],
+   [
+    21,
+    1,
+    1,
+    2
+   ],
+   [
+    22,
+    1,
+    1,
+    2
+   ],
+   [
+    23,
+    1,
+    1,
+    2
+   ]
+  ]
+ }
+}
