@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[The Lending Library](lending-library/README.md) connects ten facts to six outputs. Test permissions on a derived result and revoke one before it leaves the gate.
+
 [Three Bits Home](three-bits-home/README.md) gives the shelf one packing rule. Reboot and plan a new shipment, then compare the unchecked and unsafe alternatives.
 
 [Two Desks](two-desks/README.md) puts two readers on one immutable model. Change the outside message and test the effect of sharing memory.

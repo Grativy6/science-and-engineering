@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**The Lending Library**](../ember-core/lending-library/README.md) · [Offline owner view](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/lending-library/The-Lending-Library.html) · [Permissions on combined facts](../ember-core/lending-library/design.md)
+
 [**Three Bits Home**](../ember-core/three-bits-home/README.md) · [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/three-bits-home/Three-Bits-Home.html) · [Control the use of a fact](../ember-core/three-bits-home/design.md)
 
 [**Two Desks**](../ember-core/two-desks/README.md) · [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/two-desks/Two-Desks.html) · [Reading and action](../ember-core/two-desks/design.md)

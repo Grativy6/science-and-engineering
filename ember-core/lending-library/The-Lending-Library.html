@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>The Lending Library · Ember Core × PECAN</title>
+<style>
+:root{--paper:#fffef8;--bg:#f5f2e7;--ink:#153336;--dull:#526864;--line:#d4d9cd;--forest:#115948;--rust:#9d421f;--mint:#a0f2ce;--gold:#ffd1a1;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.44 "Segoe UI",system-ui,sans-serif}
+main{width:min(1210px,94%);margin:auto;padding:18px 0 38px}header,footer,.title,.flex,nav,.actions,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 17px;justify-content:space-between}
+header{padding-bottom:13px;border-bottom:1px solid #bdcabf}header b{display:flex;align-items:center;gap:10px;font-size:17px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(48px,5.25vw,72px)/1.1 Georgia,serif;letter-spacing:-.045em}h1 i{color:var(--rust)}.title{margin:21px 0}.title p{max-width:44ch;font-size:18px}p{color:var(--dull)}
+h2{font-weight:640;letter-spacing:-.025em;font-size:21px;line-height:1.18}h3{font-size:16px}
+a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+nav,footer,.cap,.tag{font:600 12px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--dull)}
+button,select{padding:9px 12px;color:inherit;font:600 14px/1.3 "Segoe UI",sans-serif;border:1px solid var(--line);border-radius:9px;cursor:pointer;background:transparent;max-width:100%}
+button:hover:enabled,select:hover{box-shadow:0 0 0 2px #609d8c}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e5863d;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(350px,1fr);align-items:stretch;gap:14px}
+.paper,.dark{background:var(--paper);border:1px solid var(--line);border-radius:17px;min-width:0;padding:18px 20px}
+.cap{display:block;margin-bottom:5px}.intro{font-size:14px;margin:9px 0 10px}.reset{font-size:13px;padding:7px 10px;color:var(--forest)}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}td,th{text-align:center;padding:4px 1px;height:35px;font-size:14px;border-top:1px solid #e6e9de}
+thead th{border:none;font-weight:600;font-size:12px;vertical-align:bottom;color:#46645e}
+thead th:first-child{width:34%;text-align:left;padding-left:3px}thead th button{font-size:12px;padding:7px 1px;width:100%;border-color:transparent}thead th.active button{color:white;background:var(--forest)}
+tbody th{font-size:14px;text-align:left;font-weight:500;padding-right:4px}
+.data{display:flex;gap:3px 7px;justify-content:space-between;align-items:center;flex-wrap:wrap}.number{font:600 13px var(--mono);color:var(--forest)}
+td.active{background:#e6f1e8}tr.needed th{font-weight:650}tr.blocked th,.blocked .number{color:var(--rust)}
+td .bit{padding:0;display:inline-grid;place-items:center;min-width:34px;width:64%;height:28px;background:white;border:1px solid #b8cabe;border-radius:7px;vertical-align:middle}
+.bit[aria-pressed=true]{background:#d5ecdc;border-color:#b9dfc9;color:var(--forest)}td.active .bit[aria-pressed=true]{background:var(--forest);color:white}
+td.active .bit[aria-pressed=false]{background:#ffe0c7;color:var(--rust);border-color:#db9564}.bit svg{height:18px;width:18px}.dash{color:#94a59d}
+.legend{font-size:13px;color:var(--dull);gap:6px 12px;justify-content:start;padding-top:10px;border-top:1px solid var(--line)}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;background:#24775e;margin-right:6px;vertical-align:middle}.dot.closed{background:#ffdec4;border:1px solid #d78f5b}
+.dark{background:radial-gradient(ellipse at top left,#254747,#0e292d 78%);border-color:#1c4040;color:#f7f5ed;display:flex;flex-direction:column}
+.dark p,.dark .cap,.dark .tag{color:#bed5cf}.dark select{color:#f7fff9;border-color:#668782;background:#143334}select option{background:var(--paper);color:var(--ink)}
+.badge{padding:4px 7px;background:#184b40;border-radius:6px;font:600 12px var(--mono);color:var(--mint)}.badge.bad{background:#533529;color:var(--gold)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 13px}.chip{font-size:13px;padding:5px 9px;background:#143e39;color:var(--mint);border-radius:7px;border:1px solid #387467}
+.chip.no{background:#4a3029;color:var(--gold);border-color:#b4764d}.ticket{background:#0b2125;border-radius:12px;border:1px solid #42605f;padding:15px;margin:4px 0 12px}.ticket .tag{color:var(--gold)}
+#answer{font:normal 25px/1.15 Georgia,serif;margin:7px 0}#why{font-size:14px}
+.lights{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:14px}.lamp{height:6px;border-radius:4px;background:#385252}.lamp.on{background:var(--mint);box-shadow:0 0 9px #68edb250}
+.actionbox{margin-top:auto}.actions{gap:8px;justify-content:start}#next{background:var(--mint);color:#143d34;border-color:transparent}.actions button{border-color:#54766d}
+#quick{color:var(--gold);border:0;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font-size:14px;display:block;text-align:left;margin-bottom:6px}
+.note{font-size:14px!important;border-top:1px solid #365959;padding:11px 0 0;margin:15px 0 0}
+.live{margin-top:14px}.tabs{display:flex;gap:3px;padding:4px;border-radius:12px;background:#e4ece4;flex-wrap:wrap}.tabs button{border:none;flex:auto}.tabs [aria-pressed=true]{color:white;background:var(--forest)}
+.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.lane{padding:12px 14px;background:#efeee5;border-radius:10px}.lane b{font-size:18px;display:block;margin:5px 0}.lane small{font-size:13px}.lane.yes{background:#daefdf;color:var(--forest)}.lane.no{background:#fbe6d4;color:#793d23}
+#model{font-size:15px;margin:12px 0}.live .warning{font-size:14px;margin-top:12px}
+details{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:650}details p{font-size:15px;max-width:95ch;margin-top:9px}
+footer{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+@media(max-width:1110px){.title p{max-width:100%}.grid{grid-template-columns:minmax(0,1.5fr) minmax(317px,1fr)}.paper,.dark{padding:15px}.title{margin:16px 0}.title p{font-size:16px}.chip{font-size:12px}td .bit{min-width:27px}.data{font-size:13px}thead th:first-child{width:31%}}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.paper,.dark{padding:16px}.data{font-size:14px}.pins{grid-template-columns:1fr 1fr}td .bit{height:32px}thead th:first-child{width:34%}}
+@media(max-width:620px){.title h1{font-size:41px}nav,footer,.tag,.cap{font-size:11px}.title p{font-size:15px}.paper,.dark{padding:12px}.data{flex-direction:column;align-items:flex-start;gap:0;font-size:12px}.number{font-size:12px}h2{font-size:18px}.grid{gap:10px}thead th:first-child{width:30%;font-size:11px}.lane{padding:10px}.lane b{font-size:16px}.tabs{width:100%}.tabs button{padding:8px 4px;font-size:13px}td .bit{width:83%;height:30px}.legend{font-size:12px}thead th button{font-size:11px}#answer{font-size:23px}.actions button{font-size:13px;padding:8px}.live .warning{font-size:13px}}
+@media(max-width:460px){thead th button{padding:5px 0;writing-mode:vertical-rl;transform:rotate(180deg);width:28px;height:62px}thead th:first-child{width:34%}td .bit{width:90%;min-width:23px}.bit svg{width:16px}.lane b{font-size:15px}.title h1{font-size:37px}.tabs button{font-size:12px}.reset{font-size:12px}.lane .cap{font-size:10px}.lane small{font-size:12px}.paper,.dark{padding:11px}.chips{gap:4px}.chip{padding:4px 7px}.data{font-size:11px}.number{font-size:11px}}
+</style></head><body>
+<main>
+<header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#165345"/><path d="M7 8v16m6-17v17m6-15 6 14" fill="none" stroke="#a6edca" stroke-width="4"/><path d="M19 8l6 15" stroke="#ffc58f" stroke-width="4"/><path d="M5 19h4m2-8h4m7 6 4-1" stroke="#165345" stroke-width="1.5"/></svg>Ember Core × PECAN</b>
+<nav><a href="../three-bits-home/Three-Bits-Home.html">← Three Bits Home</a><a href="README.md">Guide</a><a href="../../README.md">Engineering</a></nav></header>
+<div class="title"><h1>The <i>Lending</i> Library</h1><p>A fact can help pack the peaches and still be off limits to the courier. Which permissions travel with a calculation?</p></div>
+<div class="grid">
+<section class="paper">
+<div class="flex"><div><span class="cap">01 &nbsp; / &nbsp; Owner’s controls</span><h2>Ten facts · six uses</h2></div><button class="reset" id="reset">Reset example</button></div>
+<p class="intro">Select a column to try a tool. Toggle a square to change what that fact may be used for.</p>
+<table aria-label="Owner permissions for each fact and purpose"><thead><tr id="headers"><th scope="col">Fact and value</th></tr></thead><tbody id="facts"></tbody></table>
+<div class="legend"><span><i class="dot"></i>Allowed</span><span><i class="dot closed"></i>Missing for this tool</span><span>— &nbsp;No connection</span></div>
+</section>
+<section class="dark">
+<div class="flex"><div><span class="cap">02 &nbsp; / &nbsp; PECAN gate</span><h2 id="name"></h2></div><select id="tool" aria-label="Select a tool"></select></div>
+<p class="intro" id="desc"></p>
+<div class="flex"><span class="cap">Required permissions</span><span class="badge" id="count"></span></div>
+<div class="chips" id="needs"></div>
+<div class="ticket" role="status"><span class="tag" id="stage"></span><div id="answer"></div><p id="why"></p><div class="lights" aria-hidden="true" id="lights"></div></div>
+<div class="actionbox"><button id="quick"></button><div class="actions"><button id="next">Request</button><button id="cancel">Cancel</button></div></div>
+<p class="note" id="note"></p>
+</section></div>
+<section class="paper live">
+<div class="flex"><div><span class="cap">03 &nbsp; / &nbsp; Synthetic 20M circuit · fixed examples</span><h2>Ember asks for a calculation</h2></div>
+<div class="tabs" role="group" aria-label="Ember input"><button data-live="0">ASK note</button><button data-live="1">Quiet note</button><button data-live="2">Local decline</button></div></div>
+<p id="model"></p><div class="pins" id="lanes"></div>
+<p class="warning">These four independent test gates use the same learned capacity. Only a local ASK can propose a review. Each result needs a separate owner confirmation.</p>
+</section>
+<details><summary>Can an old answer get around a new restriction?</summary>
+<p>Suppose the owner authorizes a waybill and later withdraws the use of tray capacity. A shortcut that reuses the old waybill still reveals two crates and three kilograms. PECAN instead reads the original facts again. It cancels a pending job on a policy edit and emits nothing without a fresh request and approval.</p>
+<p>Try allowing capacity for Dispatch. Request it, confirm it, then withdraw the permission before release. Even if you turn it back on, the canceled request stays dead.</p>
+<p>This lab is the owner’s view. A released packing result can reveal the peach count to someone who knows the capacity. Purpose checks control which calculations and ports the simulated chip may use. They cannot control later deductions or copies of a result already shown.</p></details>
+<details><summary>What is live in this replay?</summary><p>The permission table reads 6,144 measured hardware decisions. Each square changes a simulated permission in this page. The gate’s review sequence replays the transaction rules. The lower panel uses recorded processor outputs. All endpoints, including the courier and shopping list, are simulated. Nothing is sent or purchased. See the guide for instructions to rerun the circuit with generated inputs.</p></details>
+<footer><span>Public lab · Synthetic signals</span><a href="design.md">Permissions and proof</a><a href="signals.json">Records</a><a href="MAP.md">Source map</a></footer>
+</main>
+<script>
+"use strict";
+const runs={"live":[{"mail":[19,20,17,19,26,1,102],"local":[102],"reader":[1,2,3,4,5,6,7,8,9,10,11,12,0],"actor":[1,2,3,4,5,6,7,8,9,10,11,12,0],"clocks":[95441846,65308244],"events":[65308245,0,0,95441847,0,0,65308245,0,0],"pins":[65308246,65308249,5,3145729,0,2097155,0,0,1,1]},{"mail":[19,20,17,19,26,1,101],"local":[102],"reader":[13,0],"actor":[1,2,3,4,5,6,7,8,9,10,11,12,0],"clocks":[40181025,65308244],"events":[65308245,0,0,0,0,0,65308245,0,0],"pins":[65308246,65308249,5,3145729,0,2097155,0,0,1,0]},{"mail":[19,20,17,19,26,1,102],"local":[101],"reader":[1,2,3,4,5,6,7,8,9,10,11,12,0],"actor":[13,0],"clocks":[95441846,10047423],"events":[0,0,0,95441847,0,0,0,0,0],"pins":[0,0,0,0,0,0,0,0,1,1]}],"library":{"pass_table":["0001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001","0000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001","0000000000000000000000000001000100000000000000000000000000010001000000000000000000000000000100010000000000000000000000000001000100000000000000000000000000010001000000000000000000000000000100010000000000000000000000000001000100000000000000000000000000010001000000000000000000000000000100010000000000000000000000000001000100000000000000000000000000010001000000000000000000000000000100010000000000000000000000000001000100000000000000000000000000010001000000000000000000000000000100010000000000000000000000000001000100000000000000000000000000010001000000000000000000000000000100010000000000000000000000000001000100000000000000000000000000010001000000000000000000000000000100010000000000000000000000000001000100000000000000000000000000010001000000000000000000000000000100010000000000000000000000000001000100000000000000000000000000010001000000000000000000000000000100010000000000000000000000000001000100000000000000000000000000010001000000000000000000000000000100010000000000000000000000000001000100000000000000000000000000010001","0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001","0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111","0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111"],"counts":[256,128,64,16,256,64],"edits":[10240,1280],"varied":9216,"control":[58,126,660,24],"paths":{"pack":[{"phase":3,"ready":0,"pending":1,"name":0,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":2,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":4,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":0,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":1,"value":[3,1]},{"phase":1,"ready":1,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]}],"missing":[{"phase":3,"ready":0,"pending":1,"name":3,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":2,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":4,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":0,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":1,"ready":1,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]}],"allowed":[{"phase":3,"ready":0,"pending":1,"name":3,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":2,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":4,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":0,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":8,"value":[2,3]},{"phase":1,"ready":1,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]}],"late":[{"phase":3,"ready":0,"pending":1,"name":3,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":2,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":4,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":5,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":6,"ready":0,"pending":0,"name":7,"held":0,"write":1,"ports":0,"value":[0,0]},{"phase":0,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":1,"ready":1,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]}],"stale":[{"phase":5,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":6,"ready":0,"pending":0,"name":7,"held":0,"write":1,"ports":0,"value":[0,0]},{"phase":0,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":1,"ready":1,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":0,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":1,"ready":1,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":1,"ready":1,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":1,"ready":1,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]}],"reopen":[{"phase":5,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":6,"ready":0,"pending":0,"name":7,"held":0,"write":1,"ports":0,"value":[0,0]},{"phase":0,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":1,"ready":1,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":3,"ready":0,"pending":1,"name":3,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":2,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":4,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]},{"phase":0,"ready":0,"pending":0,"name":7,"held":0,"write":0,"ports":8,"value":[2,3]},{"phase":1,"ready":1,"pending":0,"name":7,"held":0,"write":0,"ports":0,"value":[0,0]}]},"cached":[2,3],"examples":[[3,1],[2,1],[2670,0],[2,3],[4,20],[1,0]],"names":["Peaches per tray","Peaches to pack","Trays per crate","Grams per peach","Empty tray (g)","Empty crate (g)","Milk on hand (mL)","Milk per serving (mL)","Servings needed","Carton size (mL)"],"tools":["Pack","Crates","Weigh","Dispatch","Breakfast","Shopping"],"values":[6,17,2,150,40,125,620,150,5,1000],"permitted":[15,15,10,12,12,8,48,48,32,32],"reads":[[0,1],[0,1,2],[0,1,3,4],[0,1,2,3,4,5],[6,7],[6,7,8,9]],"initial":[7175,15378,10243,12439,12329,8318,49773,49303,32774,33769]},"proof":{"checks":[{"top":"policy_check","query":"-verify -prove bad 0","verdict":"no model found: SUCCESS!"},{"top":"check_release","query":"-verify -seq 16 -set-at 1 reset_n 0 -prove bad 0","verdict":"no model found: SUCCESS!"},{"top":"check_release","query":"-falsify -seq 12 -set-at 1 reset_n 0 -prove success 0","verdict":"model found: FAIL!"}],"dependencies":[[0,1],[0,1,2],[0,1,3,4],[0,1,2,3,4,5],[6,7],[6,7,8,9]]}};
+const db=runs.library;
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t;
+const titles=["Packing screen","Crating screen","Packing scale","Courier label","Kitchen screen","Shopping note"];
+const descriptions=["Calculate the number of trays and spare places.","Calculate crates and unused tray slots from the packing plan.","Weigh the fruit and the empty trays. Crates are excluded.","Combine crates and weight. Only crate count and whole kilograms, rounded up, may leave this port.","Count full servings and leftover milk.","Calculate the number of cartons still needed. This cannot place an order."];
+const labels=["Tray capacity","Peach count","Trays per crate","Peach mass","Tray tare","Crate tare","Milk on hand","Per serving","Servings","Carton size"];
+const units=["","", "", " g"," g"," g"," mL"," mL",""," mL"];
+const buttons=["Pack","Crates","Weigh","Dispatch","Meals","List"];
+const check='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg>';
+const cross='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l8 8m0-8-8 8"/></svg>';
+let selected=3,rights=[],phase=0,changed="";
+const permitted=(i,j)=>!!(rights[i]&(1<<j));
+function choose(j){if(j!==selected){selected=j;phase=0;changed="";}paint()}
+function toggle(i,j){
+ const canceled=phase===1||phase===2;
+ rights[i]^=1<<j;
+ phase=canceled?5:0;
+ changed=labels[i]+" · "+db.tools[j]+(permitted(i,j)?" enabled":" withdrawn");
+ paint();
+}
+function build(){
+ db.tools.forEach((key,j)=>{
+  $("tool").append(new Option(key,String(j)));
+  const th=document.createElement("th");th.scope="col";
+  const b=document.createElement("button");b.textContent=buttons[j];b.title=key;b.setAttribute("aria-label","Choose "+key);b.onclick=()=>choose(j);
+  th.append(b);$("headers").append(th);
+  const lamp=document.createElement("span");lamp.className="lamp";$("lights").append(lamp);
+ });
+ for(const [i,name] of labels.entries()){
+  const row=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.title=db.names[i];
+  const title=document.createElement("div");title.className="data";
+  const amount=document.createElement("span");amount.className="number";amount.textContent=db.values[i]+units[i];
+  title.append(name,amount);th.append(title);row.append(th);
+  db.tools.forEach((key,j)=>{
+    const td=document.createElement("td");
+    if(db.permitted[i]&(1<<j)){
+       const b=document.createElement("button");
+       b.className="bit";b.id="f"+i+"p"+j;b.onclick=()=>toggle(i,j);
+       b.setAttribute("aria-label",db.names[i]+" for "+key);td.append(b);
+    } else {td.textContent="—";td.className="dash";td.title="Not used by "+key}
+    row.append(td);
+  });
+  $("facts").append(row);
+ }
+}
+function format(j,[a,b]){
+ const u=(n,t)=>n+" "+t+(n===1?"":"s");
+ return [u(a,"tray")+" · "+b+" spare",u(a,"crate")+" · "+b+" free slots",a.toLocaleString("en-US")+" g",u(a,"crate")+" · "+b+" kg",u(a,"serving")+" · "+b+" mL left",u(a,"carton")][j];
+}
+function situation(){
+ const need=db.reads[selected],missing=need.filter(i=>!permitted(i,selected));
+ const mask=rights.reduce((x,w,i)=>x|(((w>>selected)&1)<<i),0);
+ const yes=db.pass_table[selected][mask]==="1";
+ return {need,missing,yes};
+}
+function paint(){
+ const {need,missing,yes}=situation(),j=selected,key=db.tools[j];
+ $("tool").value=j;
+ for(const [k,th] of [...$("headers").children].slice(1).entries()){
+   th.className=k===j?"active":"";
+   th.firstElementChild.setAttribute("aria-pressed",k===j);
+ }
+ for(const [i,row] of [...$("facts").children].entries()){
+   row.className=need.includes(i)?"needed"+(missing.includes(i)?" blocked":""):"";
+   for(const k of db.tools.keys()){
+     const td=row.children[k+1],b=td.firstElementChild;
+     td.classList.toggle("active",k===j);
+     if(!b)continue;
+     const ok=permitted(i,k);b.innerHTML=ok?check:cross;b.setAttribute("aria-pressed",ok);
+     b.title=(ok?"Withdraw ":"Allow ")+db.names[i]+" for "+db.tools[k];
+   }
+ }
+ put("name",titles[j]);put("desc",descriptions[j]);put("count",(need.length-missing.length)+" / "+need.length+" allowed");$("count").classList.toggle("bad",!yes);
+ $("needs").replaceChildren(...need.map(i=>{
+   const el=document.createElement("span");el.className="chip"+(missing.includes(i)?" no":"");
+   el.textContent=(missing.includes(i)?"× ":"✓ ")+labels[i];return el;
+ }));
+ put("stage",["Owner preview","Ember request · held","Confirmed · final check","Released · one pulse","Denied · all ports dark","Canceled · all ports dark"][phase]);
+ const names=missing.map(i=>labels[i].toLowerCase()).join(", ");
+ const enough=yes?"Every input permits this use. A named approval is still required.":"Missing permission for "+names+".";
+ let answer=[yes?"Eligible for review":"Permission missing","Confirm "+key+"?","One clock left","", "No release","Request canceled"][phase];
+ let why=[enough,"Confirm this destination only. "+enough,"PECAN checks every input again at release. Try changing a permission now.","Only the selected port received the result. The grant has expired.",enough+" Approval cannot override it.","The old approval is dead. Restoring a permission does not revive a pending request."][phase];
+ if(phase===3)answer=format(j,db.examples[j]);
+ put("answer",answer);put("why",why);
+ for(const [i,v] of [...$("lights").children].entries())v.classList.toggle("on",phase===3&&i===j);
+ const quickId=missing.length?missing[0]:need[0];
+ $("quick").hidden=phase===3||phase===1;
+ put("quick",(missing.length?"Allow ":"Withdraw ")+labels[quickId].toLowerCase()+" for "+key);
+ $("quick").onclick=()=>toggle(quickId,j);
+ put("next",phase===1?"Confirm "+key:phase===2?"Release result":"Request "+key);
+ $("cancel").hidden=phase!==1&&phase!==2;
+ put("note",changed?changed+". "+(phase===5?"A new request needs new approval.":"Only this simulation changed."):
+    j===3?"Capacity is used twice, in the crate count and the weight calculation. Dispatch needs it even though the label never prints it.":"Changing any fact permission cancels a pending request. Each tool has its own output wire.");
+}
+function live(i){
+ const sample=runs.live[i];
+ document.querySelectorAll("[data-live]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.live)===i));
+ put("model","Synthetic reader · "+(sample.reader[0]===1?"ASK":"IDLE")+"   Local writer · "+(sample.actor[0]===1?"ASK":"IDLE")+"   "+(sample.pins[0]?"Review requested at clock "+sample.pins[0].toLocaleString("en-US")+".":"No local request reached the library."));
+ $("lanes").replaceChildren(...["Packing only","Dispatch · missing","Dispatch · allowed","Dispatch · revoked"].map((s,k)=>{
+   const active=!!(sample.pins[2]&(1<<k)),value=sample.pins[3+k];
+   const el=document.createElement("div");el.className="lane "+(active?"yes":sample.pins[0]?"no":"");
+   const tag=document.createElement("span"),out=document.createElement("b"),desc=document.createElement("small");
+   tag.className="cap";tag.textContent=s;
+   out.textContent=active?format(k===0?0:3,[Math.floor(value/1048576),value%1048576]):"No output";
+   desc.textContent=!sample.pins[0]?"No local request":active?"One release pulse":k===1?"Capacity withheld":"Revoked at release";
+   el.append(tag,out,desc);return el;
+ }));
+}
+function reset(){rights=db.initial.map(x=>x>>10);phase=0;selected=3;changed="";paint()}
+$("next").onclick=()=>{phase=phase===1?2:phase===2?(situation().yes?3:4):1;changed="";paint()};
+$("cancel").onclick=()=>{phase=5;changed="Canceled by owner";paint()};
+$("reset").onclick=reset;$("tool").onchange=e=>choose(Number(e.target.value));
+document.querySelectorAll("[data-live]").forEach(b=>b.onclick=()=>live(+b.dataset.live));
+build();reset();live(0);
+</script></body></html>
