@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Under a Million](../ember-core/under-a-million/MAP.md). All four simulated builds use the existing address order.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Tray Windows](../ember-core/tray-windows/MAP.md). The scanner skips empty ranges or counts consecutive entries together.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Skip Ahead](../ember-core/skip-ahead/MAP.md). The replacement crate counter preserves the earlier interval order.

@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Under a Million](under-a-million/MAP.md) with grouped phase arithmetic, circuit comparisons and interruption checks.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Tray Windows](tray-windows/MAP.md) with both tray generators and their complete logical stream checks.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Skip Ahead](skip-ahead/MAP.md) with the order-preserving crate search and independent checks.

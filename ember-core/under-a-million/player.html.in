@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Under a Million · Ember Core × PECAN</title>
+<style>
+:root{--bg:#f6f2e7;--ink:#143731;--green:#105c4b;--quiet:#4d655e;--rust:#993d1b;--cream:#ffdaae;--mint:#a7efc8;--paper:#fffef8;--line:#d0d7ca;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 "Segoe UI",system-ui,sans-serif}main{width:min(1170px,94%);margin:auto;padding:18px 0 32px}
+h1,h2,h3,p{margin:0}h1,h2,.big{font:normal 27px/1.13 Georgia,serif;letter-spacing:-.03em}
+h1{font-size:clamp(42px,4.8vw,61px);letter-spacing:-.055em}h1 i{color:var(--rust)}
+.row,.mast,.brand,.title,.switch,.route,.actions,footer,.legend,.entry{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mast,.row,.title,.entry,footer{justify-content:space-between}
+.mast{border-bottom:1px solid #c7cfc0;padding-bottom:11px}.brand,.mini,.cap,.tag,.legend,.key{font:700 12px/1.35 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.cap,.quiet,footer,.title p,details p{color:var(--quiet)}
+.title{margin:15px 0 19px}.title p{font-size:17px;max-width:44ch}
+button,select{cursor:pointer;font:600 14px/1.3 "Segoe UI",system-ui;color:inherit;min-height:38px;min-width:0;max-width:100%;padding:8px 13px;border-radius:9px;border:1px solid #acbdb0;background:var(--paper)}
+button:hover{border-color:var(--ink);background:#e5efe2}select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d7743e;outline-offset:3px}
+.switch{gap:5px}.switch button{border-radius:23px;background:transparent}
+.switch [aria-pressed=true],.actions [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}
+h2{font-size:27px}.title{gap:12px}.title p{max-width:42ch}
+.card{border:1px solid var(--line);background:var(--paper);padding:21px 23px;border-radius:17px;display:flex;flex-direction:column;gap:15px;min-width:0}
+.dark{background:#103832;color:#fffef4;border-color:#103832}
+.dark .cap,.dark .muted{color:#bedbcd}
+.pill{font:600 12px var(--mono);color:var(--green);padding:7px 10px;background:#e1f0e3;border-radius:24px}
+.dark .pill{background:#214f43;color:var(--mint)}
+#clock{font:normal clamp(46px,5vw,64px)/1 Georgia,serif;letter-spacing:-.046em;color:var(--cream)}
+#slack{margin-top:7px;color:var(--mint);font-size:16px;font-weight:600}
+.measures{display:grid;grid-template-columns:1fr 1fr;gap:13px;border-block:1px solid #42645b;padding:14px 0}
+.measures b{font:normal 22px Georgia,serif;display:block;margin-top:5px}.measures small{color:#bee2d5}
+#logic{color:#d5e6df;font-size:15px}#clocks{margin-top:auto}.rates{border-color:#779d91;background:#1b4c41;color:#fff}
+#ms{font:600 15px var(--mono);color:var(--cream)}
+.barlist{display:grid;gap:9px}
+.track{background:#e2e5db;position:relative;display:block;height:13px;margin-top:6px;border-radius:3px}
+.track:after{content:"";background:#a14220;position:absolute;top:-5px;bottom:-5px;width:2px;left:71.428571%}
+.track i{display:block;background:#1f775f;height:100%;border-radius:3px}
+.measure{display:block;text-align:left;border-color:transparent;border-radius:9px;padding:8px 11px;min-height:0;width:100%;color:var(--ink)}
+.measure[aria-pressed=true]{background:#e5f1e4;border:1px solid #75a48f}
+.measure.baseline{padding-top:4px;cursor:default}.measure.baseline i{background:#9aaea4}
+.measure .row{gap:6px;font-size:14px}.measure .row strong{font:600 14px var(--mono)}
+.line{color:var(--rust);font-size:13px}
+.line:before{content:"";display:inline-block;border-left:2px solid currentColor;height:13px;margin-right:7px;vertical-align:middle}
+#summary{font-size:14px;color:#425d56}
+.panel{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;margin-top:15px;background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px 22px}
+.description{font-size:15px;color:var(--quiet);margin-top:8px}
+#phase{width:100%;accent-color:var(--green);margin:13px 0 3px}
+.stats{display:flex;justify-content:space-between;font:13px var(--mono);color:var(--quiet)}
+.choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.choices button{padding:7px 12px;font-size:13px;min-height:33px}
+#chart{display:block;width:100%;height:105px;border-radius:8px;touch-action:none}
+#result{font-size:15px;margin-top:8px}
+#result b{color:var(--rust)}
+#range{font:600 16px var(--mono)}
+#led{color:var(--rust)}
+#lab,#general{min-width:123px}
+.note{background:#f2e5d1;border-radius:14px;padding:15px 21px;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.note p{font-size:15px}.note h3{font-size:16px;color:#8c3e1d;margin-bottom:4px}#probe{width:100%}#edge{margin-top:5px;color:#61401c;font:600 14px var(--mono)}
+details{margin:12px 0;font-size:15px}summary{font-weight:630;cursor:pointer}details p{margin:9px 0;max-width:95ch}
+footer{padding-top:12px;border-top:1px solid #c5ccbd;font:13px var(--mono)}
+@media(max-width:1060px){.title p{max-width:60ch}.grid{gap:12px}.card{padding:17px 15px}.panel{padding:17px}.note{padding:14px}.title{justify-content:flex-start}}
+@media(max-width:800px){.grid,.panel,.note{grid-template-columns:1fr}.title{margin:14px 0}.title p{font-size:16px}.title .switch{width:100%}.switch button{flex-grow:1}h2{font-size:25px}.panel,.note{gap:14px}.mast .cap{display:none}.brand{font-size:11px}.measure .row{font-size:14px}}
+@media(max-width:430px){.card,.panel{padding:15px 13px}.title h1{font-size:clamp(38px,10vw,44px)}.measures b{font-size:20px}.cap{font-size:11px}.measure .row{font-size:13px}.measure .row strong{font-size:13px}#range{font-size:14px}.choices button{padding:7px 9px}}
+</style></head>
+<body><main>
+<header class="mast"><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 13C4 4-4 25 19 37c2 1 5-1 8-3 16-12 7-29-6-21Z" fill="#f6a263" stroke="#703e2c" stroke-width="1.5"/><path d="M19 35q9-12 2-22" fill="none" stroke="#b14e28" stroke-width="1.6"/><path d="M22 11Q5 11 7 1q12 0 15 10M22 11Q23 0 34 2q-3 9-12 9" fill="#22674e"/></svg>Ember Core &nbsp;×&nbsp; PECAN</div><span class="cap">Engineering &nbsp; / &nbsp; Startup comparison</span></header>
+<div class="title"><h1>Under a <i>Million</i></h1><p>How fast can PECAN recover a saved number using arithmetic alone?</p>
+<div class="switch"><button id="lab" aria-pressed="true">32 bits · lab</button><button id="general" aria-pressed="false">33 bits · general</button></div></div>
+<div class="grid">
+<section class="card dark">
+<div class="row"><h2>Ready after reset</h2><span class="pill" id="profile"></span></div>
+<div><span id="clock"></span> <span class="cap">ticks</span><p id="slack"></p></div>
+<div class="measures">
+<div><span class="cap">First reply</span><b id="reply"></b><small>With immediate approval</small></div>
+<div><span class="cap">Opening scan</span><b id="scan"></b><small>Previously 927,494 ticks</small></div>
+</div>
+<p id="logic"></p>
+<div class="row" id="clocks"><select id="rate" class="rates" aria-label="Hypothetical clock frequency"><option value="1">Assume 1 MHz</option><option value="10">Assume 10 MHz</option><option value="25">Assume 25 MHz</option><option value="50">Assume 50 MHz</option><option selected value="100">Assume 100 MHz</option></select><span id="ms"></span></div>
+</section>
+<section class="card">
+<div class="row"><h2>Race to readiness</h2><span class="line">1,000,000 ticks</span></div>
+<div id="bars" class="barlist"></div>
+<p id="summary"></p>
+</section>
+</div>
+<section class="panel">
+<div>
+<div class="row"><h2>420 phases in one tick</h2></div>
+<p class="description">Seven tray sizes repeat together after 420 phases. PECAN counts the whole group at once, then spends a fixed 420 private ticks recovering the selected entry.</p>
+<input id="phase" type="range" min="0" max="419" value="418" step="1" aria-label="Phase in a full group">
+<div class="stats"><span>0</span><strong id="selected"></strong><span>419</span></div>
+<div class="choices"><button id="first">First phase</button><button id="issued">Saved example</button><button id="last">Last phase</button></div>
+</div>
+<div><div class="row"><span class="cap">Address range</span><span id="range"></span></div>
+<canvas id="chart" width="960" height="210" role="img" aria-label="Individual phase lengths and the chosen phase"></canvas>
+<p id="result"></p>
+</div>
+</section>
+<section class="note"><div><h3>Last seat in the group</h3><p>The eight-lane reader checked the boundary under a simulated reboot. Try moving one position past the last usable owner slot or changing the word during recovery.</p></div>
+<div><select id="probe" aria-label="Clocked boundary test"></select><p id="edge"></p></div></section>
+<details><summary>What the clock counts include</summary>
+<p>The clocked hardware receives one protected number. The scanner counts ranges in order. It has no input carrying the number, the selected position or the time of the private match. Eight lanes do the leftover phase arithmetic in parallel. Neither version reads a catalog of answers or offsets.</p>
+<p>The visible bars compare the earlier Tray Windows hardware and the four new builds. Lower is better. The timer begins with reset at tick zero and ends after arming with neutral controls. Accepting a request, confirming it and checking seven lanes need nine further edges for the first possible pulse. Withdrawn permission at the final edge still prevents the reply.</p>
+<p>The chart below the bars illustrates one ten-tray group. Shorter bars consume fewer code positions. The 33-bit format allocates a constant stride, while the 32-bit format fits the stride to the possible stock. The address numbers and timing markers are private owner information.</p>
+<p>The simulation reports rising edges. The rate menu divides that number by a hypothetical frequency. Yosys operation counts are neither measured chip area nor maximum safe clock rates. No physical chip was operated.</p>
+</details>
+<footer><span>Private bench · 27 DEC 2026</span><span>Offline replay · Synthetic inventories</span></footer>
+</main>
+<script>
+"use strict";
+const payload=%%RUNS%%,runs=payload.records;
+const $=id=>document.getElementById(id),num=x=>x.toLocaleString("en-US");
+const percent=x=>(x*100).toFixed(1)+'%';
+const add=(parent,name,value,cl='')=>{
+  let e=document.createElement(name);e.className=cl;e.textContent=value;parent.append(e);return e;
+};
+let chosen=1;
+const phase=()=>+$('phase').value;
+const mode=()=>runs[chosen].bits-32;
+function speed(){
+  const t=runs[chosen].ready/(+$('rate').value*1000);
+  $('ms').textContent='Ready in '+t.toFixed(3)+' ms';
+}
+function bars(){
+  const root=$('bars');root.replaceChildren();
+  function bar(label,value,j){
+    let node=add(root,j===null?'div':'button','',j===null?'measure baseline':'measure');
+    if(j!==null){
+      node.dataset.index=j;
+      node.setAttribute('aria-pressed',String(j===chosen));node.onclick=()=>display(j);
+    }
+    const line=add(node,'span','','row');
+    add(line,'span',label);add(line,'strong',num(value));
+    const track=add(node,'span','','track');add(track,'i','').style.width=value/14000+'%';
+  }
+  const build=runs[chosen];
+  bar('Tray Windows · '+build.bits+' bits',build.old,null);
+  runs.forEach((r,j)=>bar(r.bits+' bits · '+(r.lanes===1?'one lane':'eight lanes'),r.ready,j));
+  $('summary').textContent='Select any green bar to compare. '+build.trials+' complete starts reached the same deadline in this build. All seven answers and refusals matched the earlier reader.';
+}
+const labels={'first':'First address','enrolled-418':'Enrolled · phase 418','final-419':'Final legal base · phase 419','neighbor':'Next address','spare-7':'Sparse group · phase 7','changed-during-replay':'Word changed during replay','reserved-mass':'Reserved mass entry','next-group':'Start of next group'};
+function edge(){
+  const t=payload.examples[mode()].trials[$('probe').selectedIndex];
+  $('edge').textContent='Match '+num(t.match)+(t.live?' · Ready at ':' · Rejected at ')+num(t.decision);
+}
+function draw(){
+  const bit=runs[chosen].bits,probe=payload.examples[mode()],ph=phase();
+  const rows=[];
+  let pos=probe.first;
+  for(let f=0;f<420;f++){
+    const stocks=Array.from({length:7},(_,i)=>10*(i+1)-f%(i+1));
+    const spread=Math.max(...stocks)-Math.min(...stocks);
+    const len=7*(bit===33?256:256-spread);
+    rows.push({stocks,pos,len,spread});pos+=len;
+  }
+  if(pos!==probe.past_end)throw Error("Wrong group extent");
+  const current=rows[ph],sel=$('selected');
+  sel.textContent='Phase '+ph;
+  $('range').textContent=num(current.pos)+' – '+num(current.pos+current.len-1);
+  const c=$('chart'),ctx=c.getContext('2d');
+  const width=Math.max(840,Math.round(c.clientWidth*2));c.width=width;c.height=210;
+  const a=rows.map(r=>r.len),low=Math.min(...a),high=Math.max(...a);
+  const dx=(width-20)/420;
+  ctx.fillStyle='#f3f0e6';ctx.fillRect(0,9,width,192);
+  for(const [j,r] of rows.entries()){
+     const h=low===high?112:40+118*(r.len-low)/(high-low);
+     ctx.fillStyle=j===ph?'#b14d23':'#31816c';
+     ctx.fillRect(10+dx*j,186-h,dx*.89,h);
+  }
+  ctx.fillStyle='#ae441c';ctx.fillRect(10+dx*(ph+.5)-2,18,4,172);
+  $('result').replaceChildren();
+  add($('result'),'b',num(current.len)+' positions in this phase. ');
+  $('result').append('The seven inventories are '+current.stocks.join(', ')+'. The entire group covers '+num(pos-probe.first)+' positions.');
+  c.setAttribute('aria-label',sel.textContent+'. '+$('result').textContent);
+}
+function display(index){
+  chosen=index;
+  const r=runs[index];
+  $('lab').setAttribute('aria-pressed',String(r.bits===32));
+  $('general').setAttribute('aria-pressed',String(r.bits===33));
+  $('profile').textContent=r.bits+' bits · '+(r.lanes===1?'1 lane':'8 lanes');
+  $('clock').textContent=num(r.ready);
+  $('slack').textContent=num(1000000-r.ready)+' ticks to spare · '+percent(1-r.ready/r.old)+' fewer';
+  $('reply').textContent=num(r.reply);
+  $('scan').textContent=num(1+r.stages.slice(0,6).reduce((a,x)=>a+x,0));
+  $('logic').textContent='The prefix counts '+num(r.entries)+' entries in '+num(r.groups)+' groups. The full circuit uses '+percent(r.ops/r.old_ops-1)+' more abstract operations than Tray Windows.';
+  const probe=$('probe'),value=probe.value;
+  probe.replaceChildren();
+  const tests=payload.examples[mode()].trials;
+  for(const t of tests)add(probe,'option',labels[t.test]+' · '+num(t.id)).value=t.test;
+  probe.value=tests.some(x=>x.test===value)?value:'enrolled-418';
+  bars();speed();edge();draw();
+}
+$('lab').onclick=()=>display(chosen%2);
+$('general').onclick=()=>display(2+chosen%2);
+$('phase').oninput=draw;
+for(const [id,v] of [['first',0],['issued',418],['last',419]]){
+  $(id).onclick=()=>{$('phase').value=v;draw()};
+}
+$('chart').onclick=e=>{
+ const box=e.currentTarget.getBoundingClientRect();
+ $('phase').value=Math.floor(420*(e.clientX-box.left)/box.width);draw();
+};
+$('probe').onchange=edge;
+$('rate').onchange=speed;
+window.addEventListener('resize',draw);
+display(1);
+</script></body></html>
