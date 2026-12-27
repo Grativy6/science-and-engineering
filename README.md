@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**The Eighth Turn**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-eighth-turn/The-Eighth-Turn.html) · Eight routes, one lane and a word that needs tick 17. [Compare both readers](ember-core/the-eighth-turn/README.md)
+
 [**Four Paths**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/four-paths/Four-Paths.html) · One phase lane and four private routes. [Follow a saved word through recovery](ember-core/four-paths/README.md)
 
 [**The Fork**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-fork/The-Fork.html) · Can two private paths share a public deadline? [Try both one-lane readers](ember-core/the-fork/README.md)

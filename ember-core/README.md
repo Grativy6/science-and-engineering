@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[The Eighth Turn](the-eighth-turn/README.md) brings both first replies below 8,192 ticks. [See why 17 appears twice](the-eighth-turn/design.md).
+
 [Four Paths](four-paths/README.md) takes both readers below 16,384 ticks. [See how the counter halves the width range](four-paths/design.md).
 
 [The Fork](the-fork/README.md) puts both readers under 32,768 ticks. [Compare public timing with the private route](the-fork/design.md).

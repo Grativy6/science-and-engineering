@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**The Eighth Turn**](../ember-core/the-eighth-turn/README.md) · [Try the seventeenth tick](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-eighth-turn/The-Eighth-Turn.html) · [Arithmetic bound](../ember-core/the-eighth-turn/design.md)
+
 [**Four Paths**](../ember-core/four-paths/README.md) · [Try the private paths](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/four-paths/Four-Paths.html) · [Shared arithmetic](../ember-core/four-paths/design.md)
 
 [**The Fork**](../ember-core/the-fork/README.md) · [Reveal the routes](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-fork/The-Fork.html) · [Boundary and deadline](../ember-core/the-fork/design.md)

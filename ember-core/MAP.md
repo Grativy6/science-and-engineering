@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Eighth Turn](the-eighth-turn/MAP.md) with the one-lane 13-bit timer, two replay deadlines and a conditional bound on further subdivision.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Four Paths](four-paths/MAP.md) with the 14-bit timer comparison, width selection, boundary probes and paired owner traces.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Fork](the-fork/MAP.md) with both one-lane builds, boundary probes and the one-tick deadline test.

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Eighth Turn · PECAN</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f1e6;--paper:#fffdf6;--ink:#192e2b;--pine:#15463d;--muted:#50635d;--rule:#d9d9c9;--gold:#f7c15b;--rust:#993a27;--font:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,94%);margin:auto}
+header,footer,.flex,.head,.key,nav,.track,.row,.numbers,.labels{display:flex;align-items:center}
+header,footer,.flex,.head,.key,.labels{justify-content:space-between;gap:12px}
+header{padding:23px 0 17px}
+footer{font-size:14px;padding:20px 0 36px;color:var(--muted)}
+b,strong{font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:normal;line-height:1.11;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.55vw,62px)}
+h2{font-size:clamp(27px,3.05vw,39px)}
+h3{font-size:24px}
+small,.hint,.result em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.label,header strong,.badge{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header strong{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--pine)}
+header .label{color:var(--muted)}
+button,select{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:inherit;border:0;background:none}
+nav{background:#ebe9dc;border:1px solid #d9d7c5;border-radius:12px;padding:4px;gap:3px}
+nav button{border-radius:8px;padding:10px 17px;white-space:nowrap}
+button:hover{background:#e2dac0}
+button[aria-pressed=true]{background:var(--pine);color:#fffdf3;box-shadow:0 2px 4px #05221c1f}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce621e;outline-offset:4px}
+.hero{position:relative;isolation:isolate;background:#103e36;border-radius:23px;padding:27px 34px;color:#fffaf0;overflow:hidden}
+.hero .label{color:#eec984}
+.hero nav{background:#092f29;border-color:#618177;color:#f8fcf2}
+.hero button:hover{background:#276557}
+.hero button[aria-pressed=true]{background:var(--gold);color:#193831}
+.hero h1{margin:5px 0 10px}
+.hero p,.hero small{color:#d2e5d7}
+.hero p{font-size:16px}
+.sun{width:216px;position:absolute;z-index:-1;top:-37px;right:26%;opacity:.15}
+.numbers{margin:22px 0 0;padding-top:17px;border-top:1px solid #62847b}
+.numbers>div{flex:1;padding:0 0 0 4%;border-left:1px solid #62847b}
+.numbers>div:first-child{padding-left:0;border:none}
+.numbers b{display:block;font-size:clamp(29px,3.3vw,46px);font-family:var(--font);line-height:1.15;font-weight:400}
+.numbers div:nth-child(2) b,.numbers div:nth-child(4) b{color:#ffd37a}
+.sheet{background:var(--paper);padding:26px 33px;border-radius:22px;border:1px solid var(--rule);margin-top:19px;box-shadow:0 4px 10px #523a1504}
+.sheet .label{color:var(--rust);margin-bottom:5px}
+.sheet p{color:var(--muted);max-width:79ch;margin:10px 0}
+.head{flex-wrap:wrap}
+.badge{color:var(--pine);background:#e2eee1;display:inline-block;border-radius:7px;padding:6px 9px}
+.key{margin:13px 0 0}
+.track{gap:22px;padding:14px 0;border-top:1px solid var(--rule)}
+.face{width:155px}
+.face svg{width:148px;display:block}
+.face .hint{font:14px var(--mono);margin:4px 0 0 2px}
+.steps{flex:1;min-width:0}
+.stepgrid{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px}
+.cell{border-radius:5px;height:38px;position:relative;display:flex;justify-content:center;align-items:center;background:#d3e7db;border:1px solid #bad5c4;font:600 14px var(--mono);color:#31594d}
+.cell.hit{background:var(--gold);border-color:#cf8c24;color:#502c09}
+.cell.miss{background:#ffe1d3;border:2px dashed #bb5734;color:#8e3117}
+.cell.wait{border:1px dashed #bdc9c1;color:#586964;background:transparent}
+.labels{font-size:14px;color:var(--muted);margin-top:5px}
+.result{width:127px;text-align:right}
+.result b{font:normal 26px var(--font);color:var(--pine)}
+.result.no b{color:var(--rust)}
+.note{padding:13px 16px;background:#f6efd9;border-left:4px solid #d39630;border-radius:3px 9px 9px 3px;font-size:15px}
+.hint{margin-top:8px}
+.seam{border-top:1px solid var(--rule);margin:20px 0}
+.routes{display:grid;grid-template-columns:1.16fr 1fr;gap:28px;align-items:start;margin-top:21px}
+.row{width:100%;border-radius:9px;margin:0 0 5px;padding:8px 10px;background:#f4f2e9;gap:11px;font:15px var(--mono)}
+.row .bar{flex:1;height:15px;background:repeating-linear-gradient(130deg,#dadfce 0 3px,#e9ecdf 3px 6px);border-radius:4px;overflow:hidden}
+.row .bar i{display:block;background:#40816d;height:100%}
+.row[aria-pressed=true] i{background:var(--gold)}
+.row span:last-child{width:52px;text-align:right}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:13px;align-items:center;justify-content:flex-end}
+.legend i{display:inline-block;height:10px;width:15px;border-radius:2px;margin:0 5px;background:#40816d}
+.legend i.pad{background:repeating-linear-gradient(130deg,#bdc9b3 0 3px,#e9ecdf 3px 6px)}
+.detail{background:#f1f3e7;padding:20px;border-radius:13px;min-width:0}
+.detail h3{margin-bottom:10px}
+.detail p{font-size:15px}
+.detail .flex{flex-wrap:wrap}
+code,.digits{font-family:var(--mono)}
+select{border:1px solid #aab5a4;border-radius:8px;padding:8px 12px;background:var(--paper)}
+#deep select{width:100%;margin:10px 0}
+#deep nav{width:max-content;max-width:100%;margin:6px 0 14px}
+#deep .big{font:normal 27px var(--font)}
+.dial{margin-top:15px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.dial input{width:100%;accent-color:var(--pine);margin:6px 0;cursor:pointer}
+.dial output{font:normal 27px var(--font);margin-right:auto}
+#bins{display:flex;height:99px;gap:4px;margin-top:22px;align-items:end;position:relative;background:linear-gradient(transparent 24%,#dacba4 24%,#dacba4 25%,transparent 25%)}
+#bins i{flex:1;background:#317664;border-radius:4px 4px 0 0}
+#bins i.over{background:linear-gradient(to top,#317664 var(--ok),#df8657 var(--ok))}
+#guess{font:normal 29px var(--font);line-height:1.1}
+#relaxed h3{margin-bottom:9px}
+.last{display:grid;grid-template-columns:1fr 1fr;gap:27px}
+summary{cursor:pointer;font-weight:600}
+details p{font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:920px){
+  .hero .flex{align-items:flex-start;flex-direction:column}
+  .sun{right:0}.track{gap:14px}.face{width:135px}.face svg{width:130px}
+  .stepgrid{gap:2px}.cell{font-size:12px}.result{width:111px}
+  .routes{grid-template-columns:1fr 1fr;gap:14px}
+}
+@media(max-width:740px){
+  header{padding:12px 3px}.hero,.sheet{padding:20px}.sheet{margin-top:12px}
+  .hero p{font-size:15px}.numbers{flex-wrap:wrap;row-gap:14px;margin-top:14px;padding-top:13px}
+  .numbers>div{flex:0 0 50%}.numbers>div:nth-child(3){padding-left:0;border:none}
+  .numbers b{font-size:32px}.track{display:grid;grid-template-columns:1fr auto;gap:9px}
+  .steps{grid-area:2/1/3/3}.stepgrid{gap:3px}.result{width:auto}.result b{font-size:24px}
+  .cell{font-size:clamp(10px,2.6vw,14px);height:31px}
+  .routes,.last{grid-template-columns:1fr}.routes{margin-top:13px}
+  .key,footer{align-items:start;flex-direction:column}.head nav{width:100%}nav button{padding:10px 12px;flex:1}
+  .detail{padding:15px}.labels{font-size:13px}
+}
+@media(max-width:438px){
+  header .label{font-size:10px}header strong{font-size:12px}
+  main,header,footer{width:96%}.hero,.sheet{padding:17px 14px;border-radius:15px}
+  .stepgrid{gap:1px}.cell{border-radius:3px}.cell.miss{border-width:1px}
+  nav button{font-size:14px;padding:10px 8px}.labels{font-size:12px;gap:3px}.result em{font-size:13px}
+  .numbers small{font-size:13px}
+}
+</style></head>
+<body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#15463d" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h24M1 13h24M1 19h24M7 1v24M13 1v24M19 1v24"/><rect x="4" y="4" width="18" height="18" rx="4" fill="#f7c15b"/><ellipse cx="13" cy="13" rx="3.6" ry="6.2" transform="rotate(24 13 13)" fill="#15463d"/></g></svg>PECAN / Ember Core</strong><span class="label">One lane · 13-bit timer</span></header>
+<main>
+<section class="hero">
+<svg class="sun" viewBox="-100 -100 200 200" aria-hidden="true" fill="#ffcf67" id="flower"></svg>
+<div class="flex">
+<div><div class="label">Startup experiment &nbsp; / &nbsp; 8,192 tick limit</div>
+<h1>The Eighth Turn</h1><p>Eight ways in. One lane. The same time to wake up on any route.</p></div>
+<nav id="format" aria-label="Reader format"><button>Compact · 32</button><button>General · 33</button></nav>
+</div>
+<div class="numbers" aria-live="polite">
+<div><small>Four Paths ready</small><b id="before"></b></div>
+<div><small>Ready now</small><b id="ready"></b></div>
+<div><small>First approved reply</small><b id="reply"></b></div>
+<div><small>Ticks to spare</small><b id="margin"></b></div>
+</div></section>
+
+<section class="sheet">
+<div class="head">
+<div><div class="label">01 &nbsp; / &nbsp; Shorten the private replay</div><h2>What if it needs tick 17?</h2></div>
+<nav id="cap" aria-label="Test recovery deadline"><button>16 ticks</button><button>17 ticks</button><button>Full 1,368</button></nav>
+</div>
+<p>Two saved words. Both should answer “one tray.” Give the reader one more tick to recover the second owner. The limit here applies only to recovery, one part of the startup above.</p>
+<div id="compare" aria-live="polite"></div>
+<div id="explain" class="note"></div>
+<div class="hint">The fruit shows the actual private stock. The listener gets only the allowed tray count. These are clocked test runs with permission already granted.</div>
+</section>
+
+<section class="sheet">
+<div class="head"><div><div class="label">02 &nbsp; / &nbsp; Follow the public clock</div><h2>Where did the time go?</h2></div>
+<nav id="view" aria-label="Viewpoint"><button>Inside PECAN</button><button>Listener</button></nav></div>
+<p id="intro"></p>
+<div id="private" class="routes">
+<div>
+<div id="bars" aria-label="Choose one private route"></div>
+<div class="legend"><span><i></i>Active ticks</span><span><i class="pad"></i>Wait</span></div>
+</div>
+<div class="detail"><div class="label" id="range"></div>
+<h3 id="name"></h3><div class="digits" id="words"></div><p id="times"></p>
+<div class="seam"></div>
+<div class="flex"><label for="pair"><b>Compare with</b></label><select id="pair"></select></div>
+<p id="paired" aria-live="polite"></p>
+<small>Each pair starts at the first legal word on both routes. Each gives four HOLD replies, vetoes a fifth and restarts after a private write.</small>
+</div></div>
+<div id="outside" hidden class="detail"><h3>One shared schedule</h3>
+<p id="schedule"></p><p>The 28 entry pairs agree on every sampled public value. The same controls, decisions and reset times were used for both members of each pair.</p>
+<small>The controls above let you inspect experiments. A listener can't choose a route or see its internal match tick.</small></div>
+<div id="cost" class="hint"></div>
+</section>
+
+<section class="sheet last">
+<div id="deep"><div class="label">03 &nbsp; / &nbsp; Near the edge</div><h2>Quiet or HOLD?</h2>
+<p>Try a harder word at the last possible moment. A reader that recovers its owner still has to check what it can reveal.</p>
+<label for="witness" class="hint">Saved word and private recovery depth</label>
+<select id="witness"></select>
+<nav id="caps" aria-label="Deep recovery deadline"><button>One short</button><button>Just enough</button><button>Full</button></nav>
+<div aria-live="polite"><div class="big" id="signal"></div><p id="action"></p></div>
+</div>
+<div class="detail">
+<div class="label">Another single tick</div><h3>Why wait for the last scan tick?</h3>
+<p id="early"></p><p>Counting every address and finishing the scan are two separate checks. Both must pass.</p>
+<div class="seam"></div>
+<details><summary>What changed in the circuit?</summary>
+<p>Seven fixed boundaries divide the original address order into eight ranges. Only one runs. Shorter groups limit the number of width checks, and the tray counter skips shapes that cannot occur.</p>
+<p id="measure"></p></details>
+</div>
+</section>
+<section class="sheet last" id="relaxed">
+<div><div class="label">04 &nbsp; / &nbsp; A thought experiment</div><h2>Does it need a 17th route?</h2>
+<p>Try a stricter finish line of 4,096 ticks. Keep today’s total work and fixed costs. Imagine we can cut the scan anywhere and balance it perfectly. One route still runs per boot.</p>
+<div class="dial">
+<output for="dial" id="num"></output><button class="badge" id="sixteen">Try 16</button><button class="badge" id="minimum"></button>
+<input id="dial" type="range" min="8" max="32" value="16" aria-label="Number of hypothetical routes"></div>
+<div id="formula" class="hint"></div></div>
+<div class="detail" aria-live="polite"><h3>Earliest possible first reply</h3>
+<b id="guess"></b><div id="bins" aria-hidden="true"></div>
+<div id="scale" class="hint"></div><p id="message"></p>
+<small>This is an arithmetic bound. Real routes need legal restart points. Changing the arithmetic could change this limit.</small>
+</div></section>
+</main>
+<footer><span>PECAN · Simulated rising edges. No board timing or power measurements.</span><span>Offline replay &nbsp; / &nbsp; 27 Dec 2026</span></footer>
+<script>
+const data=[{"bound":{"bits":32,"work":51220,"fixed":1421,"capacity":2674,"minimum":20,"rows":[{"routes":1,"reply":52641,"count_large":0,"small":51220,"room":-48546},{"routes":2,"reply":27031,"count_large":0,"small":25610,"room":-45872},{"routes":3,"reply":18495,"count_large":1,"small":17073,"room":-43198},{"routes":4,"reply":14226,"count_large":0,"small":12805,"room":-40524},{"routes":5,"reply":11665,"count_large":0,"small":10244,"room":-37850},{"routes":6,"reply":9958,"count_large":4,"small":8536,"room":-35176},{"routes":7,"reply":8739,"count_large":1,"small":7317,"room":-32502},{"routes":8,"reply":7824,"count_large":4,"small":6402,"room":-29828},{"routes":9,"reply":7113,"count_large":1,"small":5691,"room":-27154},{"routes":10,"reply":6543,"count_large":0,"small":5122,"room":-24480},{"routes":11,"reply":6078,"count_large":4,"small":4656,"room":-21806},{"routes":12,"reply":5690,"count_large":4,"small":4268,"room":-19132},{"routes":13,"reply":5361,"count_large":0,"small":3940,"room":-16458},{"routes":14,"reply":5080,"count_large":8,"small":3658,"room":-13784},{"routes":15,"reply":4836,"count_large":10,"small":3414,"room":-11110},{"routes":16,"reply":4623,"count_large":4,"small":3201,"room":-8436},{"routes":17,"reply":4434,"count_large":16,"small":3012,"room":-5762},{"routes":18,"reply":4267,"count_large":10,"small":2845,"room":-3088},{"routes":19,"reply":4117,"count_large":15,"small":2695,"room":-414},{"routes":20,"reply":3982,"count_large":0,"small":2561,"room":2260},{"routes":21,"reply":3861,"count_large":1,"small":2439,"room":4934},{"routes":22,"reply":3750,"count_large":4,"small":2328,"room":7608},{"routes":23,"reply":3648,"count_large":22,"small":2226,"room":10282},{"routes":24,"reply":3556,"count_large":4,"small":2134,"room":12956},{"routes":25,"reply":3470,"count_large":20,"small":2048,"room":15630},{"routes":26,"reply":3391,"count_large":0,"small":1970,"room":18304},{"routes":27,"reply":3319,"count_large":1,"small":1897,"room":20978},{"routes":28,"reply":3251,"count_large":8,"small":1829,"room":23652},{"routes":29,"reply":3188,"count_large":6,"small":1766,"room":26326},{"routes":30,"reply":3129,"count_large":10,"small":1707,"room":29000},{"routes":31,"reply":3074,"count_large":8,"small":1652,"room":31674},{"routes":32,"reply":3022,"count_large":20,"small":1600,"room":34348}]},"bits":32,"paths":[{"path":0,"pad":0,"active":6738,"first":1,"last":389148133,"live":1,"id":1},{"path":1,"pad":39,"active":6699,"first":389148134,"last":2413681712,"live":389148134,"id":389148134},{"path":2,"pad":434,"active":6304,"first":2413681713,"last":3300967578,"live":2413681713,"id":2413681713},{"path":3,"pad":340,"active":6398,"first":3300967579,"last":3711194684,"live":3300967579,"id":3300967579},{"path":4,"pad":1014,"active":5724,"first":3711194685,"last":4070481164,"live":3711194685,"id":3711194685},{"path":5,"pad":617,"active":6121,"first":4070481165,"last":4128899304,"live":4070481165,"id":4070481165},{"path":6,"pad":131,"active":6607,"first":4128899305,"last":4185749562,"live":4128899305,"id":4128899305},{"path":7,"pad":109,"active":6629,"first":4185749563,"last":4201456087,"live":4185749563,"id":4185749563}],"before":15583,"ready":8150,"reply":8159,"search":6739,"ops":10332,"prior_ops":10219,"trace_edges":27364,"samples":[{"id":3682350767,"match":5780,"found":1363,"initial":581305,"width":66,"phase":192,"stock":3,"capacity":5,"halves":[[195,65,83,259,4489045,581305],[390,65,74,259,2383375,581305],[585,65,69,259,1130922,581305],[780,65,67,259,775442,581305],[975,65,66,259,587765,581305],[1170,65,65,259,308465,581305]]},{"id":3682357226,"match":5780,"found":1363,"initial":587764,"width":66,"phase":192,"stock":249,"capacity":7,"halves":[[195,65,83,259,4489045,587764],[390,65,74,259,2383375,587764],[585,65,69,259,1130922,587764],[780,65,67,259,775442,587764],[975,65,66,259,587765,587764],[1170,65,65,259,308465,587764]]}],"bands":121,"examples":[{"id":100338233,"depth":16,"budget":16,"hit":16,"decision":6798,"armed":1,"tray":1,"stock":6,"capacity":7},{"id":100338233,"depth":16,"budget":17,"hit":16,"decision":6799,"armed":1,"tray":1,"stock":6,"capacity":7},{"id":100338233,"depth":16,"budget":1368,"hit":16,"decision":8150,"armed":1,"tray":1,"stock":6,"capacity":7},{"id":100338988,"depth":17,"budget":16,"hit":0,"decision":6797,"armed":0,"tray":-1,"stock":5,"capacity":7},{"id":100338988,"depth":17,"budget":17,"hit":17,"decision":6799,"armed":1,"tray":1,"stock":5,"capacity":7},{"id":100338988,"depth":17,"budget":1368,"hit":17,"decision":8150,"armed":1,"tray":1,"stock":5,"capacity":7},{"id":3682350767,"depth":1363,"budget":1362,"hit":0,"decision":8143,"armed":0,"tray":-1,"stock":3,"capacity":5},{"id":3682350767,"depth":1363,"budget":1363,"hit":1363,"decision":8145,"armed":1,"tray":65535,"stock":3,"capacity":5},{"id":3682350767,"depth":1363,"budget":1368,"hit":1363,"decision":8150,"armed":1,"tray":65535,"stock":3,"capacity":5},{"id":63958312,"depth":1342,"budget":1341,"hit":0,"decision":8122,"armed":0,"tray":-1,"stock":0,"capacity":2},{"id":63958312,"depth":1342,"budget":1342,"hit":1342,"decision":8124,"armed":1,"tray":65535,"stock":0,"capacity":2},{"id":63958312,"depth":1342,"budget":1368,"hit":1342,"decision":8150,"armed":1,"tray":65535,"stock":0,"capacity":2},{"id":3825607972,"depth":1363,"budget":1362,"hit":0,"decision":8143,"armed":0,"tray":-1,"stock":0,"capacity":1},{"id":3825607972,"depth":1363,"budget":1363,"hit":1363,"decision":8145,"armed":1,"tray":65535,"stock":0,"capacity":1},{"id":3825607972,"depth":1363,"budget":1368,"hit":1363,"decision":8150,"armed":1,"tray":65535,"stock":0,"capacity":1}],"blocks":790311,"positions":4201456087,"samples_checked":2024936,"traces":[{"routes":[0,1],"route":54720,"drain":234,"public":0,"points":54728},{"routes":[0,2],"route":54720,"drain":2604,"public":0,"points":54728},{"routes":[0,3],"route":54720,"drain":2040,"public":0,"points":54728},{"routes":[0,4],"route":54720,"drain":6084,"public":0,"points":54728},{"routes":[0,5],"route":54720,"drain":3702,"public":0,"points":54728},{"routes":[0,6],"route":54720,"drain":786,"public":0,"points":54728},{"routes":[0,7],"route":54720,"drain":654,"public":0,"points":54728},{"routes":[1,2],"route":54720,"drain":2370,"public":0,"points":54728},{"routes":[1,3],"route":54720,"drain":1806,"public":0,"points":54728},{"routes":[1,4],"route":54720,"drain":5850,"public":0,"points":54728},{"routes":[1,5],"route":54720,"drain":3468,"public":0,"points":54728},{"routes":[1,6],"route":54720,"drain":552,"public":0,"points":54728},{"routes":[1,7],"route":54720,"drain":420,"public":0,"points":54728},{"routes":[2,3],"route":54720,"drain":564,"public":0,"points":54728},{"routes":[2,4],"route":54720,"drain":3480,"public":0,"points":54728},{"routes":[2,5],"route":54720,"drain":1098,"public":0,"points":54728},{"routes":[2,6],"route":54720,"drain":1818,"public":0,"points":54728},{"routes":[2,7],"route":54720,"drain":1950,"public":0,"points":54728},{"routes":[3,4],"route":54720,"drain":4044,"public":0,"points":54728},{"routes":[3,5],"route":54720,"drain":1662,"public":0,"points":54728},{"routes":[3,6],"route":54720,"drain":1254,"public":0,"points":54728},{"routes":[3,7],"route":54720,"drain":1386,"public":0,"points":54728},{"routes":[4,5],"route":54720,"drain":2382,"public":0,"points":54728},{"routes":[4,6],"route":54720,"drain":5298,"public":0,"points":54728},{"routes":[4,7],"route":54720,"drain":5430,"public":0,"points":54728},{"routes":[5,6],"route":54720,"drain":2916,"public":0,"points":54728},{"routes":[5,7],"route":54720,"drain":3048,"public":0,"points":54728},{"routes":[6,7],"route":54720,"drain":132,"public":0,"points":54728}],"checks":12592,"high":102,"early":{"bits":32,"lower_ready":8149,"upper_refused":8148,"upper_final_count":true,"upper_drain":false,"upper_strobes":0}},{"bound":{"bits":33,"work":45152,"fixed":1424,"capacity":2671,"minimum":17,"rows":[{"routes":1,"reply":46576,"count_large":0,"small":45152,"room":-42481},{"routes":2,"reply":24000,"count_large":0,"small":22576,"room":-39810},{"routes":3,"reply":16475,"count_large":2,"small":15050,"room":-37139},{"routes":4,"reply":12712,"count_large":0,"small":11288,"room":-34468},{"routes":5,"reply":10455,"count_large":2,"small":9030,"room":-31797},{"routes":6,"reply":8950,"count_large":2,"small":7525,"room":-29126},{"routes":7,"reply":7875,"count_large":2,"small":6450,"room":-26455},{"routes":8,"reply":7068,"count_large":0,"small":5644,"room":-23784},{"routes":9,"reply":6441,"count_large":8,"small":5016,"room":-21113},{"routes":10,"reply":5940,"count_large":2,"small":4515,"room":-18442},{"routes":11,"reply":5529,"count_large":8,"small":4104,"room":-15771},{"routes":12,"reply":5187,"count_large":8,"small":3762,"room":-13100},{"routes":13,"reply":4898,"count_large":3,"small":3473,"room":-10429},{"routes":14,"reply":4650,"count_large":2,"small":3225,"room":-7758},{"routes":15,"reply":4435,"count_large":2,"small":3010,"room":-5087},{"routes":16,"reply":4246,"count_large":0,"small":2822,"room":-2416},{"routes":17,"reply":4080,"count_large":0,"small":2656,"room":255},{"routes":18,"reply":3933,"count_large":8,"small":2508,"room":2926},{"routes":19,"reply":3801,"count_large":8,"small":2376,"room":5597},{"routes":20,"reply":3682,"count_large":12,"small":2257,"room":8268},{"routes":21,"reply":3575,"count_large":2,"small":2150,"room":10939},{"routes":22,"reply":3477,"count_large":8,"small":2052,"room":13610},{"routes":23,"reply":3388,"count_large":3,"small":1963,"room":16281},{"routes":24,"reply":3306,"count_large":8,"small":1881,"room":18952},{"routes":25,"reply":3231,"count_large":2,"small":1806,"room":21623},{"routes":26,"reply":3161,"count_large":16,"small":1736,"room":24294},{"routes":27,"reply":3097,"count_large":8,"small":1672,"room":26965},{"routes":28,"reply":3037,"count_large":16,"small":1612,"room":29636},{"routes":29,"reply":2981,"count_large":28,"small":1556,"room":32307},{"routes":30,"reply":2930,"count_large":2,"small":1505,"room":34978},{"routes":31,"reply":2881,"count_large":16,"small":1456,"room":37649},{"routes":32,"reply":2835,"count_large":0,"small":1411,"room":40320}]},"bits":33,"paths":[{"path":0,"pad":4570,"active":1919,"first":1,"last":608841623,"live":1,"id":1},{"path":1,"pad":301,"active":6188,"first":608841624,"last":3839004020,"live":608841624,"id":608841624},{"path":2,"pad":185,"active":6304,"first":3839004021,"last":4726289886,"live":3839004021,"id":3839004021},{"path":3,"pad":91,"active":6398,"first":4726289887,"last":5136516992,"live":4726289887,"id":4726289887},{"path":4,"pad":1131,"active":5358,"first":5136516993,"last":6796797722,"live":5136521601,"id":5136521601},{"path":5,"pad":0,"active":6489,"first":6796797723,"last":7019986049,"live":6796801051,"id":6796801051},{"path":6,"pad":241,"active":6248,"first":7019986050,"last":7154235057,"live":7019986050,"id":7019986050},{"path":7,"pad":241,"active":6248,"first":7154235058,"last":7433170327,"live":7154235058,"id":7154235058}],"before":14846,"ready":7904,"reply":7913,"search":6490,"ops":7531,"prior_ops":7421,"trace_edges":26872,"samples":[{"id":5107673075,"match":5780,"found":1363,"initial":581305,"width":66,"phase":192,"stock":3,"capacity":5,"halves":[[195,65,83,259,4489045,581305],[390,65,74,259,2383375,581305],[585,65,69,259,1130922,581305],[780,65,67,259,775442,581305],[975,65,66,259,587765,581305],[1170,65,65,259,308465,581305]]},{"id":5107679534,"match":5780,"found":1363,"initial":587764,"width":66,"phase":192,"stock":249,"capacity":7,"halves":[[195,65,83,259,4489045,587764],[390,65,74,259,2383375,587764],[585,65,69,259,1130922,587764],[780,65,67,259,775442,587764],[975,65,66,259,587765,587764],[1170,65,65,259,308465,587764]]}],"bands":110,"examples":[{"id":135468034,"depth":16,"budget":16,"hit":16,"decision":6552,"armed":1,"tray":1,"stock":6,"capacity":7},{"id":135468034,"depth":16,"budget":17,"hit":16,"decision":6553,"armed":1,"tray":1,"stock":6,"capacity":7},{"id":135468034,"depth":16,"budget":1368,"hit":16,"decision":7904,"armed":1,"tray":1,"stock":6,"capacity":7},{"id":135468802,"depth":17,"budget":16,"hit":0,"decision":6551,"armed":0,"tray":-1,"stock":5,"capacity":7},{"id":135468802,"depth":17,"budget":17,"hit":17,"decision":6553,"armed":1,"tray":1,"stock":5,"capacity":7},{"id":135468802,"depth":17,"budget":1368,"hit":17,"decision":7904,"armed":1,"tray":1,"stock":5,"capacity":7},{"id":5107673075,"depth":1363,"budget":1362,"hit":0,"decision":7897,"armed":0,"tray":-1,"stock":3,"capacity":5},{"id":5107673075,"depth":1363,"budget":1363,"hit":1363,"decision":7899,"armed":1,"tray":65535,"stock":3,"capacity":5},{"id":5107673075,"depth":1363,"budget":1368,"hit":1363,"decision":7904,"armed":1,"tray":65535,"stock":3,"capacity":5},{"id":5529547193,"depth":1363,"budget":1362,"hit":0,"decision":7897,"armed":0,"tray":-1,"stock":0,"capacity":1},{"id":5529547193,"depth":1363,"budget":1363,"hit":1363,"decision":7899,"armed":1,"tray":65535,"stock":0,"capacity":1},{"id":5529547193,"depth":1363,"budget":1368,"hit":1363,"decision":7904,"armed":1,"tray":65535,"stock":0,"capacity":1},{"id":165373697,"depth":1365,"budget":1364,"hit":0,"decision":7899,"armed":0,"tray":-1,"stock":0,"capacity":3},{"id":165373697,"depth":1365,"budget":1365,"hit":1365,"decision":7901,"armed":1,"tray":65535,"stock":0,"capacity":3},{"id":165373697,"depth":1365,"budget":1368,"hit":1365,"decision":7904,"armed":1,"tray":65535,"stock":0,"capacity":3}],"blocks":1304749,"positions":7433170327,"samples_checked":1988528,"traces":[{"routes":[0,1],"route":53736,"drain":29776,"public":0,"points":53744},{"routes":[0,2],"route":53736,"drain":30472,"public":0,"points":53744},{"routes":[0,3],"route":53736,"drain":31036,"public":0,"points":53744},{"routes":[0,4],"route":53736,"drain":24796,"public":0,"points":53744},{"routes":[0,5],"route":53736,"drain":31582,"public":0,"points":53744},{"routes":[0,6],"route":53736,"drain":30136,"public":0,"points":53744},{"routes":[0,7],"route":53736,"drain":30136,"public":0,"points":53744},{"routes":[1,2],"route":53736,"drain":696,"public":0,"points":53744},{"routes":[1,3],"route":53736,"drain":1260,"public":0,"points":53744},{"routes":[1,4],"route":53736,"drain":4980,"public":0,"points":53744},{"routes":[1,5],"route":53736,"drain":1806,"public":0,"points":53744},{"routes":[1,6],"route":53736,"drain":360,"public":0,"points":53744},{"routes":[1,7],"route":53736,"drain":360,"public":0,"points":53744},{"routes":[2,3],"route":53736,"drain":564,"public":0,"points":53744},{"routes":[2,4],"route":53736,"drain":5676,"public":0,"points":53744},{"routes":[2,5],"route":53736,"drain":1110,"public":0,"points":53744},{"routes":[2,6],"route":53736,"drain":336,"public":0,"points":53744},{"routes":[2,7],"route":53736,"drain":336,"public":0,"points":53744},{"routes":[3,4],"route":53736,"drain":6240,"public":0,"points":53744},{"routes":[3,5],"route":53736,"drain":546,"public":0,"points":53744},{"routes":[3,6],"route":53736,"drain":900,"public":0,"points":53744},{"routes":[3,7],"route":53736,"drain":900,"public":0,"points":53744},{"routes":[4,5],"route":53736,"drain":6786,"public":0,"points":53744},{"routes":[4,6],"route":53736,"drain":5340,"public":0,"points":53744},{"routes":[4,7],"route":53736,"drain":5340,"public":0,"points":53744},{"routes":[5,6],"route":53736,"drain":1446,"public":0,"points":53744},{"routes":[5,7],"route":53736,"drain":1446,"public":0,"points":53744},{"routes":[6,7],"route":53736,"drain":0,"public":0,"points":53744}],"checks":12603,"high":102,"early":{"bits":33,"lower_ready":7903,"upper_refused":7902,"upper_final_count":true,"upper_drain":false,"upper_strobes":0}}];
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US');
+const put=(id,x)=>$(id).textContent=x;
+let format=0,budget=16,route=0,pair=7,external=false,example=0,depth=0;
+const names=['First rules and short periods','Longer periods at capacity 1','Small capacities and periods','Remaining spare widths','First tray groups','Later trays and small crates','Middle crate widths','Last crate widths'];
+const bin=i=>i.toString(2).padStart(3,'0');
+const range=n=>Array.from({length:n},(_,i)=>i);
+$('flower').innerHTML=range(16).map(i=>'<ellipse cy="-63" rx="10" ry="33" transform="rotate('+i*22.5+')"/>').join('')+range(90).map(i=>'<circle cx="'+Math.sqrt(i)*3+'" r="1.9" transform="rotate('+i*137.508+')"/>').join('');
+function group(id,pick){
+  const bs=Array.from($(id).querySelectorAll('button'));
+  function mark(i){bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+  bs.forEach((b,i)=>b.onclick=()=>{mark(i);pick(i)});
+  mark(0);
+}
+function fruit(n){
+ let marks=range(7).map(i=>'<g transform="translate('+(i*21+11)+' 16)">'+(i>=n?
+   '<circle r="8.3" fill="#f8f4e9" stroke="#aeb7a6" stroke-dasharray="3 2"/>':
+   '<path d="M0-6C-10-13-13 4 0 9C13 4 10-13 0-6" fill="#ffac74" stroke="#af512e" stroke-width="1.2"/><path d="M0-6Q2-1 0 4" stroke="#ba5934" fill="none"/><path d="M0-7Q2-15 9-12Q6-7 0-7" fill="#317158"/>')+'</g>').join('');
+ return '<svg viewBox="0 0 149 35" role="img" aria-label="'+n+' peaches in seven places"><path d="M1 25L5 32H144L148 25Z" fill="#e2ab57" stroke="#8d632c"/>'+marks+'</svg>';
+}
+function showCaps(){
+ const s=data[format];
+ $('compare').innerHTML=[16,17].map(d=>{
+   const r=s.examples.find(v=>v.depth===d&&v.budget===budget);
+   const cells=range(17).map(i=>'<span class="cell '+(i+1===r.hit?'hit':i>=budget&&!r.hit?'miss':i>=d?'wait':'')+'">'+(i+1)+'</span>').join('');
+   const message=r.hit?'Found on tick '+r.hit:'Needed tick 17';
+   return '<div class="track"><div class="face">'+fruit(r.stock)+'<div class="hint">ID '+fmt(r.id)+'</div></div>'+
+   '<div class="steps"><div class="stepgrid" aria-hidden="true">'+cells+'</div><div class="labels"><span>'+message+'</span><span>'+
+   (r.hit?fmt(budget-r.hit)+' ticks left':'Deadline passed')+'</span></div></div>'+
+   '<div class="result '+(r.armed?'':'no')+'"><b>'+(r.armed?r.tray+' tray':'Silent')+'</b><em>'+(r.armed?'Ready at ':'Refused at ')+fmt(r.decision)+'</em></div></div>';
+ }).join('');
+ put('explain',budget===16?'The second word is valid. Its phase is still one step away when the test stops, so the reader refuses to answer.':
+   budget===17?'Both answer correctly. The first waits one tick so the two readers become ready together.':
+   'The full run keeps checking the saved word and stop signal through tick 1,368. Both wake at '+fmt(s.ready)+'. Only the first 17 recovery ticks are shown.');
+}
+function showPair(){
+ const s=data[format],p=s.paths[route],v=s.traces.find(t=>t.routes.includes(route)&&t.routes.includes(pair));
+ put('range','Route '+bin(route)+' / '+fmt(p.active)+' active ticks');
+ put('name',names[route]);
+ put('words',fmt(p.first)+' – '+fmt(p.last));
+ put('times','One launch tick + '+fmt(p.active)+' active + '+fmt(p.pad)+' waiting = '+fmt(s.search)+' ticks before recovery.'+(p.first!==p.live?' The first '+fmt(p.live-p.first)+' addresses here are reserved.':''));
+ put('paired',fmt(v.route)+' internal path differences and '+fmt(v.public)+' public differences across '+fmt(v.points)+' sampled points.'+(v.drain===0?' These paths even finished their work together.':''));
+}
+function pickRoute(){
+ if(pair===route)pair=(route+1)%8;
+ Array.from($('bars').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===route)));
+ $('pair').innerHTML=range(8).filter(j=>j!==route).map(j=>'<option value="'+j+'">Route '+bin(j)+'</option>').join('');
+ $('pair').value=pair;
+ showPair();
+}
+function showView(){
+ const s=data[format];
+ $('private').hidden=external;$('outside').hidden=!external;
+ put('intro',external?'The listener can see readiness and released replies. Move the internal controls out of sight and the private route disappears from this display.':
+   'Each bar is a separate startup. Pick a route to see how the reader fills the unused time, then compare it with a different route.');
+ put('schedule',fmt(s.search)+' scan ticks + 1,368 recovery ticks + '+(s.ready-s.search-1368)+' for validation and arming = ready on tick '+fmt(s.ready)+'. A permitted request on the next tick gets its first reply at '+fmt(s.reply)+'.');
+ put('cost',fmt(s.before-s.ready)+' startup ticks saved. The timer fits in 13 bits. The saved word still uses '+s.bits+' bits.');
+}
+function showDeep(){
+ const rows=data[format].examples.slice(6+example*3,9+example*3),r=rows[depth];
+ Array.from($('caps').children).forEach((b,i)=>b.textContent=fmt(rows[i].budget)+' ticks');
+ put('signal',r.armed?'HOLD · owner recovered':'Silent · no owner');
+ put('action',r.armed?'The private match arrived on tick '+fmt(r.hit)+'. PECAN became ready at '+fmt(r.decision)+' and returned HOLD to the tray question. It released no tray count.':'The reader stopped one tick before the match. It refused at startup tick '+fmt(r.decision)+' and emitted no reply.');
+}
+function plan(){
+ const b=data[format].bound,n=+$('dial').value,r=b.rows[n-1];
+ put('num',n+' routes');put('minimum','Try '+b.minimum);
+ put('formula',fmt(b.work)+' active ticks ÷ '+n+' routes, rounded up, plus '+fmt(b.fixed)+' fixed ticks. At least '+b.minimum+' routes would be needed at today’s cost.');
+ put('guess',fmt(r.reply)+' ticks');
+ $('bins').innerHTML=range(n).map(i=>{
+    const load=r.small+(i<r.count_large?1:0);
+    return '<i class="'+(load>b.capacity?'over':'')+'" style="height:'+Math.min(100,75*load/b.capacity)+'%;--ok:'+Math.max(75,100*b.capacity/load)+'%"></i>';
+ }).join('');
+ put('scale','Each bar is a possible route. The line marks '+fmt(b.capacity)+' active ticks.'+(r.reply-b.fixed>b.capacity*4/3?' Tall bars are clipped.':''));
+ put('message',r.room<0?'Even a perfect split misses the deadline. To make '+n+' routes work, remove at least '+fmt(-r.room)+' total scan ticks or cut the fixed cost.':
+   'The arithmetic fits. The busiest route needs '+fmt(r.reply-b.fixed)+' active ticks. The first reply could beat 4,096 by '+fmt(4096-r.reply)+' ticks.');
+}
+$('dial').oninput=plan;
+$('sixteen').onclick=()=>{$('dial').value=16;plan()};
+$('minimum').onclick=()=>{$('dial').value=data[format].bound.minimum;plan()};
+function render(){
+ plan();
+ const s=data[format];for(let k of ['before','ready','reply'])put(k,fmt(s[k]));
+ put('margin',fmt(8192-s.reply));
+ showCaps();
+ $('bars').innerHTML=s.paths.map((p,i)=>'<button class="row" aria-label="Route '+bin(i)+', '+p.active+' active ticks"><span>'+bin(i)+'</span><span class="bar"><i style="width:'+100*p.active/(s.search-1)+'%"></i></span><span>'+fmt(p.active)+'</span></button>').join('');
+ Array.from($('bars').children).forEach((b,i)=>b.onclick=()=>{route=i;pickRoute()});
+ pickRoute(); showView();
+ $('witness').innerHTML=range(3).map(i=>{
+   const r=s.examples[6+3*i];
+   return '<option value="'+i+'">'+(['Spare',format?'Tray':'Aligned',format?'Aligned':'Tray'][i])+' · '+fmt(r.id)+' · '+fmt(r.depth)+' ticks</option>';
+ }).join('');
+ $('witness').value=example;showDeep();
+ put('early','With the scan shortened by one tick, the faster test route woke at '+fmt(s.early.lower_ready)+'. The longest route found its word and reached the correct address total. It had unfinished work, so it refused at '+fmt(s.early.upper_refused)+'.');
+ put('measure','The ordered check covered '+fmt(s.blocks)+' intervals spanning '+fmt(s.positions)+' address positions. Whole-reader operations in the synthesis model rose from '+fmt(s.prior_ops)+' to '+fmt(s.ops)+'. Physical delay and area remain open.');
+}
+group('format',i=>{format=i;render()});
+group('cap',i=>{budget=[16,17,1368][i];showCaps()});
+group('view',i=>{external=Boolean(i);showView()});
+group('caps',i=>{depth=i;showDeep()});
+$('pair').onchange=e=>{pair=+e.target.value;showPair()};
+$('witness').onchange=e=>{example=+e.target.value;showDeep()};
+render();
+</script></body></html>

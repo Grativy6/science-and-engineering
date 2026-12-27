@@ -1,0 +1,15 @@
+"""Verify the shared diagonal circuit against every original width subtotal."""
+from eight import HERE,old,both,need,sys,json,sources
+
+def check(tmp,bits):
+    tmp.mkdir()
+    units=[v for v in sources(bits,tmp/"src",False) if v.name in ("format.svh","prefix.sv")]
+    units.extend(old.PREV/v for v in old.EARLIER)
+    unit=old.build(tmp,bits,"halve",list(map(str,units+[HERE/"halve.sv",HERE/"halve.cpp"])))
+    data=json.loads(old.run(tmp,unit))
+    need(data["peak"]==1363 and data["zero"]==264 and data["checks"]==(12592 if bits==32 else 12603),"coverage")
+    print("PASS",data,flush=True)
+    return data
+
+if __name__=="__main__":
+    both(check)
