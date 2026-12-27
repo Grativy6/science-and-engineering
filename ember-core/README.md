@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Sunflower Step](sunflower-step/README.md) takes the general reader below 65,536 ticks. [Check which signals distinguish two owners](sunflower-step/observations.md).
+
 [The Short List](the-short-list/README.md) puts both readers below 150,000 ticks with one phase lane. [Test a nametag and the next permitted receipt](the-short-list/receipts.md).
 
 [Room to Spare](room-to-spare/README.md) brings both readers below 400,000 ticks. [Count whole groups in endpoint order](room-to-spare/design.md).

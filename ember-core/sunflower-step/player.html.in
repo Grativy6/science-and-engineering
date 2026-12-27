@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Sunflower Step · PECAN</title>
+<style>
+:root{--ink:#153b32;--soft:#546a60;--pine:#0f4237;--dark:#102f2c;--mint:#b8edc8;--paper:#fffef7;--cream:#f5f1e5;--edge:#cdd7c9;--gold:#ffcf54;--rust:#9a441b;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{width:min(1140px,94%);margin:auto;padding:16px 0 34px}
+header,footer,.row,.line,.intro,.opts,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.line,.intro{justify-content:space-between}
+header,.cap,.badge,footer{font:700 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.07em}
+header{padding-bottom:10px;border-bottom:1px solid var(--edge)}
+p,h1,h2,h3,figure{margin:0}h1,h2,h3,.big{font:normal 30px/1.12 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(45px,5.3vw,70px);letter-spacing:-.055em}h1 i{color:var(--rust)}h2{font-size:clamp(26px,2.75vw,34px)}
+h3{font-size:23px}.intro{padding:17px 0;align-items:end}.intro p{max-width:506px;color:var(--soft);padding-bottom:4px}
+.cap,.muted{color:var(--soft)}.small{font-size:14px}.number{font:15px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+button{border:1px solid #b7c9ba;border-radius:9px;background:var(--paper);color:var(--pine);font:600 14px/1.3 "Segoe UI",sans-serif;cursor:pointer;min-height:38px;padding:8px 13px}
+button:hover{box-shadow:0 0 0 2px #7eae92}button[aria-pressed=true],.solid{background:var(--pine);color:var(--paper);border-color:var(--pine)}
+:focus-visible{outline:3px solid #e08c45;outline-offset:3px}
+.panels,.demo,.observations{display:grid;grid-template-columns:1.14fr 1fr;gap:16px}
+section,article,details,figure{min-width:0;border-radius:19px;padding:19px 21px;border:1px solid var(--edge);background:var(--paper)}
+.panels>article{background:var(--pine);border-color:var(--pine);color:var(--paper)}article .cap{color:var(--mint)}.badge{border-radius:6px;background:#ffdb78;color:#503b18;padding:5px 8px;letter-spacing:.02em}
+.big{font-size:clamp(43px,4.75vw,63px);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.score{align-items:baseline;gap:10px;margin:8px 0 10px}.metric{margin-top:15px;border-top:1px solid #518073;padding-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric b{display:block;font:600 19px/1.4 var(--mono)}.metric .cap{font-size:11px;letter-spacing:.02em}
+#saving{color:#ffe2a3}#note{color:#e4f1dd;min-height:44px;font-size:15px}
+.rows{display:grid;gap:5px;margin-top:10px}
+.build{display:grid;grid-template-columns:141px 1fr 74px;align-items:center;gap:10px;width:100%;padding:6px 9px;border-color:transparent;text-align:left;min-height:34px}
+.build[aria-pressed=true]{color:#134d3c;background:#e2f1df;border-color:#9aba99}.scale{height:10px;position:relative;border-radius:4px;background:#e5e7db}
+.scale:after{position:absolute;content:"";left:43.6907%;top:-4px;bottom:-4px;border-left:2px dashed #213c30}
+.scale span{display:block;height:100%;background:#299370;border-radius:3px}.base{color:var(--soft);font-size:14px;box-sizing:border-box;border:1px solid transparent}.base .scale span{background:#d49364}.build .number{text-align:right}
+.demo{margin-top:16px;grid-template-columns:1fr 1.08fr;gap:25px;align-items:center}
+figure{padding:13px 15px 15px;background:var(--dark);border-color:var(--dark);color:var(--paper)}
+figure .cap{color:var(--mint);font-size:11px}.legend{font-size:13px;justify-content:center;gap:5px 14px}
+.legend span{display:flex;align-items:center;gap:5px}.dot{width:10px;height:10px;background:#52776b;border-radius:50%}.landed{background:#ed9765}.live{background:var(--gold)}
+#flower{display:block;width:100%;max-width:420px;margin:auto;height:auto}
+#flower text{font:700 11px var(--mono);text-anchor:middle;dominant-baseline:middle}
+#flower .center{font:normal 33px Georgia,serif;fill:#fff5ce}
+#flower .caption{font:700 10px var(--mono);letter-spacing:.08em;fill:var(--mint)}
+.demo h2{margin:6px 0 10px}.ex{font-size:15px;padding:11px 13px;border-radius:9px;background:#f2f1e6;margin:14px 0}.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{background:#efeddf;color:#304c43;padding:6px 9px;font:700 15px var(--mono);border-radius:6px}.chip.pass{background:#ffe598;color:#503319}.chip.here{box-shadow:0 0 0 2px var(--pine)}
+.opts{gap:7px;margin:13px 0}.opts button{padding:9px 15px}
+#why{min-height:4.15em;font-size:15px}.eq{font-family:var(--mono);color:var(--rust)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:650;font-size:17px}details p{max-width:93ch;margin-top:12px}table{width:100%;margin:12px 0 0;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:7px;border-bottom:1px solid var(--edge)}td:first-child,th:first-child{text-align:left}input{width:100%;accent-color:var(--pine);cursor:pointer}a{color:var(--ink);text-underline-offset:4px}footer{margin-top:18px}
+.statuses{padding:15px;border-radius:12px;background:#eef2e6;margin-top:13px}.observations{grid-template-columns:1fr 1fr}.hide[hidden]{display:none}
+@media(max-width:1000px){.intro p{max-width:none}.intro{gap:6px}.panels{grid-template-columns:1fr 1fr}.demo,.panels{gap:14px}.build{grid-template-columns:128px 1fr 69px;gap:6px}.build,.number{font-size:14px}section,article,details{padding:16px}.metric b{font-size:16px}.cap{letter-spacing:.025em}}
+@media(max-width:825px){.panels,.demo,.observations{grid-template-columns:1fr}.demo{gap:18px}.demo figure{max-width:500px;justify-self:center;width:100%}.metric b{font-size:19px}#note,#why{min-height:0}}
+@media(max-width:520px){main{padding-top:10px}header,footer,.cap,.badge{font-size:11px;letter-spacing:.025em}.intro{padding:11px 0}.intro p{font-size:15px}.panels{gap:10px}article,section,details{padding:13px 11px;border-radius:14px}.metric{grid-template-columns:1fr 1fr}.metric>div:last-child{grid-column:1/-1}.metric b{font-size:16px}.build{grid-template-columns:112px 1fr 58px;padding:7px 3px;gap:5px}.build,.build .number,.base{font-size:13px}.demo{gap:12px}figure{padding:11px 5px}.legend{font-size:12px;gap:6px}.opts button{font-size:13px;padding:9px 11px}.chip{padding:6px 7px;font-size:14px}.chain{gap:4px}th,td{font-size:12px;padding:7px 2px}.line{gap:5px}.badge{padding:4px 6px}footer{gap:13px}}
+</style></head>
+<body><main>
+<header><span class="row"><svg width="31" height="31" viewBox="-16 -16 32 32" aria-hidden="true"><g fill="#ce782e"><ellipse rx="4" ry="15"/><ellipse rx="4" ry="15" transform="rotate(45)"/><ellipse rx="4" ry="15" transform="rotate(90)"/><ellipse rx="4" ry="15" transform="rotate(135)"/></g><circle r="7" fill="#123c33"/></svg> Math Workshop × PECAN</span><span>General reader &nbsp; / &nbsp; 33 bits</span></header>
+<div class="intro"><h1>Sunflower <i>Step</i></h1><p>How far can one lane jump? Compare four clocked circuits, then follow the phases that still need a closer look.</p></div>
+<div class="panels">
+<article aria-live="polite">
+<div class="line"><span class="cap" id="build"></span><span class="badge">RTL simulation</span></div>
+<div class="row score"><span class="big" id="ready"></span><span class="cap">ticks to ready</span><strong id="saving"></strong></div>
+<p id="note"></p>
+<div class="metric"><div><span class="cap">First reply</span><b id="reply"></b></div><div><span class="cap">Phase checks</span><b id="visits"></b></div><div><span class="cap">Abstract ops</span><b id="ops"></b></div></div>
+</article>
+<section>
+<div class="line"><h3>Choose a build</h3><span class="cap">One lane each</span></div>
+<div class="rows" id="rows"></div>
+<p class="small muted" style="margin-top:9px">The dashed line marks 65,536 ticks, one more than a 16-bit unsigned counter can hold.</p>
+</section></div>
+<section class="demo">
+<figure><div class="line"><span class="cap">35 phases · clockwise</span><span class="cap" id="count"></span></div>
+<svg viewBox="-190 -190 380 380" role="img" id="flower" aria-label="The 35 phases, with live phases in gold"></svg>
+<figcaption class="legend"><span><i class="dot live"></i>Live</span><span><i class="dot landed"></i>Checked, empty</span><span><i class="dot"></i>Skipped</span></figcaption></figure>
+<div>
+<div class="cap">01 &nbsp; / &nbsp; One family up close</div>
+<h2>Where can the reader land?</h2>
+<p>Each petal is a possible start. For this family the trays hold 1, 5 or 7 peaches. The two ends are one peach apart. The interval has to contain a multiple of every tray size.</p>
+<div class="ex">At start <b>14</b>, the interval is <b>[14, 15]</b>. Fourteen is divisible by seven. Fifteen is divisible by five. Both are divisible by one.</div>
+<div class="cap">Consecutive checked positions</div><div class="chain" id="chain"></div>
+<div class="opts"><button id="back">Previous</button><button class="solid" id="next">Next jump →</button><button id="reset">Start over</button></div>
+<p id="why" aria-live="polite"></p>
+</div></section>
+<details open><summary>02 &nbsp; / &nbsp; How low can this rule go?</summary>
+<p>Each pass takes the previous lower bound and tightens it again. Only the final landing gets a full test. These are arithmetic predictions using the tighter packing and the same private recovery budget. We clocked this packing at four passes.</p>
+<div class="statuses"><div class="line"><label for="depth" class="cap">Dependent passes</label><b class="number" id="depthNumber"></b></div>
+<input id="depth" type="range" min="1" max="42" value="4" step="1"><p id="estimate"></p></div>
+<p class="small">This floor applies only while the other parts of this design stay fixed. More logic between edges can slow the clock.</p>
+</details>
+<details><summary>03 &nbsp; / &nbsp; Same replies, different owners</summary>
+<p>Math Workshop suggested checking the whole public trace. Two simulated readers ran the same controls, resets, veto and committed update. They gave identical public signals. What could an observer learn if an internal selection wire escaped?</p>
+<div class="opts"><button id="together">Same group</button><button id="apart">Different groups</button><button id="reveal">Reveal private signal</button></div>
+<div class="observations" id="observations"></div><p id="pairNote"></p></details>
+<details><summary>04 &nbsp; / &nbsp; Counts and costs</summary><div id="ledger"></div>
+<p>Every reader kept 13,710 live phases, the original address order and 7,424 private ticks. The complete startup includes a stable saved word, uninterrupted power and neutral controls. A prompt approved reply takes nine more edges. These measurements give no physical clock rate.</p>
+<p>The last two circuits both have 7,086 abstract operations. Exact packing changes the operation mix, including four additional divides. Counting operations alone cannot tell which implementation finishes sooner in seconds.</p></details>
+<footer><a href="design.md">How the jump works</a><a href="README.md">Results and limits</a><a href="observations.md">Public and private</a><a href="../the-short-list/The-Short-List.html">The Short List</a></footer>
+</main>
+<script>
+const info=@STATE@;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const builds=['Workshop jump','Tighter bounds','Four passes','Exact packing'];
+const notes=[
+ 'Math Workshop’s jump skips 25,990 phase checks. Every other step stays in the old schedule.',
+ 'A stricter endpoint test rules out more phases. More families also fit a single crate, so one calculation can count them.',
+ 'Apply four bounds in series before testing the landing. The same phase lane makes the final decision.',
+ 'Keep the four-pass crate scan. Fit more rows into each earlier group by cutting unused space in private replay.'
+];
+let which=3,pos=0,sequence=[],pair=1,privateView=false;
+const bar=t=>'<span class="scale"><span style="width:'+t/1500+'%"></span></span><b class="number">'+fmt(t)+'</b>';
+$('rows').innerHTML='<div class="build base">The Short List'+bar(info.prior)+'</div>';
+info.rows.forEach((r,i)=>{
+ const b=document.createElement('button');b.className='build';
+ b.innerHTML='<span>'+builds[i]+'</span>'+bar(r.ready);
+ b.onclick=()=>select(i);$('rows').append(b);
+});
+function select(i){
+ which=i;pos=0;
+ const r=info.rows[i];
+ $('build').textContent=builds[i];$('ready').textContent=fmt(r.ready);$('saving').textContent='−'+((1-r.ready/info.prior)*100).toFixed(1)+'%';
+ $('note').textContent=notes[i];for(const key of ['reply','visits','ops'])$(key).textContent=fmt(r[key]);
+ [...$('rows').querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ sequence=info.example[i===0?'workshop':i===1?'tight':'four'];plot();
+}
+function plot(){
+ const f=sequence[pos],g=sequence[pos+1],end=g===undefined;
+ const live=info.example.live;
+ let svg='',seeds='';
+ for(let j=0;j<35;j++){
+  const degrees=j*360/35,angle=degrees*Math.PI/180;
+  const selected=j===f||j===g;
+  const color=live.includes(j)?'#ffcf54':sequence.includes(j)?'#ed9765':'#52776b';
+  svg+='<path transform="rotate('+degrees+')" d="M0 -77 C-5 -88 -13 -137 -11 -151 Q-9 -168 0 -179 Q9 -168 11 -151 C13 -137 5 -88 0 -77Z" fill="'+color+'" stroke="'+(selected?'#fff6d4':'#123632')+'" stroke-width="'+(selected?'2.1':'1.15')+'"/>';
+  svg+='<text x="'+(Math.sin(angle)*145)+'" y="'+(-Math.cos(angle)*145)+'" fill="'+(sequence.includes(j)?'#152e27':'#f3f6de')+'">'+j+'</text>';
+ }
+ if(!end){
+  const a=f*2*Math.PI/35,b=g*2*Math.PI/35;
+  svg+='<path d="M'+Math.sin(a)*100+' '+(-Math.cos(a)*100)+' A100 100 0 '+(g-f>17?1:0)+' 1 '+Math.sin(b)*100+' '+(-Math.cos(b)*100)+'" stroke="#fffde8" stroke-width="2.5" stroke-linecap="round" fill="none"/>';
+  for(const r of [a,b])svg+='<circle cx="'+Math.sin(r)*100+'" cy="'+(-Math.cos(r)*100)+'" r="4.5" fill="#102f2c" stroke="#fffde8" stroke-width="2"/>';
+ }
+ for(let j=0;j<86;j++){
+  const a=j*2.399963,r=60+(j%4)*4;
+  seeds+='<circle cx="'+r*Math.cos(a)+'" cy="'+r*Math.sin(a)+'" r="1.7" fill="#cca45a" opacity=".64"/>';
+ }
+ $('flower').innerHTML=svg+'<circle r="79" fill="#132b27" stroke="#887854" stroke-width="2"/>'+seeds+'<text class="caption" y="-26">PHASE</text><text class="center" y="0">'+f+(end?'':' → '+g)+'</text><text class="caption" y="28">'+(end?'END':(g-f-1)+' SKIPPED')+'</text>';
+ $('count').textContent=sequence.length+' checked';
+ $('chain').innerHTML=sequence.map((v,i)=>'<span class="chip '+(live.includes(v)?'pass ':'')+((i===pos||i===pos+1)?'here':'')+'">'+v+'</span>').join('');
+ $('next').textContent=end?'Restart →':'Next jump →';
+ let sentence='';
+ if(end)sentence='Phase 34 is the final landing. All four live phases survived in their original order.';
+ else{
+   const steps=info.example.workshop.filter(v=>v>f&&v<g);
+   sentence='From '+f+' the reader skips '+(g-f-1)+' starts and checks '+g+'. ';
+   if(steps.length)sentence+='The four dependent bounds pass through '+steps.join(', ')+' without spending a full check on each.';
+   else if(!live.includes(g))sentence+='This landing still fails the full test. A lower bound can land on an empty interval.';
+   else sentence+='This interval fits all three capacities. Finish its entries before advancing again.';
+ }
+ $('why').textContent=sentence;
+}
+$('back').onclick=()=>{pos=(pos+sequence.length-1)%sequence.length;plot()};
+$('next').onclick=()=>{pos=(pos+1)%sequence.length;plot()};
+$('reset').onclick=()=>{pos=0;plot()};
+function prediction(){
+ const k=+$('depth').value,visits=info.heads[k-1],other=info.rows[3].ready-info.rows[3].visits;
+ $('depthNumber').textContent=k+' / '+info.heads.length;
+ $('estimate').textContent=fmt(visits)+' checks · '+fmt(visits+other)+' ticks to ready. '+(k===4?'Measured in the clocked build. ': 'Schedule estimate. ')+fmt(visits-info.heads.at(-1))+' ticks above the limit for this rule.';
+}
+$('depth').oninput=prediction;
+function observe(){
+ const s=info.pairs[pair];
+ $('together').setAttribute('aria-pressed',pair===0);$('apart').setAttribute('aria-pressed',pair===1);
+ $('reveal').textContent=privateView?'Hide private signal':'Reveal private signal';
+ $('observations').innerHTML=s.ids.map((id,i)=>'<div class="statuses"><h3>Reader '+(i?'B':'A')+'</h3><p class="number">3 trays · Hold · 3 trays · Hold</p>'+(privateView?'<p>Saved ID '+fmt(id)+'<br>Private match on tick <b>'+fmt(s.match_ticks[i])+'</b></p>':'<p class="small">Public outputs only</p>')+'</div>').join('');
+ $('pairNote').textContent='Zero public differences across '+fmt(s.edges)+' edges. '+(privateView?(pair?'The private match pulses are 240 ticks apart. Exposing that wire would distinguish these owners.':'The match pulses coincide. Their private write payloads still differ.'):'The saved IDs, memory bus and match signals stay internal. These two tested pairs do not cover every possible history.');
+}
+$('together').onclick=()=>{pair=0;observe()};$('apart').onclick=()=>{pair=1;observe()};$('reveal').onclick=()=>{privateView=!privateView;observe()};
+$('ledger').innerHTML='<table><thead><tr><th>Build</th><th>Phases</th><th>Ready</th><th>Reply</th><th>Ops</th></tr></thead><tbody>'+info.rows.map((v,i)=>'<tr><td>'+builds[i]+'</td><td>'+fmt(v.visits)+'</td><td>'+fmt(v.ready)+'</td><td>'+fmt(v.reply)+'</td><td>'+fmt(v.ops)+'</td></tr>').join('')+'</tbody></table>';
+select(3);prediction();observe();
+</script></body></html>

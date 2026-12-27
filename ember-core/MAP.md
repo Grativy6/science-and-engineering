@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Sunflower Step](sunflower-step/MAP.md) with Math Workshop’s public phase bound, four general reader builds and private-owner comparisons.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Short List](the-short-list/MAP.md) with both one-lane readers, compact threshold arithmetic and a fixed two-source receipt guard.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Room to Spare](room-to-spare/MAP.md) with one-lane timings, full interval comparisons and 7,463 replay budgets per format.
