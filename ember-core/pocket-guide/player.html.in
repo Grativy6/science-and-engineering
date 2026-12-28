@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Pocket Guide · PECAN</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f1e6;--paper:#fffdf6;--ink:#192e2b;--pine:#12463f;--muted:#50635d;--rule:#d9d9c9;--gold:#f7c15b;--rust:#993a27;--font:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,94%);margin:auto}
+header,footer,.flex,.head,.key,nav,.track,.row,.numbers,.labels{display:flex;align-items:center}
+header,footer,.flex,.head,.key,.labels{justify-content:space-between;gap:12px}
+header{padding:23px 0 17px}
+footer{font-size:14px;padding:20px 0 36px;color:var(--muted)}
+b,strong{font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:normal;line-height:1.11;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.55vw,62px)}
+h2{font-size:clamp(27px,3.05vw,39px)}
+h3{font-size:24px}
+small,.hint,.result em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.label,header strong,.badge{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header strong{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--pine)}
+header .label{color:var(--muted)}
+button,select{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:inherit;border:0;background:none}
+nav{background:#ebe9dc;border:1px solid #d9d7c5;border-radius:12px;padding:4px;gap:3px}
+nav button{border-radius:8px;padding:10px 17px;white-space:nowrap}
+button:hover{background:#e2dac0}
+button[aria-pressed=true]{background:var(--pine);color:#fffdf3;box-shadow:0 2px 4px #05221c1f}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce621e;outline-offset:4px}
+.hero{position:relative;isolation:isolate;background:#123f42;border-radius:23px;padding:27px 34px;color:#fffaf0;overflow:hidden}
+.hero .label{color:#eec984}
+.hero nav{background:#092f29;border-color:#618177;color:#f8fcf2}
+.hero button:hover{background:#276557}
+.hero button[aria-pressed=true]{background:var(--gold);color:#193831}
+.hero h1{margin:5px 0 10px}
+.hero p,.hero small{color:#d2e5d7}
+.hero p{font-size:16px}
+.sun{width:216px;position:absolute;z-index:-1;top:-37px;right:26%;opacity:.15}
+.numbers{margin:22px 0 0;padding-top:17px;border-top:1px solid #62847b}
+.numbers>div{flex:1;padding:0 0 0 4%;border-left:1px solid #62847b}
+.numbers>div:first-child{padding-left:0;border:none}
+.numbers b{display:block;font-size:clamp(29px,3.3vw,46px);font-family:var(--font);line-height:1.15;font-weight:400}
+.numbers div:nth-child(2) b,.numbers div:nth-child(4) b{color:#ffd37a}
+.sheet{background:var(--paper);padding:26px 33px;border-radius:22px;border:1px solid var(--rule);margin-top:19px;box-shadow:0 4px 10px #523a1504}
+.sheet .label{color:var(--rust);margin-bottom:5px}
+.sheet p{color:var(--muted);max-width:79ch;margin:10px 0}
+.head{flex-wrap:wrap}
+.badge{color:var(--pine);background:#e2eee1;display:inline-block;border-radius:7px;padding:6px 9px}
+
+.routes{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:19px 0 14px}
+.routes button{background:#f1efe4;border:1px solid #d2d8c7;border-radius:8px;font:600 16px var(--mono);padding:10px 0}
+.routes button:hover{background:#e0e7d5}
+.routes button[aria-pressed=true]{background:var(--pine);box-shadow:inset 0 -4px #f6c164}
+.stats{display:flex;gap:11px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stats b{font-size:14px}
+.segments,.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.seg{background:#efeee4;border-radius:12px;border:1px solid #d6dbcf;text-align:left;padding:17px;color:var(--ink);display:grid;gap:6px;align-items:start;position:relative;font-weight:400}
+.seg[aria-pressed=true]{background:#12463f;color:#fffbef}
+.seg strong{font:normal 25px var(--font);letter-spacing:-.02em}
+.seg small{font-size:14px}
+.seg[aria-pressed=true] small{color:#dbf1e5}
+.seg[aria-pressed=true] .serial{color:#ffd477}
+.seg .serial,.mono{font:600 14px/1.4 var(--mono);letter-spacing:.015em}
+.seg i{display:block;height:6px;background:#d8d9cf;border-radius:4px;overflow:hidden}
+.seg i b{display:block;background:#a9b9aa;height:100%}
+.seg[aria-pressed=true] i{background:#38655e}
+.seg[aria-pressed=true] i b{background:#f7c15b}
+.time{height:19px;border-radius:6px;background:#dedfd0;display:flex;overflow:hidden;margin:12px 0}
+.time i:nth-child(1){background:#1f7464}
+.time i:nth-child(2){background:repeating-linear-gradient(135deg,#d1e0cf 0 4px,#e7efde 4px 8px)}
+.time i:nth-child(3){background:#edb447}
+.time i:nth-child(4){background:#ba5636}
+.legend{display:flex;gap:23px;flex-wrap:wrap;font-size:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.legend span:nth-child(1) i{background:#1f7464}
+.legend span:nth-child(2) i{background:#d1e0cf;border:1px solid #93aa88}
+.legend span:nth-child(3) i{background:#edb447}
+.legend span:nth-child(4) i{background:#ba5636}
+.note{padding:13px 16px;background:#faf1d8;border-left:4px solid #d5a144;border-radius:3px 10px 10px 3px;font-size:15px;margin-top:15px}
+.detail{background:#eff3e9;border-radius:14px;padding:20px;min-width:0}
+.detail p,details p{font-size:15px;margin-bottom:0}
+.twins{display:grid;grid-template-columns:1.14fr 1fr;gap:20px;margin-top:16px}
+.chips{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:9px 0 15px}
+.chips button{background:#e3e9df;color:#24554a;padding:6px 0;border-radius:5px;font:600 14px var(--mono)}
+.chips .pin{background:#d2e2e8;color:#204a65}
+.chips .check{background:#fae1ab;color:#754518}
+.chips button:hover{outline:2px solid #7b885a}
+.chips button[aria-pressed=true]{color:#fff;background:#a93722;outline:2px solid #dd6137}
+.action{background:var(--pine);color:white;border-radius:8px;padding:9px 16px}
+.action:hover{background:#2b7061}
+.action{margin-top:6px}.action:disabled{opacity:.54;cursor:default}
+#state{font:normal 26px var(--font);margin:12px 0}
+.em{font:normal 34px/1.25 var(--font);display:block;margin-top:10px}
+#public{margin:15px 0}
+details{margin:18px 0 0;border-top:1px solid var(--rule);padding-top:13px}
+summary{cursor:pointer;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:950px){.hero .flex{align-items:flex-start;flex-direction:column}.sun{right:0}.sheet{padding:22px}.legend{gap:12px}.seg{padding:14px}.seg .serial{font-size:13px}}
+@media(max-width:780px){
+ .hero,.sheet{padding:19px}.sheet{margin-top:12px}.head nav{width:100%}nav button{flex:1;padding:10px 9px}
+ .numbers{flex-wrap:wrap;row-gap:14px;margin-top:14px;padding-top:13px}
+ .numbers>div{flex:0 0 50%}.numbers>div:nth-child(3){padding-left:0;border:none}
+ .numbers b{font-size:32px}.routes{grid-template-columns:repeat(8,1fr)}.twins{grid-template-columns:1fr}
+ .segments{grid-template-columns:1fr;gap:7px}.seg{grid-template-columns:1fr auto;padding:12px 15px;gap:4px}.seg strong{font-size:22px;text-align:right;grid-column:2;grid-row:1/3;align-self:center}.seg small{font-size:13px}.seg i{grid-column:1/-1;margin-top:4px}
+ header{padding:14px 3px}footer{align-items:start;flex-direction:column}.chips{gap:3px}.chips button{padding:9px 0}
+}
+@media(max-width:440px){
+ header strong{font-size:11px}header .label{font-size:10px;text-align:right}
+ main,header,footer{width:96%}.hero,.sheet{padding:17px 14px;border-radius:16px}.numbers small{font-size:13px}
+ nav button{font-size:13px;padding:10px 6px}.seg{padding:12px 9px}.seg strong{font-size:19px}
+ .seg .serial,.seg small{font-size:12px}.label{font-size:11px}.detail{padding:15px}.chips{gap:2px}
+ .legend{font-size:13px;gap:8px}
+}
+</style></head><body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#15463d" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h24M1 13h24M1 19h24M7 1v24M13 1v24M19 1v24"/><rect x="4" y="4" width="18" height="18" rx="4" fill="#f7c15b"/><ellipse cx="13" cy="13" rx="3.6" ry="6.2" transform="rotate(24 13 13)" fill="#15463d"/></g></svg>PECAN / Ember Core</strong><span class="label">One lane · 11-bit count</span></header>
+<main>
+<section class="hero">
+<svg class="sun" viewBox="-100 -100 200 200" aria-hidden="true" fill="#ffcf67" id="flower"></svg>
+<div class="flex">
+<div><div class="label">Startup experiment &nbsp; / &nbsp; 2,048 tick limit</div>
+<h1>Pocket Guide</h1><p>Sixteen routes. One phase lane. A 192-byte guide to the same saved words.</p></div>
+<nav id="format" aria-label="Reader format"><button>Compact · 32</button><button>General · 33</button></nav>
+</div>
+<div class="numbers" aria-live="polite">
+<div><small>Previous reply</small><b id="before"></b></div>
+<div><small>Ready now</small><b id="ready"></b></div>
+<div><small>First approved reply</small><b id="reply"></b></div>
+<div><small>Ticks to spare</small><b id="margin"></b></div>
+</div></section>
+
+
+<section class="sheet">
+<div class="head"><div><div class="label">01 &nbsp; / &nbsp; Follow a saved word</div><h2>Read one section. Skip two.</h2></div>
+<nav id="view" aria-label="Signal view"><button>Inside PECAN</button><button>Listener</button></nav></div>
+<p id="intro"></p>
+<div id="inside">
+<div class="routes" id="routes" role="group" aria-label="Choose one of sixteen routes"></div>
+<div class="stats"><b id="pick"></b><small>Choose a saved word. Bars show work before skipping.</small></div>
+<div class="segments" id="segments" role="group" aria-label="Saved word examples"></div>
+<div class="stats"><b id="title"></b><small id="instant"></small></div>
+</div>
+<div class="detail" hidden id="public"><h3>One schedule for every route</h3><p id="listen"></p></div>
+<div class="time" id="time" aria-hidden="true"></div>
+<div class="legend" id="legend"></div>
+<div id="story" class="note" aria-live="polite"></div>
+<details><summary>Why do all three examples return HOLD?</summary>
+<p>In this comparison, the question asks for tray capacity. The possible histories disagree about that number. Each reader restores a private owner and replies HOLD on the shared schedule. A second attempt is vetoed on the final edge and produces no reply. Separate tests include numerical answers.</p></details>
+</section>
+
+<section class="sheet">
+<div class="head"><div><div class="label">02 &nbsp; / &nbsp; Read-only memory</div><h2>A dozen bytes for each door</h2></div>
+<span class="badge" id="memory"></span></div>
+<p>A single read fetches two markers and their running address totals. Select any bit to replay a one-bit read error for this route. The control uses the first legal word on that route.</p>
+<div class="twins">
+<div id="bits"></div>
+<div class="detail">
+<div class="stats"><b>Read check</b><button class="action" id="clean">Restore row</button></div>
+<div id="state" aria-live="polite"></div><p id="explain"></p>
+<p>Green bits hold the count. Blue bits identify a restart point. Gold bits check three groups of fifteen bits each. The first bit is on the left.</p>
+<small id="bitnote"></small>
+</div></div>
+<details><summary>What do the checks establish?</summary><p>In each format the test flipped every bit at the memory output, one at a time, with a legal owner on the selected row. Separate clean runs before and after each row still worked. Two changed bits in one parity group can cancel. A trusted guide and storage path are still necessary.</p></details>
+</section>
+
+<section class="sheet">
+<div class="head"><div><div class="label">03 &nbsp; / &nbsp; Where the limit falls</div><h2>Is one marker enough?</h2></div>
+<nav id="guide" aria-label="Markers per route"><button>1</button><button>2</button><button>3</button><button>4</button></nav></div>
+<div class="twins">
+<div><span id="tag" class="badge"></span><strong class="em" id="cost"></strong><p id="estimate"></p>
+<small>Only the two-marker circuit was built and clocked. The other counts use the same legal restart points and one tick to skip or close each section.</small></div>
+<div class="detail"><h3>Cut the scan by one tick</h3>
+<p id="control"></p><button id="slow" class="action">Show slowest example ↑</button></div>
+</div>
+<details><summary>What did we pay for the speedup?</summary><p id="trade"></p><p>These are simulated rising edges with stable storage, neutral start and immediate permission. A physical chip would also have to meet the clock and memory timing. Internal routes, addresses and progress must stay private.</p></details>
+</section>
+</main>
+<footer><span>PECAN · Measured digital tests and labeled estimates</span><span>Offline lab &nbsp; / &nbsp; 27 Dec 2026</span></footer>
+<script>
+const data=@DATA@;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),hex=i=>i.toString(16).toUpperCase();
+const put=(id,x)=>$(id).textContent=x,range=n=>Array.from({length:n},(_,i)=>i);
+let format=0,route=15,piece=1,external=false,flipped=-1,markers=2;
+$('flower').innerHTML=range(16).map(i=>'<ellipse cy="-63" rx="10" ry="33" transform="rotate('+i*22.5+')"/>').join('')+range(90).map(i=>'<circle cx="'+Math.sqrt(i)*3+'" r="1.9" transform="rotate('+i*137.508+')"/>').join('');
+function group(id,pick){
+  const bs=Array.from($(id).querySelectorAll('button'));
+  function mark(i){bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+  bs.forEach((b,i)=>b.onclick=()=>{mark(i);pick(i)});
+  mark(0);
+}
+
+function path(){
+ const s=data[format],r=s.rows[route],v=r.measure[piece],wait=s.scan-4-v.work;
+ const occupied=r.measure.reduce((n,m)=>n+m.work,0);
+ if(occupied!==r.old||wait<0)throw Error('clock');
+ $('inside').hidden=external;$('public').hidden=!external;
+ put('intro',external?'This panel hides work inside the reader. The examples make the same request under identical controls.':'The saved address chooses one of the same sixteen routes as before. Two guide marks divide that route into three sections. The reader visits them in order.');
+ for(const [j,b] of Array.from($('routes').children).entries())b.setAttribute('aria-pressed',String(j===route));
+ put('pick','Route '+hex(route)+' · '+fmt(r.old)+' original scan ticks');
+ for(let j=0;j<3;j++){
+   const b=$('segments').children[j],x=r.measure[j],here=j===piece;
+   b.setAttribute('aria-pressed',String(here));
+   b.innerHTML='<span class="serial">0'+(j+1)+' / '+(here?'EXPAND':'SKIP')+'</span><strong>'+fmt(here?x.work:1)+(here?' ticks':' tick')+'</strong><small>ID '+fmt(x.id)+'</small><i><b style="width:'+100*x.work/(s.scan-4)+'%"></b></i>';
+   b.setAttribute('aria-label','Saved word '+x.id+' in section '+(j+1));
+ }
+ put('title','Private match at tick '+fmt(v.match)+' · '+fmt(v.work)+' arithmetic steps');
+ put('instant','Plus 1 launch, 2 skips and 1 end check');
+ put('listen','Ready at '+fmt(s.ready)+'. The first permitted question receives HOLD at '+fmt(s.reply)+'. The next request is withdrawn before release.');
+ const times=[external?s.scan:v.work+4,external?0:wait,s.replay,s.reply-s.replay-s.scan];
+ $('time').innerHTML=times.map(t=>'<i style="width:'+100*t/2048+'%"></i>').join('');
+ $('legend').innerHTML=times.map((t,i)=>'<span '+(external&&i===1?'hidden':'')+'><i></i>'+fmt(t)+' '+['scan','wait','recovery','validation & reply'][i]+'</span>').join('');
+ put('story',external?'All three section pairs on each route agreed at every sampled public point. The internal measurements did distinguish them.':
+  'The two skips pass over '+fmt(r.ids[3]-r.ids[0]-r.ids[piece+1]+r.ids[piece])+' address positions. '+(wait?'The reader waits '+fmt(wait)+' ticks before recovery.':'This section uses the whole scan budget.')+' All three examples give the same outward reply on tick '+fmt(s.reply)+'.');
+}
+function encode([mass,point]){
+ const raw=mass.toString(2).padStart(31,'0').split('').reverse().join('')+point.toString(2).padStart(14,'0').split('').reverse().join('');
+ return raw+range(3).map(k=>raw.slice(k*15,k*15+15).split('1').length%2===1?0:1).join('');
+}
+function check(){
+ const s=data[format],r=s.rows[route],symbols=r.guide.map(encode).join('');
+ if(symbols.length!==96)throw Error('row width');
+ const cells=$('bits').querySelectorAll('button');
+ cells.forEach((b,k)=>{
+   const error=k===flipped;
+   b.setAttribute('aria-pressed',String(error));b.textContent=Number(symbols[k])^Number(error);
+   b.setAttribute('aria-label','Bit '+k+' of route '+hex(route)+', value '+b.textContent);
+ });
+ const bad=[];
+ for(let j=0;j<6;j++){
+   const start=48*Math.floor(j/3),k=j%3;
+   let checkBit=+cells[start+45+k].textContent;
+   for(let b=0;b<15;b++)checkBit^=+cells[start+15*k+b].textContent;
+   if(checkBit)bad.push(j+1);
+ }
+ const damaged=bad.length>0;
+ $('clean').disabled=!damaged;
+ put('memory','Door '+hex(route)+' · 96 bits');
+ put('state',damaged?'Silent at tick '+fmt(s.damage.refusal):'Clean read · ready at '+fmt(s.ready));
+ put('explain',damaged?'Bit '+flipped+' changed. Parity group '+bad[0]+' failed. The circuit released no answer and made no write.':'All six parity checks agree. The clean control can restore a private owner and process its question.');
+ put('bitnote','All '+fmt(s.damage.rejected)+' single-bit errors were detected in this format.');
+}
+function row(){
+ const r=data[format].rows[route];
+ $('bits').innerHTML=r.guide.map(([total,code],j)=>'<div class="stats"><b>Mark '+(j+1)+'</b><small>After '+fmt(total)+' positions</small></div><div class="chips">'+range(48).map((t)=>'<button class="'+(t<31?'count':t<45?'pin':'check')+'"></button>').join('')+'</div>').join('');
+ $('bits').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{flipped=k===flipped?-1:k;check()});
+ flipped=-1;check();
+}
+function estimate(){
+ const s=data[format],o=s.options[markers-1];
+ put('tag',markers===2?'Measured circuit':'Schedule estimate');
+ put('cost',fmt(o.bytes)+' bytes · '+fmt(o.reply)+' ticks');
+ put('estimate','With '+markers+(markers===1?' marker':' markers')+' per route, the longest section needs '+fmt(o.peak)+' arithmetic ticks. The first reply '+(o.reply<2048?'beats 2,048 by '+fmt(2048-o.reply):'misses 2,048 by '+fmt(o.reply-2048))+' ticks.');
+ put('control','Saved word '+fmt(s.short.id)+' gets its reply on tick '+fmt(s.reply)+'. Remove one scan tick and the reader refuses at '+fmt(s.short.upper_refused)+'. A shorter example still works, so testing it alone would miss the failure.');
+ put('trade','The read-only aid uses 16 × 96 bits, or 192 bytes per format. The original '+s.bits+'-bit saved word is unchanged. Mapping the guide to logic brings the abstract operation count from '+fmt(s.before)+' to '+fmt(s.cost)+'.');
+}
+function slow(){
+ const s=data[format];
+ route=s.rows.findIndex(r=>r.measure.some(v=>v.id===s.short.id));
+ piece=s.rows[route].measure.findIndex(v=>v.id===s.short.id);
+ path();row();
+}
+function render(){
+ const s=data[format];put('before',fmt(s.prior));put('ready',fmt(s.ready));put('reply',fmt(s.reply));put('margin',fmt(2048-s.reply));
+ slow();estimate();
+}
+$('routes').innerHTML=range(16).map(j=>'<button aria-label="Route '+hex(j)+'">'+hex(j)+'</button>').join('');
+Array.from($('routes').children).forEach((b,i)=>b.onclick=()=>{route=i;piece=0;path();row()});
+$('segments').innerHTML='<button class="seg"></button>'.repeat(3);
+Array.from($('segments').children).forEach((b,i)=>b.onclick=()=>{piece=i;path()});
+$('clean').onclick=()=>{flipped=-1;check()};
+$('slow').onclick=()=>{$('view').children[0].click();slow();$('routes').children[route].focus();$('inside').scrollIntoView({block:'center'})};
+group('format',i=>{format=i;render()});
+group('view',i=>{external=Boolean(i);path()});
+group('guide',i=>{markers=i+1;estimate()});
+$('guide').children[1].click();
+render();
+</script></body></html>

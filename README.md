@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Pocket Guide**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/pocket-guide/Pocket-Guide.html) · A dozen bytes for each of sixteen routes. [Inspect a 2,044-tick reply](ember-core/pocket-guide/README.md)
+
 [**Sixteen Doors**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/sixteen-doors/Sixteen-Doors.html) · One lane and sixteen routes. [Follow the shortcut to a reply before tick 4,096](ember-core/sixteen-doors/README.md)
 
 [**The Eighth Turn**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/the-eighth-turn/The-Eighth-Turn.html) · Eight routes, one lane and a word that needs tick 17. [Compare both readers](ember-core/the-eighth-turn/README.md)

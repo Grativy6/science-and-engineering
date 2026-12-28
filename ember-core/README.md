@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Pocket Guide](pocket-guide/README.md) brings both first replies below 2,048 ticks. [See how a single ROM read changes the clock](pocket-guide/design.md).
+
 [Sixteen Doors](sixteen-doors/README.md) brings both first replies below 4,096 ticks. [Count a width in twelve steps](sixteen-doors/design.md).
 
 [The Eighth Turn](the-eighth-turn/README.md) brings both first replies below 8,192 ticks. [See why 17 appears twice](the-eighth-turn/design.md).

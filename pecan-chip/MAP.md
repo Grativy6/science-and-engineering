@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Pocket Guide](../ember-core/pocket-guide/MAP.md) with the 192-byte read-only aid, baseline comparisons, one-bit read tests and timing controls.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Sixteen Doors](../ember-core/sixteen-doors/MAP.md) with one shared phase lane, 16 private routes, residue arithmetic and one-tick controls.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Eighth Turn](../ember-core/the-eighth-turn/MAP.md) with the one-lane 13-bit timer, two replay deadlines and a conditional bound on further subdivision.
