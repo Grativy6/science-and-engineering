@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Quarter Turn](quarter-turn/MAP.md) with a shared deadline for scanning and recovery, two clocks and their delay controls.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Both Edges](both-edges/MAP.md) with rising-only and dual-edge schedules, divider comparisons and storage checks.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Pocket Guide](pocket-guide/MAP.md) with the 192-byte read-only aid, baseline comparisons, one-bit read tests and timing controls.

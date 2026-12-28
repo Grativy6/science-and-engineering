@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[Quarter Turn](quarter-turn/README.md) measures four-phase replies at 482 and 478 and two-edge replies at 952 and 944. [See what changed](quarter-turn/design.md).
+
 [Both Edges](both-edges/README.md) compares the rising-only reader with dual-edge replies at 1,020 and 976. [Follow the handoff](both-edges/design.md).
 
 [Pocket Guide](pocket-guide/README.md) brings both first replies below 2,048 ticks. [See how a single ROM read changes the clock](pocket-guide/design.md).

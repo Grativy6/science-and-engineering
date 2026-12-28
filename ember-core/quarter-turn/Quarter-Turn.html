@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Quarter Turn · PECAN</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f1e6;--paper:#fffdf6;--ink:#192e2b;--pine:#12463f;--muted:#50635d;--rule:#d9d9c9;--gold:#f7c15b;--rust:#993a27;--font:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,94%);margin:auto}
+header,footer,.flex,.head,.key,nav,.track,.row,.numbers,.labels{display:flex;align-items:center}
+header,footer,.flex,.head,.key,.labels{justify-content:space-between;gap:12px}
+header{padding:23px 0 17px}
+footer{font-size:14px;padding:20px 0 36px;color:var(--muted)}
+b,strong{font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:normal;line-height:1.11;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.55vw,62px)}
+h2{font-size:clamp(27px,3.05vw,39px)}
+h3{font-size:24px}
+small,.hint,.result em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.label,header strong,.badge{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header strong{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--pine)}
+header .label{color:var(--muted)}
+button,select{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:inherit;border:0;background:none}
+nav{background:#ebe9dc;border:1px solid #d9d7c5;border-radius:12px;padding:4px;gap:3px}
+nav button{border-radius:8px;padding:10px 17px;white-space:nowrap}
+button:hover{background:#e2dac0}
+button[aria-pressed=true]{background:var(--pine);color:#fffdf3;box-shadow:0 2px 4px #05221c1f}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce621e;outline-offset:4px}
+.hero{position:relative;isolation:isolate;background:#123f42;border-radius:23px;padding:27px 34px;color:#fffaf0;overflow:hidden}
+.hero .label{color:#eec984}
+.hero nav{background:#092f29;border-color:#618177;color:#f8fcf2}
+.hero button:hover{background:#276557}
+.hero button[aria-pressed=true]{background:var(--gold);color:#193831}
+.hero h1{margin:5px 0 10px}
+.hero p,.hero small{color:#d2e5d7}
+.hero p{font-size:16px}
+.sun{width:216px;position:absolute;z-index:-1;top:-37px;right:26%;opacity:.15}
+.numbers{margin:22px 0 0;padding-top:17px;border-top:1px solid #62847b}
+.numbers>div{flex:1;padding:0 0 0 4%;border-left:1px solid #62847b}
+.numbers>div:first-child{padding-left:0;border:none}
+.numbers b{display:block;font-size:clamp(29px,3.3vw,46px);font-family:var(--font);line-height:1.15;font-weight:400}
+.numbers div:nth-child(2) b,.numbers div:nth-child(4) b{color:#ffd37a}
+.sheet{background:var(--paper);padding:26px 33px;border-radius:22px;border:1px solid var(--rule);margin-top:19px;box-shadow:0 4px 10px #523a1504}
+.sheet .label{color:var(--rust);margin-bottom:5px}
+.sheet p{color:var(--muted);max-width:79ch;margin:10px 0}
+.head{flex-wrap:wrap}
+.badge{color:var(--pine);background:#e2eee1;display:inline-block;border-radius:7px;padding:6px 9px}
+
+.line,.pair,.actions,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:1.13fr 1fr;gap:22px;margin:17px 0;align-items:stretch}
+.detail{background:#f0f2e9;padding:19px;border-radius:14px;min-width:0}
+.detail p,details p{font-size:15px;margin-bottom:0}
+.metric{font:normal 39px/1.2 var(--font);letter-spacing:-.02em}
+.badge.off{background:#fae5da;color:#883c27}
+.mono{font:600 15px/1.4 var(--mono)}
+.note{background:#fcf1d7;border-left:4px solid #d79526;border-radius:3px 9px 9px 3px;padding:13px 15px;margin:13px 0 0;font-size:15px}
+.wave{display:block;width:100%;margin:1px auto 9px}
+#clockcard{background:#173d3b;color:#f9f7ee;display:flex;flex-direction:column;justify-content:space-evenly}
+#clockcard .label{color:#ffd86f}
+#clockcard small{color:#d4e3d9}
+.events{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.events button{padding:10px 6px;background:#325650;border:1px solid #528074;color:#fff9ed;border-radius:8px;font:600 16px var(--mono)}
+.events button[aria-pressed=true]{background:#ffcf65;color:#173d37;border-color:#ffcf65}
+#eventInfo{padding-top:10px;min-height:48px}
+#rail{height:16px;background:#dfe4d4;position:relative;border-radius:6px;margin:18px 0 8px}
+#rail i{position:absolute;top:-6px;bottom:-6px;left:50%;border-right:2px dashed #963720}
+#rail span{display:block;background:#368171;height:100%;border-radius:6px}
+input[type=range]{accent-color:#185547;width:100%;margin:16px 0 10px}
+.actions{justify-content:start;gap:7px}
+.btn{padding:8px 12px;background:#edeadb;border:1px solid #d8d6c4;border-radius:8px;font-weight:600;font-size:14px}
+.btn:hover{background:#ffe3ac}
+.routes{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin-top:18px}
+.routes button{background:#f0efe6;border:1px solid #d3d9cb;border-radius:8px;padding:10px 0;font:600 16px var(--mono)}
+.routes button[aria-pressed=true]{background:var(--pine);color:white;box-shadow:inset 0 -4px var(--gold)}
+.routes button:hover{border-color:#317662}
+.segs button{display:block;width:100%;padding:11px;background:none;text-align:left;border:1px solid transparent;border-radius:10px}
+.segs button[aria-pressed=true]{background:#f6f3e6;color:var(--ink);border-color:#d8cba8;box-shadow:none}
+.segs button:hover{background:#eeefe5}
+.track{margin-top:8px;height:15px;border-radius:5px;overflow:hidden;background:repeating-linear-gradient(125deg,#edf1e8 0 5px,#d8dfd1 5px 9px)}
+.track i{height:100%;display:block}.scan{background:#267666}.restore{background:#e99e47}
+.legend{justify-content:start;margin:8px 10px;font-size:14px;gap:16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.line strong{font-weight:600}
+#cold{font:normal 25px var(--font);margin-top:12px}
+details{border-top:1px solid var(--rule);margin-top:17px;padding-top:14px}
+summary{font-weight:620;cursor:pointer}
+.small{font-size:14px;color:var(--muted)}
+@media(max-width:960px){.hero .flex{align-items:flex-start;flex-direction:column}.sun{right:0}.sheet{padding:21px}.detail{padding:14px}.pair{gap:12px}.line{gap:6px}}
+@media(max-width:790px){
+ header{padding:14px 3px}footer{align-items:start;flex-direction:column}.hero,.sheet{padding:19px}.sheet{margin-top:13px}
+ .head nav{width:100%}nav button{padding:10px 10px;flex:1}.pair{grid-template-columns:1fr}
+ .numbers{flex-wrap:wrap;row-gap:14px;margin-top:14px;padding-top:13px}
+ .numbers>div{flex:0 0 50%}.numbers>div:nth-child(3){padding-left:0;border:none}
+ .numbers b{font-size:33px}.routes{grid-template-columns:repeat(8,1fr)}
+ .metric{font-size:32px}.line{gap:6px}
+}
+@media(max-width:440px){
+ header strong{font-size:11px}header .label{font-size:10px;text-align:right}
+ main,header,footer{width:96%}.hero,.sheet{padding:17px 14px;border-radius:15px}.numbers small{font-size:13px}
+ nav button{font-size:14px;padding:10px 8px}.label{font-size:11px}.detail{padding:13px}.segs button{font-size:13px;padding:10px 8px}
+ .mono{font-size:14px}.btn{font-size:13px;padding:8px 10px}.legend{font-size:13px;gap:9px}.events button{padding:8px 5px;font-size:14px}
+}
+</style></head><body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#15463d" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h24M1 13h24M1 19h24M7 1v24M13 1v24M19 1v24"/><rect x="4" y="4" width="18" height="18" rx="4" fill="#f7c15b"/><ellipse cx="13" cy="13" rx="3.6" ry="6.2" transform="rotate(24 13 13)" fill="#15463d"/></g></svg>PECAN / Ember Core</strong><span class="label">One lane · 16 routes</span></header>
+<main>
+<section class="hero">
+<svg class="sun" viewBox="-100 -100 200 200" aria-hidden="true" fill="#ffcf67" id="flower"></svg>
+<div class="flex">
+<div><div class="label">Startup experiment &nbsp; / &nbsp; 512 tick limit</div>
+<h1>Quarter Turn</h1><p>One lane and the same 192-byte guide. Two clocks, a quarter period apart.</p></div>
+<nav id="format" aria-label="Reader format"><button>Compact · 32</button><button>General · 33</button></nav>
+</div>
+<div class="numbers" aria-live="polite">
+<div><small>Two-edge reply</small><b id="before"></b></div>
+<div><small>Four-phase reply</small><b id="ready"></b></div>
+<div><small>Private steps</small><b id="reply"></b></div>
+<div><small><span id="ms">Ticks to spare</span></small><b id="margin"></b></div>
+</div></section>
+
+<section class="sheet">
+<div class="head"><div><div class="label">01 &nbsp; / &nbsp; Measured schedules</div><h2>Four chances to step</h2></div>
+<nav id="mode" aria-label="Time budget"><button>Shared deadline</button><button>Separate deadlines</button></nav></div>
+<p>Clock I sets the reply tick. Clock Q follows a quarter period later. Each edge advances the same lane. Only a rise of I can release an answer.</p>
+<div class="pair">
+<div class="detail" id="clockcard">
+<div class="label">One primary period · tap an edge</div>
+<svg id="wave" class="wave" role="img" aria-label="Primary and quarter-period-shifted square waves" viewBox="0 0 440 144"></svg>
+<div class="events" id="events" role="group" aria-label="Clock event"><button>I ↑</button><button>Q ↑</button><button>I ↓</button><button>Q ↓</button></div>
+<small id="eventInfo" aria-live="polite"></small>
+</div>
+<div class="detail">
+<div class="line"><span class="label">Four-phase result</span><span id="pass" class="badge"></span></div>
+<div class="metric" id="outcome"></div>
+<p id="measure"></p><p id="periods"></p>
+<div id="rail" aria-label="Reply on a scale of 1,024 ticks, with tick 512 marked"><i></i><span></span></div>
+<div class="line small"><span>0</span><span>512 limit</span><span>1,024</span></div>
+</div></div>
+<div id="saving" class="note" aria-live="polite"></div>
+<details><summary>How does an owner get permission to speak?</summary><p>The reader recovers a saved word and checks that the binding has stayed intact. The result waits for a fresh rise of I. The gate then arms on neutral inputs. The first immediately approved request gets its reply nine rises after arming. The gate can still veto the reply on that last rise.</p></details>
+</section>
+
+<section class="sheet" id="shared">
+<div class="head"><div><div class="label">02 &nbsp; / &nbsp; Inside the shared deadline</div><h2>Which tasks peak together?</h2></div>
+<button id="worst" class="btn">Find the limit</button></div>
+<p>Each door has three sections. These are the deepest positions in each section. Choose one, then remove a single private step. The striped area is time it can spare.</p>
+<div id="routes" class="routes" role="group" aria-label="Select one of sixteen routes"></div>
+<div class="pair"><div><div id="sections" class="segs" role="group" aria-label="Deepest word in each section"></div>
+<div class="legend"><span><i class="scan"></i>Scan</span><span><i class="restore"></i>Recovery</span><span id="limit"></span></div></div>
+<div class="detail">
+<div class="line"><b id="id" class="mono"></b><span class="badge" id="door"></span></div>
+<p id="sum"></p>
+<nav id="cut" aria-label="Remove one private step"><button>Full</button><button>One step short</button></nav>
+<div id="cold" aria-live="polite"></div><p id="why"></p>
+</div></div>
+<div class="note" id="budget"></div>
+</section>
+
+<section class="sheet">
+<div class="head"><div><div class="label">03 &nbsp; / &nbsp; A delayed second clock</div><h2>What if Q starts late?</h2></div><span class="badge">Shared deadline</span></div>
+<p>Let the primary clock run alone before the second joins it. Each setting replays a measured digital test on the same saved word. The number of private steps stays fixed.</p>
+<div class="pair"><div>
+<div class="line"><label for="late"><b>Missing Q cycles</b></label><span id="qcount" class="mono"></span></div>
+<input type="range" min="0" max="81" value="0" id="late">
+<div class="actions"><button class="btn" id="on">On time</button><button class="btn" id="last">Last pass</button><button class="btn" id="miss">First miss</button><button class="btn" id="off">No Q</button></div>
+<p id="cross"></p></div>
+<div class="detail">
+<div class="line"><span id="out" class="metric"></span><span id="latePass" class="badge"></span></div><p id="lateText"></p>
+</div></div>
+<details><summary>What did the second clock cost?</summary>
+<p id="cost"></p><p id="speed"></p><p>The experiments use ideal, nonoverlapping clock edges. Physical phase alignment, reset timing, power and propagation delays still need hardware measurements.</p></details>
+</section></main>
+<footer><span>PECAN · Digital simulation, one lane</span><span>Offline lab &nbsp; / &nbsp; 27 Dec 2026</span></footer>
+<script>
+const data=[{"bits":32,"new":[{"reply":952,"ready":943,"private_steps":1882,"capture":942},{"reply":482,"ready":473,"private_steps":1882,"capture":472}],"old":[{"reply":1020,"ready":1011,"private_steps":2018,"capture":1010},{"reply":516,"ready":507,"private_steps":2018,"capture":506}],"peak":1852,"budget":1988,"rows":[{"id":62846535,"scan":1060,"peak":719,"pad":73,"valid":1,"short":1,"type":4,"answer":65535},{"id":78917517,"scan":1056,"peak":702,"pad":94,"valid":1,"short":1,"type":4,"answer":65535},{"id":192890739,"scan":1082,"peak":682,"pad":88,"valid":1,"short":1,"type":4,"answer":65535},{"id":196039051,"scan":1033,"peak":682,"pad":137,"valid":1,"short":1,"type":4,"answer":65535},{"id":238628656,"scan":1067,"peak":466,"pad":319,"valid":1,"short":1,"type":4,"answer":65535},{"id":312106959,"scan":1114,"peak":420,"pad":318,"valid":1,"short":1,"type":4,"answer":65535},{"id":459725452,"scan":1010,"peak":299,"pad":543,"valid":1,"short":1,"type":5,"answer":65535},{"id":665437099,"scan":1228,"peak":409,"pad":215,"valid":1,"short":1,"type":5,"answer":65535},{"id":983315954,"scan":1011,"peak":521,"pad":320,"valid":1,"short":1,"type":5,"answer":65535},{"id":1361515464,"scan":986,"peak":716,"pad":150,"valid":1,"short":1,"type":5,"answer":65535},{"id":1387229714,"scan":1134,"peak":718,"pad":0,"valid":1,"short":0,"type":5,"answer":65535},{"id":2376775861,"scan":1135,"peak":671,"pad":46,"valid":1,"short":1,"type":5,"answer":65535},{"id":2430534792,"scan":997,"peak":344,"pad":511,"valid":1,"short":1,"type":5,"answer":65535},{"id":2548811399,"scan":1199,"peak":546,"pad":107,"valid":1,"short":1,"type":5,"answer":65535},{"id":2770368453,"scan":976,"peak":719,"pad":157,"valid":1,"short":1,"type":5,"answer":65535},{"id":2851912303,"scan":950,"peak":678,"pad":224,"valid":1,"short":1,"type":5,"answer":65535},{"id":3203212807,"scan":1068,"peak":671,"pad":113,"valid":1,"short":1,"type":5,"answer":65535},{"id":3258492174,"scan":996,"peak":595,"pad":261,"valid":1,"short":1,"type":5,"answer":65535},{"id":3344311361,"scan":976,"peak":723,"pad":153,"valid":1,"short":1,"type":5,"answer":65535},{"id":3526078109,"scan":1018,"peak":673,"pad":161,"valid":1,"short":1,"type":5,"answer":65535},{"id":3563182810,"scan":1089,"peak":717,"pad":46,"valid":1,"short":1,"type":5,"answer":65535},{"id":3581241232,"scan":1063,"peak":671,"pad":118,"valid":1,"short":1,"type":5,"answer":65535},{"id":3662129688,"scan":917,"peak":677,"pad":258,"valid":1,"short":1,"type":5,"answer":65535},{"id":3702134122,"scan":1019,"peak":679,"pad":154,"valid":1,"short":1,"type":5,"answer":65535},{"id":3825607972,"scan":947,"peak":636,"pad":269,"valid":1,"short":1,"type":7,"answer":65535},{"id":3933114077,"scan":941,"peak":627,"pad":284,"valid":1,"short":1,"type":7,"answer":65535},{"id":3999453758,"scan":951,"peak":598,"pad":303,"valid":1,"short":1,"type":7,"answer":65535},{"id":4013935375,"scan":881,"peak":67,"pad":904,"valid":1,"short":1,"type":7,"answer":65535},{"id":4030706501,"scan":1019,"peak":318,"pad":515,"valid":1,"short":1,"type":7,"answer":65535},{"id":4059058160,"scan":986,"peak":519,"pad":347,"valid":1,"short":1,"type":7,"answer":65535},{"id":4070612745,"scan":886,"peak":35,"pad":931,"valid":1,"short":1,"type":6,"answer":65535},{"id":4108805776,"scan":1218,"peak":318,"pad":316,"valid":1,"short":1,"type":7,"answer":65535},{"id":4122888011,"scan":1146,"peak":67,"pad":639,"valid":1,"short":1,"type":7,"answer":65535},{"id":4122969526,"scan":1073,"peak":487,"pad":292,"valid":1,"short":1,"type":8,"answer":65535},{"id":4123667159,"scan":1089,"peak":649,"pad":114,"valid":1,"short":1,"type":8,"answer":65535},{"id":4129039467,"scan":1061,"peak":703,"pad":88,"valid":1,"short":1,"type":8,"answer":65535},{"id":4129943183,"scan":1126,"peak":703,"pad":23,"valid":1,"short":1,"type":8,"answer":65535},{"id":4138042219,"scan":1051,"peak":703,"pad":98,"valid":1,"short":1,"type":8,"answer":65535},{"id":4149304315,"scan":1081,"peak":712,"pad":59,"valid":1,"short":1,"type":8,"answer":65535},{"id":4150963735,"scan":1022,"peak":721,"pad":109,"valid":1,"short":1,"type":8,"answer":65535},{"id":4169195935,"scan":1039,"peak":721,"pad":92,"valid":1,"short":1,"type":8,"answer":65535},{"id":4178422159,"scan":1016,"peak":721,"pad":115,"valid":1,"short":1,"type":8,"answer":65535},{"id":4193014975,"scan":1131,"peak":721,"pad":0,"valid":1,"short":0,"type":8,"answer":65535},{"id":4200728452,"scan":1117,"peak":1,"pad":734,"valid":1,"short":1,"type":8,"answer":65535},{"id":4200911933,"scan":1007,"peak":1,"pad":844,"valid":1,"short":1,"type":8,"answer":65535},{"id":4201053088,"scan":1159,"peak":1,"pad":692,"valid":1,"short":1,"type":8,"answer":65535},{"id":4201141338,"scan":1259,"peak":1,"pad":592,"valid":1,"short":1,"type":8,"answer":65535},{"id":4201264338,"scan":879,"peak":1,"pad":972,"valid":1,"short":1,"type":8,"answer":65535}],"clock":{"bits":32,"last":59,"tests":[[0,1882,473,482],[1,1882,473,482],[2,1882,474,483],[3,1882,474,483],[4,1882,475,484],[5,1882,475,484],[6,1882,476,485],[7,1882,476,485],[8,1882,477,486],[9,1882,477,486],[10,1882,478,487],[11,1882,478,487],[12,1882,479,488],[13,1882,479,488],[14,1882,480,489],[15,1882,480,489],[16,1882,481,490],[17,1882,481,490],[18,1882,482,491],[19,1882,482,491],[20,1882,483,492],[21,1882,483,492],[22,1882,484,493],[23,1882,484,493],[24,1882,485,494],[25,1882,485,494],[26,1882,486,495],[27,1882,486,495],[28,1882,487,496],[29,1882,487,496],[30,1882,488,497],[31,1882,488,497],[32,1882,489,498],[33,1882,489,498],[34,1882,490,499],[35,1882,490,499],[36,1882,491,500],[37,1882,491,500],[38,1882,492,501],[39,1882,492,501],[40,1882,493,502],[41,1882,493,502],[42,1882,494,503],[43,1882,494,503],[44,1882,495,504],[45,1882,495,504],[46,1882,496,505],[47,1882,496,505],[48,1882,497,506],[49,1882,497,506],[50,1882,498,507],[51,1882,498,507],[52,1882,499,508],[53,1882,499,508],[54,1882,500,509],[55,1882,500,509],[56,1882,501,510],[57,1882,501,510],[58,1882,502,511],[59,1882,502,511],[60,1882,503,512],[61,1882,503,512],[62,1882,504,513],[63,1882,504,513],[64,1882,505,514],[65,1882,505,514],[66,1882,506,515],[67,1882,506,515],[68,1882,507,516],[69,1882,507,516],[70,1882,508,517],[71,1882,508,517],[72,1882,509,518],[73,1882,509,518],[74,1882,510,519],[75,1882,510,519],[76,1882,511,520],[77,1882,511,520],[78,1882,512,521],[79,1882,512,521],[80,1882,513,522],[-1,1882,943,952]]},"regs":[13344,26464],"example":339781956,"points":90336},{"bits":33,"new":[{"reply":944,"ready":935,"private_steps":1866,"capture":934},{"reply":478,"ready":469,"private_steps":1866,"capture":468}],"old":[{"reply":976,"ready":967,"private_steps":1929,"capture":966},{"reply":494,"ready":485,"private_steps":1929,"capture":484}],"peak":1833,"budget":1896,"rows":[{"id":139799553,"scan":1067,"peak":728,"pad":38,"valid":1,"short":1,"type":4,"answer":65535},{"id":561957121,"scan":1050,"peak":420,"pad":363,"valid":0,"short":0,"type":4,"answer":-1},{"id":749490012,"scan":994,"peak":345,"pad":494,"valid":1,"short":1,"type":5,"answer":65535},{"id":1058200280,"scan":963,"peak":417,"pad":453,"valid":1,"short":1,"type":5,"answer":65535},{"id":1570440121,"scan":963,"peak":547,"pad":323,"valid":1,"short":1,"type":5,"answer":65535},{"id":2379072984,"scan":967,"peak":720,"pad":146,"valid":1,"short":1,"type":5,"answer":65535},{"id":2660866697,"scan":1110,"peak":723,"pad":0,"valid":1,"short":0,"type":5,"answer":65535},{"id":3802098169,"scan":1021,"peak":671,"pad":141,"valid":1,"short":1,"type":5,"answer":65535},{"id":3882847328,"scan":979,"peak":408,"pad":446,"valid":1,"short":1,"type":5,"answer":65535},{"id":4033510734,"scan":980,"peak":596,"pad":257,"valid":1,"short":1,"type":5,"answer":65535},{"id":4195690761,"scan":980,"peak":719,"pad":134,"valid":1,"short":1,"type":5,"answer":65535},{"id":4628535115,"scan":1006,"peak":671,"pad":156,"valid":1,"short":1,"type":5,"answer":65535},{"id":4649629665,"scan":742,"peak":369,"pad":722,"valid":1,"short":1,"type":5,"answer":65535},{"id":4671785369,"scan":726,"peak":545,"pad":562,"valid":1,"short":1,"type":5,"answer":65535},{"id":4734801933,"scan":607,"peak":718,"pad":508,"valid":1,"short":1,"type":5,"answer":65535},{"id":4769633669,"scan":868,"peak":723,"pad":242,"valid":1,"short":1,"type":5,"answer":65535},{"id":4951400417,"scan":1029,"peak":673,"pad":131,"valid":1,"short":1,"type":5,"answer":65535},{"id":4988505118,"scan":1064,"peak":717,"pad":52,"valid":1,"short":1,"type":5,"answer":65535},{"id":5071714856,"scan":848,"peak":657,"pad":328,"valid":1,"short":1,"type":5,"answer":65535},{"id":5087451996,"scan":917,"peak":677,"pad":239,"valid":1,"short":1,"type":5,"answer":65535},{"id":5127456430,"scan":1019,"peak":679,"pad":135,"valid":1,"short":1,"type":5,"answer":65535},{"id":5529547193,"scan":863,"peak":786,"pad":184,"valid":1,"short":1,"type":7,"answer":65535},{"id":5911765619,"scan":867,"peak":777,"pad":189,"valid":1,"short":1,"type":7,"answer":65535},{"id":6156010849,"scan":876,"peak":748,"pad":209,"valid":1,"short":1,"type":7,"answer":65535},{"id":6317489765,"scan":907,"peak":468,"pad":458,"valid":1,"short":1,"type":7,"answer":65535},{"id":6436381883,"scan":921,"peak":669,"pad":243,"valid":1,"short":1,"type":7,"answer":65535},{"id":6794597973,"scan":925,"peak":468,"pad":440,"valid":1,"short":1,"type":7,"answer":65535},{"id":6796797723,"scan":959,"peak":1,"pad":873,"valid":0,"short":0,"type":6,"answer":-1},{"id":6990268848,"scan":818,"peak":487,"pad":528,"valid":1,"short":1,"type":8,"answer":65535},{"id":6991400995,"scan":955,"peak":649,"pad":229,"valid":1,"short":1,"type":8,"answer":65535},{"id":6992757863,"scan":920,"peak":649,"pad":264,"valid":1,"short":1,"type":8,"answer":65535},{"id":6998067142,"scan":903,"peak":703,"pad":227,"valid":1,"short":1,"type":8,"answer":65535},{"id":7001392574,"scan":922,"peak":703,"pad":208,"valid":1,"short":1,"type":8,"answer":65535},{"id":7010470973,"scan":890,"peak":703,"pad":240,"valid":1,"short":1,"type":8,"answer":65535},{"id":7021986678,"scan":923,"peak":721,"pad":189,"valid":1,"short":1,"type":8,"answer":65535},{"id":7030692270,"scan":937,"peak":721,"pad":175,"valid":1,"short":1,"type":8,"answer":65535},{"id":7050510558,"scan":936,"peak":721,"pad":176,"valid":1,"short":1,"type":8,"answer":65535},{"id":7066195290,"scan":885,"peak":721,"pad":227,"valid":1,"short":1,"type":8,"answer":65535},{"id":7087747417,"scan":841,"peak":727,"pad":265,"valid":1,"short":1,"type":8,"answer":65535},{"id":7117794125,"scan":927,"peak":727,"pad":179,"valid":1,"short":1,"type":8,"answer":65535},{"id":7139473748,"scan":924,"peak":721,"pad":188,"valid":1,"short":1,"type":8,"answer":65535},{"id":7174152661,"scan":882,"peak":727,"pad":224,"valid":1,"short":1,"type":8,"answer":65535},{"id":7195442578,"scan":1035,"peak":574,"pad":224,"valid":1,"short":1,"type":8,"answer":65535},{"id":7195699328,"scan":1055,"peak":682,"pad":96,"valid":1,"short":1,"type":8,"answer":65535},{"id":7218183578,"scan":528,"peak":728,"pad":577,"valid":1,"short":1,"type":8,"answer":65535},{"id":7258596578,"scan":909,"peak":727,"pad":197,"valid":1,"short":1,"type":8,"answer":65535},{"id":7290678328,"scan":901,"peak":723,"pad":209,"valid":1,"short":1,"type":8,"answer":65535},{"id":7378834828,"scan":940,"peak":729,"pad":164,"valid":1,"short":1,"type":8,"answer":65535}],"clock":{"bits":33,"last":67,"tests":[[0,1866,469,478],[1,1866,469,478],[2,1866,470,479],[3,1866,470,479],[4,1866,471,480],[5,1866,471,480],[6,1866,472,481],[7,1866,472,481],[8,1866,473,482],[9,1866,473,482],[10,1866,474,483],[11,1866,474,483],[12,1866,475,484],[13,1866,475,484],[14,1866,476,485],[15,1866,476,485],[16,1866,477,486],[17,1866,477,486],[18,1866,478,487],[19,1866,478,487],[20,1866,479,488],[21,1866,479,488],[22,1866,480,489],[23,1866,480,489],[24,1866,481,490],[25,1866,481,490],[26,1866,482,491],[27,1866,482,491],[28,1866,483,492],[29,1866,483,492],[30,1866,484,493],[31,1866,484,493],[32,1866,485,494],[33,1866,485,494],[34,1866,486,495],[35,1866,486,495],[36,1866,487,496],[37,1866,487,496],[38,1866,488,497],[39,1866,488,497],[40,1866,489,498],[41,1866,489,498],[42,1866,490,499],[43,1866,490,499],[44,1866,491,500],[45,1866,491,500],[46,1866,492,501],[47,1866,492,501],[48,1866,493,502],[49,1866,493,502],[50,1866,494,503],[51,1866,494,503],[52,1866,495,504],[53,1866,495,504],[54,1866,496,505],[55,1866,496,505],[56,1866,497,506],[57,1866,497,506],[58,1866,498,507],[59,1866,498,507],[60,1866,499,508],[61,1866,499,508],[62,1866,500,509],[63,1866,500,509],[64,1866,501,510],[65,1866,501,510],[66,1866,502,511],[67,1866,502,511],[68,1866,503,512],[69,1866,503,512],[70,1866,504,513],[71,1866,504,513],[72,1866,505,514],[73,1866,505,514],[74,1866,506,515],[75,1866,506,515],[76,1866,507,516],[77,1866,507,516],[78,1866,508,517],[79,1866,508,517],[80,1866,509,518],[-1,1866,935,944]]},"regs":[6689,13151],"example":538170886,"points":89568}];
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),hex=i=>i.toString(16).toUpperCase();
+const put=(id,x)=>$(id).textContent=x,range=n=>Array.from({length:n},(_,i)=>i);
+let format=0,kind='new',route=3,piece=1,short=false,eventId=0;
+$('flower').innerHTML=range(16).map(i=>'<ellipse cy="-63" rx="10" ry="33" transform="rotate('+i*22.5+')"/>').join('')+range(90).map(i=>'<circle cx="'+Math.sqrt(i)*3+'" r="1.9" transform="rotate('+i*137.508+')"/>').join('');
+function group(id,pick){
+  const bs=Array.from($(id).querySelectorAll('button'));
+  function mark(i){bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+  bs.forEach((b,i)=>b.onclick=()=>{mark(i);pick(i)});
+  mark(0);
+}
+function wave(){
+ const xs=[55,158,261,364],k=xs[eventId],y=[41,107,41,107][eventId];
+ $('wave').innerHTML='<rect x="'+(k-17)+'" y="6" width="34" height="132" rx="10" fill="#49675a"/>'+
+ xs.map(x=>'<path d="M'+x+' 6v132" stroke="#79948a" stroke-width="1.3" stroke-dasharray="2 5"/>').join('')+
+ '<g fill="#fefff6" font-family="monospace" font-size="18"><text x="7" y="45">I</text><text x="7" y="112">Q</text></g>'+
+ '<g fill="none" stroke-width="3.5" stroke-linejoin="round"><path d="M29 61H55V20H261V61H429" stroke="#b1ebce"/><path d="M29 128H158V87H364V128H429" stroke="#f6b46b"/></g>'+
+ '<circle cx="'+k+'" cy="'+y+'" r="8" fill="#ffd05d" stroke="#173d3b" stroke-width="2"/>';
+ Array.from($('events').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===eventId)));
+ put('eventInfo',['Step 1 · I rises. This is the only edge the output gate uses.','Step 2 · Q rises. The second bank records the next state.','Step 3 · I falls. A two-edge reader would be on its second step.','Step 4 · Q falls. The lane finishes its fourth update in one period.'][eventId]);
+}
+function badge(id,t){
+ const pass=t<512;
+ put(id,pass?'Inside limit':t===512?'At limit · miss':'Over limit');
+ $(id).classList.toggle('off',!pass);
+}
+function clocks(){
+ const a=data[format],r=a[kind],v=r[1],n=v.private_steps;
+ put('before',fmt(r[0].reply));put('ready',fmt(v.reply));put('reply',fmt(n));
+ put('margin',fmt(Math.abs(512-v.reply)));put('ms',v.reply<512?'Ticks to spare':'Ticks over limit');
+ put('measure','The private result is captured on rise '+v.capture+'. The gate arms on rise '+v.ready+'. Both clock designs did '+fmt(n)+' private steps.');
+ put('periods','Launch is rise 1. The four-phase reply spans '+(v.reply-1)+' full periods. With two edges it spans '+(r[0].reply-1)+'.');
+ put('outcome','Tick '+fmt(v.reply));badge('pass',v.reply);$('rail').lastElementChild.style.width=v.reply/10.24+'%';
+ put('saving','Sharing the deadline saves '+(a.old[0].private_steps-a.new[0].private_steps)+' private clock events. With four phases the reply moves from '+a.old[1].reply+' to '+a.new[1].reply+'. '+(format?'Both four-phase schedules clear the limit.':'The separate deadlines miss by four ticks.'));
+}
+function choose(){
+ const a=data[format],r=a.rows[route*3+piece];
+ Array.from($('routes').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===route)));
+ Array.from($('sections').children).forEach((b,j)=>{
+   const v=a.rows[3*route+j];b.setAttribute('aria-pressed',String(piece===j));
+   b.innerHTML='<span class="line"><b>Section '+(j+1)+'</b><span>'+fmt(v.scan)+' + '+fmt(v.peak)+' = <b>'+fmt(v.scan+v.peak)+'</b></span></span><span class="track"><i class="scan" style="width:'+100*v.scan/a.peak+'%"></i><i class="restore" style="width:'+100*v.peak/a.peak+'%"></i></span>';
+ });
+ put('limit',fmt(a.peak)+' step budget');
+ put('door','Door '+hex(route));put('id','ID '+fmt(r.id));
+ put('sum',fmt(r.scan)+' scan steps leave '+fmt(a.peak-r.scan-(short?1:0))+' for recovery. This position needs '+fmt(r.peak)+'.');
+ const ok=short?r.short:r.valid;
+ put('cold',!ok?'Silent · refused':r.answer===65535?'Recovered · HOLD':'Recovered · '+r.answer+(r.answer===1?' tray':' trays'));
+ put('why',!r.valid?'This position is reserved. Counting it keeps later numbers stable.':!ok?'The reader stops just before the match. It releases no owner or answer.':r.answer===65535?'The owner is valid. The possible histories disagree, so PECAN withholds the count.':'The approved answer agrees with the original reader.');
+ put('budget','The separate limits reserved '+fmt(a.budget)+' steps for scan and recovery. The largest measured sum is '+fmt(a.peak)+'. '+(format?'Door 2 contains the limiting example.':'Doors 3 and E tie for the limiting example. Both need the last step.'));
+}
+function find(){
+ const a=data[format],i=a.rows.findIndex(v=>v.pad===0);
+ route=Math.floor(i/3);piece=i%3;choose();
+}
+function delayed(){
+ const a=data[format],k=Number($('late').value),[n,work,arm,reply]=a.clock.tests[k];
+ put('qcount',n===-1?'Q off':String(n));
+ $('late').setAttribute('aria-valuetext',n===-1?'Q clock absent':n+' initial cycles missing');
+ put('out','Tick '+fmt(reply));badge('latePass',reply);
+ put('lateText','Word '+fmt(a.example)+' takes '+fmt(work)+' private steps. The gate arms on tick '+fmt(arm)+' and replies “3 trays, 1 spare” on tick '+fmt(reply)+'.');
+ put('cross','At '+a.clock.last+' missing cycles the answer lands on tick 511. One more puts it exactly on tick 512.');
+}
+function render(){
+ const a=data[format];clocks();find();delayed();wave();
+ put('cost','Temporary register bits rose from '+fmt(a.regs[0])+' to '+fmt(a.regs[1])+' in synthesis. Four banks share one arithmetic lane. Both configurations read the same 192 bytes.');
+ put('speed','To beat the two-edge reader in elapsed time, the primary clock in the four-phase design would need to run above '+(100*(a.new[1].reply-1)/(a.new[0].reply-1)).toFixed(2)+'% of the two-edge frequency. This assumes the same reset alignment.');
+}
+$('routes').innerHTML=range(16).map(i=>'<button aria-label="Door '+hex(i)+'">'+hex(i)+'</button>').join('');
+$('sections').innerHTML=range(3).map(i=>'<button aria-label="Section '+(i+1)+'"></button>').join('');
+Array.from($('routes').children).forEach((b,i)=>b.onclick=()=>{route=i;piece=0;choose()});
+Array.from($('sections').children).forEach((b,i)=>b.onclick=()=>{piece=i;choose()});
+Array.from($('events').children).forEach((b,i)=>b.onclick=()=>{eventId=i;wave()});
+$('worst').onclick=find;
+group('cut',i=>{short=Boolean(i);choose()});
+group('mode',i=>{kind=i?'old':'new';clocks()});
+group('format',i=>{format=i;$('late').value=0;render()});
+$('late').oninput=delayed;
+for(const id of ['on','last','miss','off'])$(id).onclick=()=>{$('late').value={on:0,last:data[format].clock.last,miss:data[format].clock.last+1,off:81}[id];delayed()};
+render();
+</script></body></html>
