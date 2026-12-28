@@ -41,6 +41,7 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/settle-01 | Pre-press agreement, delayed acceptance and continuing veto |
 | lab/gap-01 | Panel memory, continuous and windowed return paths, mapped comparisons |
 | lab/pilot-01 | Wire tests, late input faults, paired clocks, proofs and mapped gates |
+| lab/rails-01 | Two-wire decisions, delayed signals, matching inputs, proofs and gate counts |
 
 ## At the Click
 
@@ -89,6 +90,16 @@ Each version ran 1,084 trials for two recipients. Read `lab/pilot-01/runs/result
 The eight additional direct-link runs in `lab/pilot-01/twins/pair.txt` compare a real veto on a healthy path with a high fault on an otherwise good panel. Both refuse at 46. With clocks running, the broken line fails at 46.25. Stopping both link clocks keeps that test from taking place.
 
 Three inductive checks compare link behavior to an independent schedule. Two single-step checks cover the installed low and middle readers. Ten bounded witnesses and three deliberately falsified assertions check the controls. The latter are the expected SAT models in `port-1-1`, `port-2-2` and `port-3-3`. Eight cell mappings reproduced 290,110 noninitial bus samples each. The middle symbol assumes an external voltage window.
+
+## Opposite Day
+
+[Viewer](Opposite-Day.html) · [Decision rule](rails.md) · [Endpoints](rails_link.sv) · [Cases](rails_run.py) · [Monitor](rails_monitor.sv) · [Proofs](rails_proof.py) · [Mapping](rails_price.py)
+
+Each of three readers ran 766 schedules. Inspect `python3 -B replay.py --show lab/rails-01/run/summary.json`. In run 165, A sticks high while a real stop is arriving. The live reader blocks 11. The delayed guard sees A high and consults its old alarm. Both raise the alarm on the edge, but the delayed guard also starts the lamp. The next test at tick 46.25 identifies A. Each time unit in the logs is 0.05 tick.
+
+The 168 direct vetoes assume the underlying stop has reached both inputs. None slipped through the live check. The separate travel sweep deliberately violates that assumption. A 0.125-tick wire delay and a stuck partner can leave both old approval bits visible. The 24 missed stops in 224 travel cases are counts over this chosen grid.
+
+One inductive monitor checks an aligned digital link and two single-step checks cover the installed live and plain readers. Seven bounded witnesses and two intentionally false assertions exercise the controls. The FAIL labels for `port-1-1` and `port-0-2` are expected. All six gate mappings reproduced 267,336 noninitial bus samples each.
 
 ## Unresolved
 
