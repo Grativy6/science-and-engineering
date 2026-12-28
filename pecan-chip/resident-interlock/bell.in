@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Already Ringing · PECAN</title>
+__STYLE__
+<style>
+h1{font-size:clamp(38px,5.65vw,57px)}#tabs{display:flex;gap:5px}#tabs button{padding:8px 12px;min-height:36px}
+#choices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:12px 0}
+#choices label{min-width:0;display:grid;gap:4px;grid-template-columns:minmax(0,1fr)}select{min-width:0;width:100%}
+.panel h2{font-size:21px;color:var(--mint);margin-bottom:5px}.panel p{color:#d1e2e6;font-size:15px}
+.picker{display:grid;grid-template-columns:145px repeat(6,minmax(0,1fr));gap:7px;align-items:center;margin:13px 0;text-align:center}
+.picker label{text-align:left;color:#bfd5d8;font-size:14px}.picker button{min-width:0;padding:7px;border-color:#6a9194;background:#274755}
+.picker button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+.picker .level{background:#29505c;color:#cde8e2;font:600 15px/1.2 ui-monospace,monospace;padding:10px 1px;border-radius:6px}
+.level.false{color:#ffca92;background:#633e2b}.picker button.timed{outline:1px dashed #fff;outline-offset:1px}
+#equation{font-size:16px;color:var(--sea)}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.mini{font-size:14px;margin:8px 0 12px;color:var(--muted)}
+#aside{margin:4px 0 19px;max-width:92ch}
+#result .bar{font-size:14px}#found{margin-top:8px}.sample{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin-top:14px}
+#bytecontrols{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#bytecontrols button{font:600 16px/1.2 ui-monospace,monospace}
+#matrix{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;align-items:center;text-align:center}
+#matrix b{font:600 13px/1.3 ui-monospace,monospace;color:#aec9cc}
+#matrix span{font:600 13px/1.3 ui-monospace,monospace;background:#2e515b;border-radius:5px;padding:7px 0;color:#c7d9da}
+#matrix .on{background:var(--mint);color:var(--ink)}#matrix .target{outline:2px solid var(--peach)}
+#reader h3{font-size:19px;margin:8px 0 12px}#reader p{margin:8px 0}
+#reader .mini{font-size:14px}#readers strong{font-size:23px}
+#byte{font-size:25px;letter-spacing:.09em;color:var(--peach)}
+#owner{font-size:14px;color:#ffd4a7;margin-top:12px}
+@media(max-width:670px){.picker{grid-template-columns:95px repeat(6,minmax(0,1fr));gap:4px}.picker label{font-size:12px}.picker button{padding:6px 1px}.sample{grid-template-columns:1fr}.picker .level{font-size:13px}#choices{gap:7px}#choices label{font-size:12px}#choices select{font-size:13px;padding:7px 4px}#result .bar{font-size:13px}#readers strong{font-size:20px}}
+@media(max-width:410px){.picker{grid-template-columns:repeat(6,minmax(0,1fr))}.picker label{grid-column:1/-1;font-weight:640}#choices label small{font-size:10px}.panel{padding:13px}#tabs button{padding:6px 9px}#matrix span{font-size:12px}}
+</style></head>
+<body><main>
+<nav aria-label="PECAN bench"><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="../still-ember/Still-Ember.html">Identity</a><a href="One-Button.html">Button</a><a href="One-Borrowed-Piece.html">Writer</a><a href="When-the-Post-Comes.html">Post</a><strong>Blink</strong></div></nav>
+<header class="title"><h1>Already Ringing</h1><div id="tabs"><button>Contact</button><button>Identity</button></div></header>
+<section id="signal">
+<p class="intro">The owner allows a blink after the next ring. The contact is already high when the chip wakes. Can a circuit invent a ring just by starting at zero?</p>
+<div id="quick" class="row"><button>Already high</button><button>New ring</button><button>Too late</button><button>Quiet</button></div>
+<div id="choices">
+<label><small>Local input u</small><select id="u"></select></label>
+<label><small>Local input v</small><select id="v"></select></label>
+<label><small>Owner allows</small><select id="to"><option>Person A</option><option>Person B</option></select></label>
+</div>
+<div class="head"><b>Resident decision</b><code id="equation"></code></div>
+<section class="panel">
+<h2>Six clocks before launch</h2>
+<p>Tap any contact sample. 1 means high. The reader sees a sample two clocks later. Outlined samples arrive at or after launch.</p>
+<div class="picker" id="plot"><label>Real contact</label><button></button><button></button><button></button><button></button><button></button><button></button></div>
+<div class="picker" id="good"></div><div class="picker" id="bad"></div>
+<p id="owner"></p></section>
+<div class="results" id="result" aria-live="polite"></div>
+<p id="aside"></p>
+<p class="mini">Both readers use the same grant, resident and button schedule. The owner presses once after the planned display time. The physical contact is a simulated input. The two sampled rows illustrate the timing. Each outcome below them is from a compiled circuit.</p>
+<details><summary>Where are the 8,192 tests?</summary><p>There are 64 contact patterns, 64 pairs of local features and two possible people. Each selection here reads a saved hardware result. The additional 74 scripted histories include power loss, helper substitutions, wrong cards, brief stops and unavailable sensors.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Reader</th><th>Storage bits</th><th>Cells A / B</th><th>Extra starts</th></tr></thead><tbody id="price"></tbody></table></div>
+<p>The shared timing memory captures genuine local withdrawals. A reset-to-high input supplies no artificial low sample, so a fresh low and a later high are still necessary. An old event replayed on the physical input itself remains indistinguishable from a new one.</p></details></section>
+<section id="identity" hidden>
+<p class="intro">All four policy bytes below give the same blink decision on every possible input. Pick a different byte and watch the idle output. It gives the loader one more observation.</p>
+<div id="bytecontrols"></div>
+<div class="sample">
+<div class="panel"><div class="row"><small>Image bits</small><code id="byte"></code></div>
+<div id="matrix" aria-label="64 actual blink decisions, rows u and columns v"></div>
+<p id="ownerhint" style="margin-top:14px">Green is a request. Orange outlines mark the only pair of tests that isolates this entire behavior class.</p></div>
+<div id="reader"><small id="name"></small><h3 id="formula"></h3>
+<p id="same"></p><p id="neutral"></p>
+<p class="mini">The first test uses u = 6 and v = 2. The second uses u = 7 and v = 3. Their answers are yes and no for exactly these four images.</p></div></div>
+<div id="readers" class="results" aria-live="polite"></div>
+<p id="found"></p>
+<details><summary>Why are the answers identical?</summary><p>The eight bits store four signed two-bit coefficients. The first and last are both added as constants. The pairs 0 and −1, −1 and 0, 1 and −2, and −2 and 1 all sum to −1. The middle coefficients are identical.</p><p>In this tiny example the idle output is also the first coefficient’s raw bits. Only E4 returns 00. A control that always supplies zero for idle hides this distinction. The intended hardware compares the whole loaded byte directly.</p></details>
+</section>
+<footer><a href="Before-the-Blink.html">Next experiment &middot; Before the Blink</a><a href="bell.md">Design and limits</a><a href="reports.md">Replay and evidence</a><a href="When-the-Post-Comes.html">Earlier invitation</a></footer>
+</main>
+<script>
+const data=__DATA__,$=s=>document.getElementById(s),show=(k,v)=>$(k).textContent=v;
+const tabs=[...$("tabs").children],buttons=[...$("plot").querySelectorAll("button")],quick=[...$("quick").children];
+const presets=[63,62,55,0];
+for(let name of ["u","v"])for(let i=0;i<8;i++)$(name).add(new Option(String(i),String(i)));
+$("u").value=4;$("v").value=1;
+let mask=63;
+function select(tab){tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===tab)));$("signal").hidden=tab!==0;$("identity").hidden=tab!==1}
+function render(){
+ const x=+$("u").value,y=+$("v").value,w=$("to").selectedIndex,index=w*4096+mask*64+x*8+y;
+ const samples=buttons.map((_,i)=>mask>>i&1),safe=+data.grid.high[index],zero=+data.grid.zero[index];
+ quick.forEach((e,i)=>e.setAttribute("aria-pressed",String(mask===presets[i])));
+ buttons.forEach((e,i)=>{e.textContent=samples[i];e.setAttribute("aria-pressed",String(!!samples[i]));e.setAttribute("aria-label","Contact "+(i+1)+", "+(samples[i]?"high":"low"));e.classList.toggle("timed",i>=4)});
+ for(let [id,title,pad] of [["good","Start high",1],["bad","Start low",0]]){
+   $(id).innerHTML="<label>"+title+"</label>"+[pad,pad,...samples.slice(0,4)].map((b,i)=>'<span class="level '+(!pad&&i<2?'false':'')+'">'+b+'</span>').join("");
+ }
+ const saw=samples.slice(0,4).join("").includes("01"),late=samples.join("").includes("01");
+ show("equation",x+" − 2 × "+y+" − 1 = "+(x-2*y-1)+(safe&1?" · Request":" · Quiet"));
+ show("owner",saw?"The reader saw low, then high, before launch.":late?"The new edge is too late for this launch.":"No fresh low-to-high transition reached the reader.");
+ function outcome(title,value,bad){
+  const start=!!(value&2);
+  return '<article class="'+(bad?'bad':'')+'"><small>'+title+'</small><strong>'+(start?"Blink for "+(w?"B":"A"):"Silent")+'</strong><div class="bar"><span>'+(start?"Grant spent":"Grant open")+'</span><code>'+(start?(w?"51402":"11402"):"01401")+"</code></div></article>";
+ }
+ $("result").innerHTML=outcome("High at reset",safe,false)+outcome("Zero at reset",zero,safe!==zero);
+ show("aside",!(safe&1)?"The resident stays quiet. A permitted event cannot create a request on its behalf.":safe!==zero?"The low-start control supplies an initial low that came from its own empty registers. It spends a grant on a transition the protected reader never observed.":safe&2?"Both readers admit the new ring. The local press approves the blink for the selected person.":"Neither reader can spend this grant. Try a high sample earlier in the first four positions.");
+}
+const options=[...data.score.aliases].reverse(),hex=x=>x.toString(16).toUpperCase().padStart(2,"0");
+function identity(n){
+ const fields=data.score.fields[data.score.aliases.indexOf(n)],on=n===228;
+ [...$("bytecontrols").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(options[i]===n)));
+ show("byte",n.toString(2).padStart(8,"0"));show("name","Policy "+hex(n)+" · Signed coefficients");
+ show("formula","("+fields[0]+") + u − 2v + ("+fields[3]+")");
+ const bits=BigInt("0x"+data.score.truth[n]),old=BigInt("0x"+data.score.truth[228]);
+ let grid="<b>u/v</b>"+Array.from({length:8},(_,j)=>"<b>"+j+"</b>").join(""),match=0;
+ for(let u=0;u<8;u++){grid+="<b>"+u+"</b>";for(let v=0;v<8;v++){
+   const i=BigInt(u*8+v),b=Number((bits>>i)&1n);
+   match+=Number(b===Number((old>>i)&1n));
+   grid+='<span class="'+(b?"on ":"")+((u===6&&v===2)||(u===7&&v===3)?"target":"")+'">'+b+"</span>";
+ }}
+ $("matrix").innerHTML=grid;show("same",match+" of 64 decisions match E4.");
+ show("neutral","Idle returns "+(n&3).toString(2).padStart(2,"0")+(on?". That is the enrolled value.":". The loader expects 00."));
+ const auth=(title,key)=>{
+   const live=data.load[key].released.includes(n);
+   return '<article class="'+(!on&&live?"bad":"")+'"><small>'+title+'</small><strong>'+(live?"Blink released":"Blocked")+'</strong><p>'+(live?"After a fresh press":"Before the review")+"</p></article>";
+ };
+ $("readers").innerHTML=auth("Exact image", "exact")+auth("Behavior + forced idle","fixed");
+ show("found",on?"The enrolled byte passes both checks. Try a different byte.":"A second behavior-based control still blocks this image when the actual idle output is visible. The control on the right masks idle with a constant zero, so it loses the distinction.");
+}
+options.forEach(n=>{const b=document.createElement("button");b.textContent=hex(n);b.onclick=()=>identity(n);$("bytecontrols").append(b)});
+const labels=["Compact","Explicit validity","Zero-filled control"];
+$("price").innerHTML=labels.map((n,i)=>{const q=data.costs["installed_bell"+i];return "<tr>"+[n,q[0][0],q.map(v=>v[1]).join(" / "),data.counts[["high","valid","zero"][i]].extra].map(x=>"<td>"+x+"</td>").join("")+"</tr>"}).join("");
+tabs.forEach((b,i)=>b.onclick=()=>select(i));quick.forEach((q,i)=>q.onclick=()=>{mask=presets[i];render()});
+buttons.forEach((b,i)=>b.onclick=()=>{mask^=1<<i;render()});
+document.querySelectorAll("select").forEach(s=>s.onchange=render);identity(228);select(0);render();
+</script></body></html>

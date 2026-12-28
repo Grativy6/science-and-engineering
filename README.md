@@ -56,6 +56,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 03 · [PECAN](pecan-chip/README.md)
 
+[**Who asked for the blink?**](pecan-chip/resident-interlock/README.md) · Try twenty hardware simulations in the [resident bench](pecan-chip/resident-interlock/Bench.html). A helper can change the draft. Can the owner still recognize the exact request?
+
 [**May I Ask?**](ember-core/may-i-ask/README.md) · Connect a model to the reader. Can rounding change what appears after you withdraw permission?
 
 [**The Last Word**](pecan-chip/the-last-word/README.md) · Move a household between readers. What happens if the old reader comes back? [Download the lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-last-word/The-Last-Word.html) · [Why the interlock matters](pecan-chip/the-last-word/design.md)

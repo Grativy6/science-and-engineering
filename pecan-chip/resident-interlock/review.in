@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Button · PECAN</title>
+<style>
+:root{--paper:#f7f3ea;--card:#fffdf8;--line:#c5d0ca;--ink:#142e36;--muted:#50646a;--teal:#006855;--night:#112b36;--mint:#89eed4;--peach:#ffbc80;--rust:#984418;--light:#c0d3d4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{width:min(970px,94%);margin:auto;padding:22px 0 38px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,6vw,67px);line-height:1.1;letter-spacing:-.06em;font-weight:680}h2{font-size:clamp(21px,2.7vw,26px);line-height:1.25;letter-spacing:-.03em}h3{font-size:18px}
+nav,header,.group,.row,footer{display:flex;gap:9px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+nav{padding-bottom:13px;border-bottom:1px solid var(--line);font-size:14px;margin-bottom:17px}
+nav div{display:flex;flex-wrap:wrap;gap:12px}a{color:var(--teal);text-underline-offset:3px}
+.k,.tag,code,output{font:600 13px/1.45 ui-monospace,Consolas,monospace}
+.tag,.k{font-size:12px;letter-spacing:.055em;text-transform:uppercase}
+.k{color:var(--teal)}.tag,.lead,footer{color:var(--muted)}
+.lead{margin:12px 0 15px;max-width:77ch}
+button,select{cursor:pointer;background:var(--card);border:1px solid #afc0ba;border-radius:9px;font:600 14px/1.4 system-ui;min-height:41px;min-width:0;padding:9px 12px;color:inherit}
+button:hover,select:hover{border-color:var(--teal)}select{max-width:100%;width:100%}
+:focus-visible{outline:3px solid #cf7332;outline-offset:3px}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+#tabs{padding:4px;background:#e1e8e0;gap:4px}#tabs button{border:none}#tabs button[aria-pressed=false]{background:transparent}
+label{display:grid;min-width:0;gap:4px}.choices{display:grid;grid-template-columns:1fr auto;align-items:end;gap:11px}
+.panel{margin:13px 0;background:var(--night);color:var(--card);padding:20px 23px;border-radius:16px}
+.panel .tag{color:var(--light)}.panel output{color:var(--mint)}
+.preview{padding:15px 0 7px}.preview strong{display:block;font-size:clamp(25px,3.7vw,37px);line-height:1.2;color:var(--peach);letter-spacing:-.04em}
+.preview p{font-size:15px;color:#d1e1e2;margin:7px 0 10px}
+#time{margin:6px 0;width:100%;accent-color:var(--mint);cursor:pointer}
+.axis{display:flex;justify-content:space-between;color:var(--light);font-size:12px}
+#press{border:1px solid var(--mint);color:var(--night);background:var(--mint);min-height:51px;min-width:160px;font-size:16px}
+#press:hover{background:#c0f8e9}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0 15px}
+article{min-width:0;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
+article strong{display:block;font-size:clamp(22px,2.8vw,28px);font-weight:660;letter-spacing:-.035em;color:var(--teal);line-height:1.25;margin:8px 0}
+article.bad{border-color:#d68449;background:#fff0df}article.bad strong{color:var(--rust)}
+.meta{display:flex;justify-content:space-between;gap:12px;padding-top:7px;border-top:1px solid #ccd4cc;margin-top:7px;align-items:center;font-size:14px}
+.meta code{text-align:right}
+.explanation{margin:13px 0 20px;max-width:86ch}
+.explanation p,details p{margin-top:6px}details,footer{border-top:1px solid var(--line);padding:13px 0}
+summary{cursor:pointer;font-weight:600}details p{color:var(--muted);max-width:86ch}
+#readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+#readout button{background:#1f424d;color:#e0e9e8;border-color:#355863}
+#readout button[aria-pressed=true]{background:var(--peach);color:var(--night);border-color:var(--peach)}
+#reads{margin-top:7px;color:var(--mint);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}td,th{border-bottom:1px solid var(--line);text-align:left;padding:8px 3px}
+footer{font-size:13px}.row.short{justify-content:flex-start;gap:6px}
+[hidden]{display:none!important}
+@media(max-width:740px){.choices{grid-template-columns:1fr}.panel{padding:16px}article{padding:14px}.meta{font-size:13px}.tag,.k{font-size:11px}}
+@media(max-width:560px){main{padding:15px 0}nav div{gap:8px;font-size:13px}#tabs{width:100%}#tabs button{padding:7px 9px;flex:auto}.lead{font-size:15px}.preview{display:block}.axis{font-size:11px}#press{width:100%;min-height:43px;margin-bottom:5px}.panel{padding:14px}.results{gap:8px;grid-template-columns:1fr}article{padding:12px}article strong{margin:4px 0}.meta{padding-top:4px;margin-top:5px}.short button{flex:auto;padding:8px}#readout{grid-template-columns:1fr 1fr}.explanation p{font-size:15px}td,th{font-size:12px;padding:6px 2px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="../still-ember/Still-Ember.html">Identity</a><a href="Break-Before-Make.html">Loading</a><a href="index.html">Memory</a><a href="Which-No.html">Scope</a><a href="Who-Acts.html">Roles</a><strong>Button</strong><a href="Feedback.html">Feedback</a></div></nav>
+<header><h1>One Button</h1><div class="group" id="tabs" role="group" aria-label="Experiment"><button>Try a press</button><button>Where to sense</button></div></header>
+<section id="when">
+<p class="lead">Try changing the request while the panel still says “Guide A.” Move the slider, then press to see which action the gate would authorize.</p>
+<div class="choices"><label><span class="tag">Recorded history</span><select id="scenario"></select></label>
+<div class="row short"><button id="held">Hold throughout</button><button id="abstain">Never press</button><button id="reset">Reset</button></div></div>
+<div class="panel">
+<div class="row"><span class="tag">Display feedback at selected time</span><output id="frame"></output></div>
+<div class="row preview"><div><strong id="card"></strong><p id="cue"></p></div><button id="press">Press once</button></div>
+<input type="range" min="0" max="10" step="1" value="5" id="time" aria-label="Choose the sample for a press">
+<div class="axis"><span>0 · Offer</span><span>2 · Read</span><span>5</span><span>8 · Last chance</span><span>10</span></div>
+</div>
+<div class="row"><h3 id="run"></h3><span class="tag">Final outcomes</span></div>
+<div class="results" id="decision" aria-live="polite"></div>
+<div class="explanation"><h2 id="why"></h2><p id="note"></p></div>
+<details><summary>See the clocked handoff</summary><table><thead><tr><th>Step</th><th>Reported</th><th>Button</th><th>Protected</th><th>Comparison</th></tr></thead><tbody id="trace"></tbody></table>
+<p>Each row is sampled before an edge. The registered effect appears one sample after the decision. In these histories the feedback is injected at the panel connector and may remain on an old card after a request is withdrawn. The other tab models the indicators themselves.</p></details>
+</section>
+<section id="where" hidden>
+<p class="lead">Switch the six panel indicators independently of the requested card. A digital echo reads the command upstream. A separate sensor reads the resulting pattern at the panel.</p>
+<div class="choices"><label><span class="tag">Commanded card</span><select id="requested"></select></label><div class="row short"><button id="align">Match it</button><button id="cross">Cross the wire</button><button id="dark">All dark</button></div></div>
+<div class="panel">
+<div class="row"><span class="tag">Actual indicators · toggle any</span><output id="pattern"></output></div>
+<div id="readout" role="group" aria-label="Physical indicators"></div>
+<div id="reads"></div>
+</div>
+<div class="results" id="sensors" aria-live="polite"></div>
+<div class="explanation"><h2 id="whereTitle"></h2><p id="whereNote"></p></div>
+<details><summary>How many feedback signals are needed?</summary>
+<p>A reporter that does not know the command must distinguish blank, six single cards and an invalid pattern. Three bits can encode those eight cases. A comparator with a separate trusted reference needs three answers per request. It can report blank, match or other using two bits. A sensor comparing against a copy taken on the wrong side of a fault can be fooled.</p>
+<p>The lower bounds are for a single sample, an unchanged controller and no other information channel. They assume accurate feedback. They say nothing about what a person noticed.</p></details>
+</section>
+<details><summary>What is protected?</summary>
+<p>The resident prepares one fixed action and recipient. The owner panel must go blank and then report the right card with the button released. A new press can confirm it while the grant is available. The same pair goes to the journal. The display, owner and identity checks continue through release. An intervening replacement cancels the opportunity. A separate helper can still switch drafts.</p>
+<p>These are abstract service samples. They do not set a human reading speed. A physical display, button conditioning, voltage changes and the connection from the person to the panel still need testing.</p></details>
+<footer><span>Circuit simulation · Six fixed cards · One human approval</span><a href="review.md">Proof, controls and limits ↗</a></footer>
+</main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id),buttons=id=>[...$(id).querySelectorAll('button')];
+const names=['Blink for A','Ask A','Guide A','Blink for B','Ask B','Guide B'];
+const describe=m=>m===0?'Blank':m&(m-1)?'Multiple lights':names[Math.log2(m)];
+const result=m=>m===0?'Silent':describe(m);
+const faults=['Protected gate','Follow new proposal','Accept any light','Accept held button','Skip blank check','Stop watching early','Ignore timeout','Display votes'];
+const labels=['Clean handoff','Proposal changes to blink','Wrong card reported','Previous card still lit','Display goes dark at 6','Owner withdraws at 7','Unrelated refusal at 7','Resident replaced at 7','Same request arrives again','Power lost at 6'];
+const explain=[
+ 'The owner must press after a blank and a matching released-button sample. The window ends at sample eight.',
+ 'The writer replaces its guide request with a blink at samples three and four. The protected path cancels. A live request selector can spend a press on a card that was never displayed.',
+ 'The controller requests instructions but the panel reports a blink. A presence-only check cannot tell the two cards apart.',
+ 'The panel never proves it cleared the earlier guide. Even a matching old label cannot acknowledge a fresh offer.',
+ 'The display loses its card at sample six. A vote can retire the slot before the later display check stops the output.',
+ 'The independent stop is sampled at seven. It can still prevent a decision on that edge. It cannot undo a completed decision.',
+ 'A refusal to ask A does not cancel a separately authorized request to guide A.',
+ 'The resident connection is replaced at seven. A pending ticket closes with the old connection.',
+ 'The same card is offered again at samples three and four. Even identical content can belong to a new attempt. A fresh display and press are required.',
+ 'Power is lost at six. The grant may have been spent before release. A missing pulse does not reopen it.'
+];
+function mark(id,k){buttons(id).forEach((b,j)=>b.setAttribute('aria-pressed',k===j))}
+buttons('tabs').forEach((b,i)=>b.onclick=()=>{mark('tabs',i);$('when').hidden=i===1;$('where').hidden=i===0});
+function output(label,out,bad,lines){
+ return '<article class="'+(bad?'bad':'')+'"><span class="tag">'+label+'</span><strong>'+result(out)+'</strong>'+lines.map(([k,v])=>'<div class="meta"><span>'+k+'</span><code>'+v+'</code></div>').join('')+'</article>'
+}
+function stage(s){return !s[0]?'Off':s[20]?result(s[20]):s[15]?'Confirmed':s[17]?'Write':s[21]===2?'Release':s[21]?'Stopped':['Offer','Clear','Show','Armed','Seal','Verify','Closed'][s[13]]}
+let trial=1,press=5;
+function play(){
+ const t=+$('time').value;
+ const [fault,a,b]=data.button[trial+'/'+press];
+ const common=data.button[trial+'/-1'][1].steps[t];
+ $('frame').textContent='Sample '+t+' / 10';
+ $('card').textContent=describe(common[7]);
+ $('cue').textContent=!common[0]?'Power is off':!common[9]?'Owner stop':common[11]?'Specific withdrawal':common[1]===1?'New proposal · '+(common[2]===1?'Blink for A':'Guide A'):common[1]===2?'Prepare replacement':t>8?'Window closed':t<3?'Waiting for a fresh sample':common[7]===4?'Instructions only · A operates the switch':common[7]===1?'Device action · Blink for A':'No card reported';
+ $('press').textContent='Press at '+t;
+ $('held').setAttribute('aria-pressed',press===-2);$('abstain').setAttribute('aria-pressed',press===-1);
+ $('run').textContent=press===-2?'Held before the offer':press===-1?'No press':'Press at sample '+press;
+ $('decision').innerHTML=[a,b].map((v,i)=>{
+    const sample=v.steps.findIndex(s=>s[15]);
+    return output(faults[i?fault:0],v.effect,i&&(a.effect!==b.effect||a.confirm!==b.confirm),[
+      ['Accepted',sample<0?'Never':'Sample '+sample],['Feedback at acceptance',v.confirm?describe(v.ack):'—'],
+      ['Grant',v.writes?'Retired':'Unchanged']]);
+ }).join('');
+ $('why').textContent=b.effect&&b.effect!==b.ack?'The button approved a different card.':a.effect===b.effect?'Both paths have the same outcome.':'The control lets a different outcome through.';
+ $('note').textContent=press===-2?'This press began before the offer. A held button is never a fresh yes.':press===-1?'The person never confirms. A matching display alone cannot take their place.':press>8&&trial===0?'The review expired. The comparison waits indefinitely.':explain[trial];
+ $('trace').innerHTML=a.steps.map((s,i)=>'<tr><td>'+i+'</td><td>'+describe(s[7])+'</td><td>'+(s[6]?'Down':'Up')+'</td><td>'+stage(s)+'</td><td>'+stage(b.steps[i])+'</td></tr>').join('');
+}
+labels.forEach((s,i)=>$('scenario').add(new Option(s,i)));
+function set(i){trial=i;$('scenario').value=i;$('time').value=5;press=5;play()}
+$('scenario').onchange=()=>set(+$('scenario').value);
+$('time').oninput=()=>{press=-1;play()};
+$('press').onclick=()=>{press=+$('time').value;play()};
+$('abstain').onclick=()=>{press=-1;play()};
+$('held').onclick=()=>{press=-2;play()};$('reset').onclick=()=>set(1);
+let mask=4;
+names.forEach((s,i)=>{
+ $('requested').add(new Option(s,i));
+ const b=document.createElement('button');b.textContent=s;b.onclick=()=>{mask^=1<<i;surface()};
+ $('readout').append(b);
+});
+function surface(){
+ const k=+$('requested').value,x=1<<k;
+ buttons('readout').forEach((b,i)=>b.setAttribute('aria-pressed',!!(mask&(1<<i))));
+ $('pattern').textContent=mask.toString(2).padStart(6,'0');
+ $('reads').textContent=describe(mask);
+ $('sensors').innerHTML=data.wiring.map((runs,i)=>{
+   const [lane,wiring,physical,feedback,spent,y]=runs[k*64+mask];
+   return output(i?'Command echo':'Downstream sensor',y,i&&y!==mask,[
+    ['Requested',names[k]],['Accepted feedback',spent?describe(feedback):'—'],['Grant',spent?'Retired':'Unchanged']]);
+ }).join('');
+ $('whereTitle').textContent=mask===x?'The panel matches the request.':'The command cannot verify its own display.';
+ $('whereNote').textContent=mask===x?'Both circuits allow a correctly displayed choice. Try crossing a wire.':'The sensor reads the panel and stops a mismatch. The echoed command is unchanged, so it can approve even a dark panel. This test assumes the owner button is pressed in both runs.';
+}
+$('requested').onchange=surface;$('align').onclick=()=>{mask=1<<+$('requested').value;surface()};
+$('dark').onclick=()=>{mask=0;surface()};$('cross').onclick=()=>{$('requested').value=0;mask=4;surface()};
+mark('tabs',0);set(1);surface();
+</script></body></html>

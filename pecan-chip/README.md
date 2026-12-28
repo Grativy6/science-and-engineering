@@ -1,5 +1,9 @@
 # PECAN · What is a machine allowed to do?
 
+[**Resident bench · 20 experiments**](resident-interlock/README.md) · [Experiment map](resident-interlock/MAP.md) · [Open the index](resident-interlock/Bench.html) · [Download When You Press](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/When-You-Press.html)
+
+Test a local resident, replaceable drafts and a human-controlled grant. Start on the wrong card, advance a sample and compare the two decisions.
+
 [**Last Pulse**](last-pulse/README.md) · [Swap the model or cut power](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/last-pulse/Last-Pulse.html) · [Examine the results](last-pulse/reports.md)
 
 [**Why It Closed**](../ember-core/why-it-closed/README.md) · [Compare three endings](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/why-it-closed/Why-It-Closed.html) · [Replay the evidence](../ember-core/why-it-closed/reports.md)

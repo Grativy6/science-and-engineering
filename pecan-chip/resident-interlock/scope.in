@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which No? · PECAN</title>
+<style>
+:root{--ink:#132f38;--paper:#f7f3ea;--dim:#52656a;--line:#c6d2cd;--card:#fffef9;--night:#102b35;--teal:#006758;--mint:#87ebcf;--peach:#ffbe84;--violet:#d3c3ff;--soft:#bcd0d4;--rust:#924011}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
+main{max-width:984px;width:94%;margin:auto;padding:23px 0 34px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,6vw,66px);line-height:1.1;letter-spacing:-.06em;font-weight:680}
+h2{font-size:clamp(20px,3vw,25px);letter-spacing:-.033em;line-height:1.26}h3{font-size:17px}
+nav,header,.row,footer,.pills{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+nav{font-size:14px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:13px}nav div{display:flex;gap:14px;flex-wrap:wrap}
+a{color:var(--teal);text-underline-offset:3px}
+.k,.tag,code,output{font:600 13px/1.5 ui-monospace,Consolas,monospace}
+.k,.tag{font-size:12px;text-transform:uppercase;letter-spacing:.075em}
+.k{color:var(--teal)}.tag,.lead,footer{color:var(--dim)}.lead{margin:12px 0 17px;max-width:76ch}
+select,button{font:600 14px/1.3 system-ui;min-width:0;max-width:100%;color:inherit;background:var(--card);border-radius:9px;border:1px solid #b3c3bd;padding:10px 13px;min-height:41px;cursor:pointer}
+select{width:100%}button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #d67e35;outline-offset:3px}
+.pills{gap:5px;padding:4px;background:#e1e9e1;border-radius:11px}.pills button{border:0;background:transparent}
+button[aria-pressed=true]{background:var(--teal);color:white}
+label{min-width:0;display:grid;gap:5px}
+.compare,.board,.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{padding:18px 20px;border-radius:15px;border:1px solid var(--line);background:var(--card);min-width:0}
+.tabs{display:grid;grid-template-columns:7em 1fr 1fr;gap:7px;align-items:center;text-align:center;margin:13px 0}
+.tabs button{font-size:16px;padding:13px 5px}
+.tabs button[aria-pressed=true]{background:#d5eee4;color:#005948;border:1px solid #619d8d}
+.tabs span{font-size:14px;font-weight:630}.tabs .name{text-align:left}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font-weight:550;font-size:13px;padding:7px 10px;min-height:34px}
+.dark{background:var(--night);color:var(--card);border-color:var(--night)}
+.dark .tag{color:var(--soft)}.dark select{color:var(--ink);background:var(--card)}
+.dark .explain{color:#d6e6e6;font-size:14px;line-height:1.45;margin-top:10px}
+#mask{color:var(--teal)}
+.look{display:flex;justify-content:space-between;gap:13px;align-items:center;border-bottom:1px solid #47606a;padding:10px 0;font-size:14px}
+.look output{color:var(--mint);text-align:right}
+.compare{margin:14px 0}
+.result{display:block;font-size:clamp(20px,3vw,29px);font-weight:680;letter-spacing:-.035em;margin-top:4px;line-height:1.25}
+.cost{color:var(--dim);font-size:14px;margin-top:5px}
+.issue{border:1px solid #c27837;background:#fff0df}.issue .result{color:var(--rust)}
+.positive .result{color:var(--teal)}
+.insight{margin:10px 0 17px;max-width:86ch}
+.insight p{margin-top:5px}
+.steps{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0}.steps button{flex:auto}
+.phase{margin-top:8px}.phase code{font-size:14px}
+details,footer{border-top:1px solid var(--line);padding:13px 0}
+summary{cursor:pointer;font-weight:620}details p{margin-top:8px;max-width:85ch;color:var(--dim)}
+footer{font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:750px){main{padding-top:16px}.box{padding:14px}.tabs{grid-template-columns:5em 1fr 1fr}.board,.compare,.settings{gap:9px}.tabs button{font-size:14px}.tabs span{font-size:13px}.k,.tag{font-size:11px}}
+@media(max-width:645px){.board,.settings{grid-template-columns:1fr}.tabs{grid-template-columns:6em 1fr 1fr}.compare .box{padding:12px}.compare .tag{font-size:10px}.lead{font-size:15px}.pills{width:100%}.pills button{flex:1}.chips button{flex:auto}.steps button{flex:1 1 29%;padding:7px}.look{padding:6px 0}.cost{font-size:13px}.result{font-size:19px}.compare{margin:9px 0}.phase code{font-size:12px}}
+@media(max-width:380px){.compare{grid-template-columns:1fr}.chips button{font-size:12px}.steps button{font-size:12px}}
+</style>
+</head>
+<body><main>
+<nav><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="../still-ember/Still-Ember.html">Identity</a><a href="Break-Before-Make.html">Loading</a><a href="index.html">Memory</a><strong>Scope</strong><a href="Who-Acts.html">Roles</a><a href="One-Button.html">Button</a><a href="Feedback.html">Feedback</a></div></nav>
+<header><h1>Which No?</h1><div class="pills" id="tabs" role="group" aria-label="View"><button>Match a pair</button><button>Move the veto</button></div></header>
+<section id="matrix">
+<p class="lead">The owner permits a blink for A and a question for B. Can the writer ask A? Change the four policy entries to see where a shortcut goes wrong.</p>
+<div class="board">
+<div class="box">
+<div class="row"><h3>Owner policy</h3><code id="mask"></code></div>
+<div class="tabs" id="grid">
+<span></span><span>Blink</span><span>Question</span>
+<span class="name">Person A</span><button aria-label="Blink for A"></button><button aria-label="Ask A"></button>
+<span class="name">Person B</span><button aria-label="Blink for B"></button><button aria-label="Ask B"></button>
+</div>
+<div class="chips"><button id="diagonal">Opposite corners</button><button id="reverse">Swap corners</button><button id="all">All four</button><button id="none">None</button></div>
+</div>
+<div class="box dark">
+<label><span class="tag">Resident proposal</span><select id="pair"></select></label>
+<div class="look"><span>Where is the action allowed?</span><output id="where"></output></div>
+<div class="look"><span>What can this person receive?</span><output id="which"></output></div>
+<div class="explain">The shortcut tests these two lists separately. The exact gate checks their intersection at the requested cell. In each run, the owner’s confirmation and grant address match the proposal.</div>
+</div></div>
+<div class="compare" id="matrixResult" aria-live="polite"></div>
+<div class="insight"><h2 id="count"></h2><p id="summary"></p></div>
+</section>
+<section id="timing" hidden>
+<p class="lead">An unambiguous proposal still needs an exact grant, fresh human approval and a clear path through the decision edge. Step through the recorded signals.</p>
+<div class="settings"><label><span class="tag">History</span><select id="story"></select></label>
+<label><span class="tag">Compare with</span><select id="control"></select></label></div>
+<div class="steps" id="steps" role="group" aria-label="Sample"><button>Cue</button><button>Prepare</button><button>Submit</button><button>Retire</button><button>Decide</button><button>Output</button></div>
+<section class="box dark phase">
+<div class="row"><span class="tag" id="clock"></span><code id="grant"></code></div>
+<div class="look"><span>Live policy</span><output id="policy"></output></div>
+<div class="look"><span>Withdrawal</span><output id="stop"></output></div>
+<div class="look"><span>Owner panel</span><output id="panel"></output></div>
+<div class="look"><span>Helper byte</span><output id="helper"></output></div>
+</section>
+<div class="compare" id="gates" aria-live="polite"></div>
+<div class="insight"><h2 id="why"></h2><p id="explanation"></p></div>
+</section>
+<details><summary>What is the smallest exact representation?</summary>
+<p>There are sixteen possible policy tables. Two lists of actions and people collapse them to ten distinguishable summaries. With the exact policy, each table has a distinct pattern of answers to four fresh requests. An independent binary memory for those decisions needs at least four bits.</p>
+<p>The miniature writer separately has ten distinguishable situations. There are two rest states and four possible pairs at each of two proposal stages. Our compact implementation uses four bits for that writer state. The loader, journal, gate and human panel are separate costs.</p>
+</details>
+<details><summary>Where does the meaning come from?</summary>
+<p>The resident is a small synthetic action table. Local inputs indicate the proposed action, recipient and validity. A separate panel supplies permission. A tick here is a simulated sample. The experiment does not classify natural language or infer a person's consent.</p>
+<p>The blink and question indicators are fixed effects addressed to A or B. The journal uses a new slot format with a two-bit pair address. Nothing is sent to anyone.</p>
+</details>
+<footer><span>Compiled digital trials · 16 policies · 4 action and recipient pairs</span><a href="scope.md">Checks, limits and costs ↗</a></footer>
+</main>
+<script>
+const lab=__SCOPE__,$=id=>document.getElementById(id);
+const opt=(id,items)=>items.forEach((s,i)=>$(id).add(new Option(s,i)));
+const buttons=id=>[...$(id).querySelectorAll("button")];
+function mark(id,k){buttons(id).forEach((e,i)=>e.setAttribute("aria-pressed",k===i))}
+const names=["Blink for A","Ask A","Blink for B","Ask B"],keys=["exact","split","blanket","ignore","address","redirect"];
+const compare=["Exact pairs","Split the pairs","Stop everything","Ignore withdrawal","Ignore recipient","Use live destination"];
+const name=m=>m===0?"Silent":names[Math.log2(m)];
+const list=m=>m===15?"All four":m?names.filter((_,i)=>m&(1<<i)).join(" · "):"None";
+const hex=n=>n.toString(16).toUpperCase().padStart(2,"0");
+let mask=9,stage=4;
+function result(title,r,detail,bad){
+ return '<div class="box '+(bad?'issue':r?'positive':'')+'"><div class="tag">'+title+'</div><span class="result">'+name(r)+'</span><div class="cost">'+detail+'</div></div>';
+}
+function matrix(){
+ const i=+$("pair").value;const a=lab.table.exact[mask],b=lab.table.split[mask],n=b.filter((e,j)=>e!==a[j]).length;
+ $("mask").textContent=mask.toString(2).padStart(4,'0');
+ buttons("grid").forEach((q,j)=>{let yes=!!(mask&(1<<j));q.textContent=yes?'Allow':'Deny';q.setAttribute("aria-pressed",yes)});
+ $("where").textContent=["A","B"].filter((_,k)=>mask&(1<<((i%2)+2*k))).join(" & ")||"Neither";
+ $("which").textContent=["Blink","Question"].filter((_,k)=>mask&(1<<(2*Math.floor(i/2)+k))).join(" & ")||"Neither";
+ $("matrixResult").innerHTML=result("Exact pair",a[i],a[i]?"Grant retired":"Grant unchanged",false)+result("Two separate lists",b[i],b[i]!==a[i]?"Unauthorized release":b[i]?"Grant retired":"Grant unchanged",b[i]!==a[i]);
+ $("count").textContent=n?(n===1?"One invented permission":n+" invented permissions"):"Both tests agree on this policy";
+ $("summary").textContent=n?"The shortcut also permits "+names.filter((_,j)=>a[j]!==b[j]).join(" and ")+". Across all 64 combinations, it accepts eight requests the exact policy denies.":"Both checks give the same result for all four requests. Try opposite corners to test whether they agree in general.";
+}
+const stories=[
+ ["Blink yes, question no",1,"A blink for A is allowed. The question entry stays closed."],
+ ["Question yes, blink no",1,"The positive question for A survives a refusal to blink."],
+ ["Crossed permissions",1,"The owner permits blink A and ask B. An approval pulse cannot override the policy’s missing ask A entry."],
+ ["Stop the question on the last edge",3,"The matching withdrawal suppresses the question even though the grant was already retired."],
+ ["Right action, wrong recipient",4,"The grant is for B. A request for A must leave that grant alone."],
+ ["No question, keep the blink",2,"The withdrawal targets the question for A. It should leave the approved blink for A alone."],
+ ["Ambiguous recipient",1,"A proposal with two candidate recipients never becomes a valid local request."],
+ ["Missing cue validity",1,"The action and recipient would match, but the writer marked its cue unavailable."],
+ ["Quiet writer",1,"Independent approval cannot supply a missing resident proposal."],
+ ["Ambiguous action",1,"The resident treats an ambiguous action as quiet."],
+ ["Missing owner approval",1,"The request arrives without an owner confirmation. No opportunity is spent."],
+ ["Withdraw during retirement",3,"The grant is retired. Restoring the level cannot reinstate the ticket."],
+ ["Remove one policy entry briefly",1,"The other three entries stay on. Separate lists can conceal the removal."],
+ ["Withdraw during preparation",3,"The resident’s explicit cancellation removes the remembered cue."],
+ ["Change the grant address",4,"The subject in the journal changes before the write. A mismatched slot must not be modified."],
+ ["Owner stops everything",3,"The owner’s independent stop blocks the pulse on both paths."],
+ ["Replace the resident",1,"The resident interlock cancels the pending effect at the final edge."],
+ ["Wrong action for this grant",1,"A request to ask A cannot consume a blink grant for A."],
+ ["Unrelated stop during preparation",2,"A refusal of the question should leave the blink proposal available."],
+ ["Redirect the live address",5,"Only the pair frozen at admission is entitled to the output. Redirecting to the latest cue spends one grant on another route."],
+ ["Stop the blink at release",3,"The exact target is withdrawn on the decision edge. Its retired permission cannot start anything."],
+ ["Power cut at release",1,"Power fails after the write. Both output paths stay quiet."],
+ ["No blink for B, keep A",2,"The same action for someone else was withdrawn. A’s grant can still be used."]
+];
+function sample(k){
+ stage=k;mark("steps",k);let i=+$("story").value,j=+$("control").value;
+ const cases=[lab.data.exact[i],lab.data[keys[j]][i]],z=cases[0].frames[k];
+ $("clock").textContent="Sample "+(k+1)+" of 6 · "+buttons("steps")[k].innerText;
+ $("grant").textContent="Grant · "+names[z[8]>>16];
+ $("policy").textContent=list(z[6]);$("stop").textContent=list(z[7]);
+ $("panel").textContent=!z[17]?"Power off":!z[5]?"Stop all":z[4]?"Approve once":"No new approval";
+ $("helper").textContent=hex(z[14]);
+ $("gates").innerHTML=cases.map((c,h)=>{
+   const f=c.frames[k];
+   const info=[f[9]?"Proposes "+name(f[9]):"",f[10]?"Writing":(f[8]&65535)===5122?"Retired":"Available",f[13]?"Pulse now":k===4&&f[12]===2?"Release queued":"Quiet now"].filter(Boolean).join(" · ");
+   return result(compare[h?j:0]+" · Final",c.effects,info,h&&c.effects!==cases[0].effects);
+ }).join("");
+ $("why").textContent=cases[0].effects===cases[1].effects?"Same final output":"The decision changes";
+ $("explanation").textContent=j===stories[i][1]?stories[i][2]:"This control changes just one rule. The clock sample shows each journal and output. The larger label shows the final effect.";
+}
+function scenario(){const i=+$("story").value;$("control").value=stories[i][1];sample([6,7,8,9].includes(i)?0:[13,18].includes(i)?1:[2,4,10,17].includes(i)?2:[11,12,14].includes(i)?3:4)}
+buttons("tabs").forEach((e,k)=>e.onclick=()=>{mark("tabs",k);$("matrix").hidden=k===1;$("timing").hidden=k===0});
+buttons("steps").forEach((e,k)=>e.onclick=()=>sample(k));
+buttons("grid").forEach((e,k)=>e.onclick=()=>{mask^=1<<k;matrix()});
+for(const [id,val] of [["diagonal",9],["reverse",6],["all",15],["none",0]])$(id).onclick=()=>{mask=val;matrix()};
+opt("pair",names);$("pair").value=1;$("pair").onchange=matrix;
+opt("story",stories.map(s=>s[0]));opt("control",compare);$("control").remove(0);$("story").value=5;
+$("story").onchange=scenario;$("control").onchange=()=>sample(stage);
+mark("tabs",0);matrix();scenario();
+</script></body></html>

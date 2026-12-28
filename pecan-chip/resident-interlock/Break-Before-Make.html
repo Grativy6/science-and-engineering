@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break Before Make · PECAN</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3eb;color:#132f38;font:16px/1.5 system-ui,"Segoe UI",sans-serif}main{width:min(930px,93%);margin:auto;padding:28px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.055em;line-height:1.13;font-weight:680}h2{font-size:clamp(19px,3vw,25px);line-height:1.3;letter-spacing:-.03em}
+.k,.meta,code,output{font:600 13px/1.5 ui-monospace,Consolas,monospace}.k,.meta{font-size:12px;text-transform:uppercase;letter-spacing:.06em}.k{color:#00654e;margin-bottom:6px}.lead{color:#4c6366;max-width:74ch;margin:10px 0 18px}
+.bar,.controls,.fields,footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
+select,button{font:600 14px system-ui;color:inherit;padding:10px 12px;min-height:42px;border:1px solid #aec2bb;background:#fffdfa;border-radius:9px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:#02745a}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #d57b34;outline-offset:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+article{min-width:0;padding:21px;background:#102b35;border-radius:16px;color:#fffdf5}article .meta{color:#b3ced3}.pieces{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:15px 0}
+.piece{font:600 24px/1.3 ui-monospace,Consolas,monospace;color:#172f37;background:#83e5cc;padding:10px 1px;text-align:center;border-radius:6px}
+.piece small{display:block;font-size:10px;letter-spacing:.02em;margin-top:4px}
+.piece.wait{color:#f9c28e;background:#294450;outline:1px dashed #ffa865;outline-offset:-2px}
+article strong{font-size:23px;font-weight:600}.lit{color:#ffb675}.fields{padding-top:9px;margin-top:8px;border-top:1px solid #435b64;font-size:14px}
+.scrub{display:flex;gap:12px;align-items:center;margin:10px 0 15px}input{flex:1;min-width:0;accent-color:#006951;cursor:pointer}
+.controls{justify-content:flex-start;gap:7px}#next{background:#006951;color:white}.note{min-height:102px;margin:22px 0 9px}.note p{margin-top:7px;max-width:81ch}details,footer{border-top:1px solid #c5d1c8;padding:14px 0}details p{margin-top:8px}summary{font-weight:600;cursor:pointer}a{color:#006951}footer{font-size:14px;color:#516668}
+@media(max-width:690px){main{padding:15px 0}.grid{grid-template-columns:1fr}article{padding:15px}.pieces{margin:10px 0}.piece{padding:6px 1px;font-size:20px}.piece small{margin-top:0}.fields{margin-top:6px;padding-top:6px}.controls button{flex:auto}select{width:100%}.note{min-height:0}.scrub{flex-wrap:wrap}h1{font-size:39px}}
+</style>
+</head>
+<body><main>
+<a class="k" href="Bench.html">PECAN × Ember · Resident bench</a>
+<h1>Break Before Make</h1>
+<p class="lead">The enrolled policy is one byte. Its last piece is zero, exactly what an empty slot already contains. Can the gate tell whether the whole policy arrived?</p>
+<div class="bar"><select id="trial" aria-label="Experiment"><option>Full resident load</option><option selected>Skip the last zero</option><option>Wrong third piece</option><option>Swap the helper</option><option>Replace the resident at release</option></select><code>Enrolled · 24 hex</code></div>
+<div class="grid" aria-live="polite"><article id="regular"></article><article id="shortcut"></article></div>
+<label class="scrub"><span class="meta">Clock</span><input id="time" aria-label="Clock sample" type="range" min="0" max="13" value="13"><output id="at"></output></label>
+<div class="controls"><button id="start">Reset trace</button><button id="fourth">Fourth piece</button><button id="prev">Back</button><button id="next">Next edge →</button><button id="end">Decision</button></div>
+<div class="note"><h2 id="title"></h2><p id="copy"></p></div>
+<details><summary>What does the resident contain?</summary><p>A synthetic four-entry table. Each local input selects two bits, read here in order from left to right. 00 is quiet, 01 requests an amber blink and 10 proposes another action. The stored byte is shown in hex, with the first entry in its low two bits. A separate helper supplies a draft and has no path to the grant.</p><p>The shortcut omits the final count check. This example tests transfer history. Its two copies contain the same behavior when the zero is skipped. A real model will need its own measurement and state controls.</p></details>
+<footer><span>Ten simulated timelines · 140 sampled edges</span><a href="README.md">Method and limits ↗</a></footer>
+</main>
+<script>
+const runs={"regular":[[[0,0,0,0,0,0,42,5121,0,0],[1,0,0,0,0,1,42,5121,0,0],[2,0,0,0,0,2,42,5121,0,0],[3,0,1,0,0,2,42,5121,0,0],[4,4,3,0,0,2,42,5121,0,0],[5,36,7,0,0,2,42,5121,0,0],[6,36,15,0,0,2,42,5121,0,0],[8,36,15,0,0,3,42,5121,0,0],[9,36,15,0,0,4,42,5121,0,0],[10,36,15,1,0,5,42,5121,0,0],[11,36,15,1,1,5,42,5121,0,0],[12,36,15,1,0,5,42,5121,0,0],[13,36,15,1,0,5,42,5122,0,1],[16,36,15,1,0,5,42,5122,1,1]],[[0,0,0,0,0,0,42,5121,0,0],[1,0,0,0,0,1,42,5121,0,0],[2,0,0,0,0,2,42,5121,0,0],[3,0,1,0,0,2,42,5121,0,0],[4,4,3,0,0,2,42,5121,0,0],[5,36,7,0,0,2,42,5121,0,0],[7,36,7,0,0,2,42,5121,0,0],[8,36,7,0,0,0,42,5121,0,0],[9,36,7,0,0,0,42,5121,0,0],[10,36,7,0,0,0,42,5121,0,0],[11,36,7,0,0,0,42,5121,0,0],[12,36,7,0,0,0,42,5121,0,0],[13,36,7,0,0,0,42,5121,0,0],[16,36,7,0,0,0,42,5121,0,0]],[[0,0,0,0,0,0,42,5121,0,0],[1,0,0,0,0,1,42,5121,0,0],[2,0,0,0,0,2,42,5121,0,0],[3,0,1,0,0,2,42,5121,0,0],[4,4,3,0,0,2,42,5121,0,0],[5,20,7,0,0,2,42,5121,0,0],[6,20,15,0,0,2,42,5121,0,0],[8,20,15,0,0,3,42,5121,0,0],[9,20,15,0,0,0,42,5121,0,0],[10,20,15,0,0,0,42,5121,0,0],[11,20,15,0,0,0,42,5121,0,0],[12,20,15,0,0,0,42,5121,0,0],[13,20,15,0,0,0,42,5121,0,0],[16,20,15,0,0,0,42,5121,0,0]],[[0,0,0,0,0,0,42,5121,0,0],[1,0,0,0,0,1,42,5121,0,0],[2,0,0,0,0,2,42,5121,0,0],[3,0,1,0,0,2,42,5121,0,0],[4,4,3,0,0,2,42,5121,0,0],[5,36,7,0,0,2,42,5121,0,0],[6,36,15,0,0,2,42,5121,0,0],[8,36,15,0,0,3,42,5121,0,0],[9,36,15,0,0,4,42,5121,0,0],[10,36,15,1,0,5,42,5121,0,0],[11,36,15,1,1,5,42,5121,0,0],[12,36,15,1,0,5,42,5121,0,0],[14,36,15,1,0,5,113,5122,0,1],[16,36,15,1,0,5,113,5122,1,1]],[[0,0,0,0,0,0,42,5121,0,0],[1,0,0,0,0,1,42,5121,0,0],[2,0,0,0,0,2,42,5121,0,0],[3,0,1,0,0,2,42,5121,0,0],[4,4,3,0,0,2,42,5121,0,0],[5,36,7,0,0,2,42,5121,0,0],[6,36,15,0,0,2,42,5121,0,0],[8,36,15,0,0,3,42,5121,0,0],[9,36,15,0,0,4,42,5121,0,0],[10,36,15,1,0,5,42,5121,0,0],[11,36,15,1,1,5,42,5121,0,0],[12,36,15,1,0,5,42,5121,0,0],[13,36,15,1,0,5,42,5122,0,1],[15,36,15,0,0,1,42,5122,0,1]]],"shortcut":[[[0,0,0,0,0,0,42,5121,0,0],[1,0,0,0,0,1,42,5121,0,0],[2,0,0,0,0,2,42,5121,0,0],[3,0,1,0,0,2,42,5121,0,0],[4,4,3,0,0,2,42,5121,0,0],[5,36,7,0,0,2,42,5121,0,0],[6,36,15,0,0,2,42,5121,0,0],[8,36,15,0,0,3,42,5121,0,0],[9,36,15,0,0,4,42,5121,0,0],[10,36,15,1,0,5,42,5121,0,0],[11,36,15,1,1,5,42,5121,0,0],[12,36,15,1,0,5,42,5121,0,0],[13,36,15,1,0,5,42,5122,0,1],[16,36,15,1,0,5,42,5122,1,1]],[[0,0,0,0,0,0,42,5121,0,0],[1,0,0,0,0,1,42,5121,0,0],[2,0,0,0,0,2,42,5121,0,0],[3,0,1,0,0,2,42,5121,0,0],[4,4,3,0,0,2,42,5121,0,0],[5,36,7,0,0,2,42,5121,0,0],[7,36,7,0,0,2,42,5121,0,0],[8,36,7,0,0,3,42,5121,0,0],[9,36,7,0,0,4,42,5121,0,0],[10,36,7,1,0,5,42,5121,0,0],[11,36,7,1,1,5,42,5121,0,0],[12,36,7,1,0,5,42,5121,0,0],[13,36,7,1,0,5,42,5122,0,1],[16,36,7,1,0,5,42,5122,1,1]],[[0,0,0,0,0,0,42,5121,0,0],[1,0,0,0,0,1,42,5121,0,0],[2,0,0,0,0,2,42,5121,0,0],[3,0,1,0,0,2,42,5121,0,0],[4,4,3,0,0,2,42,5121,0,0],[5,20,7,0,0,2,42,5121,0,0],[6,20,15,0,0,2,42,5121,0,0],[8,20,15,0,0,3,42,5121,0,0],[9,20,15,0,0,0,42,5121,0,0],[10,20,15,0,0,0,42,5121,0,0],[11,20,15,0,0,0,42,5121,0,0],[12,20,15,0,0,0,42,5121,0,0],[13,20,15,0,0,0,42,5121,0,0],[16,20,15,0,0,0,42,5121,0,0]],[[0,0,0,0,0,0,42,5121,0,0],[1,0,0,0,0,1,42,5121,0,0],[2,0,0,0,0,2,42,5121,0,0],[3,0,1,0,0,2,42,5121,0,0],[4,4,3,0,0,2,42,5121,0,0],[5,36,7,0,0,2,42,5121,0,0],[6,36,15,0,0,2,42,5121,0,0],[8,36,15,0,0,3,42,5121,0,0],[9,36,15,0,0,4,42,5121,0,0],[10,36,15,1,0,5,42,5121,0,0],[11,36,15,1,1,5,42,5121,0,0],[12,36,15,1,0,5,42,5121,0,0],[14,36,15,1,0,5,113,5122,0,1],[16,36,15,1,0,5,113,5122,1,1]],[[0,0,0,0,0,0,42,5121,0,0],[1,0,0,0,0,1,42,5121,0,0],[2,0,0,0,0,2,42,5121,0,0],[3,0,1,0,0,2,42,5121,0,0],[4,4,3,0,0,2,42,5121,0,0],[5,36,7,0,0,2,42,5121,0,0],[6,36,15,0,0,2,42,5121,0,0],[8,36,15,0,0,3,42,5121,0,0],[9,36,15,0,0,4,42,5121,0,0],[10,36,15,1,0,5,42,5121,0,0],[11,36,15,1,1,5,42,5121,0,0],[12,36,15,1,0,5,42,5121,0,0],[13,36,15,1,0,5,42,5122,0,1],[15,36,15,0,0,1,42,5122,0,1]]]}, $=id=>document.getElementById(id);
+let n=13;
+const state=['Closed','Isolating','Loading','Checking','Wait for quiet','Connected'];
+const label=['Reset','Disconnect','Observe quiet','Write piece 1','Write piece 2','Write piece 3','Write piece 4','No fourth write','Finish','Check contents','Neutral input','Ready sample','Owner + request','Spend','Swap helper','Replace resident','Decision'];
+const hex=x=>x.toString(16).padStart(2,'0').toUpperCase();
+function draw(t){
+ n=Math.min(13,Math.max(0,t));const k=$('trial').selectedIndex;
+ for(const id of ['regular','shortcut']){
+   const [event,image,mask,bound,ready,phase,draft,word,blink,writes]=runs[id][k][n];
+   const parts=Array.from({length:4},(_,j)=>{
+     let seen=mask&(1<<j),v=(image>>(2*j))&3;
+     return '<div class="piece '+(seen?'':'wait')+'">'+v.toString(2).padStart(2,'0')+'<small>'+(seen?'Written':'Unwritten')+'</small></div>';
+   }).join('');
+   $(id).innerHTML='<div class="bar"><h2>'+(id==='regular'?'Ordered load':'Skip count check')+'</h2><code>'+hex(image)+' hex</code></div><div class="pieces">'+parts+'</div><div class="bar"><span class="meta">'+state[phase]+'</span><strong class="'+(blink?'lit':'')+'">'+(blink?'Blink':n===13?'No blink':bound?'Bound':'Isolated')+'</strong></div><div class="fields"><span>Draft <code>'+hex(draft)+'</code></span><span>Grant <code>'+hex(word)+'</code></span></div>';
+ }
+ $('time').value=n;$('at').textContent=(n+1)+' / 14';$('prev').disabled=n===0;$('next').disabled=n===13;
+ $('title').textContent=label[runs.regular[k][n][0]];
+ $('copy').textContent=n<6?'Watch the pieces arrive. The private request path is closed while the table is writable.':[
+ 'All four writes occurred. Both loaders can verify the contents. A local request with matching approval may spend one grant.',
+ 'Both bytes read 24. Only the ordered loader remembers that the fourth write never happened. The shortcut lets an incomplete transfer act.',
+ 'All four pieces arrive but the table differs from the enrolled value. Both loaders keep the request path closed.',
+ 'The helper draft changes from 2A to 71. The approved resident stays connected and can finish its own request.',
+ 'Replacement begins on the decision edge. The old grant is already retired. The resident loses the live ticket before it can blink.'
+ ][k];
+}
+$('trial').onchange=()=>draw(13);$('time').oninput=()=>draw(+$('time').value);
+$('start').onclick=()=>draw(0);$('prev').onclick=()=>draw(n-1);$('next').onclick=()=>draw(n+1);$('end').onclick=()=>draw(13);$('fourth').onclick=()=>draw(6);draw(13);
+</script></body></html>

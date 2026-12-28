@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When You Press · PECAN</title>
+__STYLE__
+<style>
+#quick{padding:0;border:0}.heads{display:grid;grid-template-columns:1fr 2.5fr 1.7fr;gap:12px}.heads select{width:100%}
+#face{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;margin:22px 0 17px}
+#face>div{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;min-width:0}
+#face strong{font-size:clamp(21px,3.7vw,36px);letter-spacing:-.04em;line-height:1.15}
+#card,#request{border:1px solid #66878c;border-radius:10px;padding:17px 3px}
+#card{color:var(--mint);background:#155047;border-color:#59baaa}
+#card.wrong{background:#623636;color:#ffd1af;border-color:#fdb991}
+.switch{background:linear-gradient(#a5babe,#647e85);border:6px solid #46616b;border-radius:50%;width:44px;aspect-ratio:1;box-shadow:0 4px 0 #15282d}
+.switch.down{background:var(--peach);box-shadow:inset 0 4px 5px #c27b46;transform:translateY(3px)}
+#face #button{font-size:20px}
+#phaseLine{border-top:1px solid #365862;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}#time{color:var(--mint)}
+.scrub{margin:11px 0 6px;display:grid;grid-template-columns:auto 1fr auto;gap:14px}
+.scrub button{min-height:35px;line-height:1;background:#264b56;color:white;padding:6px 12px;border-color:#557482}
+#edge{margin:0;width:100%;accent-color:var(--mint)}
+#read{color:#cde0e2;font-size:14px}.events{font-size:14px;color:var(--muted)}
+article small{display:block}article .peek{font-weight:600;font-size:14px;margin:7px 0;color:var(--sea)}
+article.bad .peek{color:#9f4a27}#context{margin-top:12px}
+.rowpick{background:#d8e9e4}.interrupted{font-weight:700;color:#964124}
+@media(max-width:620px){.heads{grid-template-columns:1fr 1.35fr;gap:7px}.heads label:nth-child(2){grid-area:2 / 1 / 3 / 3}.heads label small{font-size:10px}#face{gap:6px;margin:13px 0}#face small{font-size:10px;letter-spacing:0}#card,#request{min-height:82px;text-align:center;padding:7px 1px}#face strong{font-size:19px}#face #button{font-size:15px}.switch{width:33px;border-width:4px}.events{font-size:13px}#phaseLine{font-size:13px}.scrub{gap:6px}#read{font-size:13px}}
+</style></head><body><main>
+<nav><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="One-Button.html">Owner</a><a href="One-Last-Edge.html">Clock</a><strong>Press timing</strong></div></nav>
+<header class="title"><h1>When You Press</h1><small>Recorded circuit simulation</small></header>
+<p class="intro">The reader pauses. Your finger doesn’t. Watch the card you actually pressed on, then advance one sample to see which request the reader accepts.</p>
+<div class="row" id="quick"></div>
+<section class="panel" aria-label="Owner panel as sampled by the new circuit">
+<div class="heads">
+<label><small>Recipient</small><select id="person"><option value="1">A</option><option value="2">B</option></select></label>
+<label><small>Test history</small><select id="scene"></select></label>
+<label><small>Compare with</small><select id="control"><option value="1">Old reader</option><option value="2">Reject any pause</option></select></label>
+</div>
+<div id="face"><div id="request"><small>Requested</small><strong></strong></div>
+<div id="card"><small>Panel reports</small><strong></strong></div>
+<div><small>Button</small><div class="switch"></div><strong id="button"></strong></div></div>
+<div id="phaseLine"><b id="time"></b><span id="ce"></span><span id="health"></span></div>
+<div class="scrub"><button id="prev" aria-label="Previous sample">←</button><input id="edge" type="range" min="0" value="3" step="1" aria-label="Sample in the selected history"><button id="next" aria-label="Next sample">→</button></div>
+<p id="read"></p>
+</section>
+<div class="results" aria-live="polite">
+<article id="home"><small>Local review</small><strong></strong><div class="peek"></div><div class="events"></div></article>
+<article id="other"><small></small><strong></strong><div class="peek"></div><div class="events"></div></article>
+</div>
+<p id="context"></p>
+<details><summary>Line up the samples</summary>
+<p>The face above shows the local review. After a refusal the old reader may keep its own display active. Each row gives the two panel readings immediately before a possible step. The right columns show whether the press was accepted at that moment.</p>
+<div class="scroll"><table><thead><tr><th>Sample</th><th>Reader</th><th>Button</th><th>Local card</th><th>Other card</th><th>Local yes</th><th>Other yes</th></tr></thead><tbody id="table"></tbody></table></div>
+</details>
+<details><summary>What changed inside the gate?</summary>
+<p>The eight observations for review now use the local clock, including pauses. A pause can invalidate a press or a bad panel reading. It can never authorize anything. Pressing during a pause is conservative here. The owner has to try again. The clock can also veto a missing sample during the write, after the grant is spent.</p>
+<div class="scroll"><table><thead><tr><th>Controller</th><th>Registers</th><th>Cells</th><th>Area</th></tr></thead><tbody id="costs"></tbody></table></div>
+<p>Two mapping orders, same research logic library. These estimates exclude the real storage array, conditioning of the panel and clock, physical wiring and actuator. A real switch or display was never connected.</p>
+</details>
+<footer><a href="press.md">Design and limitations</a><a href="reports.md">Replay records</a><a href="What-Has-to-Stay.html">Swap a card</a></footer>
+</main>
+<script>
+"use strict";
+const data=__DATA__, $=n=>document.getElementById(n), el=(id,sel)=>$(id).querySelector(sel);
+const options=[
+ ["pause/26/1/wrong_held","Press on the wrong card","Wrong card",1,"The button first goes down while the other name is visible. On the next tick the requested name returns. The old reader counts the held button as a new press. Local review has already canceled."],
+ ["pause/26/1/late","Wait through one clean pause","Fresh press",2,"Nobody presses until the reader is back. The local review can tell this apart from a press on the wrong card. A rule that rejects every pause loses this good request."],
+ ["pause/26/1/held","Press early on the right card","Too early",1,"The press starts with the correct card but no reader step. This version refuses that press rather than saving a high level for later."],
+ ["pause/44/1/wrong","Card changes just before release","Last veto",1,"The grant is already marked. The panel reports the other person just before the last reader step. Keeping the local observer awake prevents the blink. The marks survive."],
+ ["gap/26/1/wrong_held","Wrong card between all clock edges","Blind spot",1,"There is no local clock edge at the wrong card. The test fixture sees the mismatch. Neither sampled reader sees it. An independently latched stop or a stronger panel contract would be needed."],
+ ["gap/26/1/dark_held","Hard panel stop between clock edges","Hard stop",1,"A dedicated stop signal can clear the opportunity between samples. Releasing that line does not bring the old opportunity back."],
+ ["pause/26/1/draft","Change the helper during review","",1,"The draft byte changes while the reader waits. The local card, owner’s decision and final lamp still agree."],
+ ["pause/26/1/invalid_held","Press without valid panel data","",1,"A missing reading cannot establish which card the press belongs to. The local review cancels the attempt."],
+ ["pause/26/1/observer","Lose clock supervision for a tick","",1,"The health indication disappears during review. The local clock still advances and the new review sees the interruption."],
+ ["pause/26/1/selected","Withdraw the selected permission","",1,"Withdrawal clears the opportunity in both circuits. Restoration alone cannot authorize the blink."],
+ ["pause/44/1/sample","Lose panel data after the grant write","",1,"A missing sample after writing the marks can still stop the lamp. Retirement is distinct from release."]
+];
+for(let i=0;i<=9;i++)options.push(["review/26/"+i+"/late","Wait "+i+" local ticks before pressing","",1,
+ i<6?"Blank and card review take two samples. This press still fits the eight-sample window.":"The reader is back. The local eight-sample review has expired, even though fewer reader steps elapsed."]);
+const descriptions=["collecting","waiting for blank","reviewing card","ready","writing grant","final check","closed"];
+const label=v=>v===1?"Blink A":v===8?"Blink B":"Blank";
+const named=x=>x[6]?label(x[4]):"Invalid";
+function select(i){
+ $("scene").value=i;$("control").value=options[i][3];render(true);
+}
+for(const [i,t] of options.entries()){
+ $("scene").add(new Option(t[1],i));if(t[2]){
+ let b=document.createElement("button");b.textContent=t[2];b.onclick=()=>select(i);$("quick").appendChild(b);
+ }}
+function render(reset){
+ let idx=+$("scene").value,s=options[idx],person=$("person").value,comp=+$("control").value;
+ let key=s[0].split("/");key.splice(1,0,person);key.push(0);
+ let hit=data.scenes[key.join("/")],rows=hit.variants[0][3],other=hit.variants[comp][3];
+ $("edge").max=rows.length-1;if(reset)$("edge").value=key[2]==44?21:idx>=11?Math.min(rows.length-1,3+(+key[3])):3;
+ const k=+$("edge").value,x=rows[k];
+ [...$("quick").children].forEach((b,j)=>b.setAttribute("aria-pressed",idx===j));
+ el("request","strong").textContent=label(x[3]);el("card","strong").textContent=named(x);
+ $("card").classList.toggle("wrong",!x[6]||x[3]!==x[4]);
+ document.querySelector(".switch").classList.toggle("down",!!x[5]);$("button").textContent=x[5]?"Down":"Up";
+ $("time").textContent="Sample "+x[0]+" · run "+hit.id;
+ $("ce").textContent=["No clock edge","Reader only","Reader paused","Reader steps"][x[1]];
+ $("health").textContent=!x[7]?"Supervisor lost":!x[6]?"Sample invalid":idx===5&&k===3?"Panel stop":"Draft "+x[12].toString(16).toUpperCase();
+ $("read").textContent="Local review · "+descriptions[x[2]]+" before this sample. Retained afterward · "+x[10].toString(2).padStart(7,"0");
+ $("prev").disabled=!k;$("next").disabled=k===rows.length-1;
+ for(let [id,v] of [["home",0],["other",comp]]){
+   let [press,start,bank,frames]=hit.variants[v],row=frames[k];
+   if(v)el(id,"small").textContent=$("control").selectedOptions[0].text;
+   $(id).classList.toggle("bad",idx===4||v>0&&start!==hit.variants[0][1]);
+   el(id,"strong").textContent=start>=0?"Blink at "+start:press>=0?"Stopped":"No vote";
+   el(id,".peek").textContent="Now · "+(row[8]?"Press accepted":row[11]?"Lamp on":named(row));
+   el(id,".events").textContent=(press<0?"No approval":"Approved at "+press)+" · "+(bank?"Marks kept":"Bank empty");
+ }
+ $("context").textContent=comp===s[3]?s[4]:"This view compares the selected readings to "+$("control").selectedOptions[0].text.toLowerCase()+". The original preset pairs this case with "+$("control").options[s[3]-1].text.toLowerCase()+".";
+ $("table").innerHTML=rows.map((a,j)=>'<tr class="'+(j===k?"rowpick":!a[1]?"interrupted":"")+'"><td>'+a[0]+"</td><td>"+(a[1]===3?"Step":a[1]?"Paused":"No clock")+"</td><td>"+(a[5]?"Down":"Up")+"</td><td>"+named(a)+"</td><td>"+named(other[j])+"</td><td>"+(a[8]?"Yes":"·")+"</td><td>"+(other[j][8]?"Yes":"·")+"</td></tr>").join("");
+}
+$("person").onchange=$("control").onchange=()=>render(false);$("scene").onchange=()=>select(+$("scene").value);
+$("edge").oninput=()=>render(false);
+$("prev").onclick=()=>{$("edge").stepDown();render(false)};$("next").onclick=()=>{$("edge").stepUp();render(false)};
+for(let [key,name] of [["old","Old reader"],["local","Local review"],["reject_pause","Reject pauses"]]){
+ let [a,b]=data.prices[key],v=k=>a[k]===b[k]?a[k]:a[k]+" / "+b[k];
+ $("costs").insertAdjacentHTML("beforeend","<tr><th>"+name+"</th><td>"+v(0)+"</td><td>"+v(1)+"</td><td>"+v(2)+"</td></tr>");
+}
+select(0);
+</script></body></html>

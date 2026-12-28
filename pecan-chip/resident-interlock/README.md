@@ -1,0 +1,46 @@
+# PECAN · Who asked for the blink?
+
+[Download the complete collection](https://github.com/Grativy6/science-and-engineering/archive/refs/heads/main.zip) · [Open the bench after extraction](Bench.html) · [Experiment map](MAP.md) · [Results and limitations](reports.md)
+
+A resident circuit proposes an action. A replaceable helper writes a draft. An owner decides whether this particular action for this particular recipient may proceed. Can the hardware keep those roles separate if the reader pauses, the resident reloads, or power drops?
+
+This is a public bench for **digital hardware design and verification**. The examples use SystemVerilog, simulation drivers, small finite models and formal checks. The deliberate omissions are controls for our own gate designs. We model no operating system or application that may later run on a device.
+
+## See it in under a minute
+
+Extract the repository and open `pecan-chip/resident-interlock/Bench.html` locally. The HTML files are self-contained. Their navigation links use the surrounding folders.
+
+1. Open [When You Press](When-You-Press.html) on **Wrong card**. Advance one sample. While the reader slept, the button went down on B. One reader accepts it for A. Try **Fresh press** next.
+2. In [What Has to Stay](What-Has-to-Stay.html) choose **Four local** and miss the first write. Then move the shared mark onto the chip. Both cards have the same device label.
+3. In [One Last Edge](One-Last-Edge.html) freeze the reader right after release. Then stop both clocks. A high lamp needs a way to go low.
+4. In [One Borrowed Piece](One-Borrowed-Piece.html) compare two readers with identical total starts. Twenty-six stale endings and twenty-six missed good replies cancel out in that total.
+
+The latest reader here uses 59 volatile flip-flops included in 814 or 759 mapped cells, plus seven modeled retained positions. These are two source orders using one research library. The E4 blink policy is a tiny fixture. Physical identity provisioning, protected wiring, storage technology, full model weights, power, clock quality and actuator feedback are separate engineering costs.
+
+## Replay
+
+From this folder on Linux, run the following with Python 3.12. The verifier opens the checked evidence in a temporary directory and validates each selected page against its data. It never downloads tools or uses a model service.
+
+~~~sh
+python3 -B replay.py
+python3 -B replay.py --lab press --lab placement
+python3 -B replay.py --show lab/press-01/formal/sound.txt
+~~~
+
+With Icarus Verilog on PATH, the loader check also recompiles the two original timelines. Without it, the default checks use the archived loader rows. Each label in the [map](MAP.md) is a `--lab` selector. The [record index](evidence.sha256) lists the members of [evidence.zip](evidence.zip). Hashes check agreement with the included records. They do not attest to an individual device.
+
+For an optional fresh RTL rebuild, specify a lab and a tools directory. Use one lab at a time when comparing costs. The full collection includes long single-threaded diagnostic calculations. A solver timeout is inconclusive.
+
+~~~sh
+python3 -B replay.py --lab press --rtl --tools /path/to/inputs
+python3 -B replay.py --lab pieces --rtl --tools /path/to/inputs
+~~~
+
+The measured environment used Linux x86-64, Python 3.12, Icarus Verilog 12, Yosys 0.33, Verilator 5.020 (including `verilator_bin`), Make and C++17. Put the following two inputs in that directory. Use native Linux checkouts with LF line endings. The scripts compare the pinned inputs and in several places the exact resulting netlist, symbolic model or trace. Different tool versions can disagree on these details.
+
+- `cells.lib` is the [Nangate45 typical Liberty file](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib). Its SHA-256 is `8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1`.
+- `logic.deb` is the amd64 Debian-format berkeley-abc package, version `1.01+20221019git70cb339+dfsg-4`. Its SHA-256 is `647287c7cfe518af90dbfea71316484aa0ca7cdac130450a1a17b9030a118e58`. The build runs `dpkg-deb` to unpack it in scratch.
+
+## Unresolved
+
+What if the entire card change occurs between local clock observations? The last sampled controller here cannot distinguish that history. Try **Blind spot** in the press viewer. The hardware still needs a truthful physical observation at the button, an independent stop path and a trusted procedure for replacing a resident or exhausted bank.

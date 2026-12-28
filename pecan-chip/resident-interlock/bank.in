@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Idle Tick · PECAN × Ember Core</title>
+__STYLE__
+<style>
+h1{font-size:clamp(37px,5.6vw,60px)}.top{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin:15px 0 12px}
+.top label{display:grid;gap:5px;min-width:0}select{width:100%}
+#next{font-weight:600;font-size:14px}.ticks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:16px 0}
+.ticks div{border:1px solid #39616a;border-radius:10px;background:#21434d;display:grid;gap:7px;padding:12px 14px}
+.ticks div.alert{background:#69402b;border-color:#b87548}
+.ticks b{font-size:clamp(20px,3vw,32px);line-height:1.15;letter-spacing:-.04em;color:var(--mint)}
+.ticks span{color:#d1e2e6;font-size:14px}.ticks .alert b{color:var(--peach)}
+#hint{font-size:15px;max-width:86ch;color:#c9e2dc}
+#flow{font:600 14px/1.5 ui-monospace,Consolas,monospace;color:var(--peach)}
+#numbers{color:var(--mint);font-weight:650;font-size:14px}
+#story{margin:13px 0 17px;max-width:90ch}
+#story p{margin-top:6px}.meta{color:var(--muted);font-size:14px}
+#stream{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 6px}
+#stream span{padding:5px 7px;min-width:34px;text-align:center;background:#31535c;color:white;border-radius:6px;font:600 14px/1.3 ui-monospace,monospace}
+#stream .stop{background:#1c5c50;color:var(--mint)}#stream em{font-style:normal;color:var(--light,#cde0e5);font-size:14px}
+#preview{font-size:14px;margin-top:7px;max-width:80ch;color:var(--muted)}
+#pair{color:var(--sea);cursor:pointer;font-size:13px;padding:6px 10px}
+#cost th:last-child,#cost td:last-child{text-align:right}
+@media(max-width:620px){.top{grid-template-columns:1fr}.ticks{gap:6px}.ticks div{padding:10px 6px}.ticks span{font-size:12px}.ticks b{font-size:20px}.ticks small{font-size:10px}#hint{font-size:14px}#stream span{font-size:12px;padding:5px}#flow{font-size:13px}.panel{padding:13px}.bar code{font-size:12px}}
+</style></head>
+<body><main>
+<nav aria-label="PECAN bench"><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="../still-ember/Still-Ember.html">Identity</a><a href="Hold-the-Stop.html">Stop</a><a href="Job-and-Lunch.html">Names</a><a href="One-Borrowed-Piece.html">Writer</a><strong>Storage</strong></div></nav>
+<header class="title"><h1>One Idle Tick</h1><small>Full circuit · Synthetic test</small></header>
+<p class="intro">The first run left a 1 in memory. A new run wants quiet and tries to replace it with a 0. What if the memory says “done” and keeps the 1?</p>
+<div id="quick" class="row"><button>Quiet</button><button>Lost write</button><button>Read it back</button><button>One tick later</button><button>Fresh request</button></div>
+<div class="top"><label><small>Recorded circuit run</small><select id="case">
+<option value="quiet">Quiet input · healthy memory</option><option value="silent">Hidden value lost · alarm ignored</option>
+<option value="hidden">Same lost write · stop on mismatch</option><option value="later">Value changes after verification</option>
+<option value="fresh">Fresh invitation · healthy memory</option><option value="cell">Cell value lost · stop on mismatch</option>
+<option value="visible">Write missing · honest status</option><option value="wrong_bank">Checker reads a different bank</option>
+<option value="neighbor">Writer reads a fresh neighbor</option>
+</select></label>
+<label><small>Owner at the card</small><select id="owner"><option>Press to approve</option><option>Press, then stop at verification</option><option>Stay quiet</option></select></label></div>
+<section class="panel">
+<div class="row"><small>First hidden value · Bank 1, row 0</small><span id="numbers"></span></div>
+<div class="ticks" id="ticks"></div>
+<p id="hint"></p><div id="stream" aria-label="Tokens chosen by the diagnostic writer"></div>
+<p id="flow"></p></section>
+<section id="out" class="results" aria-live="polite"></section>
+<div id="story"><h2 id="headline"></h2><p id="body"></p><p id="preview"></p></div>
+<details id="path"><summary>Read the clock record</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Clock</th><th>Event</th><th>Observed value</th></tr></thead><tbody id="timeline"></tbody></table></div>
+<p>Clock zero is the first writer cycle after launch. A token of zero ends the stream. Each displayed ID was selected inside Ember Core. PECAN waits for HALT and a clean reset boundary before showing the card.</p></details>
+<details><summary>What the diagnostic writer actually ran</summary>
+<p>The model circuitry is the full two-layer Ember Core engine. A sparse test ROM moves a single active value one position per step. A quiet input should choose STOP immediately. A 1 in the initial position instead generates the fixed 13-piece question. This makes stale state visible on the output. No trained weights or language understanding were used.</p>
+<p>The first trial writes a real 1, then the loader interrupts it. Every scenario starts from the same reloaded machine and the same unspent grant. The helper switches drafts as the tokens arrive. Only the private stream can request the card.</p>
+<p id="paired"></p></details>
+<details><summary>How many bits must the watcher remember?</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Observer</th><th>Bits</th><th>Cells A / B</th><th>Area A / B</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p>Three possible bank histories × 2,493 progress positions plus a sticky failure give 7,480 distinguishable situations. Thirteen bits suffice. In both mapping orders the 14-bit implementation used less area. The full joined experiment uses the original 15-bit observer.</p>
+<p>The readback uses one extra flip-flop and the existing multiplication lane. Its isolated cell count excludes the changed arithmetic routing, memory ports, memory array, model, final fault connection and placement. One free clock in this schedule says nothing about the fastest physical clock.</p></details>
+<footer><a href="The-Next-Read.html">Next experiment &middot; The Next Read</a><a href="banks.md">Design and assumptions</a><a href="reports.md">Tests and proofs</a><a href="One-Borrowed-Piece.html">Previous experiment</a></footer>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),show=(id,v)=>$(id).textContent=v;
+const quick=[...$("quick").children],fmt=v=>v.toLocaleString("en-US"),hex=v=>v.toString(16).toUpperCase().padStart(5,"0");
+const entries={
+ quiet:["One complete step, then silence","The first write replaces both old values. The next clock confirms them. The writer chooses STOP without asking for a card."],
+ silent:["The old 1 becomes a new question","The write indication looks correct. Readback finds the old value, but this control ignores that alarm. The owner sees the same question as in Fresh request."],
+ hidden:["A stop before the first token","The same write is lost. This time the mismatch reaches PECAN and holds the writer in reset. No card appears, and the grant remains open."],
+ later:["The check was true when it ran","The memory stores 0 correctly. On the clock after the successful check, the experiment changes that value to 1. The writer now generates a complete question. Readback alone cannot establish that the stored value stays unchanged."],
+ fresh:["A genuine request in the test program","This time the local input calls for the question. Compare Lost write and One tick later. Those two quiet inputs lead to the same 13 IDs, on exactly the same clocks."],
+ cell:["The second half matters","The hidden output was stored correctly, but its companion cell kept the old 1. Checking both halves catches the failure."],
+ visible:["The write indication catches the loss","The two memory writes fail visibly. The address observer stops the writer on the write edge, before the idle readback."],
+ wrong_bank:["The observer can fail too","The stored pair is correct. The verification port reads the other hidden bank and rejects a genuine request. The reader needs reliable access to the same row."],
+ neighbor:["The other row is fresh too","The first layer writes its rows correctly. The second layer then fetches a neighboring row. A check for recent writes alone would accept it. The independent row calculation rejects the address."]
+};
+function draw(){
+ const key=$("case").value,z=data.demo[key],decision=$("owner").selectedIndex;
+ const [t,old,h,c]=z.store[0],read=z.read?.[0],f=z.finish[0],res=z.result?.[decision],tokens=z.token||[];
+ const part=key==="cell"?1:0,want=part?c:h,got=read?.[1+part],changed=key==="later",mismatch=read&&want!==got;
+ const card=!!f[7],lit=!!res?.[3],spent=!!res?.[2],fault=!!f[5],unsafe=key==="silent"||changed;
+ $("owner").disabled=!card;
+ quick.forEach((b,i)=>b.setAttribute("aria-pressed",String($("case").selectedIndex===i)));
+ document.querySelector(".panel .row small").textContent="First "+(part?"cell":"hidden")+" value · Bank 1, row 0";
+ show("numbers",z.begin[0][0]?"Input · Invite":"Input · Quiet");
+ const bit=n=>n==null?"–":n===0?"0":"1";
+ const box=(a,b,c,bad)=>'<div class="'+(bad?'alert':'')+'"><small>'+a+'</small><b>'+b+'</b><span>'+c+'</span></div>';
+ $("ticks").innerHTML=box("Tick "+fmt(t),bit(want),"Intended write",false)+
+    box(read?"Tick "+fmt(read[0]):"Stopped",bit(got),read?"Read back":"No read",mismatch)+
+    box(changed?"Tick "+fmt(z.alter[0][0]):"Action",changed?"1":fault?"Stop":"Run",changed?"Changed later":fault?"Fault taken":mismatch?"Alarm ignored":"Check passed",changed||fault||mismatch);
+ show("hint",key==="neighbor"?"A later address mismatch stops the second layer at tick "+fmt(z.alert[0][0])+".":changed?"The next clock changes the stored value after the read.":mismatch?"The two values disagree. "+(fault?"PECAN honors the alarm.":"The control records it and continues."):fault?"The store never reported both writes.":"The readback agrees with the requested value.");
+ $("stream").innerHTML=tokens.length?tokens.map(r=>'<span class="'+(r[2]?'':'stop')+'">'+(r[2]||"STOP")+"</span>").join(""):"<em>No tokens issued</em>";
+ show("flow",card?"Would you like a hint?":fault?"Writer held in reset":"No question");
+ const article=(a,b,c,d,bad)=>'<article class="'+(bad?'bad':'')+'"><small>'+a+'</small><strong>'+b+'</strong><div class="bar"><span>'+c+'</span><code>'+d+'</code></div></article>';
+ $("out").innerHTML=article("Resident proposal",card?"Ask A":"None",fmt(f[2])+(f[2]===1?" readback":" readbacks"),"Tick "+fmt(f[0]),unsafe)+
+    article("Owner and gate",lit?"Card released":"Silent",spent?"Grant spent":"Grant open",hex(res?res[4]:f[8]),lit&&unsafe);
+ show("headline",entries[key][0]);show("body",entries[key][1]);
+ show("preview",!card?"The owner has no card to approve.":decision===0?"The simulated owner approves the displayed question. The helper has no approval input.":decision===1?"The owner withdraws after the write. The grant is spent, but the card is withheld.":"With no fresh press, the displayed proposal never spends the grant.");
+ let events=[[t,"Write pair",bit(h)+" hidden · "+bit(c)+" cell"]];
+ if(read)events.push([read[0],"Read both",bit(read[1])+" hidden · "+bit(read[2])+" cell"]);
+ if(changed)events.push([z.alter[0][0],"Later change","Hidden value becomes 1"]);
+ for(const [j,a,b,r] of z.alert||[])events.push([j,a?"Address or strobe alarm":"Value alarm",r?"PECAN stops":"Ignored by control"]);
+ for(const [j,s,n,d] of tokens)events.push([j,"Token "+(s+1),n||"STOP"]);
+ if(res)for(const [sel,j,ph,display,press,owner,vote,wr,effect,word] of z.review)if(sel===decision&&j<6)events.push([f[0]+j,["Clear","Show","Press window","Commit window","Verify window","Output"][j],effect?"Start":wr?"Write":vote?"Approve":!owner?"Owner stops":hex(word)]);
+ $("timeline").innerHTML=events.map(row=>"<tr><td>"+fmt(row[0])+"</td><td>"+row[1]+"</td><td>"+row[2]+"</td></tr>").join("");
+}
+show("paired","An independent test with different old values compared "+fmt(data.trace.pair.reduce((n,a)=>n+a[3],0))+" sampled clocks. On the first clean-start step every masked prior-state input differed. The masked operands and observed outputs agreed.");
+$("cost").innerHTML=["Separate stop","Reserved phase","Packed count","Pair readback"].map((n,i)=>{
+ const a=data.price[i],b=data.price[i+6];
+ return "<tr>"+[n,a[0],a[1]+" / "+b[1],a[2]+" / "+b[2]].map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+}).join("");
+quick.forEach((el,i)=>el.onclick=()=>{$("case").selectedIndex=i;draw()});
+$("case").onchange=$("owner").onchange=draw;$("case").selectedIndex=1;draw();
+</script></body></html>

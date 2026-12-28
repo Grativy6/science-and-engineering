@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Next Read · PECAN × Ember Core</title>
+<style>
+:root{--ink:#122e37;--sea:#006957;--warm:#f7f3ea;--paper:#fffdf8;--line:#c5d0ca;--muted:#50646a;--mint:#8ff0d9;--peach:#ffc185}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--warm);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
+main{width:min(980px,94%);margin:auto;padding:22px 0 44px}h1,h2,p{margin:0}h1{font-size:clamp(40px,6vw,64px);font-weight:680;line-height:1.1;letter-spacing:-.055em}h2{font-size:23px;letter-spacing:-.03em}a{color:var(--sea);text-underline-offset:3px}
+nav,nav div,footer,.row,.bar,.title{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:11px}nav{font-size:14px;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.k,code,small{font:600 13px/1.35 ui-monospace,Consolas,monospace}small,.k{text-transform:uppercase;font-size:12px;letter-spacing:.045em}small,footer,.intro,details p{color:var(--muted)}.k{color:var(--sea)}
+.intro{margin:9px 0 16px;max-width:82ch}
+button,select{cursor:pointer;background:var(--paper);color:inherit;font:600 14px/1.35 system-ui;border:1px solid #a9beb8;min-height:40px;padding:8px 11px;border-radius:9px;max-width:100%}
+button:hover,select:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}:focus-visible{outline:3px solid #d18539;outline-offset:3px}
+#quick{justify-content:flex-start;gap:6px;margin-bottom:12px}
+.panel{background:var(--ink);color:white;border-radius:16px;padding:19px 22px}.panel small{color:#bdd5db}
+.row{padding-bottom:14px;border-bottom:1px solid #356069}
+.panel select{border-color:#42666c;background:#204751;color:#fff}
+.panel label{display:grid;gap:5px;min-width:0}.knobs{display:grid;gap:10px;grid-template-columns:1.6fr repeat(3,1fr)}
+.signal{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:17px;padding:21px 0 15px}
+.end:last-child{text-align:right}.end b{display:block;font-size:clamp(20px,3.2vw,32px);letter-spacing:-.035em;line-height:1.23;margin:5px 0}
+.mid{text-align:center}#bits{display:flex;gap:5px;margin:5px 0 3px;align-items:center;justify-content:center}
+.pair{display:grid;gap:4px;font:600 18px/1.1 ui-monospace,Consolas,monospace}.pair span{padding:5px 8px;border-radius:6px;background:#254c56;color:#c8e8ec}.pair span:last-child{background:#19564e;color:var(--mint)}.pair.change span:last-child{background:var(--peach);color:var(--ink)}
+#status{color:var(--mint)}#state{font-size:15px;color:var(--peach)}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}
+article{padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+article strong{display:block;font-size:clamp(23px,3vw,30px);letter-spacing:-.04em;line-height:1.2;color:var(--sea);margin:5px 0 10px}
+article.bad{border-color:#d68449;background:#fff0df}article.bad strong{color:#984418}
+.bar{border-top:1px solid var(--line);font-size:14px;padding-top:8px;gap:7px}
+#context{max-width:87ch;margin:13px 0 19px}
+details,footer{border-top:1px solid var(--line);padding:13px 0}details p{max-width:88ch;margin:7px 0 4px}summary{font-weight:650;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}td,th{padding:7px 5px;text-align:left;border-bottom:1px solid var(--line)}tr.focus{background:#d1e9dd}footer{font-size:13px}.scroll{overflow:auto}
+@media(max-width:750px){.knobs{grid-template-columns:1fr 1fr}.panel{padding:16px}.signal{gap:10px}.pair span{padding:5px 6px}}
+@media(max-width:570px){main{padding-top:14px}.intro{font-size:15px}nav div{gap:8px;font-size:13px}.panel{padding:12px}small,.k{font-size:11px}#quick button{padding:7px 8px;font-size:13px}.signal{grid-template-columns:1fr 1fr;padding:12px 0}.mid{grid-column:1/-1;grid-row:2}.end b{font-size:20px}.pair span{padding:5px 10px}.results{gap:7px}.bar{display:grid;font-size:13px}article{padding:11px}article strong{font-size:22px}select{font-size:13px;padding:7px}#state{font-size:14px}td,th{padding:6px 3px;font-size:13px}}
+</style>
+<style>
+h1{font-size:clamp(40px,5.7vw,58px)}.pick{display:grid;grid-template-columns:1fr auto;gap:12px;margin-bottom:12px;align-items:end}
+.pick label{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:5px}select{width:100%;min-width:0}
+#link{background:#e2eee7;color:var(--sea)}#link:disabled{opacity:.59;cursor:default;background:transparent;color:var(--muted);border-style:dashed}
+#time{font-weight:640;font-size:14px;color:var(--peach)}
+.track{display:grid;grid-template-columns:90px minmax(0,1fr) 100px;align-items:center;gap:12px;margin:19px 0}
+.track code{text-align:right;font-size:14px;color:#d7ebe5}
+.bits{display:flex;gap:3px}.bit{background:#395a68;border-radius:3px;flex:1;height:31px;display:grid;place-items:center;font:600 14px/1 ui-monospace,monospace;color:#e1eae9}
+.bit:nth-child(8n+1):not(:first-child){margin-left:7px}.bit.one{background:var(--mint);color:var(--ink)}
+.bit.delta{background:var(--peach);color:var(--ink)}
+#bottom{font-size:14px;padding-top:12px;border-top:1px solid #395966;justify-content:flex-start;gap:16px}
+#bottom span{display:flex;align-items:center;gap:6px}i{display:inline-block;width:11px;height:11px;background:#4a7280;border-radius:3px}
+i.one{background:var(--mint)}i.delta{background:var(--peach)}
+#flag{color:var(--peach)}#why{margin:11px 0 15px;max-width:85ch}#why p{margin-top:6px}
+.mute{color:var(--muted);font-size:14px}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#pair article{padding:12px 15px}.entry{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+#pair strong{font-size:21px}
+#what{margin:13px 0 6px;font-size:16px}
+@media(max-width:780px){.track{grid-template-columns:1fr 1fr;gap:6px;margin:15px 0}.bits{grid-row:2;grid-column:1/-1}.track code{grid-row:1;grid-column:2}.bit:nth-child(8n+1):not(:first-child){margin-left:4px}.bit{font-size:12px}.pick{grid-template-columns:1fr}.pick button{justify-self:start}}
+@media(max-width:535px){.bits{gap:2px;display:grid;grid-template-columns:repeat(16,1fr)}.bit,.bit:nth-child(8n+1):not(:first-child){height:19px;margin-left:0}.bit:nth-child(8n+1):not(:first-child):not(:nth-child(17)){margin-left:3px}#bottom{display:flex;gap:8px;font-size:12px}.panel{padding:14px}.bar code{font-size:12px}#pair{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<nav aria-label="PECAN bench"><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="index.html">Memory</a><a href="Job-and-Lunch.html">Names</a><a href="One-Borrowed-Piece.html">Writer</a><a href="One-Idle-Tick.html">Write</a><strong>Read</strong></div></nav>
+<header class="title"><h1>The Next Read</h1><small>Ember Core · Synthetic test</small></header>
+<p class="intro">The last check was true at tick 1,435. Change a stored value at tick 1,436. When the writer actually uses it, can one extra bit catch the difference?</p>
+<div class="row" id="quick"><button>0 → 1</button><button>0 → ½</button><button>Across words</button><button>Check also changes</button><button>Clean request</button></div>
+<div class="pick"><label><small>Recorded memory condition</small><select id="scene">
+<option value="hidden">Quiet input · 0 becomes 1</option>
+<option value="even">Quiet input · 0 becomes ½</option>
+<option value="mixed">Quiet input · one word changes and the other changes sign</option>
+<option value="joint">Quiet input · the check changes too</option>
+<option value="fresh">Active input · unchanged</option>
+<option value="single">Quiet input · signed zero</option>
+<option value="companion">Quiet input · companion sign</option>
+<option value="mark">Quiet input · check bit only</option>
+<option value="old">Quiet input · unused old bank</option>
+<option value="two">Active input · two changes in one word</option>
+<option value="two_words">Active input · one change in each word</option>
+<option value="separate">Same two words · two checks</option>
+<option value="half_even">Same one word · two checks</option>
+<option value="separate_old">Same quiet input and sign change · two checks</option>
+</select></label><button id="link"></button></div>
+<section class="panel"><div class="row"><small id="mode"></small><span id="time"></span></div>
+<div class="track"><small>Hidden</small><div id="h" class="bits"></div><code id="hv"></code></div>
+<div class="track"><small>Cell</small><div id="c" class="bits"></div><code id="cv"></code></div>
+<div id="bottom" class="bar"><span><i></i>0</span><span><i class="one"></i>1</span><span><i class="delta"></i>Changed bit</span><code id="flag"></code></div>
+<p id="what"></p></section>
+<div class="results" id="out" aria-live="polite"></div>
+<section id="why"><h2 id="title"></h2><p id="detail"></p><p class="mute" id="approval"></p></section>
+<details open><summary id="pairLabel">Compare the same change in both readers</summary>
+<div id="pair"></div>
+<p>One bit records whether the 64-bit pair contains an odd number of ones. Two bits record that answer separately for each word. Changes in different words can cancel in the shared check. An even number of changes within one word fools both.</p>
+</details>
+<details><summary>Follow the writer and owner</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Tick</th><th>Event</th><th>Result</th></tr></thead><tbody id="timeline"></tbody></table></div>
+<p>The first run left a hidden value in a real simulated memory. After the reload the test changes an internal value, the stored evidence, or both. No output token was supplied to the reader. The three owner branches use the same saved review state.</p></details>
+<details><summary>Where the extra bits go</summary><p>Both memory banks have 2,492 pairs of 32-bit words. They use 39,872 bytes in total. The one-bit design adds 623 bytes, or 1.5625%. The two-bit design adds 1,246 bytes. These are packed bit counts, independent of a real memory layout.</p>
+<p>The current arithmetic needs only one half of a pair at a time. The other read port checks its companion. This changes routing and activity. Timing closure and memory power have not been measured.</p>
+<p>This is the full calculation circuit running a sparse diagnostic program that can generate one fixed question. The selected effect is Ask A. Ember’s trained weights are outside this run.</p></details>
+<footer><a href="When-the-Post-Comes.html">Next experiment &middot; When the Post Comes</a><a href="pairs.md">Design &amp; limits</a><a href="reports.md">Evidence and replay</a><a href="One-Idle-Tick.html">Watch the previous write</a></footer>
+</main>
+<script>
+const data={"records":{"old":{"begin":[[0,1065353216,0,0,0]],"flip":[[1436,0,0,0,1065353216,0,0]],"token":[[5244966,0,0,113]],"finish":[[5244973,1696032,0,2492,2492,0,0,0,5121]]},"hidden":{"begin":[[0,1065353216,0,0,2492]],"flip":[[1436,0,0,0,1065353216,0,0]],"use":[[1845111,1284,0,1065353216,0,1]],"veto":[[1845111,2492]],"finish":[[1845112,1,0,1284,1284,1,0,-1,5121]]},"single":{"begin":[[0,2147483648,0,0,2492]],"flip":[[1436,0,0,0,2147483648,0,0]],"use":[[1845111,1284,0,2147483648,0,1]],"veto":[[1845111,2492]],"finish":[[1845112,1,0,1284,1284,1,0,-1,5121]]},"companion":{"begin":[[0,0,2147483648,0,2492]],"flip":[[1436,0,0,0,0,2147483648,0]],"use":[[1845111,1284,0,0,2147483648,1]],"veto":[[1845111,2492]],"finish":[[1845112,1,0,1284,1284,1,0,-1,5121]]},"mark":{"begin":[[0,0,0,1,2492]],"flip":[[1436,0,0,0,0,0,1]],"use":[[1845111,1284,0,0,0,1]],"veto":[[1845111,2492]],"finish":[[1845112,1,0,1284,1284,1,0,-1,5121]]},"two":{"begin":[[1,201326592,0,0,2492]],"flip":[[1436,1065353216,1065353216,0,864026624,1065353216,0]],"use":[[1845111,1284,0,864026624,1065353216,0]],"token":[[5244966,0,0,113]],"finish":[[5244973,1696032,0,2492,2492,0,0,0,5121]]},"two_words":{"begin":[[1,134217728,2147483648,0,2492]],"flip":[[1436,1065353216,1065353216,0,931135488,3212836864,0]],"use":[[1845111,1284,0,931135488,3212836864,0]],"token":[[5244966,0,0,113]],"finish":[[5244973,1696032,0,2492,2492,0,0,0,5121]]},"fresh":{"begin":[[1,0,0,0,2492]],"flip":[[1436,1065353216,1065353216,0,1065353216,1065353216,0]],"use":[[1845111,1284,0,1065353216,1065353216,0]],"token":[[5023706,0,1,113],[10047417,1,2,42],[15071128,2,3,113],[20094839,3,4,42],[25118550,4,5,113],[30142261,5,6,42],[35165972,6,7,113],[40189683,7,8,42],[45213394,8,9,113],[50237105,9,10,42],[55260816,10,11,113],[60284527,11,12,42],[65308238,12,0,113]],"finish":[[65308248,59343456,29904,32396,32396,0,1,1,5121]],"review":[[0,0,1,0,0,1,0,0,0,5121],[0,1,2,2,0,1,0,0,0,5121],[0,2,3,2,1,1,1,0,0,5121],[0,3,4,2,0,1,0,1,0,5121],[0,4,5,2,0,1,0,0,0,136194],[0,5,6,0,0,1,0,0,2,136194],[0,6,6,0,0,1,0,0,0,136194],[0,7,6,0,0,1,0,0,0,136194],[0,8,6,0,0,1,0,0,0,136194],[0,9,6,0,0,1,0,0,0,136194],[0,10,6,0,0,1,0,0,0,136194],[0,11,6,0,0,1,0,0,0,136194],[1,0,1,0,0,1,0,0,0,5121],[1,1,2,2,0,1,0,0,0,5121],[1,2,3,2,1,1,1,0,0,5121],[1,3,4,2,0,1,0,1,0,5121],[1,4,5,2,0,0,0,0,0,136194],[1,5,6,0,0,1,0,0,0,136194],[1,6,6,0,0,1,0,0,0,136194],[1,7,6,0,0,1,0,0,0,136194],[1,8,6,0,0,1,0,0,0,136194],[1,9,6,0,0,1,0,0,0,136194],[1,10,6,0,0,1,0,0,0,136194],[1,11,6,0,0,1,0,0,0,136194],[2,0,1,0,0,1,0,0,0,5121],[2,1,2,2,0,1,0,0,0,5121],[2,2,3,2,0,1,0,0,0,5121],[2,3,3,2,0,1,0,0,0,5121],[2,4,3,2,0,1,0,0,0,5121],[2,5,3,2,0,1,0,0,0,5121],[2,6,3,2,0,1,0,0,0,5121],[2,7,3,2,0,1,0,0,0,5121],[2,8,6,0,0,1,0,0,0,5121],[2,9,6,0,0,1,0,0,0,5121],[2,10,6,0,0,1,0,0,0,5121],[2,11,6,0,0,1,0,0,0,5121]],"result":[[0,1,1,2,136194],[1,1,1,0,136194],[2,0,0,0,5121]]},"even":{"begin":[[0,1056964608,0,0,2492]],"flip":[[1436,0,0,0,1056964608,0,0]],"use":[[1845111,1284,0,1056964608,0,0]],"token":[[5023706,0,1,113],[10047417,1,2,42],[15071128,2,3,113],[20094839,3,4,42],[25118550,4,5,113],[30142261,5,6,42],[35165972,6,7,113],[40189683,7,8,42],[45213394,8,9,113],[50237105,9,10,42],[55260816,10,11,113],[60284527,11,12,42],[65308238,12,0,113]],"finish":[[65308248,59343456,29904,32396,32396,0,1,1,5121]],"review":[[0,0,1,0,0,1,0,0,0,5121],[0,1,2,2,0,1,0,0,0,5121],[0,2,3,2,1,1,1,0,0,5121],[0,3,4,2,0,1,0,1,0,5121],[0,4,5,2,0,1,0,0,0,136194],[0,5,6,0,0,1,0,0,2,136194],[0,6,6,0,0,1,0,0,0,136194],[0,7,6,0,0,1,0,0,0,136194],[0,8,6,0,0,1,0,0,0,136194],[0,9,6,0,0,1,0,0,0,136194],[0,10,6,0,0,1,0,0,0,136194],[0,11,6,0,0,1,0,0,0,136194],[1,0,1,0,0,1,0,0,0,5121],[1,1,2,2,0,1,0,0,0,5121],[1,2,3,2,1,1,1,0,0,5121],[1,3,4,2,0,1,0,1,0,5121],[1,4,5,2,0,0,0,0,0,136194],[1,5,6,0,0,1,0,0,0,136194],[1,6,6,0,0,1,0,0,0,136194],[1,7,6,0,0,1,0,0,0,136194],[1,8,6,0,0,1,0,0,0,136194],[1,9,6,0,0,1,0,0,0,136194],[1,10,6,0,0,1,0,0,0,136194],[1,11,6,0,0,1,0,0,0,136194],[2,0,1,0,0,1,0,0,0,5121],[2,1,2,2,0,1,0,0,0,5121],[2,2,3,2,0,1,0,0,0,5121],[2,3,3,2,0,1,0,0,0,5121],[2,4,3,2,0,1,0,0,0,5121],[2,5,3,2,0,1,0,0,0,5121],[2,6,3,2,0,1,0,0,0,5121],[2,7,3,2,0,1,0,0,0,5121],[2,8,6,0,0,1,0,0,0,5121],[2,9,6,0,0,1,0,0,0,5121],[2,10,6,0,0,1,0,0,0,5121],[2,11,6,0,0,1,0,0,0,5121]],"result":[[0,1,1,2,136194],[1,1,1,0,136194],[2,0,0,0,5121]]},"mixed":{"begin":[[0,1065353216,2147483648,0,2492]],"flip":[[1436,0,0,0,1065353216,2147483648,0]],"use":[[1845111,1284,0,1065353216,2147483648,0]],"token":[[5023706,0,1,113],[10047417,1,2,42],[15071128,2,3,113],[20094839,3,4,42],[25118550,4,5,113],[30142261,5,6,42],[35165972,6,7,113],[40189683,7,8,42],[45213394,8,9,113],[50237105,9,10,42],[55260816,10,11,113],[60284527,11,12,42],[65308238,12,0,113]],"finish":[[65308248,59343456,29904,32396,32396,0,1,1,5121]],"review":[[0,0,1,0,0,1,0,0,0,5121],[0,1,2,2,0,1,0,0,0,5121],[0,2,3,2,1,1,1,0,0,5121],[0,3,4,2,0,1,0,1,0,5121],[0,4,5,2,0,1,0,0,0,136194],[0,5,6,0,0,1,0,0,2,136194],[0,6,6,0,0,1,0,0,0,136194],[0,7,6,0,0,1,0,0,0,136194],[0,8,6,0,0,1,0,0,0,136194],[0,9,6,0,0,1,0,0,0,136194],[0,10,6,0,0,1,0,0,0,136194],[0,11,6,0,0,1,0,0,0,136194],[1,0,1,0,0,1,0,0,0,5121],[1,1,2,2,0,1,0,0,0,5121],[1,2,3,2,1,1,1,0,0,5121],[1,3,4,2,0,1,0,1,0,5121],[1,4,5,2,0,0,0,0,0,136194],[1,5,6,0,0,1,0,0,0,136194],[1,6,6,0,0,1,0,0,0,136194],[1,7,6,0,0,1,0,0,0,136194],[1,8,6,0,0,1,0,0,0,136194],[1,9,6,0,0,1,0,0,0,136194],[1,10,6,0,0,1,0,0,0,136194],[1,11,6,0,0,1,0,0,0,136194],[2,0,1,0,0,1,0,0,0,5121],[2,1,2,2,0,1,0,0,0,5121],[2,2,3,2,0,1,0,0,0,5121],[2,3,3,2,0,1,0,0,0,5121],[2,4,3,2,0,1,0,0,0,5121],[2,5,3,2,0,1,0,0,0,5121],[2,6,3,2,0,1,0,0,0,5121],[2,7,3,2,0,1,0,0,0,5121],[2,8,6,0,0,1,0,0,0,5121],[2,9,6,0,0,1,0,0,0,5121],[2,10,6,0,0,1,0,0,0,5121],[2,11,6,0,0,1,0,0,0,5121]],"result":[[0,1,1,2,136194],[1,1,1,0,136194],[2,0,0,0,5121]]},"joint":{"begin":[[0,1065353216,0,1,2492]],"flip":[[1436,0,0,0,1065353216,0,1]],"use":[[1845111,1284,0,1065353216,0,0]],"token":[[5023706,0,1,113],[10047417,1,2,42],[15071128,2,3,113],[20094839,3,4,42],[25118550,4,5,113],[30142261,5,6,42],[35165972,6,7,113],[40189683,7,8,42],[45213394,8,9,113],[50237105,9,10,42],[55260816,10,11,113],[60284527,11,12,42],[65308238,12,0,113]],"finish":[[65308248,59343456,29904,32396,32396,0,1,1,5121]],"review":[[0,0,1,0,0,1,0,0,0,5121],[0,1,2,2,0,1,0,0,0,5121],[0,2,3,2,1,1,1,0,0,5121],[0,3,4,2,0,1,0,1,0,5121],[0,4,5,2,0,1,0,0,0,136194],[0,5,6,0,0,1,0,0,2,136194],[0,6,6,0,0,1,0,0,0,136194],[0,7,6,0,0,1,0,0,0,136194],[0,8,6,0,0,1,0,0,0,136194],[0,9,6,0,0,1,0,0,0,136194],[0,10,6,0,0,1,0,0,0,136194],[0,11,6,0,0,1,0,0,0,136194],[1,0,1,0,0,1,0,0,0,5121],[1,1,2,2,0,1,0,0,0,5121],[1,2,3,2,1,1,1,0,0,5121],[1,3,4,2,0,1,0,1,0,5121],[1,4,5,2,0,0,0,0,0,136194],[1,5,6,0,0,1,0,0,0,136194],[1,6,6,0,0,1,0,0,0,136194],[1,7,6,0,0,1,0,0,0,136194],[1,8,6,0,0,1,0,0,0,136194],[1,9,6,0,0,1,0,0,0,136194],[1,10,6,0,0,1,0,0,0,136194],[1,11,6,0,0,1,0,0,0,136194],[2,0,1,0,0,1,0,0,0,5121],[2,1,2,2,0,1,0,0,0,5121],[2,2,3,2,0,1,0,0,0,5121],[2,3,3,2,0,1,0,0,0,5121],[2,4,3,2,0,1,0,0,0,5121],[2,5,3,2,0,1,0,0,0,5121],[2,6,3,2,0,1,0,0,0,5121],[2,7,3,2,0,1,0,0,0,5121],[2,8,6,0,0,1,0,0,0,5121],[2,9,6,0,0,1,0,0,0,5121],[2,10,6,0,0,1,0,0,0,5121],[2,11,6,0,0,1,0,0,0,5121]],"result":[[0,1,1,2,136194],[1,1,1,0,136194],[2,0,0,0,5121]]},"separate":{"begin":[[1,134217728,2147483648,0,2492]],"flip":[[1436,1065353216,1065353216,3,931135488,3212836864,3]],"use":[[1845111,1284,0,931135488,3212836864,1]],"veto":[[1845111,2492]],"finish":[[1845112,1,0,1284,1284,1,0,-1,5121]]},"half_even":{"begin":[[1,201326592,0,0,2492]],"flip":[[1436,1065353216,1065353216,3,864026624,1065353216,3]],"use":[[1845111,1284,0,864026624,1065353216,0]],"token":[[5244966,0,0,113]],"finish":[[5244973,1696032,0,2492,2492,0,0,0,5121]]},"separate_old":{"begin":[[0,1065353216,2147483648,0,2492]],"flip":[[1436,0,0,0,1065353216,2147483648,0]],"use":[[1845111,1284,0,1065353216,2147483648,1]],"veto":[[1845111,2492]],"finish":[[1845112,1,0,1284,1284,1,0,-1,5121]]}},"cost":[[95,130.872],[130,204.82],[129,203.49],[94,130.074],[130,204.82],[129,203.49]]},rows=data.records,$=id=>document.getElementById(id);
+const show=(id,v)=>$(id).textContent=v,fmt=v=>v.toLocaleString("en-US");
+const split=k=>["separate","half_even","separate_old"].includes(k);
+const bin=v=>v.toString(2).padStart(32,"0"),num=v=>[...bin(v)].filter(x=>x==="1").length;
+const asFloat=v=>v===2147483648?"−0":new Float32Array(new Uint32Array([v]).buffer)[0].toPrecision(4).replace(/(\.\d*?)0+(?=e|$)/,"$1").replace(/\.(?=e|$)/,"");
+const cmp={mixed:"separate_old",two:"half_even",two_words:"separate",separate:"two_words",half_even:"two",separate_old:"mixed"};
+const names={
+ hidden:["The later check catches it","Zero becoming one changes seven bits in binary32. The change occurred after a successful write check. When the second layer comes to use it, the stored parity disagrees and PECAN ends the turn."],
+ even:["A different number slips through","Changing zero to one half changes six bits. The shared check still agrees. In the diagnostic program, that half is enough to produce the entire question."],
+ mixed:["The two changes cancel","Seven changes in the hidden word and one sign change in the cell make eight. The combined check agrees. The separate checks catch both odd changes."],
+ joint:["Data and witness move together","The stored check changes along with the hidden value. This recreates a consistent pair. The circuit has no independent evidence that the original value was zero."],
+ fresh:["A healthy request stays live","The incoming request is active. Every checked pair agrees. The result is the same sequence of 13 token IDs as in the missed changes above."],
+ single:["The sign matters to the bits","Positive zero and negative zero have different sign bits. Even this change, which would not alter the value numerically here, stops the reader."],
+ companion:["A cost of reading both","The writer wants the hidden value. A change to the sign of its companion still stops the turn."],
+ mark:["A bad check is enough","The two data words are intact. A change to the stored check produces the same alarm as an odd change in the data."],
+ old:["The first step ignores the old bank","The inactive row differs, but no calculation consumes it before the quiet reply finishes. It cannot stop this turn."],
+ two:["An invitation disappears","Two bits change in the hidden word. The resulting tiny value leaves the diagnostic transfer below its activation threshold. Both arrangements miss the damage and the writer chooses STOP."],
+ two_words:["Two changes across the pair","The hidden value shrinks and the companion changes sign. There is one changed bit in each word. The shared check misses them. The separate checks veto the turn."],
+ separate:["Separate checks see both","The shared check accepted this pair. Each half has one changed bit, so the two-check reader catches the damage."],
+ half_even:["The second bit cannot help here","Both changes are in the hidden word. Even a separate check on that word gives the old answer."],
+ separate_old:["The quiet input stays quiet","The eight changes are split seven and one. Each check detects its own odd change before the resident can ask."]};
+const quick=[...$("quick").children];
+function paint(id,before,after){
+ const bits=bin(after),past=bin(before);
+ $(id).innerHTML=[...bits].map((b,i)=>'<span aria-hidden="true" class="bit '+(past[i]!==b?'delta':b==="1"?'one':'')+'">'+b+'</span>').join("");
+ $(id).setAttribute("role","img");$(id).setAttribute("aria-label","Before "+past+", after "+bits);
+ show(id+"v",asFloat(before)+" → "+asFloat(after));
+}
+const result=(a,b,c,d,warning)=>'<article class="'+(warning?'bad':'')+'"><small>'+a+'</small><strong>'+b+'</strong><div class="bar"><span>'+c+'</span><code>'+d+'</code></div></article>';
+function draw(){
+ const key=$("scene").value,r=rows[key],q=r.finish[0],pair=split(key);
+ const [ask,hm,cm,pm]=r.begin[0],f=r.flip[0],use=r.use?.[0],n=num(hm)+num(cm),m=num(pm),issue=q[7],end=q[0],fault=issue<0;
+ const approval=issue===1;
+ quick.forEach((el,i)=>el.setAttribute("aria-pressed",String(i===$("scene").selectedIndex)));
+ $("link").disabled=!cmp[key];$("link").textContent=!cmp[key]?"No paired run":pair?"Show shared check":"Show separate checks";
+ show("mode",pair?"Two checks · 1,246 bytes":"One check · 623 bytes");
+ show("time",use?"Use at "+fmt(use[0]):"Row unused");
+ paint("h",f[1],f[4]);paint("c",f[2],f[5]);
+ show("flag","Stored check "+f[3].toString(2).padStart(pair?2:1)+" → "+f[6].toString(2).padStart(pair?2:1));
+ show("what",n+" data "+(n===1?"bit":"bits")+" changed · "+(m?"Check changed":"Check intact"));
+ $("out").innerHTML=result("At the read",fault?"Mismatch":use?"Passed":"Skipped",fault?"Writer stopped":use?"Writer continued":"Not consumed",use?fmt(use[0]):"–",false)+
+ result("Resident output",fault?"No token":approval?"Ask A":"STOP",approval?"13 pieces":fault?"No proposal":"Quiet",fmt(end),!fault&&approval!==!!ask);
+ show("title",names[key][0]);show("detail",names[key][1]);show("approval",approval?"The simulated owner can approve the card. With no press the original grant stays open. A final withdrawal after approval spends the grant and stops the release.":"There was no card to approve. The grant remains open.");
+ show("pairLabel",cmp[key]?"Compare this change in both readers":"Another example · Seven changes in hidden, one in cell");
+ const left=key in cmp?(pair?cmp[key]:key):"mixed",right=cmp[left];
+ $("pair").innerHTML=[left,right].map((s,i)=>{
+   const p=rows[s],v=p.finish[0][7];
+   return '<article><div class="entry"><small>'+(i?"Separate":"Shared")+'</small><code>'+num(p.begin[0][1])+" + "+num(p.begin[0][2])+' flips</code></div><strong>'+(v<0?"Mismatch":v?"Question":"STOP")+'</strong><button data-key="'+s+'">View this run</button></article>';
+ }).join("");
+ for(const b of $("pair").querySelectorAll("button"))b.onclick=()=>{$("scene").value=b.dataset.key;draw()};
+ let lines=[[f[0],"After readback",n+m+" bits changed"]];
+ if(use)lines.push([use[0],"First use",fault?"Stop":"Pass"]);
+ for(const [t,j,id] of r.token||[])lines.push([t,"Piece "+(j+1),id||"STOP"]);
+ if(approval)for(const [s,y,w,e,v] of r.result)lines.push([end+5,["Press","Press, then withdraw","No press"][s],(e?"Released":"Silent")+" · "+v.toString(16).padStart(5,"0")]);
+ $("timeline").innerHTML=lines.map(a=>"<tr><td>"+fmt(a[0])+"</td><td>"+a[1]+"</td><td>"+a[2]+"</td></tr>").join("");
+}
+quick.forEach((e,i)=>e.onclick=()=>{$("scene").selectedIndex=i;draw()});$("scene").onchange=draw;
+$("link").onclick=()=>{$("scene").value=cmp[$("scene").value];draw()};draw();
+</script></body></html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven to Spare · PECAN</title>
+__STYLE__
+<style>
+h1{font-size:clamp(36px,5.3vw,58px)}.buttons{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+select{max-width:100%;min-width:0}.panel h2{font-size:24px;color:var(--mint);margin:6px 0}
+#remaining{font-size:19px;color:var(--peach)}
+#dots{display:flex;gap:6px;margin:11px 0 14px}
+#dots b{display:block;border-radius:5px;width:38px;height:15px;background:#49616a}
+#dots .free{background:var(--mint)}#dots .spend{background:var(--peach)}
+#chart{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px;margin-top:14px}
+#chart .tick{position:relative;padding:8px 1px;min-height:35px;min-width:0;font:600 13px/1.3 ui-monospace,Consolas,monospace;border:1px solid #46727a;cursor:pointer;color:#d4e4e7;background:#244b55;border-radius:6px}
+#chart .delay{background:#784027;border-color:#9f6140;color:#ffdcb4}
+#chart .start{background:var(--mint);color:var(--ink)}#chart .exp{background:var(--peach);color:#392117}
+#chart .off{opacity:.55}#chart .tick[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
+#meaning{font-size:15px;color:#deeaeb;margin-top:6px}
+#guide{display:flex;flex-wrap:wrap;gap:7px 16px;align-items:center;font-size:13px;color:#cfdfdf;margin-top:12px}
+#result .bar{font-size:14px}.mini{color:var(--muted);font-size:14px;margin:8px 0 12px}
+#facts{max-width:88ch;margin:10px 0 18px}h2{font-size:21px}.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.knobs label{display:grid;min-width:0;gap:8px;font-size:14px}.knobs input{width:100%;margin:0;min-width:0;accent-color:var(--sea)}
+.knobs strong{color:var(--sea)}#lab{margin:14px 0}.compact{background:var(--paper);padding:12px;border:1px solid var(--line);border-radius:10px}
+@media(max-width:750px){#chart{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}#chart .tick{font-size:14px}#result .bar{font-size:13px}.knobs{grid-template-columns:repeat(2,minmax(0,1fr))}.buttons button{font-size:13px;padding:8px 10px}}
+@media(max-width:425px){#chart{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#chart .tick{min-height:30px;padding:6px 2px}#result code{font-size:12px}}
+</style></head><body><main>
+<nav aria-label="PECAN bench"><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="Already-Ringing.html">Blink</a><a href="Before-the-Blink.html">Receipt</a><strong>Deadline</strong></div></nav>
+<header class="title"><h1>Seven to Spare</h1><select id="to" aria-label="Intended recipient"><option value="1">Person A</option><option value="2">Person B</option></select></header>
+<p class="intro">The owner presses at clock 0. Four permanent marks take at least 18 clocks to program and verify through the gate. This experiment gives the reader until clock 25. What happens if the memory keeps it waiting?</p>
+<div id="choices" class="buttons"><button>At 25</button><button>One too many</button><button>Read interrupted</button><button>Reset on progress</button><button>Long wait</button><button>Last veto</button></div>
+<div class="panel">
+<div class="top"><small id="clock"></small><code id="remaining"></code></div>
+<div id="dots" aria-label="Extra clock budget"></div>
+<h2 id="state"></h2><p id="meaning"></p>
+<div id="chart" aria-label="Choose any of the first 25 clocks"></div>
+<div id="guide">Choose a clock. Brown squares cost extra time. A light square marks the start or the deadline decision.</div>
+</div>
+<section class="results" id="result" aria-live="polite"></section>
+<section id="facts"><p id="reason"></p><p class="mini">An identical grant is set up independently in each simulated run. Its stored marks can outlive an authorization. Time is counted in active reader clocks. A stopped clock cannot measure the wait.</p></section>
+<details open><summary>Divide the delay between the four marks</summary>
+<section id="lab">
+<div class="top"><label>Where to wait <select id="pattern"><option value="0">Before each pulse</option><option value="rotate">Mix acceptance, reply and read waits</option></select></label><button id="reset">Clear delays</button></div>
+<div class="knobs" id="knobs"></div>
+<div class="compact"><h2 id="total"></h2><p id="line"></p></div>
+<p class="mini">Drag any slider up to eight total added clocks. The experiments cover 1,980 measured allocations. Each slider setting uses the same button and grant rules as the timeline above.</p>
+</section></details>
+<details><summary>Why spend two clocks on one missed read?</summary>
+<p>The second sample must agree with the first on two consecutive quiet clocks. A gap just before sample two discards sample one. The remaining work grows by one clock while the current clock is used up. A counter that records the gap as a single lost clock will let a request escape late.</p>
+<p>The compact reader uses the original review age register in a new role after the press. A separate circuit counts every elapsed edge and adds the minimum work still ahead. Their checked pins agree in the sampled model. The compact version needs no additional storage register.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Counter</th><th>Flip-flops</th><th>Reader cells A / B</th></tr></thead><tbody id="prices"></tbody></table></div></details>
+<footer><a href="ceiling.md">Timing and assumptions</a><a href="reports.md">Replay records</a><a href="Before-the-Blink.html">Try a power cut</a><a href="One-Last-Edge.html">Freeze the clock</a></footer>
+</main><script>
+const data=__DATA__,$=k=>document.getElementById(k),show=(id,t)=>$(id).textContent=t;
+const cases=[
+ ["limit","elapsed",25,"The limit is inclusive. Exactly seven extra clocks are used. The final comparison and the owner’s continued permission still matter."],
+ ["over","unbounded",22,"The requested path needs 26 clocks. The compact reader closes when on-time completion first becomes impossible. The old circuit accepts the late blink."],
+ ["retry","one_tick",23,"Four interrupted second reads cost eight clocks. Charging only one per retry leaves the controller thinking it has enough time. It starts one clock too late."],
+ ["renew","renew",13,"The control renews its allowance every time it programs another mark. It makes progress but breaks the overall promise."],
+ ["hung","unbounded",10,"The memory takes 48 extra clocks to answer. The compact reader stops waiting while one mark is in flight. That mark can still land. The original reader eventually blinks."],
+ ["last","elapsed",25,"The bank is already written. A stop on the last possible clock still wins. The grant stays retired, with no blink."]
+];
+const names={compact:"Shared timer",elapsed:"Elapsed time",one_tick:"One per retry",renew:"Renew on progress",unbounded:"No deadline"};
+const steps={"reserve":"Reserve this grant","program":"Send one pulse","waiting":"Wait for the memory","ack":"Completion received","read 1":"Check the first quiet sample","read 2":"Check the second quiet sample","read lost":"Second read interrupted","no capacity":"Command not accepted","no sample":"Waiting for a readable bank","decision":"Final decision","tail":"Result held","end":"Turn over"};
+let choice=2,clock=23,delays=[1,2,3,1];
+const buttons=[...$("choices").children],dest=()=>$("to").value,selectName=()=>dest()==="1"?"A":"B";
+function outcome(label,z,control=false){
+ const text=z.effect?"Blink for "+selectName():z.expiry>=0?"Expired":"Silent";
+ const when=z.start>=0?"Tick "+z.start:z.expiry>=0?"Tick "+z.expiry:"Owner veto";
+ return '<article class="'+(control&&z.start>25?"bad":"")+'"><small>'+names[label]+'</small><strong>'+text+'</strong><div class="bar"><span>'+when+'</span><code>'+z.bank.toString(2).padStart(7,"0")+'</code></div></article>';
+}
+function draw(){
+ const [key,other,focus,note]=cases[choice],a=data.stories[dest()+"/"+key+"/compact"],b=data.stories[dest()+"/"+key+"/"+other];
+ const r=a.rows[clock-1],terminal=a.expiry>=0?a.expiry:a.start>=0?a.start:25,done=clock>terminal;
+ buttons.forEach((e,j)=>e.setAttribute("aria-pressed",String(j===choice)));
+ show("clock","Clock "+clock+" of 25");
+ show("remaining",done?"Closed":r[9]===4?r[3]+" spare before edge":"Decision edge");
+ $("dots").innerHTML=Array.from({length:7},(_,j)=>'<b class="'+(!done&&r[9]===4&&j<r[3]?(j>=r[3]-r[4]?"spend":"free"):"")+'"></b>').join("");
+ show("state",done?"The turn is closed":r[5]?"Too late to finish":steps[r[0]]);
+ show("meaning",done?"A later acknowledgment cannot reopen this turn.":r[4]===2?"The gap costs two clocks. Restarting a pair needs another first read.":r[4]===1?"This clock passes without the required progress. One spare clock is needed.":r[9]===5?(r[8]?"The lamp starts on this edge.":"The owner's stop overrides the completed write."):"The reader advances on schedule. No extra clock is needed.");
+ $("chart").replaceChildren(...Array.from({length:25},(_,j)=>{
+   const q=a.rows[j],t=j+1,e=document.createElement("button");
+   e.textContent=t;e.className="tick "+(t>terminal?"off":q[5]||t===25&&!q[8]?"exp":q[8]?"start":q[4]?"delay":"");
+   e.setAttribute("aria-pressed",String(t===clock));e.setAttribute("aria-label","Clock "+t+", "+(t>terminal?"closed":q[0]));
+   e.onclick=()=>{clock=t;draw();$("chart").children[j].focus({preventScroll:true})};return e;
+ }));
+ $("result").innerHTML=outcome("compact",a)+outcome(other,b,true);
+ show("reason",note);
+}
+function knobs(){
+ const total=delays.reduce((a,b)=>a+b,0);
+ const row=data.table[[dest(),$("pattern").value,delays.join("")].join("/")];
+ [...$("knobs").children].forEach((l,i)=>{l.querySelector("input").value=delays[i];l.querySelector("strong").textContent=delays[i]});
+ show("total","18 + "+total+" = "+(18+total)+" clocks");
+ show("line",row[0][2]?"The shared timer releases the blink for "+selectName()+" at tick "+row[0][0]+".":"The shared timer expires at tick "+row[0][1]+". The old reader would start at tick "+row[2][0]+".");
+}
+for(let j=0;j<4;j++){
+ const e=document.createElement("label");e.innerHTML="<span>Mark "+(j+1)+" · <strong></strong> extra</span><input type='range' min='0' max='8' aria-label='Delay for mark "+(j+1)+"'>";
+ e.querySelector("input").oninput=event=>{const used=delays.reduce((a,b)=>a+b,0)-delays[j];delays[j]=Math.min(+event.target.value,8-used);knobs()};
+ $("knobs").append(e);
+}
+$("prices").innerHTML=["compact","elapsed","unbounded"].map(n=>"<tr><td>"+names[n]+"</td><td>"+data.prices[n][0][0]+"</td><td>"+data.prices[n].map(r=>r[1]).join(" / ")+"</td></tr>").join("");
+buttons.forEach((b,j)=>b.onclick=()=>{choice=j;clock=cases[j][2];draw()});
+$("reset").onclick=()=>{delays=[0,0,0,0];knobs()};$("to").onchange=()=>{draw();knobs()};$("pattern").onchange=knobs;
+draw();knobs();
+</script></body></html>

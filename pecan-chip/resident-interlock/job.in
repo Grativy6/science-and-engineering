@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job and Lunch · PECAN</title>
+__STYLE__
+<style>
+.pick{display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:11px}
+.pick label{display:grid;min-width:0;gap:5px}
+.panel{margin-top:13px}.names{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:18px 0}
+.sign{border-radius:10px;background:#214852;padding:14px;text-align:center;border:1px solid #426471}
+.sign.over{background:#633e2a;border-color:#c18c64}.sign strong{display:block;color:var(--mint);font-size:clamp(29px,4vw,40px);line-height:1.1;letter-spacing:-.04em}.over strong{color:var(--peach)}
+#swap{background:var(--mint);border:none;color:var(--ink)}#swap b{font-size:23px;line-height:1.1;display:block}
+#event{color:var(--peach);font-size:18px;font-weight:630}
+#detail{color:#d4e4e5;font-size:15px}.panel .row{gap:8px}
+#context h2{font-size:21px;margin-bottom:5px}#des{margin-top:8px;color:var(--muted)}
+.badge{display:inline-block;font-size:14px;font-weight:650;color:var(--sea)}
+.record{margin-top:10px;font-size:14px}.record code{font-size:14px}
+.held{border-color:#ce9f5d}
+@media(max-width:640px){.pick{grid-template-columns:1fr 1fr}.pick label:first-child{grid-column:1/-1}.names{gap:6px}.sign{padding:12px 2px}.sign strong{font-size:27px}#swap{padding:6px 10px}.record{font-size:13px}.record code{font-size:13px}.bar{align-items:start}}
+</style></head><body><main>
+<nav aria-label="PECAN bench"><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="index.html">Memory</a><a href="Who-Acts.html">Roles</a><a href="One-Button.html">Button</a><a href="Feedback.html">Feedback</a><a href="Hold-the-Stop.html">Stop</a><strong>Names</strong></div></nav>
+<header class="title"><h1>Job and Lunch</h1><small>Six circuits · 1,080 histories</small></header>
+<p class="intro">The owner can call off the job or cancel lunch. Give each a name, keep “Cancel mip” fixed and swap the labels. Which blink should PECAN still allow?</p>
+<div class="row" id="quick"><button>Cancel mip</button><button>Cancel tav</button><button>Before assignment</button><button>Just back</button><button>Late stop</button></div>
+<div class="pick"><label><small>Situation</small><select id="scene">
+<option>Cancel mip at the card</option><option>Cancel tav at the card</option><option>No interruption</option><option>Cancel mip before assignment</option><option>Return without a job</option><option>Duplicate names</option><option>Return after cancellation</option><option>New name, old proposal</option><option>New name and new cue</option><option>Key held over power loss</option><option>Labels changed on the input</option><option>Person stays present</option><option>Call off job at verification</option><option>Key held through cancellation</option><option>Action button held at binding</option>
+</select></label>
+<label><small>Local proposal</small><select id="route"><option>Blink for A</option><option>Ask A</option><option>Guide A</option><option>Blink for B</option><option>Ask B</option><option>Guide B</option></select></label>
+<label><small>Compare with</small><select id="compare"><option value="helper">Helper chooses</option><option value="packed">Two-bit map</option><option value="fixed">Always mip</option><option value="broad">Cancel both</option><option value="back">Return reopens</option></select></label></div>
+<section class="panel">
+<div class="row"><small id="who"></small><span id="event"></span></div>
+<div class="names"><div id="w" class="sign"><small>Job</small><strong id="job"></strong></div>
+<button id="swap"><b aria-hidden="true">⇄</b>Swap</button>
+<div id="m" class="sign"><small>Lunch</small><strong id="meal"></strong></div></div>
+<p id="detail"></p></section>
+<div class="results" id="out" aria-live="polite"></div>
+<div id="context"><h2 id="headline"></h2><p id="why"></p><p id="des"></p></div>
+<details><summary>Look inside the recorded turn</summary>
+<p>Each column pair compares the local map with the selected control. A dash means no assignment. Negative ticks are preparation before a second attempt. The owner’s action button is separate from the key that assigns the names.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Tick</th><th>Assign</th><th>Cancel</th><th>Local</th><th>Other</th><th>Press</th><th>Votes</th><th>Writes</th><th>Starts</th></tr></thead><tbody id="trace"></tbody></table></div></details>
+<details><summary>Why a third bit matters</summary><p>Two bits can spell four states. The shortcut uses 11 for ready, 01 for mip and 10 for tav. Clearing the mip wire while waiting leaves 10. The correct version stores readiness separately, so the same cancellation leaves both assignment bits clear.</p>
+<p>The separate map used three flip-flops and 17 cells in all. The shortcut needed two flip-flops and 25 cells in all. Both passed the 5,184 tests that began with a valid assignment. The failure happens earlier. When the assignment is protected, the helper can still change the draft.</p>
+<p>These are digital simulations with preclassified local signals. The hardware receives separate named contacts. It does not interpret spoken words. Only the job has an action path. The stored result records the route and grant, leaving the names local and temporary.</p></details>
+<footer><a href="One-Borrowed-Piece.html">Next experiment &middot; One Borrowed Piece</a><a href="job.md">Circuit and limits</a><a href="reports.md">Replay records</a><a href="Hold-the-Stop.html">Stop timing</a></footer>
+</main>
+<script>
+const record=__DATA__;
+const $=id=>document.getElementById(id),show=(id,v)=>$(id).textContent=v;
+const term=v=>["–","mip","tav","both"][v],yn=x=>x?"Yes":"–";
+const pick=id=>$(id).selectedOptions[0].textContent;
+let work=1;
+const presets=[[1,"helper"],[2,"helper"],[4,"packed"],[7,"back"],[13,"helper"]],quick=[...$("quick").children];
+const desc={helper:"The helper control uses the draft source’s guess to choose which contact cancels the job. In the first two examples that guess is deliberately reversed.",packed:"The two-bit control can turn a cancellation into an assignment while waiting. It still requires a resident proposal and a press.",fixed:"This control always treats mip as the job. It can miss a real withdrawal and suppress an unrelated task.",broad:"This control abandons the job whenever either name is canceled.",back:"This control treats a person's return as a new assignment. The local map requires a new turn of the owner's key."};
+const notes=["","","","The person binds the names, the resident proposes the action and the matching button press is accepted.","The owner never assigns either name. The two-bit reader turns 11 into 10 on the cancellation. It now believes tav is the job.","A presence signal arrives with no assignment. There is no job to reopen.","The owner selected the same name twice. The declaration is ambiguous.","The person returns after canceling the job. That alone grants no new permission.","A new binding cannot adopt a proposal prepared before the cancellation.","After cancellation the owner binds the names again. A fresh local cue and a new press now allow the job.","The key was already down at reset. Release and press again to bind.","The input labels were exchanged after the owner committed the map. The original job contact still governs the offer.","A return by itself has no effect on a job still in progress.","The owner already approved the action. Cancellation at the final check suppresses the output, even though the grant stays spent.","Holding the assign key during a cancellation cannot renew the job.","A held action button blocks an attempt to assign names."];
+function card(label,rows,bad){
+ const started=rows.some(r=>r[8]),spent=rows.some(r=>r[7]),who=rows.find(r=>r[0]===6)[4];
+ return '<article class="'+(bad?'bad':'')+'"><small>'+label+'</small><strong>'+(started?pick("route"):"Silent")+'</strong><div class="bar"><span>'+(spent?'Grant spent':'Unspent')+'</span><code>'+(who?'Job · '+term(who):'No job')+'</code></div><div class="record">At the press · '+(rows.some(r=>r[6])?'accepted':'declined')+'</div></article>';
+}
+function draw(){
+ const t=$("scene").selectedIndex+1,i=$("route").selectedIndex,mode=$("compare").value;
+ const token=[i,work,t].join("/"),a=record.views.local[token],b=record.views[mode][token];
+ const event=a.find(r=>r[2]),hit=event?event[2]:0;
+ quick.forEach((q,k)=>q.setAttribute("aria-pressed",String(t===presets[k][0]&&mode===presets[k][1])));
+ show("job",term(work));show("meal",term(t===6?work:3-work));
+ show("who",t===6?"Attempted labels":t===4||t===5?"Proposed labels · Key untouched":t===10||t===15?"Proposed labels":t===8||t===9?"Original assignment":"Owner’s initial labels");
+ show("event",hit?"Cancel "+term(hit):t===5||t===12?"I’m back":pick("scene"));
+ $("w").classList.toggle("over",hit===work);$("m").classList.toggle("over",hit===3-work);
+ $("swap").setAttribute("aria-label","Swap the names. Job is "+term(work));
+ show("detail",t===4?"Neither name was authorized. The action button is pressed later.":t===8||t===9?"After cancellation the fresh assignment makes "+term(3-work)+" the job.":t===7?"The person says “I’m back” after the cancellation.":hit?(hit===work?"This cancellation concerns the job.":"This cancellation concerns lunch."):notes[t]);
+ const changed=[6,7,8].some(k=>a.some(r=>r[k])!==b.some(r=>r[k]));
+ $("out").innerHTML=card("Private local map",a,false)+card(pick("compare"),b,changed);
+ show("headline",t<=2?(hit===work?"The job is off":"Lunch is off. The job stays on."):pick("scene"));
+ show("why",t<=2?"The owner’s private assignment determines which contact can withdraw the job. Swap the two labels to change the decision while keeping the cancellation fixed.":hit?notes[t]:"The local map accepts a complete pair only after the owner releases and presses the assignment key on an idle reader.");
+ show("des",desc[mode]);
+ $("trace").innerHTML=a.map((r,k)=>'<tr class="'+(r[2]||r[5]?'focus':'')+'">'+[r[0],yn(r[1]),term(r[2]),term(r[4]),term(b[k][4]),yn(r[5]),...[6,7,8].map(u=>yn(r[u])+' / '+yn(b[k][u]))].map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("");
+}
+quick.forEach((q,k)=>q.onclick=()=>{$("scene").selectedIndex=presets[k][0]-1;$("compare").value=presets[k][1];draw()});
+$("swap").onclick=()=>{work=3-work;draw()};
+document.querySelectorAll("select").forEach(el=>el.onchange=draw);draw();
+</script></body></html>

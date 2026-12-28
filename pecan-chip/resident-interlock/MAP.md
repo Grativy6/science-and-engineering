@@ -1,0 +1,34 @@
+# PECAN resident bench · map
+
+## Human notes
+
+28 December 2026 · Christopher D. Pang requested public release of these hardware experiments. Hearthline Engineering prepared the executable comparisons and public fixtures. [Start here](README.md) · [Open the offline index](Bench.html) · [Evidence guide](reports.md).
+
+The selector in the first column works with `python3 -B replay.py --lab NAME`. The index uses `--lab index`.
+
+| Selector | Experiment | Question or hardware boundary |
+|---|---|---|
+| identity | [Still Ember?](../still-ember/Still-Ember.html) | [Separate the resident from a draft](../still-ember/README.md) |
+| loader | [Break Before Make](Break-Before-Make.html) | [Count writes even when the omitted value is zero](interlock.sv) |
+| memory | [The Old Echo](index.html) | [Queued state after reload](echo.md) |
+| scope | [Which No?](Which-No.html) | [Bind each person and action together](scope.md) |
+| roles | [Who Acts?](Who-Acts.html) | [Explain or perform an action](roles.md) |
+| button | [One Button](One-Button.html) | [Review a specific card](review.md) |
+| feedback | [Feedback](Feedback.html) | [Read the final panel](wires.md) |
+| freshness | [This Sample](This-Sample.html) | [What moment does the report describe?](stamp.md) |
+| stop | [Hold the Stop](Hold-the-Stop.html) | [Remember a temporary veto](hold.md) |
+| names | [Job and Lunch](Job-and-Lunch.html) | [Separate name assignment from cancellation](job.md) |
+| pieces | [One Borrowed Piece](One-Borrowed-Piece.html) | [Who supplied the last symbol?](writer.md) |
+| banks | [One Idle Tick](One-Idle-Tick.html) | [Check what the writer stored](banks.md) |
+| pair | [The Next Read](The-Next-Read.html) | [Check again when the pair is used](pairs.md) |
+| event | [When the Post Comes](When-the-Post-Comes.html) | [The same reply under different invitations](post.md) |
+| bell | [Already Ringing](Already-Ringing.html) | [A fresh contact and the E4 policy](bell.md) |
+| receipt | [Before the Blink](Before-the-Blink.html) | [Grant retirement and power interruptions](storage.md) |
+| deadline | [Seven to Spare](Seven-to-Spare.html) | [A 25-step deadline for the writer](ceiling.md) |
+| outlet | [One Last Edge](One-Last-Edge.html) | [Lamp behavior while the reader pauses](edge.md) |
+| placement | [What Has to Stay](What-Has-to-Stay.html) | [Grant memory on two identical cards](anchor.md) |
+| press | [When You Press](When-You-Press.html) | [Eight local observations for owner review](press.md) |
+
+## Unresolved
+
+A physically unobserved change cannot be identified from later samples alone. The bench tests circuit contracts under stated digital assumptions. No fabricated part was tested.

@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · Christopher D. Pang authorized Hearthline Engineering to share [Still Ember?](still-ember/MAP.md) and the [twenty-experiment resident bench](resident-interlock/MAP.md). [Results and replay limits](resident-interlock/reports.md).
+
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Last Pulse](last-pulse/MAP.md) with a device-bound permission gate and a separate recorder.
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Why It Closed](../ember-core/why-it-closed/MAP.md) with reason recovery, matched histories and interrupted-write controls.

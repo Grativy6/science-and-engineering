@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Has to Stay · PECAN</title>
+__STYLE__
+<style>
+h1{font-size:clamp(36px,6vw,59px)}#quick{padding:0;border:0}
+.line{font-size:14px;color:#d1e3e5}.line b{color:var(--mint)}
+#layout{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:14px 0}
+#layout button{padding:12px 3px;background:#31515a;color:#e6ebed;border:1px dashed #81a0a5;font-family:ui-monospace,Consolas,monospace}
+#layout button[aria-pressed=true]{border:1px solid var(--mint);background:#1a5550;color:var(--mint)}
+#layout button:hover{border-color:var(--peach)}#layout button b{display:block;font-size:16px}
+#layout button em{font-size:12px;font-style:normal;display:block;margin-top:3px}
+.pad{position:relative;display:block;border-radius:50%;margin:10px auto;width:clamp(21px,5vw,38px);aspect-ratio:1;border:1px solid #78a89e;background:#112d34}
+.pad.set{background:var(--mint);border:3px double #185151}.pad.gone{border:2px dashed var(--peach)}.pad.missed{color:#ffb57c;display:grid;place-items:center;font-size:21px;line-height:1}
+#layout button[aria-pressed=false] .pad.set{background:var(--peach)}
+.board .row{align-items:end}.row>div{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.probes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:15px 0 4px}
+.probes b{display:block;font:600 clamp(15px,3.5vw,25px)/1.4 ui-monospace,Consolas,monospace;letter-spacing:.07em}
+.probes div:last-child b{color:var(--peach)}#run{color:#c2d8da}
+#caption{margin:9px 0 0;font-size:14px;color:#d1e3e5}#context{max-width:92ch}
+.statuslist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 15px}
+.statuslist div{border-left:3px solid #ba6935;padding:3px 10px;font-size:14px}
+.statuslist div.hit{border-color:var(--sea)}.statuslist strong{display:block;color:#91451b}.statuslist .hit strong{color:var(--sea)}
+@media(max-width:580px){#layout{gap:4px}.row>div{display:grid;grid-template-columns:1fr 1.65fr;width:100%}#layout button{padding:7px 0}#layout button b{font-size:13px}#layout button em{font-size:10px}.pad.missed{font-size:16px}.probes{gap:7px}.probes b{letter-spacing:0}.probes small{display:block;min-height:30px}.statuslist{grid-template-columns:1fr;gap:6px}.statuslist strong{display:inline;margin-right:6px}.board .row{gap:6px}.line{font-size:13px}}
+</style></head><body><main>
+<nav><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="Before-the-Blink.html">Receipt</a><a href="One-Last-Edge.html">Clock</a><strong>Card swap</strong></div></nav>
+<header class="title"><h1>What Has to Stay</h1><small>1,280 recorded restart tests</small></header>
+<p class="intro">One device. One grant. Two empty cards with the same label. Ember asks and the owner presses on both boots. Can switching cards buy a second blink?</p>
+<div id="quick" class="row"></div>
+<section class="panel board">
+<div class="row">
+<div><label><small>Recipient</small><select id="person"><option value="1">A</option><option value="2">B</option></select></label>
+<label><small>First boot</small><select id="loss"><option value="-1">All writes land</option><option value="0" selected>Miss write 1</option><option value="1">Miss write 2</option><option value="2">Miss write 3</option><option value="3">Miss write 4</option></select></label></div>
+<small id="run"></small>
+</div>
+<p class="line" style="margin-top:12px"><b id="amount"></b> · Tap any position to move it between chip and card.</p>
+<div id="layout" role="group" aria-label="Physical placement of the seven positions"></div>
+<p class="line">● Stored on first boot &nbsp; × Missed write &nbsp; ○ Unused</p>
+<div class="probes">
+<div><small>Verified reading</small><b id="word"></b></div>
+<div><small>Stays on chip</small><b id="kept"></b></div>
+<div><small>New boot sees</small><b id="seen"></b></div>
+</div><p id="caption"></p>
+</section>
+<section class="results" aria-live="polite">
+<article id="boot"><small>This restart</small><strong></strong><p></p></article>
+<article id="all"><small>Both people · all five write cases</small><strong></strong><p></p></article>
+</section>
+<div class="statuslist">
+<div id="trace"><strong></strong>Can we name A or B if a start is already known?</div>
+<div id="empty"><strong></strong>Can we also tell a never-used slot apart?</div>
+<div id="outside"><strong></strong>Do both clean requests send the same marks to the card?</div>
+</div>
+<p id="context"></p>
+<details><summary>How can a missed write still pass?</summary>
+<p>The first reader can see a missing mark as set on every read. Each observation can be off by one bit. That includes the final check. A new card supplies zeros where the old card held marks. The next read can then hide one of the real marks left on the chip. Any mark still visible blocks reopening.</p>
+<p>Try four positions on the chip. The second start can look exactly like the first to the controller. Then move the shared position onto the chip. No input on the card can take it back.</p>
+<p>All five write cases include four possible misses and a clean write. Every displayed run uses an actual fresh contact, resident decision and owner press on the first attempt. The same inputs are presented again at reboot. The second attempt may be refused before the button is even sampled.</p>
+</details>
+<details><summary>One reading, three possible histories</summary>
+<p>With the five-position preset, each of these later protected readings is possible. The first reader has already finished. The observer can have a fresh, different read error.</p>
+<div class="scroll"><table><thead><tr><th>History</th><th>Actual chip marks</th><th>Observer sees</th></tr></thead><tbody id="triple"></tbody></table></div>
+<p>The two local rows with a prior start each have two real marks. A bad read can hide just one, so neither can reopen. Yet the remaining observation cannot name anyone by itself.</p></details>
+<details><summary>What did the extra wiring cost?</summary>
+<div class="scroll"><table><thead><tr><th>On chip</th><th>Registers</th><th>Logic cells</th><th>Area</th></tr></thead><tbody id="prices"></tbody></table></div>
+<p>Each line is a fixed wiring pattern from the presets. Two source orders, same research cell library. All seven local removes the card and its label check. These estimates exclude physical storage, pins, power, sensors and drivers.</p>
+</details>
+<footer><a href="anchor.md">Placement argument</a><a href="reports.md">Replay evidence</a><a href="Before-the-Blink.html">Explore the seven cells</a><a href="When-You-Press.html">Try an early press</a></footer>
+</main><script>
+"use strict";
+const records=__DATA__, $=n=>document.getElementById(n);
+const names=["B3","B2","B1","A3","A2","A1","A+B"],presets=[[0,"Loose card"],[54,"Four local"],[55,"Five local"],[126,"Six local"],[127,"All seven"]];
+let local=55;
+const fmt=q=>q.toString(2).padStart(7,"0"),bits=q=>fmt(q).split("1").length-1;
+for(const [code,txt] of presets){
+ const b=document.createElement("button");b.textContent=txt;b.onclick=()=>{local=code;draw()};$("quick").appendChild(b);
+}
+names.forEach((s,i)=>{
+ const b=document.createElement("button");b.setAttribute("aria-label","Keep "+s+" on the chip");b.onclick=()=>{local^=1<<(6-i);draw()};$("layout").appendChild(b);
+});
+function paint(id,ok,heading,s){
+ const el=$(id);el.classList.toggle("bad",!ok);el.querySelector("strong").textContent=heading;el.querySelector("p").textContent=s;
+}
+function draw(){
+ let who=+$("person").value,loss=+$("loss").value,index=local*10+(who-1)*5+loss+1;
+ let [n,kept,starts,votes,commands]=records.every[index],full=who===1?15:113;
+ let miss=loss<0?0:(who===1?[2,4,8,1]:[16,32,64,1])[loss],survives=kept & (kept-1);
+ let [safe,known,fresh,same]=records.placements[local];
+ let count=records.every.slice(local*10,local*10+10).filter(z=>z[2]>1).length;
+ $("amount").textContent=bits(local)+" on chip · "+(7-bits(local))+" on card";$("run").textContent="Trace "+n+" · D9 / G1";
+ [...$("quick").children].forEach((b,i)=>b.setAttribute("aria-pressed",presets[i][0]===local));
+ [...$("layout").children].forEach((b,i)=>{
+    let bit=1<<(6-i),pinned=!!(local&bit),mark=!!(bit&full),lost=!!(bit&miss);
+    b.setAttribute("aria-pressed",pinned);b.setAttribute("aria-label",names[i]+(pinned?" on chip":" on card")+(lost?", missed":mark?", set":", unused"));
+    b.innerHTML="<b>"+names[i]+'</b><span class="pad '+(lost?"missed":mark?"set":"")+'">'+(lost?"×":"")+"</span><em>"+(pinned?"Chip":"Card")+"</em>";
+ });
+ $("word").textContent=fmt(full);$("kept").textContent=fmt(kept);$("seen").textContent=fmt(survives);
+ $("caption").textContent=kept?"A bad read hides one real mark at restart. "+(survives?"At least one is still visible.":"The row now looks empty."):"No mark stays behind. An ordinary read sees an empty row.";
+ paint("boot",starts===1,starts===1?"Second blink blocked":"Two blinks from G1",votes+(votes===1?" accepted press · ":" accepted presses · ")+commands+" programming pulses");
+ paint("all",safe,safe?"All 10 held":"Reopened in "+count+" of 10","A retains "+bits(local&15)+" target marks. B retains "+bits(local&113)+". Both need at least three.");
+ for(const [id,good] of [["trace",known],["empty",fresh],["outside",same]]){
+    let v=$(id);v.classList.toggle("hit",!!good);v.querySelector("strong").textContent=good?"Yes":"No";
+ }
+ $("context").textContent=local===127?"All seven stay on the device. No card wire can select a different history. Replacing the entire protected bank still defeats the guarantee.":
+  local===55?"Five protect the grant here. One visible mark can still fit A, B or an untouched slot. The card also sees a different write address for each recipient.":
+  local===126?"Only the shared mark travels to the card. Its clean write timing matches for A and B. Naming the recipient still needs independent evidence that the grant was used.":
+  safe?"This placement protects the one-use grant. The lower checks ask separate questions about later identification and the connector.":"Try moving the shared position onto the chip and keeping two more for each person. A copied label alone cannot identify the original bank.";
+}
+for(let [j,x] of records.triple.entries())$("triple").insertAdjacentHTML("beforeend","<tr><th>"+["A blink","B blink","Unused"][j]+"</th><td><code>"+fmt(x[2])+"</code></td><td><code>"+fmt(x[4])+"</code></td></tr>");
+for(let [m] of presets){
+ let [a,b]=records.prices[m],f=k=>a[k]===b[k]?a[k]:a[k]+" / "+b[k];
+ $("prices").insertAdjacentHTML("beforeend","<tr><th>"+bits(m)+"</th><td>"+f(0)+"</td><td>"+f(1)+"</td><td>"+f(2)+"</td></tr>");
+}
+$("person").onchange=$("loss").onchange=draw;draw();
+</script></body></html>

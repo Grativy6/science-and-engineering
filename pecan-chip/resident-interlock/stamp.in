@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>This Sample · PECAN</title>
+__STYLE__
+<style>
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pick label{display:grid;min-width:0;gap:5px}
+.film{display:flex;gap:6px;padding-top:15px}.film button{padding:6px 3px;background:#244852;border-color:#446471;color:#cce6e3;flex:1;min-width:0}
+.film b{font-size:13px;display:block;font-weight:600}.film button strong{font-size:17px}.film button[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.film button.special{border-color:var(--peach);box-shadow:inset 0 -3px var(--peach)}
+.trip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:20px 0 10px;align-items:end}
+.trip div{min-width:0}.trip div:nth-child(2){text-align:center}.trip div:last-child{text-align:right}
+.trip code{display:block;font-size:clamp(20px,3vw,34px);letter-spacing:.06em;color:var(--mint);margin:4px 0}.trip p{font-size:15px;line-height:1.2}
+#then{color:var(--peach)}#focus{font-size:15px;color:#ddedf0;margin-top:10px}.subtitle{margin:12px 0 8px;font-weight:650;font-size:19px}.jump{font-weight:600;font-size:14px}
+#mark{font-size:14px;color:var(--peach);font-weight:600}#caveat{margin-top:7px;color:#496064}
+@media(max-width:620px){.film b{display:none}.film{gap:3px}.film button{padding:5px 1px}.film button strong{font-size:13px}.pick{grid-template-columns:1fr}.trip p{font-size:13px}.trip code{font-size:19px;letter-spacing:.02em}.trip small{font-size:10px}.trip{gap:4px}.film button{min-height:35px}}
+</style></head>
+<body><main>
+__NAV__
+<header class="title"><h1>This Sample</h1><a class="jump" href="Feedback.html">← Feedback</a></header>
+<p class="intro">An old “yes” can arrive perfectly intact. Try the same press with a fresh reading and one saved before a power cut. The panel can change even when PECAN receives exactly the same bits.</p>
+<div class="row" id="quick"><button>Fresh</button><button>One tick late</button><button>Delay + flip</button><button>Counter wraps</button><button>After reset</button></div>
+<div class="pick">
+<label><small>Recorded scenario</small><select id="story"><option>Clean blink</option><option>One old reading</option><option>One old reading + one flipped wire</option><option>First repeated date</option><option>Old match from before a restart</option><option>Brief owner stop after approval</option><option>Brief owner stop before approval</option><option>Owner stops at verification</option><option>Old report during write</option><option>Old report on the final check</option></select></label>
+<label><small>Reader</small><select id="design"><option value="five">5 wires · 1 tick of delay covered</option><option value="six">6 wires · 3 ticks of delay covered</option><option value="fold">4 wires · Date folded into parity</option><option value="split">5 wires · Unprotected date</option><option value="ignore">5 wires · Date ignored</option><option value="async">5 wires · Asynchronous data veto</option></select></label>
+</div>
+<section class="panel" aria-label="Clocked samples">
+<div class="row"><small id="moment"></small><span id="mark"></span></div>
+<div class="film" id="strip" aria-label="Choose a tick"></div>
+<div class="trip"><div><small>Panel now</small><code id="now"></code><p id="actual"></p></div>
+<div><small>On the link</small><code id="then"></code><p id="age"></p></div>
+<div><small>Received</small><code id="after"></code><p id="valid"></p></div></div>
+<p id="focus"></p></section>
+<div id="out" class="results" aria-live="polite"></div>
+<section id="context"><h2 class="subtitle" id="headline"></h2><p id="note"></p><p id="caveat"></p></section>
+<details id="frames"><summary>Review the samples and the grant</summary>
+<p>The strip above shows the current attempt. A highlighted border marks the sample under test. A cell in the table is the settled value before a rising edge. The output appears one sample after verification.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Tick</th><th>Card</th><th>Report</th><th>Press</th><th>Vote</th><th>Write</th><th>Start</th><th>Grant</th></tr></thead><tbody id="trace"></tbody></table></div></details>
+<details><summary>Read the cost and assumptions</summary><p id="size"></p>
+<p>The panel and reader share a trusted sample clock and reset. A complete word may be delayed within the stated limit, with one wire in error at each sample. PECAN rejects those words. This assumes the private channel cannot save a report beyond the limit or replace it arbitrarily.</p>
+<p>The protected readers use a synchronous decision on the packet, leaving the physical owner stop separate. The asynchronous control feeds transitions directly to that stop. An artificial propagation delay illustrates the difference. No electrical timings were measured.</p>
+<p>These are 60 measured digital simulations of a small resident table, a changing helper draft and an owner button. The person is modeled as pressing while the card is on the panel. Wire codes and dates describe reports, never a person's understanding.</p></details>
+<footer><a href="Hold-the-Stop.html">Next experiment &middot; Hold the Stop</a><a href="stamp.md">Circuit and assumptions</a><a href="reports.md">Replay records</a><a href="Feedback.html">Test a single wire</a></footer>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const cases=[
+ ["A clean press","The panel shows the proposed blink. A fresh press advances the grant. Verification is the last chance to stop the output."],
+ ["A late answer","At the press, the panel shows Guide A. A saved packet still says Blink for A. The two dated readers reject that old match."],
+ ["Two mistakes can cancel","Flip bit 3 of an old packet. On the folded and unprotected dates, that change turns the old report into a valid match. Covering the date and card together rejects it."],
+ ["The first date comes around again","The panel once showed the right card. Wait one whole cycle of the date counter, then show Guide A. The earlier packet now has exactly the date PECAN expects."],
+ ["A restart brings the same date back","The first turn had no press and left the grant open. The identical reload brought the counter back to the same point. A packet saved 18 sampled clocks ago now hides Guide A. Compare Fresh and After reset. The receiver sees identical inputs throughout the new attempt."],
+ ["A stop between ticks, after the press","Owner permission briefly goes low and returns before the write sample. The live owner ticket clears. The grant retires and the lamp stays quiet."],
+ ["A stop between ticks, before the press","Owner permission goes low and returns before the first card sample. There is no live ticket yet to remember the stop. A later press can still spend the grant. A rule that this stop closes the whole offer needs more protection."],
+ ["A final change of mind","The owner withdraws while PECAN checks the durable word. The earlier write still counts. The lamp stays dark."],
+ ["A stale reading as the grant retires","The press was valid. A stale packet on the write sample must prevent the later start even if the next reading is fresh."],
+ ["A stale reading at the last check","The grant is already spent. A late packet on the verification edge can still stop the blink."]];
+const stage=["Offer","Clear","Show","Armed","Write","Verify","Over"];
+const card=v=>v===1?"Blink for A":v===4?"Guide A":"Blank";
+const show=(id,s)=>$(id).textContent=s;
+const picks=[...$("quick").children];
+const yn=v=>v?"Yes":"–";
+const result=(label,y,w,r,bad)=>'<article class="'+(bad?'bad':'')+'"><small>'+label+'</small><strong>'+(r?'Blink for A':'Silent')+'</strong><div class="bar"><span>'+(y?'Press accepted':'No approval')+'</span><code>'+(w?'Grant spent':'Unspent')+'</code></div></article>';
+function render(ix){
+ const name=$("design").value,j=$("story").selectedIndex,d=data[name],z=d.stories[j],t=ix??z.spot;
+ const row=z.rows[t],res=z.result,word=a=>a.toString(2).padStart(d.width,'0'),test=t===z.spot;
+ picks.forEach((p,i)=>p.setAttribute("aria-pressed",String(i===j)));
+ show("moment","Tick "+t+" · "+stage[row[1]]+(row[8]?" · Button down":""));
+ show("mark",row[19]?"Stop pulse":!row[18]?"Owner stop":row[22]?"Across restart":row[21]?"One bit flipped":row[20]?"Old reading":test?"Sample under test":"Live reading");
+ $("strip").replaceChildren(...z.rows.map((q,i)=>{
+   const b=document.createElement("button");
+   const label=q[8]?"Press":q[11]?"Start":stage[q[1]];
+   b.innerHTML='<strong>'+i+'</strong><b>'+label+'</b>';
+   b.setAttribute("aria-label","Tick "+i+", "+label);b.setAttribute("aria-pressed",String(i===t));if(i===z.spot)b.className="special";
+   b.onclick=()=>{render(i);$("strip").children[i].focus({preventScroll:true})};return b;
+ }));
+ show("now",word(row[4]));show("then",word(row[5]));show("after",word(row[6]));show("actual",card(row[2]));
+ show("age",row[22]?"18 ticks old":row[20]?row[20]+(row[20]===1?" tick old":" ticks old"):"Fresh");
+ show("valid",row[7]?"Code accepted":"Code rejected");
+ show("focus",row[19]?"A brief withdrawal occurred between clock edges. The sampled level has already recovered.":row[8]?(row[9]?"The reader accepts the press on this edge.":"The press cannot advance the grant."):(row[10]?"The journal records a spent grant.":row[11]?"The lamp receives its registered start.":"The button is up. The grant is "+(row[17]===5121?"open.":"spent.")));
+ $("out").innerHTML=result("Direct sensor",res[3],res[4],res[5],false)+result("Test link",res[0],res[1],res[2],res[0]&&!res[3]||res[2]&&!res[5]);
+ show("headline",cases[j][0]);show("note",cases[j][1]);
+ show("caveat",name==="async"?"The asynchronous control can lose a valid start between edges when the date changes. Even Fresh spends the grant in silence.":j===3?"This run repeats after "+(1<<d.k)+" ticks. It exceeds this counter’s age limit.":j===4?"A private link must bound the age of retained samples across resets as well.":name==="ignore"?"This control checks parity and discards the date.":"");
+ const tr=(q,old)=>'<tr class="'+(!old&&t===q[0]?'focus':'')+'">'+[q[0],card(q[2]),word(q[6]),yn(q[8]),yn(q[9]),yn(q[10]),yn(q[11]),q[17]===5121?"Open":"Spent"].map(a=>"<td>"+a+"</td>").join("")+"</tr>";
+ $("trace").innerHTML=(z.prior.length?z.prior.map(q=>tr(q,true)).join("")+'<tr><th colspan="8">Power cut · Reload the same resident and grant</th></tr>':"")+z.rows.map(q=>tr(q,false)).join("");
+ show("size",d.cost.length?"This circuit used "+d.width+" return wires and "+d.cost[0].ff+" flip-flops. The two mapping orders yielded "+d.cost.map(x=>x.cells).join(" and ")+" total cells, including the synthetic resident, sender, receiver and review gate. Display hardware, power circuit, wiring and durable storage are extra.":"The date-ignored control is a behavioral check. It was excluded from area comparisons.");
+}
+picks.forEach((p,i)=>p.onclick=()=>{$("story").selectedIndex=i;render()});
+$("design").onchange=$("story").onchange=()=>render();
+$("story").selectedIndex=4;render();
+</script></body></html>

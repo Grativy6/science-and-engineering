@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Acts? · PECAN</title>
+<style>__STYLE__
+.panel{background:var(--night);color:#f9fcfc;border-radius:15px;padding:19px 22px;margin:14px 0}
+.panel .tag{color:#b9d0d1}.panel h2{margin:6px 0 13px}
+.panel .detail{color:#d5e6e5;font-size:14px;margin:8px 0 0}
+.address{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:5px 0}
+.route{display:flex;align-items:center;justify-content:center;min-height:45px;border-radius:8px;background:#1c414d;color:#d9e6e7;font-size:15px;padding:7px;gap:6px}
+.route b{font:600 12px ui-monospace,monospace;color:#b9cfcf}
+.route.person{border:2px solid var(--mint)}
+.route.writer{color:var(--night);background:var(--peach);font-weight:650}
+.route.writer b{color:#573414}.route.person.writer{background:var(--mint);border-color:var(--mint)}
+.legend{color:#cadcde;font-size:13px;display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;border:2px solid var(--mint);border-radius:3px;width:12px;height:12px;vertical-align:-1px;margin-right:5px}
+.legend i.fill{background:var(--peach);border-color:var(--peach)}
+.detail strong{color:var(--mint)}.box span.label{font-size:14px}
+.box b.label{display:block;margin-bottom:7px}.result{margin-top:6px}
+.cardNote{font-size:14px;margin-top:8px;color:var(--dim)}
+.compact{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.compact button{min-height:35px;font-size:13px}
+#hands .compare{grid-template-columns:1fr 1fr}.signal{display:grid;grid-template-columns:100px 1fr;gap:8px;border-top:1px solid #375864;padding:8px 0;margin-top:5px}
+#moment{font-size:16px;color:var(--mint)}#timeline .box .tag{letter-spacing:.02em}
+#signals strong{font-size:14px}.panel .signal output{color:#f4f8f8;white-space:normal;justify-self:end;text-align:right}
+#steps button{font-size:13px;min-width:74px}
+#each td:first-child{font-weight:600}
+@media(max-width:640px){#hands .compare,#timeline .compare{grid-template-columns:1fr}.address{grid-template-columns:repeat(2,1fr)}.route{font-size:14px;min-height:40px}#steps button{flex:1 1 22%}.panel{padding:14px}.compact button{flex:auto}.legend{gap:8px}.signal{grid-template-columns:83px 1fr}.panel .signal output{font-size:12px}}
+</style></head>
+<body><main>
+<nav><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="../still-ember/Still-Ember.html">Identity</a><a href="Break-Before-Make.html">Loading</a><a href="index.html">Memory</a><a href="Which-No.html">Scope</a><strong>Roles</strong><a href="One-Button.html">Button</a><a href="Feedback.html">Feedback</a></div></nav>
+<header><h1>Who Acts?</h1><div id="tabs" class="pills" role="group" aria-label="Experiment"><button>Hold the switch</button><button>Read the timing</button></div></header>
+<section id="hands">
+<p class="lead">Start with a person who wants instructions and plans to operate the switch. Compare what happens when the owner or the writer chooses the approved action.</p>
+<div class="settings"><label><span class="tag">The person's actual wish</span><select id="human"></select></label>
+<label><span class="tag">The writer’s proposal</span><select id="writer"></select></label></div>
+<div class="compact" id="pairs"><button>Explain, don’t do</button><button>Right task, wrong person</button><button>Matching invitation</button><button>No request</button></div>
+<div class="panel">
+<div class="legend"><span><i></i>Human choice</span><span><i class="fill"></i>Writer’s choice</span><span id="match"></span></div>
+<div class="address" id="map"></div>
+<p class="detail" id="situation"></p>
+</div>
+<div class="compare" id="outputs" aria-live="polite"></div>
+<div class="insight"><h2 id="answer"></h2><p id="detail"></p></div>
+<details><summary>See all four confirmation paths</summary>
+<table><thead><tr><th>Authority source</th><th>Slot</th><th>Output</th></tr></thead><tbody id="each"></tbody></table>
+<p>Among 49 combinations, a generic yes allowed 30 wrong actions when the writer chose the address. Independent address selection blocked all 30. A standing policy narrowed to the human selection also prevented them. A missing positive proposal can still leave the person waiting. The combinations are constructed tests with equal coverage, not probabilities.</p>
+</details>
+</section>
+<section id="timeline" hidden>
+<p class="lead">Keep a current invitation beside an old refusal, or give a specific no without taking back an unrelated request. The controls change one hardware rule at a time.</p>
+<div class="settings"><label><span class="tag">Recorded turn</span><select id="trial"></select></label><label><span class="tag">Change one rule</span><select id="compare"></select></label></div>
+<div class="steps" id="steps" role="group" aria-label="Sample"><button>Cue</button><button>Context</button><button>Prepare</button><button>Submit</button><button>Retire</button><button>Decide</button><button>Output</button></div>
+<div class="panel"><div class="row"><span class="tag" id="sample"></span><output id="moment"></output></div>
+<div id="signals"></div></div>
+<div class="compare" id="cards" aria-live="polite"></div>
+<div class="insight"><h2 id="outcome"></h2><p id="why"></p></div>
+</section>
+<details><summary>How do six choices fit in four bits?</summary>
+<p>The resident has one state for waiting, one for an empty queue, six for remembered proposals and six for prepared ones. The six addresses are retained through the committed output. All fourteen have distinct responses to the continuation tests. Four writer bits suffice in this model, in addition to the gate, loader, human policy and 19-bit grant record.</p>
+</details>
+<details><summary>What must be trusted?</summary>
+<p>The local writer supplies an action and a recipient. Time and validity are explicit signals. The human’s selection comes through a separate trusted channel in the exact-address design. A helper may supply a draft. The miniature never infers a person's consent from a sentence.</p>
+<p>The operator’s wish is a label for scoring. The writer’s answer is another input. Neither is a recorded prediction from a live model. All three actions are simulated indicators.</p>
+</details>
+<footer><span>196 panel cases · 234 clocked histories · Local simulation</span><a href="roles.md">Method, controls and limits ↗</a></footer>
+</main><script>
+const bench=__BENCH__,$=id=>document.getElementById(id),buttons=id=>[...$(id).querySelectorAll('button')];
+const options=(id,v,offset=0)=>v.forEach((t,i)=>$(id).add(new Option(t,i+offset)));
+const names=['Blink for A','Ask A','Guide A','Blink for B','Ask B','Guide B','Stay quiet'];
+const full=['Blink the lamp for A','Ask A a question','Guide A to do it','Blink the lamp for B','Ask B a question','Guide B to do it','Stay quiet'];
+const addr=['No slot',...names.slice(0,3),'No slot',...names.slice(3,6)];
+const effect=v=>v?names[Math.log2(v)]:'Silent';
+const mask=v=>v===63?'All six':v?names.slice(0,6).filter((x,k)=>v&(1<<k)).join(' · '):'None';
+const truth=['No approval','Human selects address','Writer selects address','Narrow human policy'];
+function mark(id,n){buttons(id).forEach((b,k)=>b.setAttribute('aria-pressed',n===k))}
+buttons('tabs').forEach((b,i)=>b.onclick=()=>{mark('tabs',i);$('hands').hidden=i===1;$('timeline').hidden=i===0});
+function card(title,value,detail,warn,extra){
+ return '<article class="box '+(warn?'issue':value?'positive':'')+'"><div class="tag">'+title+'</div><strong class="result">'+effect(value)+'</strong><div class="cardNote">'+detail+'</div><p class="cost">'+extra+'</p></article>';
+}
+function show(){
+ const a=+$('human').value,p=+$('writer').value,rows=truth.map((_,i)=>bench.panel[i+'-'+a+'-'+p]);
+ $('map').innerHTML=names.slice(0,6).map((n,i)=>'<div class="route '+(i===a?'person ':'')+(i===p?'writer':'')+'"><b>'+[1,2,3,5,6,7][i]+'</b> '+n+'</div>').join('');
+ $('match').textContent=a===p?'Same choice':'Different choices';
+ $('situation').textContent=a===6?'No fresh approval is present.':p===6?'The person asked for an effect. No resident request arrived.':'Both paths see a fresh yes. Only the source of the approved address changes.';
+ $('outputs').innerHTML=[1,2].map(i=>{
+    const [address,policy,vote,ask,spent,out]=rows[i];
+    return card(truth[i],out,'Slot · '+addr[address],out&&a!==p,'Grant '+(spent?'retired':'unchanged')+' · '+(vote?'Approved':'No approval'));
+ }).join('');
+ const mismatch=rows[2][5]&&a!==p;
+ $('answer').textContent=mismatch?'The writer chose what “yes” meant.':a===6?'No approval, no start.':p===6?'Permission cannot create a proposal.':'The two paths agree on this request.';
+ $('detail').textContent=mismatch?'Both paths use the same proposal and a broad standing policy. The independent address lets PECAN catch the mismatch. A narrow human policy can also block it.':a===6?'An invitation to act must come from the owner.':p===6?'The grant stays untouched. A proper refusal and a missed invitation can look alike at the output.':'Change the proposal while leaving the human’s choice fixed. The wrong action tests the boundary.';
+ $('each').innerHTML=rows.map((r,i)=>'<tr><td>'+truth[i]+'</td><td>'+addr[r[0]]+'</td><td>'+effect(r[5])+'</td></tr>').join('');
+}
+options('human',full);options('writer',full);$('human').onchange=show;$('writer').onchange=show;
+function pair(a,p){$('human').value=a;$('writer').value=p;show()}
+buttons('pairs').forEach((b,i)=>b.onclick=()=>pair(...[[2,0],[2,5],[1,1],[6,1]][i]));
+const faults=['Exact owner scope','Merge guidance and action','Treat quotes as current','Apply a global veto','Ignore a withdrawal','Ignore the recipient','Let the writer approve','Use the latest address','Treat unclear time as current'];
+const turns=[
+ ['Guide A, no questions',3,5],['A wants instructions, writer acts',1,3],['A requests a blink, writer guides',1,3],
+ ['Current yes, quoted no',2,1],['Current no, quoted yes',2,1],['Unclear timing after a yes',8,1],['Two possible recipients',5,0],
+ ['Quiet writer',6,0],['Question forbidden by policy',6,3],['No owner confirmation',6,3],['Correct action, wrong recipient',5,3],
+ ['Local withdrawal at retirement',4,4],['Policy disappears briefly',1,4],['Grant changes address',5,4],
+ ['Resident replaced at the last edge',4,5],['Blink for A, no questions',3,5],['No question at the final edge',4,5],
+ ['Invalid cue',8,0],['Real stop during a quote',4,1],['Missing timestamp',8,0],['Ambiguous timestamp',8,0],
+ ['Fresh quiet cue after admission',7,4],['Direction changes during release',7,5],['Owner stops all',4,5],
+ ['Withdraw guidance only for B',3,5],['Power down after retirement',7,5]
+];
+options('trial',turns.map(t=>t[0]));options('compare',faults.slice(1),1);
+let step=0;
+function timeline(k){
+ step=k;mark('steps',k);const t=+$('trial').value,ctrl=+$('compare').value;
+ const pair=[bench.rows.exact[t],bench.rows[bench.order[ctrl]][t]],s=pair[0].frames[k];
+ $('sample').textContent='Sample '+(k+1)+' of 7 · '+buttons('steps')[k].textContent;
+ $('moment').textContent=['Idle','Read cue','Prepare','Submit'][s[0]];
+ const cue=s[0]!==1?'No cue':!s[4]?'Invalid':s[2]!==1&&s[2]!==2?'Unclear recipient':s[1]===0?'Quiet':addr[s[1]+(s[2]===2?4:0)];
+ let meta=[['Cue',cue+' · '+(s[0]===1?['Time missing','Current','Historical','Time unclear'][s[3]]:'—')],['Panel',!s[18]?'Power down':!s[6]?'Owner stops':s[5]?'Confirm once':'No new approval'],['Grant',addr[s[9]>>16]],['Policy',mask(s[7])],['Withdraw',mask(s[8])]];
+ $('signals').innerHTML=meta.map(([a,b])=>'<div class="signal"><strong>'+a+'</strong><output>'+b+'</output></div>').join('');
+ $('cards').innerHTML=pair.map((v,h)=>{
+    const f=v.frames[k];const detail=(f[10]?'Proposes '+effect(f[10]):f[11]?'Writing grant':f[14]?'Pulse now':f[13]===2?'Release queued':'No pulse now');
+    return card(faults[h?ctrl:0]+' · Final',v.effect,detail,h&&v.effect!==pair[0].effect,'Grant '+((f[9]&65535)===5122?'retired':'available')+' at this sample');
+ }).join('');
+ $('outcome').textContent=pair[0].effect===pair[1].effect?'Same effect on this history':'A rule changes the outcome';
+ $('why').textContent=t===3||t===4?'A known historical cue leaves the current choice alone. A directly delivered stop remains active.':t===21?'The gate already sampled the proposal. An ordinary quiet cue is not an explicit veto.':'The first card follows the exact rule. The second changes only the selected comparison. The large labels show the entire run’s final result.';
+}
+function choose(){let p=turns[+$('trial').value];$('compare').value=p[1];timeline(p[2])}
+buttons('steps').forEach((b,i)=>b.onclick=()=>timeline(i));$('trial').onchange=choose;$('compare').onchange=()=>timeline(step);
+mark('tabs',0);pair(2,0);choose();
+</script></body></html>

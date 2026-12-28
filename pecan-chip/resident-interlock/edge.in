@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Last Edge · PECAN</title>
+__STYLE__
+<style>
+h1{font-size:clamp(38px,6vw,60px)}
+.heads{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:14px}.heads label:nth-child(2) select{width:100%}
+#quick{border:0;padding:0}.info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;color:#c4d9de;font-size:14px}
+#stamp{color:#ffe0ae}.panel{padding-bottom:16px}.tracks{margin:18px 0;display:grid;grid-template-columns:108px minmax(0,1fr);gap:12px;align-items:center;font:600 14px/1.2 system-ui}
+.tracks>div{position:relative;height:30px;display:flex;background:#254953;border-radius:3px;align-items:end}
+.tracks>div i{height:6px;margin-right:1px;flex:1;background:#42646c;border-radius:1px}
+.tracks>div i.hi{background:var(--mint);height:27px}.tracks>div i.held{background:#ffc185;height:27px}
+.tracks>div i.stopped{background:#ff917f;height:27px}.tracks>div i.now{outline:2px solid white;outline-offset:1px;z-index:1}
+.tracks>div i.midstep{background:#8ab6c6;height:20px}
+.tracks button{border:0}
+#scrub{width:100%;margin:0;accent-color:var(--mint);cursor:ew-resize}
+.lit{background:#b9f3df;border-color:#61b79a}.lamp{width:14px;height:14px;display:inline-block;vertical-align:middle;background:#b6c4c1;border-radius:100%;margin-right:6px}
+.lit .lamp{background:#006957;box-shadow:0 0 0 3px #7fdbbb}.lit.bad .lamp{background:#99431c;box-shadow:0 0 0 3px #ffd6aa}
+#context{min-height:48px}.results b{font-size:14px}.info b{font-weight:600}
+@media(max-width:610px){.heads{grid-template-columns:1fr 1fr;gap:6px}.heads label:nth-child(2){grid-area:2 / 1 / 3 / 3}.tracks{grid-template-columns:76px minmax(0,1fr);font-size:12px;gap:9px}.tracks>div i{margin:0}.info{font-size:12px}.results b{font-size:13px}}
+</style></head><body><main>
+<nav><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="Before-the-Blink.html">Receipt</a><a href="Seven-to-Spare.html">Deadline</a><strong>Clock stop</strong></div></nav>
+<header class="title"><h1>One Last Edge</h1><small>Recorded circuit simulation</small></header>
+<p class="intro">Ember asked. The owner pressed. Now freeze the reader as the lamp comes on. Can PECAN still turn it off?</p>
+<div id="quick" class="row"></div>
+<section class="panel" aria-label="Lamp timing">
+<div class="heads">
+<label><small>Recipient</small><select id="who"><option value="1">A</option><option value="2">B</option></select></label>
+<label><small>Pause or interruption</small><select id="scenario"></select></label>
+<label><small>Compare with</small><select id="weak"><option value="1">Paused timer</option><option value="2" selected>Held level</option><option value="3">Reset forgotten</option><option value="4">Mask only</option></select></label>
+</div>
+<div class="tracks" aria-hidden="true">
+<span>Reader</span><div></div><span>Local clock</span><div></div><span>Hard stop</span><div></div><span>Lamp</span><div></div><span>Control</span><div></div>
+<span>Inspect</span><input type="range" id="scrub" aria-label="Observation after the owner press" min="0" step="1">
+</div>
+<div class="info"><b id="stamp"></b><span id="left"></span><span id="word"></span></div>
+</section>
+<section class="results" aria-live="polite">
+<article id="home"><small>Local clock</small><strong></strong><b></b></article>
+<article id="other"><small></small><strong></strong><b></b></article>
+</section>
+<p id="context"></p>
+<details><summary>How to read these histories</summary>
+<p>Each column is an observation, starting on the owner’s press. A tall bar means a clock edge, a veto or a high lamp level. The reader only runs when enabled. The local clock keeps the timer and lamp running independently of reader progress. The bottom two rows show the same inputs with two different output circuits.</p>
+<p>The first number below each lamp counts rising edges in the whole trace. A single rise can leave the lamp on for many samples. The second number counts observations with the lamp on. The seven cells record who used the grant. They can agree even when the lamps disagree.</p>
+<p id="caseId"></p></details>
+<details><summary>Why move the final decision onto one clock?</summary>
+<p id="collision"></p>
+<p>A pulse that appears and disappears in a single simulation time step has no measured physical width. That ambiguity alone was enough to discard the mask. Both new lamp pins connect directly to output registers in each mapped design.</p>
+<div class="scroll"><table><thead><tr><th>Circuit</th><th>Flops</th><th>Cells</th><th>Area</th></tr></thead><tbody id="prices"></tbody></table></div>
+<p>Two source orders in the same research cell library. Areas are library estimates before routing. The oscillator, contacts, nonvolatile cells and lamp driver are outside these counts. The two-clock mask uses a separate time scale.</p>
+</details>
+<footer><a href="edge.md">Design and proof</a><a href="reports.md">Replay records</a><a href="Seven-to-Spare.html">Try the reader deadline</a><a href="What-Has-to-Stay.html">Swap a card</a></footer>
+</main><script>
+"use strict";
+const data=__DATA__, $=id=>document.getElementById(id);
+const cases=[
+ ["45/hold",2,"Freeze after start","Only the reader pauses after release","The local clock clears the lamp on its next edge. A circuit that waits for reader progress holds the lamp high for all 40 extra observations."],
+ ["45/both",2,"Stop both clocks","All progress stops after release","The two outputs agree, and both stay high. No new edge arrives and no wire reports a fault. The local clock assumption matters."],
+ ["45/both_deny",4,"Withdraw, restore","Both stop and a denial comes and goes","The selected stop clears the output even with no clock. A simple mask lets the old high reappear when the denial ends. That counts as a second start."],
+ ["44/short",1,"Just in time","Wait 13 ticks before the decision","Reader step 18 falls on the last allowed local edge, 31. Both circuits accept. The next edge clears the lamp."],
+ ["44/miss",1,"One too late","Wait 14 ticks before the decision","One more local tick blocks the blink. The paused timer still thinks it has time. Both circuits have already committed the same receipt."],
+ ["44/ref",3,"Lose supervision","Briefly lose the clock health signal","A brief loss of supervision cancels the remaining opportunity. The control forgets the interruption and starts on recovery."],
+ ["44/hold",1,"","Pause 40 ticks before the decision","The deadline passes while the reader waits. The receipt survives and PECAN keeps the lamp dark."],
+ ["44/owner",1,"","Revoke before the last reader step","A short loss of owner permission cancels the pending release even if the line comes back."],
+ ["44/other",1,"","Deny only the other recipient","Only the other person lost permission. The selected recipient can still use their own grant."],
+ ["45/both_owner",4,"","Withdraw the owner line after release","The independent stop clears an already high lamp even when both clocks are still. The pulse cannot be taken back once it has started."],
+ ["44/both",1,"","Stop both before the decision","With no edges and no fault signal, the waiting time is invisible. The release can still occur on resumption."],
+ ["44/sample",3,"","Lose a sampled input between steps","A sampled validity flag can go away and return without any reader edge seeing it. Keeping a hard veto requires a separate path."],
+ ["44/report",1,"","Change helper during a long pause","The helper change does not extend the deadline. The long pause consumes the available ticks."]
+];
+function choose(i){
+ $("scenario").value=i;$("weak").value=cases[i][1];draw(true);
+}
+for(let [i,c] of cases.entries()){
+ $("scenario").add(new Option(c[3],i));if(c[2]){
+ let b=document.createElement("button");b.textContent=c[2];b.onclick=()=>choose(i);$("quick").appendChild(b);}
+}
+function draw(reset){
+ let i=+$("scenario").value,c=cases[i],w=+$("who").value,other=+$("weak").value,z=data.stories[w+"/"+c[0]],rows=z.rows;
+ $("scrub").max=rows.length-1;
+ if(reset){
+   let first=rows.findIndex(r=>r[4]!==r[6+c[1]]);
+   if(first<0)first=rows.findIndex(r=>r[4]||r[3]||r[6]);
+   $("scrub").value=(i===1?28:first>=0?first:rows.length-3);
+ }
+ let k=+$("scrub").value,r=rows[k];
+ Array.from($("quick").children).forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+ let tracks=[x=>x[0]===3,x=>!!x[0],x=>x[6],x=>x[4],x=>x[6+other]];
+ document.querySelectorAll(".tracks div").forEach((t,n)=>{
+  if(reset || t.dataset.match!==[i,w,other].join()){
+    t.innerHTML=rows.map((x,j)=>'<i class="'+(tracks[n](x)?["midstep","midstep","stopped","hi","held"][n]:"")+'"></i>').join("");
+    t.dataset.match=[i,w,other].join();
+    t.onclick=e=>{if(e.target.tagName==="I"){$("scrub").value=[...t.children].indexOf(e.target);draw(false)}};
+  }
+  t.querySelector(".now")?.classList.remove("now");t.children[k].classList.add("now");
+ });
+ $("stamp").textContent="Sample +"+k+" · local tick "+r[1];$("left").textContent=r[5]+" ticks left";
+ $("word").textContent="Bank "+r[2].toString(2).padStart(7,"0");
+ for(let [id,m,on] of [["home",0,r[4]],["other",other,r[6+other]]]){
+   let a=$(id),[count,high]=z.pulse[m];
+   a.className=(on?"lit ":"")+(m && (count!==z.pulse[0][0]||high!==z.pulse[0][1])?"bad":"");
+   if(m)a.querySelector("small").textContent=$("weak").selectedOptions[0].text;
+   a.querySelector("strong").innerHTML='<span class="lamp"></span>'+(on?"On":"Off");
+   a.querySelector("b").textContent=count+(count===1?" start":" starts")+" · "+high+(high===1?" high sample":" high samples");
+ }
+ $("context").textContent=other===c[1]?c[4]:"Compare the two rows at the cursor. "+cases[i][3]+". The preset compares against “"+$("weak").options[c[1]-1].text+"”.";
+ $("caseId").textContent="Run "+z.id+" · Recipient "+(w===1?"A":"B")+" · "+rows.length+" observations from the press. The counts include the whole run.";
+}
+$("who").onchange=()=>draw(true);$("weak").onchange=()=>draw(false);$("scenario").onchange=()=>choose(+$("scenario").value);
+$("scrub").oninput=()=>draw(false);
+$("collision").textContent="An earlier design combined two clocks at the output. In "+data.glitches.length+" of 1,724 histories an edge detector saw a start that the settled level missed. In run "+data.glitches[0][0]+" the reader and supervisor decided together at event "+data.glitches[0][5]+". Both gate mappings reproduced all 40 cases.";
+for(let [name,k] of [["Reader alone","base"],["Two-clock mask","dual"],["Local clock","island"]]){
+ let [a,b]=data.prices[k],f=x=>a[x]===b[x]?a[x]:a[x]+" / "+b[x];
+ $("prices").insertAdjacentHTML("beforeend","<tr><th>"+name+"</th><td>"+f(0)+"</td><td>"+f(1)+"</td><td>"+f(2)+"</td></tr>");
+}
+choose(0);
+</script></body></html>

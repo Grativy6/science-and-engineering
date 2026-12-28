@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Still Ember? · PECAN</title>
+<style>
+:root{--paper:#f6f2e9;--white:#fffdf8;--ink:#142c34;--line:#cbd1c9;--muted:#516368;--teal:#006758;--night:#102b34;--mint:#7ee5cd;--peach:#ffb47a;--lilac:#cfbeff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{width:min(970px,94%);margin:auto;padding:26px 0 42px}
+header,.row,.group,footer{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(43px,6vw,68px);font-weight:680;letter-spacing:-.06em;line-height:1.1}h2{font-size:clamp(20px,3vw,26px);letter-spacing:-.035em;line-height:1.3}
+h3{font-size:18px}.mono,.k,code,output{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.k,.mono{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:650}
+.k{color:var(--teal);margin-bottom:4px}.mono,footer{color:var(--muted)}
+.lead{max-width:70ch;margin:11px 0 16px;color:var(--muted)}
+label{display:grid;gap:5px;min-width:0}select,button{font:600 14px/1.35 system-ui;background:var(--white);color:inherit;min-height:41px;padding:9px 12px;border:1px solid #b7c5bf;cursor:pointer;border-radius:9px;min-width:0}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #d57936;outline-offset:3px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.group{justify-content:flex-start;gap:6px;margin-bottom:12px}
+.panel{padding:20px 23px;border-radius:16px;background:var(--night);color:var(--white)}
+.panel .mono{color:#bdd4d7}
+.path{display:grid;grid-template-columns:1fr 36px 1.06fr 36px 1fr;align-items:center;gap:6px;margin-bottom:14px}
+.box{padding:16px;border:1px solid #41626b;border-radius:12px;height:100%;background:#1c3b46}
+.box strong{font-size:21px;letter-spacing:-.02em;display:block;margin:8px 0 4px}
+#resident strong{color:var(--peach)}#chip strong{color:var(--mint)}
+.light{height:17px;width:17px;background:#546a70;border:2px solid #87999b;border-radius:50%}
+.light.on{background:#ffd977;border-color:#ffcc6f;box-shadow:0 0 0 4px #926439,0 0 22px #ffb04c87}
+.lane{font-size:23px;color:#a6c7c6;text-align:center}
+code{font-size:13px}.box p{font-size:13px;color:#d3e1e2}
+.draft{border-top:1px solid #496670;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.draft output{font-weight:700;color:var(--lilac);font-size:19px}
+#draftNote{font-size:14px;color:#d5e4e4}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);margin-top:13px;border:1px solid var(--line);background:var(--white);border-radius:12px;overflow:hidden}
+.timeline div{padding:12px 17px;border-right:1px solid var(--line)}.timeline div:last-child{border:0}
+.timeline b{display:block;font-size:17px;margin-top:3px;letter-spacing:-.02em}
+.answer{margin:17px 0 19px}.answer p,details p{margin-top:6px;max-width:86ch}
+details,footer{padding:13px 1px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:625}
+details p{color:var(--muted)}a{color:var(--teal);text-underline-offset:3px}
+footer{font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{padding:7px 3px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+@media(max-width:750px){.panel{padding:14px}.path{grid-template-columns:1fr 20px 1fr 20px 1fr}.box{padding:12px}.box strong{font-size:17px}.mono,.k{font-size:11px}.timeline div{padding:10px}header label{width:100%}}
+@media(max-width:610px){main{padding-top:15px}.path{grid-template-columns:1fr;gap:3px}.lane{transform:rotate(90deg);line-height:1;font-size:16px}.box{padding:11px 13px}.box strong{margin:2px 0}.box .row{gap:5px}.group button{flex:auto;padding:8px 9px;font-size:13px}.timeline{grid-template-columns:1fr}.timeline div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-right:0;border-bottom:1px solid var(--line)}.timeline b{font-size:15px;margin:0}.draft{gap:5px}#draftNote{flex:1 1 100%}.lead{margin:9px 0 13px}table{font-size:14px}.answer p{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="k">PECAN × Ember Core &nbsp; / &nbsp; Origin lab</div><h1>Still Ember?</h1></div>
+<label><span class="mono">Compiled trial</span><select id="cases"></select></label></header>
+<p class="lead">One resident can ask for an amber blink. Two interchangeable helpers can supply drafts. Swap who writes the draft, then swap who’s asking.</p>
+<nav class="group" aria-label="Featured trials" id="quick">
+<button>Keep helper A</button><button>Swap to B</button><button>Ember stays quiet</button><button>Replace Ember</button><button>Owner stops</button>
+</nav>
+<div aria-live="polite">
+<section class="panel">
+<div class="path">
+<div class="box" id="resident"><div class="row"><span class="mono">Resident port</span><code id="id"></code></div><strong id="request"></strong><p id="origin"></p></div>
+<div class="lane" aria-hidden="true">→</div>
+<div class="box" id="chip"><div class="row"><span class="mono">PECAN</span><code>D9</code></div><strong id="grant"></strong><p id="seat"></p></div>
+<div class="lane" aria-hidden="true">→</div>
+<div class="box"><div class="row"><span class="mono">Amber lamp</span><span id="light" class="light"></span></div><strong id="blink"></strong><p id="what"></p></div>
+</div>
+<div class="draft"><span class="mono">Separate draft port</span><output id="draft"></output><span id="draftNote"></span></div>
+</section>
+<div class="timeline"><div><span class="mono">01 · Admission</span><b id="accepted"></b></div><div><span class="mono">02 · Journal</span><b id="ledger"></b></div><div><span class="mono">03 · Decision</span><b id="result"></b></div></div>
+<section class="answer"><h2 id="title"></h2><p id="copy"></p></section>
+</div>
+<details><summary>What if both helpers send the exact same request?</summary>
+<p>In the silent-resident control, both helpers supply a byte with the blink bit set. PECAN stays quiet. In a deliberately broken variant, one extra connection lets the helper’s bit replace Ember’s. The checker finds a blink with a silent resident. The verified design leaves the draft path separate.</p>
+</details>
+<details><summary>How small is the hardware?</summary>
+<table><thead><tr><th>Scope</th><th>Cells</th><th>Registers</th></tr></thead><tbody id="cost"></tbody></table>
+<p>The small comparator tests an eight-bit resident label, a trusted origin signal and a two-bit action. The complete build also checks chip, owner, attachment, request, retirement and final readback. Counts are estimates from a research cell library. The loader, model, storage and physical isolation are separate. Synthesis choices affect the totals.</p></details>
+<details><summary>Which replacement can PECAN miss?</summary><p>A swap that leaves every observed input unchanged, including the trusted change line, looks identical to continuity. In that control the blink goes through. The next engineering problem is making the loader report replacement before the new resident can use the port.</p></details>
+<footer><a href="../resident-interlock/Bench.html">Resident bench</a><span>Simulated outputs · 131,072 helper trials · No physical devices</span><a href="README.md">Evidence and assumptions ↗</a></footer>
+</main>
+<script>
+const lab={"rows":[[0,42,42,1,1,2,5122],[1,42,113,1,1,2,5122],[2,42,113,0,0,0,5121],[3,42,42,0,0,0,5121],[4,42,42,0,0,0,5121],[5,42,42,0,0,0,5121],[6,42,42,0,0,0,5121],[7,42,42,1,0,4,5122],[8,42,42,1,0,4,5122],[9,42,42,1,0,1,5122],[10,42,42,1,1,2,5122],[11,42,42,0,0,4,5121],[12,1,1,0,0,0,5121]],"cost":{"published":{"cells":277,"ff":31,"area":467.096},"pin_gate":{"cells":255,"ff":31,"area":443.954},"resident_compare":{"cells":7,"ff":0,"area":6.384},"home":{"cells":253,"ff":29,"area":431.718},"style0":{"cells":273,"ff":31,"area":468.958},"style1":{"cells":279,"ff":30,"area":471.086},"style2":{"cells":287,"ff":29,"area":458.318},"reverse_prior":{"cells":261,"ff":31,"area":457.254},"reverse_0":{"cells":277,"ff":31,"area":469.49},"reverse_1":{"cells":277,"ff":30,"area":462.042},"reverse_2":{"cells":266,"ff":29,"area":451.136},"extra_prior":{"cells":241,"ff":31,"area":434.378},"extra_0":{"cells":256,"ff":31,"area":444.752},"extra_1":{"cells":265,"ff":30,"area":457.786},"extra_2":{"cells":260,"ff":29,"area":447.944}}}, $=id=>document.getElementById(id);
+const list=[
+["Original helper","The original request succeeds.","Ember asks on the same edge as a fresh owner approval. The gate retires the grant and reads the new word back before the output starts."],
+["Different helper, different draft","The draft changes. The permission decision stays the same.","Helper B takes over after admission. Ember is still on the protected port, the owner still agrees, and only one blink leaves the gate."],
+["Resident stays quiet","The helper cannot supply the missing request.","The owner is willing and the helper changes its draft. The local resident stays quiet. The grant word remains unchanged."],
+["Ember asks a question","A question is a different action.","The gate received a local question proposal. An amber approval cannot convert it into a request for light."],
+["No owner approval","An Ember request alone is insufficient.","The blink needs an independent owner action on the admission edge."],
+["Different resident identity","The resident pin does not match.","The port identifies E2. The owner enrolled E1. Even the right request bits are refused."],
+["Unverified origin","A copied nametag cannot open the gate.","The expected label appears on an unverified path. The independent source check stays low."],
+["Resident unplugged and restored","Coming back does not restore the old grant.","The trusted change line pulses between samples. Even when E1 returns with the same session number, the live ticket is gone."],
+["Resident session replaced","Two matching new names cannot replace the old session.","After admission the approved and actual session both change from 31 to 32. PECAN still remembers the session that asked."],
+["Owner withdraws at release","A last-edge no still wins.","The grant was already retired. A withdrawal on the decision rise suppresses the blink. It cannot be spent a second time."],
+["Same draft, different helper","Identical words reveal nothing about origin.","The selected helper changes while both drafts stay at 2A. The dedicated resident port supplies the action."],
+["Retirement unconfirmed","The gate cannot confirm the spend.","An admitted turn ends without a blink when the private memory does not confirm its write. The attempt ends closed."],
+["Helper copies the blink","Two matching suggestions still cannot act.","Both helpers present the same blink bit. E1 supplies no proposal. The separate owner approval remains insufficient." ]
+];
+const preset=[0,1,2,8,9],hex=v=>v.toString(16).toUpperCase().padStart(2,"0");
+list.forEach((x,i)=>$("cases").add(new Option(x[0],i)));
+function draw(i){
+ const [k,a,b,w,f,e,q]=lab.rows[i],swap=[1,2,10,12].includes(i);
+ $("cases").value=i;
+ [...$("quick").children].forEach((el,j)=>el.setAttribute('aria-pressed',preset[j]===i));
+ $("id").textContent=i===5?"E2":"E1";
+ $("request").textContent=[2,12].includes(i)?"Quiet":i===3?"Ask a question":"Request blink";
+ $("origin").textContent=i===6?"Unverified source":i===8?"Session 31 → 32":i===7?"Change reported":"Session 31";
+ $("grant").textContent=i===4?"No approval":i===9?"Withdrawn":"Owner approves";
+ $("seat").textContent="Seat 2 · Amber · G1";
+ $("light").className="light"+(f?" on":"");
+ $("blink").textContent=f?"One start":"No start";
+ $("what").textContent=w?"Grant retired":"Word unchanged";
+ $("draft").textContent="A · "+hex(a)+" → "+(swap?"B":"A")+" · "+hex(b);
+ $("draftNote").textContent=swap?"Helper changed":"No helper swap";
+ $("accepted").textContent=(e||w)?"Accepted":"No admission";
+ $("ledger").textContent="1401 → "+hex(q);
+ $("result").textContent=["Quiet","Owner veto","Blink","", "Suppressed"][e];
+ $("title").textContent=list[i][1];$("copy").textContent=list[i][2];
+}
+$("cases").onchange=()=>draw(+$("cases").value);
+[...$("quick").children].forEach((b,j)=>b.onclick=()=>draw(preset[j]));
+$("cost").innerHTML=[["Resident check only","resident_compare"],["Direct gate","style0"],["Reduced state gate","style2"],["Gate + helper selector","home"]].map(([name,k])=>'<tr><td>'+name+'</td><td>'+lab.cost[k].cells+'</td><td>'+lab.cost[k].ff+'</td></tr>').join("");
+draw(1);
+</script></body></html>

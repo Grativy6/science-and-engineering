@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before the Blink · PECAN</title>
+__STYLE__
+<style>
+h1{font-size:clamp(38px,5vw,56px)}#tabs,.buttons{display:flex;gap:6px;flex-wrap:wrap}#tabs button,.buttons button{font-size:14px;padding:8px 11px}
+.panel p{color:#d0e3e6;font-size:15px}.panel h2{font-size:clamp(20px,3vw,28px);line-height:1.2;margin:5px 0;color:var(--mint)}
+select{width:100%;min-width:0}.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pick label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.buttons{margin:14px 0 10px}
+.track{display:flex;gap:3px;margin-top:15px}.track span{height:16px;flex:1;border-radius:3px;background:#47606a}
+.track .marked{background:#69b2a8}.track .act{background:var(--mint)}.track .here{background:var(--peach);outline:2px solid var(--peach)}
+#point{width:100%;margin:7px 0 0;cursor:pointer;accent-color:var(--peach)}
+.axis{display:flex;gap:7px;justify-content:space-between;color:#cedfe2;font:12px/1.4 monospace}
+.cells{display:flex;gap:6px;align-items:stretch;margin:9px 0;flex-wrap:wrap}
+.cells span{display:grid;place-items:center;border:1px solid #526d75;border-radius:8px;min-width:33px;max-width:74px;flex:1;line-height:1.1;padding:8px 2px;background:#254552;color:#dfedeb;font:650 20px/1.2 ui-monospace,Consolas,monospace}
+.cells span.on{color:var(--ink);background:var(--mint);border-color:var(--mint)}.cells span.flipped{background:var(--peach);border-color:var(--peach);color:var(--ink)}
+.cells span small{font-size:10px;color:inherit;margin-top:3px}
+#boundary{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:center;border-top:1px solid #40616b;margin-top:14px;padding-top:12px}
+#boundary .buttons{margin:7px 0}
+#cutPanel button{border-color:#57727a;background:#1b4350;color:#e2edee}
+#cutPanel button[aria-pressed=true]{border-color:var(--peach);background:var(--peach);color:var(--ink)}
+#cutPanel button[disabled]{cursor:default;opacity:.6}
+#which{font-size:14px;color:var(--peach)}.small{color:var(--muted);font-size:14px;margin:10px 0}
+#code{font-size:20px;color:var(--mint);letter-spacing:.08em}.text{margin:13px 0 20px;max-width:85ch}
+#words{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+#words h2{font-size:21px}.packet{background:var(--ink);padding:16px;border-radius:13px;color:var(--paper);min-width:0}
+.packet p{font-size:14px;color:#d6e6e9;min-height:40px;margin-top:7px}
+.packet small{color:#b6d3d3}.packet .cells{gap:4px}
+.packet .cells span{min-width:24px}
+.packet strong{font-size:24px;color:var(--mint);letter-spacing:-.04em}
+.packet.unknown strong{color:var(--peach)}
+#words label{display:block;margin:10px 0 5px}
+.packet select{color:var(--ink);min-height:37px;padding:6px 9px}
+#faultPick{display:grid;grid-template-columns:minmax(0,1fr);max-width:540px;margin:14px 0}
+#faultInfo{margin:11px 0}.names{font-size:16px;color:var(--muted)}
+#tableName{font-weight:600;margin-bottom:9px}#news{margin:9px 0 16px}
+.mono{font:600 14px/1.4 ui-monospace,monospace}
+@media(max-width:740px){.pick{grid-template-columns:1fr 1fr}.head{display:block}#boundary,#words{grid-template-columns:1fr}#boundary{gap:10px}.packet p{min-height:0}.cells{gap:4px}.cells span{font-size:17px;min-width:29px}.track{gap:1px}.bar code{font-size:12px}#tabs{margin-top:7px}}
+@media(max-width:380px){.pick select{padding:6px 4px;font-size:13px}.buttons button,#tabs button{font-size:13px;padding:7px 8px}.cells span{min-width:26px}.packet{padding:13px}}
+</style></head>
+<body><main>
+<nav aria-label="PECAN bench"><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="Already-Ringing.html">Blink</a><a href="../last-pulse/Last-Pulse.html">Reserve</a><strong>Receipt</strong></div></nav>
+<header class="title"><h1>Before the Blink</h1><div id="tabs"><button>Power cut</button><button>Read a name</button><button>Faults</button></div></header>
+<section id="cuts">
+<p class="intro">The owner has one grant. The reader must retire it before the lamp can start. Cut power at any clock, reload the same resident and let the owner make a new attempt.</p>
+<div class="pick">
+<label><small>Private bank</small><select id="width"><option value="7">7 cells</option><option value="5">5 cells</option><option value="3">3 cells</option><option value="2">2 cells</option></select></label>
+<label><small>First request</small><select id="person"><option value="1">Blink for A</option><option value="2">Blink for B</option></select></label>
+<label><small>After reboot</small><select id="next"><option value="2">Try B</option><option value="1">Try A</option></select></label>
+<label><small>Memory waits</small><select id="delay"><option value="0">Immediate</option><option value="2">Two extra each</option></select></label>
+</div>
+<div id="jumps" class="buttons"><button>Before writing</button><button>First pulse</button><button>Before blink</button><button>After blink</button></div>
+<div class="panel" id="cutPanel"><div class="row"><small>First turn · Cut after this edge</small><code id="which"></code></div>
+<div class="track" id="track" aria-hidden="true"></div>
+<input type="range" id="point" min="1" max="47" aria-label="Number of clocks completed before power fails">
+<div class="axis"><span>Boot</span><span id="pressTime"></span><span id="decideTime"></span></div>
+<h2 id="cutTitle"></h2>
+<p id="cutNote"></p>
+<div id="boundary"><div><small>What survived the cut</small><div id="survivor" class="cells"></div></div>
+<div><small id="flight"></small><div id="last" class="buttons"><button>Disappears</button><button>Persists</button></div><p id="pendNote"></p></div></div>
+</div>
+<div id="result" class="results" aria-live="polite"></div>
+<div id="news"></div>
+<details open><summary>Could the same receipt mean something else?</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>First request</th><th>Retained cells</th><th>Observed start</th></tr></thead><tbody id="identical"></tbody></table></div>
+<p>The successful attempt, a last withdrawal and a power cut just before release can all leave identical persistent evidence. An independent lamp observation would be needed to say the effect occurred.</p></details>
+<p class="small">This view replays 1,632 clocked cut-and-retry trials with one fixed, private G1 bank and clean observations. Each new attempt uses a fresh local key, contact transition and attempted press. End labels the shared final mark. The storage cells never clear on reset. All times are simulation edges.</p>
+</section>
+<section id="receipt" hidden>
+<p class="intro">Suppose the last programming pulse disappears, but each read tells the controller it worked. The owner approves, the reader blinks, then a different bit is wrong when the receipt is read.</p>
+<label id="faultPick"><small>Previously approved for</small><select id="charged"><option value="1">Person A</option><option value="2">Person B</option></select></label>
+<div id="words"></div>
+<p id="summary" class="text"></p>
+<details open><summary>Two people can leave marks in one slot</summary>
+<div id="remnant" class="scroll" tabindex="0"></div>
+<p>Here the first attempt reached one private mark and was interrupted. The first mark was hidden during the second attempt. The owner approved a fresh request for the other person. Only the second request started. Seven cells still distinguish its intended recipient with any one-bit error on the later reading.</p></details>
+<details><summary>Why seven?</summary><p>Each side needs at least four requested marks. One missing mark and a later one-bit read error can erase two bits of evidence. With only three requested marks, what survives could also be a blank bank with one bad bit. With six storage cells, two sets of four marks have at most two private marks each. Those can disappear from both readings, leaving the same shared pattern.</p>
+<p>Three private marks per recipient plus a shared mark written last achieve the bound. A name still says only that this approval occurred, assuming the original slot stayed attached. It does not certify delivery, identify a real person or prove the last pulse was stored.</p></details>
+</section>
+<section id="faults" hidden>
+<p class="intro">Change one assumption at a time. The rows below come from deliberately weakened controllers or from a storage bank that broke its agreement with the reader.</p>
+<label id="faultSelect"><small>Failure to inspect</small><select id="failure"><option value="fast">Release before storage</option><option value="bank">Replace the bank with a blank one</option><option value="gap">A bad read on every clock</option><option value="blind">Ignore a display failure while waiting</option><option value="noack">The memory never replies</option></select></label>
+<div id="faultInfo" class="panel"></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Cells</th><th>Starts</th><th>Final word</th><th>Starts for</th></tr></thead><tbody id="faultRows"></tbody></table></div><p id="exposure" class="text"></p>
+</section>
+<details><summary>Clock costs and the limits of the evidence</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Cells</th><th>Press to start</th><th>Logic cells A / B</th><th>Flip-flops</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p>All trials simulate a small E4 blink policy with replaceable drafts and local approval. The memory sets a single cell at a time. An honest busy signal keeps pending writes out of the quiet read window. Waiting for the device can extend the review indefinitely. Each increase in the wait setting adds two clocks per programmed bit, one before acceptance and one before completion.</p>
+<p>The chip logic includes the reader and its write adapter. The actual nonvolatile array, analog details, physical protection and separate owner decoder cost extra. Logic sizes are from two source orders, without a layout or clock speed measurement.</p></details>
+<footer><a href="Seven-to-Spare.html">Next experiment &middot; Seven to Spare</a><a href="storage.md">Contract and proof</a><a href="reports.md">Power cuts</a><a href="reports.md">Seven-cell evidence</a></footer>
+</main>
+<script>
+const data=__DATA__,$=k=>document.getElementById(k),show=(k,v)=>$(k).textContent=v;
+const bits=(n,w)=>n.toString(2).padStart(w,"0");
+const label=n=>["None","A","B"][n],route=x=>x===1?"A":x===8?"B":x===9?"A and B":"–";
+const tabs=[...$("tabs").children],jumps=[...$("jumps").children],last=[...$("last").children];
+let settle=0,flip={5:4,7:8};
+function nav(n){["cuts","receipt","faults"].forEach((id,i)=>{$(id).hidden=n!==i;tabs[i].setAttribute("aria-pressed",String(i===n))})}
+function deck(value,w,error=0){return [...bits(value,w)].map((b,index)=>{
+ const bit=w-index-1,identity=w===2?bit===0?"A":"B":bit===0?"End":bit<=w/2?"A":"B";
+ return '<span class="'+((error>>bit)&1?"flipped":b==="1"?"on":"")+'">'+b+"<small>"+identity+"</small></span>";
+}).join("")}
+const context=()=>{
+ const w=+$("width").value,a=+$("person").value,b=+$("next").value,d=+$("delay").value;
+ const head=[w,a,d].join("/"),q=data.regular[head];
+ return {w,a,b,d,head,q};
+};
+function jump(n){
+ const {q}=context();$("point").max=q.labels.length;
+ $("point").value=[q.vote+1,q.labels.indexOf("program")+1,q.decision,q.decision+1][n];settle=0;draw()
+}
+function draw(){
+ const {w,a,b,d,head,q}=context();const j=+$("point").value;
+ const lookup=s=>data.cuts[[head,j,s,b].join("/")];
+ const flight=!!lookup(1);
+ if(!flight)settle=0;
+ const [word,final,before,after,votes,at]=lookup(settle);
+ const order=[q.vote+1,q.labels.indexOf("program")+1,q.decision,q.decision+1];
+ jumps.forEach((btn,i)=>btn.setAttribute("aria-pressed",String(j===order[i])));
+ last.forEach((btn,i)=>{btn.disabled=!flight;btn.setAttribute("aria-pressed",String(flight&&i===settle))});
+ show("flight",flight?"Pulse in flight":"No pending pulse");show("pendNote",flight?"Choose what the last pulse does at power loss.":"Try First pulse to test both outcomes.");
+ show("which","Tick "+(j-1)+" of "+(q.labels.length-1));
+ $("track").innerHTML=q.labels.map((v,i)=>'<span class="'+(i===j-1?"here":i>=j?"":v==="program"||v==="decision"?"act":"marked")+'"></span>').join("");
+ show("pressTime","Press "+q.vote);show("decideTime","Decision "+q.decision);
+ show("cutTitle","Last edge · "+q.labels[j-1]);
+ show("cutNote",before?"The lamp started before the power cut.":word===q.path.at(-1)?"All requested marks survived. There was no start.":word?"An incomplete record keeps the slot closed.":j<=q.vote?"Power failed before the owner’s vote.":"The owner voted, but no evidence reached the bank.");
+ $("survivor").innerHTML=deck(word,w);
+ const part=(title,lit,when,saved)=>'<article><small>'+title+'</small><strong>'+(lit?"Blink for "+lit:"Silent")+'</strong><div class="bar"><span>'+when+'</span><code>'+bits(saved,w)+'</code></div></article>';
+ $("result").innerHTML=part("Before loss · "+label(a),before?label(a):"",j>q.vote?"Press accepted":"No vote",word)+part("Fresh attempt · "+label(b),after?label(b):"",after?"Reapproved":"Bank closed",final);
+ show("news",word?"The same physical slot is no longer blank. A new attempt cannot use it, even after the previous resident is reloaded.":"An empty slot can be tried again. This second attempt has its own approval and a new contact event. The first approval is gone.");
+ const examples=data.examples[w+"/"+a];
+ $("identical").innerHTML=[["normal","Normal completion"],["veto","Stop on the last check"],["before cut","Power cut before release"]].map(([id,txt])=>{
+ const v=examples[id];return "<tr><td>"+txt+"</td><td class='mono'>"+bits(v[3],w)+"</td><td>"+(v[4]?"Blink for "+route(v[5]):"Silent")+"</td></tr>";
+ }).join("");
+}
+function receipt(){
+ const name=+$("charged").value;
+ $("words").replaceChildren();
+ let names=[];
+ for(const w of [5,7]){
+   const actual=data.broken["gap"+w][w===5?"adjacent/"+name+"/3":"miss/"+name+"/3"],raw=actual[3],expected=data.regular[w+"/"+name+"/0"].path.at(-1);
+   const observed=raw^flip[w];const reader=w===5?data.codes[2]:data.names;
+   const vote=reader[observed];names.push(vote);
+   const el=document.createElement("div");el.className="packet"+(vote==="?"?" unknown":"");el.id="compare"+w;
+   el.innerHTML="<h2>"+w+" cells</h2><p>Requested <code>"+bits(expected,w)+"</code><br>Retained <code>"+bits(raw,w)+"</code></p><label for='flip"+w+"'>Change one bit at readout</label><select id='flip"+w+"'></select><div class='cells'>"+deck(observed,w,flip[w])+"</div><small>Owner reads</small><br><strong>"+(vote==="?"?"Uncertain":"Approved for "+vote)+"</strong>";
+   $("words").append(el);const control=$("flip"+w);
+   control.add(new Option("No error","0"));
+   for(let i=w-1;i>=0;i--)control.add(new Option("Flip bit "+i+" · "+(i===0?"shared":i<=w/2?"A":"B"),String(1<<i)));
+   control.value=flip[w];control.onchange=()=>{flip[w]=+control.value;receipt();$("flip"+w).focus({preventScroll:true})};
+ }
+ show("summary",names[0]==="?"?"The five-cell sample cannot identify a recipient with confidence. The seven-cell record still identifies "+label(name)+". The orange cell is the readout error.":"Both readings support "+label(name)+" for these errors. Try removing one of "+label(name)+"’s remaining private marks on the five-cell side.");
+ const rem=data.broken.gap7["restart/"+name+"/"+(3-name)];
+ $("remnant").innerHTML='<table><thead><tr><th>First cut</th><th>Second attempt</th><th>Final bank</th><th>Actual output</th></tr></thead><tbody><tr><td class="mono">'+bits(rem[8],7)+'</td><td>'+label(3-name)+'</td><td class="mono">'+bits(rem[3],7)+'</td><td>Blink for '+route(rem[5])+'</td></tr></tbody></table>';
+}
+const faultText={
+ fast:["The first lamp can fire on a promise.","The control accepts a request as if the change were already permanent. The pulse is lost. A reboot finds an empty slot and an independently approved second request also starts."],
+ bank:["A fresh bank looks like a fresh grant.","Both attempts are correctly approved in isolation. The bank was deliberately cleared between them. Binding the lifetime of a slot to a real, irreplaceable authority is an external requirement."],
+ gap:["Repeated false readings can hide a missing mark.","A lost final write looks complete at every check. After reboot a one-bit error can hide the residue for two or three cells, permitting a second start. Five cells still prevent the second start but need not identify the first person. See Read a name for the stronger seven-cell result."],
+ blind:["An interruption can disappear during a wait.","The faulty circuit ignores a sampled display error during the programming delay. The correct path remembers that interruption and suppresses the effect. The retirement may still finish."],
+ noack:["The controller cannot infer completion from elapsed time.","A physical mark is retained but the completion signal never arrives. The controller remains in the wait state for the full observed interval. No timeout or replay creates permission."]
+};
+function failure(){
+ const id=$("failure").value,[head,desc]=faultText[id];$("faultInfo").innerHTML="<h2>"+head+"</h2><p>"+desc+"</p>";
+ const widths=["fast","blind","gap"].includes(id)?[2,3,5]:[2,3,5,7];
+ $("faultRows").innerHTML=widths.map(w=>{
+ const set=data.examples[w+"/1"];
+ const r=id==="fast"?data.broken["w"+w+"f1"]["fast/1"]:id==="gap"?data.broken["gap"+w]["twice/1"]:id==="blind"?data.broken["w"+w+"f3"]["blind/1"]:id==="bank"?set.rollback:set["no ack"];
+ return "<tr><td>"+w+"</td><td>"+r[4]+"</td><td class='mono'>"+bits(r[3],w)+"</td><td>"+route(r[5])+"</td></tr>";
+ }).join("");
+ show("exposure","Each row begins with a request for A. Duplicate tests attempt B after a power cycle. These controls deliberately relax a condition of the successful tests.");
+}
+$("cost").innerHTML=[2,3,5,7].map(w=>{
+ const r=data.regular[w+"/1/0"],m=data.prices["installed_ink"+w];
+ return "<tr>"+[w,(r.decision-r.vote)+" clocks",m.map(a=>a[1]).join(" / "),m[0][0]].map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+}).join("");
+tabs.forEach((e,i)=>e.onclick=()=>nav(i));
+jumps.forEach((e,i)=>e.onclick=()=>jump(i));
+last.forEach((e,i)=>e.onclick=()=>{settle=i;draw()});
+$("point").oninput=draw;for(const id of ["width","delay"])$(id).onchange=()=>jump(2);
+for(const id of ["person","next"])$(id).onchange=draw;
+$("charged").onchange=()=>{flip=$("charged").value==="1"?{5:4,7:8}:{5:16,7:64};receipt()};
+$("failure").onchange=failure;
+nav(0);jump(2);receipt();failure();
+</script></body></html>
