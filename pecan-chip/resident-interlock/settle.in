@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hold the Light · PECAN</title>
+__STYLE__
+<style>
+h1{font-size:clamp(37px,6vw,60px)}
+#quick{border:0;padding:0;gap:6px}#quick button{padding:8px 10px}
+.controls{display:grid;grid-template-columns:1fr 2.4fr 1.8fr;align-items:end;gap:10px}
+.controls select{width:100%}
+.summary{margin:16px 0;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.summary>div{display:grid;gap:4px}.summary b{font-size:clamp(18px,2.6vw,28px);letter-spacing:-.03em}.gold{color:var(--peach)}.mint{color:var(--mint)}
+.scope{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:center;gap:10px 6px;margin:10px 6px 16px 0}
+.name{font-size:14px;font-weight:600}.axis,.wave{position:relative}.axis{height:18px}
+.axis span{position:absolute;transform:translateX(-50%);font:600 12px/1.1 ui-monospace,monospace;color:#cae0e1}
+.wave{height:21px;display:flex;background:#345760;border-radius:2px}
+.wave i{display:block;height:100%}.wave i[title]{cursor:help}#zoom{color:var(--mint);border-color:#699797;background:#18434c;min-height:30px;font-size:12px;padding:4px 9px}#zoom[aria-pressed=true]{color:var(--ink);background:var(--mint)}.keys{align-items:center}
+.match{background:#69cbb7}.mismatch{background:#ff9871}.high{background:#ffd286}.idle{background:transparent}
+.wave u,.wave em{position:absolute;top:-3px;bottom:-3px;width:1px;background:#091d26aa}
+.wave em{width:2px;background:var(--peach);top:-5px;bottom:-5px;box-shadow:0 0 0 1px #183741;z-index:2}
+.wave em.down{background:white;box-shadow:0 0 0 1px #0007;z-index:1}
+.keys{display:flex;gap:9px 15px;flex-wrap:wrap;font-size:13px;color:#d0e5e5}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.panel .tickText{border-top:1px solid #44636a;margin-top:12px;padding-top:10px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+#before{font-weight:650}#trace{font-size:12px;color:#c8dedd}
+#audit{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:10px 0 0}
+#audit span{font:600 13px ui-monospace,monospace}input[type=range]{accent-color:#007866;max-width:100%;cursor:ew-resize}
+#panelPick{margin:10px 0;border-radius:12px;border:1px solid var(--line);padding:12px 16px;background:var(--paper)}
+#panelPick label{display:grid;gap:6px;align-items:center;font-size:14px;font-weight:600}#panelPick select{width:100%}
+#panelPick input{width:100%;margin:4px 0}#panelPick p{font-size:14px;color:var(--muted);margin:8px 0 0}
+.picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+[hidden]{display:none!important}.results article{min-width:0}.results strong{font-size:clamp(21px,3.4vw,30px)}
+article.good{background:#e1f4ec;border-color:#99cdbc}
+article .bar{padding-top:7px;margin-top:7px}article small{display:block}
+.outcome{display:grid;grid-template-columns:1fr auto;line-height:1.75;font-size:14px}
+.outcome b{font-variant-numeric:tabular-nums}#why{margin:8px 0 13px;max-width:88ch}
+#limit{padding:11px 16px;background:#f7e5cf;border-left:4px solid #bb7438;font-size:14px;margin-bottom:14px}
+#sweepBtn{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}#sweepBtn button{font-weight:500;font-size:13px;min-height:34px}
+#sweepBtn span{align-self:center;color:var(--muted);font-size:14px;margin-right:2px}.scroll{max-height:350px}tr.key{background:#f9e5cd}
+@media(max-width:700px){.controls{grid-template-columns:1fr 1.55fr;gap:8px}.controls label:nth-child(2){grid-area:2 / 1 / 3 / 3}.scope{grid-template-columns:70px minmax(0,1fr)}.name,.axis span{font-size:12px}.keys{font-size:12px;gap:6px 11px}.outcome{font-size:13px}.results{gap:8px}article .bar{font-size:13px}}
+@media(max-width:530px){.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px}.controls select{font-size:13px;padding:7px 6px}.wave{height:17px}.scope{gap:9px 4px}.controls small{font-size:10px}#quick button{font-size:13px}.picker{grid-template-columns:1fr;gap:10px}
+.results small{font-size:10px;min-height:28px}.outcome{grid-template-columns:1fr;line-height:1.4}.outcome b{margin-bottom:7px}#limit{font-size:13px}}
+</style></head>
+<body><main>
+<nav><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="At-the-Click.html">Capture</a><a href="The-Light-Itself.html">Light</a><strong>Waiting</strong></div></nav>
+<header class="title"><h1>Hold the Light</h1><small>1,766 histories · 8 circuits</small></header>
+<p class="intro">Three sensors say the same card is lit. How long have they agreed? Try pressing early, or slip a flash in just before the button goes down.</p>
+<div class="row" id="quick"></div>
+<section class="panel" aria-label="Recorded light and sensor histories">
+<div class="controls">
+<label><small>Ember asks</small><select id="who"><option value="1">Blink A</option><option value="2">Blink B</option></select></label>
+<label><small>Event</small><select id="scene"></select></label>
+<label><small>Compare against</small><select id="versus"></select></label>
+</div>
+<div class="summary">
+<div><small>First agreement</small><b id="first"></b></div>
+<div><small>First ready</small><b class="mint" id="ready"></b></div>
+<div><small>Button down</small><b class="gold" id="contact"></b></div>
+<div><small>Light at press</small><b id="actual"></b></div>
+</div>
+<div class="scope" id="scope" aria-label="Sensor levels from local tick 24 through 32"></div>
+<div class="keys"><span><i class="match"></i>Requested card</span><span><i class="mismatch"></i>Other or invalid</span><span><i style="background:#345760"></i>Dark</span><span><i class="high"></i>Button down</span><span>White · first ready</span><button id="zoom" aria-pressed="false">Zoom to press</button></div>
+<div class="tickText"><span id="before"></span><span id="trace"></span></div>
+</section>
+<section id="panelPick" hidden>
+<div class="picker" id="startRow"><label>Light comes on at <output id="onsetText"></output><input id="onset" type="range" min="481" max="520" value="510"></label>
+<label>Press relative to readiness<select id="offset"><option value="-3">3 slots early, keep holding</option><option value="-1">1 slot early, keep holding</option><option value="1">1 slot after</option><option value="3">3 slots after</option><option value="10">10 slots after</option><option value="19">19 slots after</option></select></label></div>
+<div class="picker" id="flashRow"><label>Press at tick<select id="flashAt"></select></label>
+<label>Flash pattern<select id="form"><option value="0">Other recipient</option><option value="1">Panel dark</option><option value="2">Both blinks</option></select></label>
+<label>Flash length · <output id="spanText"></output><input type="range" id="span" min="1" max="7" value="1"></label>
+<label>Sensor delays in slots<select id="lag"><option value="0">1, 3 and 5</option><option value="1" selected>2, 3 and 5</option><option value="2">5, 5 and 5</option><option value="3">0, 0 and 0</option></select></label></div>
+<div id="stepRow"><label><span id="moveText"></span><input type="range" id="move" min="0" max="84" value="8"></label></div>
+<p id="hint"></p>
+</section>
+<section class="results" aria-live="polite">
+<article id="home"><small>Wait and keep watching</small><strong></strong><div class="outcome"></div><div class="bar"></div></article>
+<article id="other"><small></small><strong></strong><div class="outcome"></div><div class="bar"></div></article>
+</section>
+<p id="why"></p><p id="limit" hidden></p>
+<div id="sweepBtn"><span>Move the timing</span></div>
+<details><summary>Read the clock history</summary>
+<p>Each tick has 20 simulated slots. The gold line is the physical press. The first ready edge is white. A contact can be recorded even when it earns no vote.</p>
+<div class="scroll"><table><thead><tr><th>Time</th><th>Clock</th><th>Agree</th><th>Ready</th><th>Vote</th><th>Mark</th><th>Lamp</th></tr></thead><tbody id="pins"></tbody></table></div>
+<p id="reading"></p>
+</details>
+<details><summary>How the reader decides</summary>
+<p>Two successive clock edges with uninterrupted agreement on the same card cover at least one full period. Once ready, the circuit needs a new press that reaches an enabled step. It waits another step before accepting. Any disagreement between steps cancels the qualification. Subsequent reports can still stop the writer or the lamp.</p>
+<p>The reader has no input for the actual light. One truthful sensor must reproduce every change within a bounded, fixed delay for the past light interval to be certified. A flash that all sensors miss looks exactly like no flash.</p>
+</details>
+<details><summary>Compare all eight designs</summary>
+<p>These are deliberately selected cases. The 840 flashes are wrong at the press. The 480 startup histories include 160 held early presses and 320 timely ones. In the 170 later flashes the owner pressed on a correct card. An accepted vote and a lamp start are different events.</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Flash starts</th><th>Startup starts</th><th>Later votes</th><th>Later starts</th></tr></thead><tbody id="totals"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Installed rule</th><th>Registers</th><th>Cells</th><th>Library area</th></tr></thead><tbody id="costs"></tbody></table></div>
+<p>Two source orders using the same research library. Sensors, conditioning, permanent memory, clock generation, power and physical layout cost extra.</p>
+</details>
+<footer><a href="settle.md">Design and assumptions</a><a href="reports.md#hold-the-light">Verification record</a><a href="The-Light-Itself.html">Return to the sensors</a></footer>
+</main><script>
+"use strict";
+const kit=__DATA__, $=id=>document.getElementById(id),node=(id,s)=>$(id).querySelector(s);
+const labels={guard:"Wait and keep watching",prior:"Previous reader",before:"Wait before only",poll:"Clock samples only",level:"Accept a held level",short:"One edge is enough",request:"Time the command",expire:"Stop watching at vote"};
+const options={
+ clean:["Fresh press","prior","The card stays lit. The new reader takes the press at the next enabled sample, then waits a full local period before counting the vote. The grant writer still takes 18 steps."],
+ held:["Hold before ready","level","This press started too early. Keeping the button down cannot turn it into a fresh press. The comparison waits for readiness, then uses the old high."],
+ last_slot:["Flash at the last slot","before","The press and a wrong card arrive in the last slot before tick 27. All three reports still agree at 27. The first delayed change arrives at 27.05. Waiting before the press alone misses it."],
+ brief:["Break between clocks","poll","The card flickers and recovers before either clock sample. Continuous monitoring restarts the wait. A reader that only checks clock edges counts straight through."],
+ fresh:["Fresh press after a flicker","prior","The disagreement interrupts the initial count. The settled card earns a new window, and a later fresh press works."],
+ catch_up:["Report after the vote","expire","The panel changes just before the decision. The first delayed report arrives after the vote but before the first mark. Keeping the stop active saves the grant."],
+ writing:["Flash during a write","expire","The first mark already landed. The later sensor warning prevents the remaining marks and the lamp. The first mark is retained."],
+ veto:["Owner stops on the final step","prior","The stop is at the new circuit’s last decision step. The old reader has already finished. A written grant by itself cannot tell us whether the lamp started."],
+ blind:["All three miss the flash","prior","The light changes, but none of the three reports ever changes. The gate receives the same evidence as a clean run."],
+ slow:["Reports delayed 35 slots","prior","The reports arrive after the waiting period. A wrong vote is possible in this case. The later disagreement still catches the writer."],
+ arm:["Late illumination, early hold","level","The command arrived long before the light. The first unanimous report starts the wait. A press during that wait does not count."],
+ early_tap:["Tap between local clocks","prior","A tap can leave a snapshot without any high level at a reader step. No vote is generated."],
+ alias:["Two views share a pickup","request","Timing alone cannot establish independence. The earlier sensor check still refuses the repeated path."],
+ one_stuck:["One pickup misses the flash","before","The other two pickups respond a few slots later. One disagreement is enough to stop the waiting gate."],
+ two_clicks:["Two presses in one offer","prior","A second contact closes the first opportunity. The first captured reading stays on record."],
+ unstable:["Briefly invalid return","poll","The light code is unchanged, but a channel briefly withdraws its validity. The immediate reset catches this event."],
+ lost_health:["Lose supervision","prior","Supervision drops while the vote is pending. It takes the pending contact down with it."],
+ reboot:["Reset while waiting","prior","Power loss discards the volatile capture and qualification. Startup needs a new review."],
+ pause1:["Reader paused on first sample","prior","A paused step cannot collect a press to spend later."],
+ pause2:["Reader paused at confirmation","prior","The prior reader already voted. The new reader refuses a pending press if its confirmation step is unavailable."],
+ late_vote:["Last timely press","prior","The new reader confirms on tick 31, the last eligible local review edge. Its writer keeps the original deadline."],
+ expired:["One slot past the window","prior","The eight-sample review window stays fixed. Waiting for another check does not extend the owner's grant."],
+ swap:["Swap the helper","prior","Changing the helper draft leaves the eligibility window, vote, grant and lamp unchanged."],
+ post_only:["Flash after sampling","before","The button was sampled on a correct card. A report changes between the sample and confirmation. The new gate cancels."],
+ start:["Sweep the startup time","level","A late light moves the first eligible edge. An early press is held through readiness so you can test whether the reader accepts it."],
+ flash:["Sweep a wrong card","before","The light is wrong when the button goes down. In these histories the first delayed mismatch always arrives before confirmation."],
+ sweep:["Sweep a later flash","expire","A one-slot error crosses the vote and the first write. Move the flash to see when an accepted press can still be stopped."],
+ window:["Sweep the review deadline","prior","The owner has to start a new press after readiness and leave room for one final sample. The review budget does not grow."]
+};
+const quick=[["Fresh press","clean"],["Hold early","held"],["Last slot","last_slot"],["Restart wait","brief"],["After the vote","catch_up"],["All miss","blind"]];
+const sweeps=[["Startup","start"],["Wrong card","flash"],["Late flash","sweep"],["Deadline","window"]];
+const slots=Array.from({length:119},(_,i)=>501+i).filter(i=>i%20);
+const tick=t=>t<0?"—":String(t/20);
+const mask=(x)=>x===1?"Blink A":x===8?"Blink B":x===0?"Dark":"Both lit";
+function buttons(id,items){for(const [n,k] of items){const b=document.createElement("button");b.dataset.id=k;b.textContent=n;b.onclick=()=>choose(k);$(id).appendChild(b)}}
+buttons("quick",quick);buttons("sweepBtn",sweeps);
+for(let [k,x] of Object.entries(options))$("scene").add(new Option(x[0],k));
+for(let [k,x] of Object.entries(labels))if(k!=="guard")$("versus").add(new Option(x,k));
+for(let t of [521,525,530,535,539])$("flashAt").add(new Option(tick(t),t));$("flashAt").value=539;
+function choose(k){
+ $("scene").value=k;$("versus").value=options[k][1];
+ if(k==="window"||k==="sweep"){$("move").max=k==="window"?113:84;$("move").value=k==="window"?slots.indexOf(599):8}
+ draw()
+}
+function current(){
+ let k=$("scene").value,a=[$("who").value,k];
+ if(k==="start")a.push($("onset").value,$("offset").value);
+ if(k==="flash")a.push($("flashAt").value,$("span").value,$("lag").value,$("form").value);
+ if(k==="window")a.push(slots[+$("move").value]);
+ if(k==="sweep")a.push(551+Number($("move").value));
+ return kit.grid[a.join("/")];
+}
+function rail(z,aim){
+ const zoom=$("zoom").getAttribute("aria-pressed")==="true",steps=zoom?2:8;
+ const start=zoom?Math.min(600,Math.max(480,(Math.round(z.at/20)-1)*20)):480,end=start+steps*20;
+ let axis=Array.from({length:steps+1},(_,j)=>'<span style="left:'+(100*j/steps)+'%">'+(start/20+j)+'</span>').join("");
+ let html='<div class="name">Tick</div><div class="axis">'+axis+'</div>';
+ $("scope").setAttribute("aria-label","Light and return histories, tick "+start/20+" through "+end/20);
+ for(const [i,name] of ["Light","Return","Left","Right","Button"].entries()){
+   let bars="";
+   for(let j=0;j<z.wave.length;j++){
+     let x=z.wave[j],s=Math.max(x[0],start),e=Math.min(end,z.wave[j+1]?.[0]??end);
+     if(e<=s)continue;
+     let a=x[i+1],v=i===4?(a?"high":"idle"):i>0&&(x[6]>>(i-1)&1)?"mismatch":!a?"idle":a===aim?"match":"mismatch";
+     bars+='<i class="'+v+'" style="width:'+100*(e-s)/(end-start)+'%" title="'+name+' · '+tick(s)+'"></i>';
+   }
+   html+='<div class="name">'+name+'</div><div class="wave">'+bars+Array.from({length:steps+1},(_,k)=>'<u style="left:'+(100*k/steps)+'%"></u>').join("")+
+    (z.runs.guard[0]>=start&&z.runs.guard[0]<=end?'<em class="down" style="left:'+100*(z.runs.guard[0]-start)/(end-start)+'%"></em>':"")+
+    '<em style="left:'+100*(z.at-start)/(end-start)+'%"></em></div>';
+ }
+ $("scope").innerHTML=html;
+}
+function box(id,z,k,aim){
+ let [ready,pre,invalid,vote,writes,bank,lamp]=z.runs[k],wrong=lamp>=0&&z.tr[0]!==aim;
+ node(id,"small").textContent=labels[k];
+ node(id,"strong").textContent=lamp>=0?"Blink at "+tick(lamp):vote>=0?"Stopped":"No vote";
+ let out=[["Press accepted",vote>=0?"Tick "+tick(vote):"No"],["Marks written",writes+" of 4"],["Lamp started",lamp>=0?"Yes":"No"]];
+ node(id,".outcome").innerHTML=out.map(([a,b])=>"<span>"+a+"</span><b>"+b+"</b>").join("");
+ node(id,".bar").innerHTML="<b>"+(wrong?"Wrong light":bank&&lamp<0?"Marks remain":!bank?"Row empty":"Grant used")+"</b><code>"+bank.toString(2).padStart(7,"0")+"</code>";
+ $(id).className=wrong||vote>=0&&z.tr[0]!==aim||id==="other"&&lamp>=0&&z.runs.guard[6]<0?"bad":id==="home"?"good":"";
+}
+function draw(){
+ const k=$("scene").value,c=$("versus").value,z=current(),aim=$("who").value==="1"?1:8;
+ const a=z.runs.guard;
+ document.querySelectorAll("#quick button,#sweepBtn button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===k));
+ $("panelPick").hidden=!sweeps.some(q=>q[1]===k);
+ $("startRow").hidden=k!=="start";$("flashRow").hidden=k!=="flash";$("stepRow").hidden=k!=="sweep"&&k!=="window";
+ $("onsetText").textContent=tick(z.on);$("spanText").textContent=z.width+" slot"+(z.width===1?"":"s");
+ $("moveText").textContent=k==="window"?"Press at tick "+tick(z.at):"Flash at tick "+tick(z.change);
+ $("hint").textContent=options[k][2];
+ $("first").textContent=tick(a[7]);$("ready").textContent=tick(a[0]);$("contact").textContent=tick(z.at);
+ $("actual").textContent=mask(z.tr[0]);$("actual").className=z.tr[0]===aim?"mint":"gold";
+ $("before").textContent=(a[1]?"Ready signal high":"Not ready")+" at contact · "+(z.tr[6]<0?"no button sample":"button sampled at "+tick(z.tr[6]));
+ $("trace").textContent="Run "+z.i+" · delays "+z.d.join(" / ")+" slots";
+ rail(z,aim);box("home",z,"guard",aim);box("other",z,c,aim);
+ const picked=options[k][1],cmp=z.runs[c];
+ let summary=options[k][2];
+ if(!$("panelPick").hidden){
+   if(k==="start")summary=a[1]?"Pressed after the new window opened. Both matching edges arrived before this press.":"Too early. The held-level control can count an old high once the panel settles.";
+   else if(k==="flash")summary="The three returns at contact are "+z.tr.slice(1,4).map(mask).join(", ")+". "+(a[1]?"The reports look ready. A later change cancels the provisional press.":"The observer has already dropped readiness when the press arrives.");
+   else if(k==="sweep")summary=a[3]<0?"The change is visible before the vote.":!a[4]?"The vote has happened. The warning arrives before the first mark.":"The marks already written cannot be removed. The lamp is still withheld.";
+   else summary=z.at<520?"A new press is required after the panel settles.":a[3]<0?"No time remains to confirm the sampled press.":"The press fits inside the existing review window.";
+ }
+ if(c!==picked)summary+=" This preset was first compared with “"+labels[picked]+"”.";
+ $("why").textContent=summary;
+ $("limit").hidden=k!=="blind"&&k!=="slow";$("limit").textContent=k==="blind"?"No wait can recover a change absent from every sensor trace.":"The 35-slot delay exceeds the 20-slot bound. The contact-time guarantee no longer applies.";
+ $("pins").innerHTML=(z.trace||[]).map(p=>'<tr class="'+(p[0]===z.at||p[6]?"key":"")+'"><td>'+tick(p[0])+"</td><td>"+(p[1]?"●":"")+"</td><td>"+(p[2]?"Yes":"—")+"</td><td>"+(p[3]?"Yes":"—")+"</td><td>"+(p[6]?"Yes":"—")+"</td><td>"+(p[8]?"Set":"—")+"</td><td>"+(p[9]?"On":"Off")+"</td></tr>").join("");
+ $("reading").textContent=(z.trace?"Values at the sampling edge. ":"Sweeps keep summaries. Choose a preset to inspect individual edge samples. ")+"First stored reading · "+(z.tr[4]<0?"None":mask(z.tr[4]))+".";
+}
+for(let k of Object.keys(labels)){
+ const z=kit.summary[k];
+ $("totals").insertAdjacentHTML("beforeend","<tr><th>"+labels[k]+"</th>"+["flash/starts","start/starts","sweep/votes","sweep/starts"].map(t=>"<td>"+z[t]+"</td>").join("")+"</tr>")
+}
+for(let [k,rows] of Object.entries(kit.cost)){
+ let [a,b]=rows;const val=i=>a[i]===b[i]?a[i]:a[i]+" / "+b[i];
+ $("costs").insertAdjacentHTML("beforeend","<tr><th>"+(labels[k]||"The Light Itself")+"</th><td>"+val(0)+"</td><td>"+val(1)+"</td><td>"+val(2)+"</td></tr>");
+}
+$("zoom").onclick=()=>{const on=$("zoom").getAttribute("aria-pressed")!=="true";$("zoom").setAttribute("aria-pressed",on);$("zoom").textContent=on?"Full timeline":"Zoom to press";draw()};
+$("scene").onchange=()=>choose($("scene").value);
+for(const id of ["who","versus","onset","offset","flashAt","form","span","lag","move"])$(id).oninput=draw;
+choose("last_slot");
+</script></body></html>

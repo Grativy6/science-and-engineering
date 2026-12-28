@@ -100,7 +100,7 @@ tr.key{background:#ffe2bb}.scroll{max-height:360px}#key{font-size:12px;color:var
 <div class="scroll"><table><thead><tr><th>Gate</th><th>Flip-flops</th><th>Cells</th><th>Library area</th></tr></thead><tbody id="prices"></tbody></table></div>
 <p>Two mapping orders. Costs exclude all physical sensors and their conditioning, clocks, wiring, display and retained memory. A common error can fool even a unanimous vote.</p>
 </details>
-<footer><a href="light.md">Design and limits</a><a href="reports.md#the-light-itself">Verification record</a><a href="At-the-Click.html">Previous experiment</a></footer>
+<footer><a href="light.md">Design and limits</a><a href="reports.md#the-light-itself">Verification record</a><a href="At-the-Click.html">Previous experiment</a><a href="Hold-the-Light.html">Wait for agreement</a></footer>
 </main><script>
 "use strict";
 const log=__DATA__, $=id=>document.getElementById(id), child=(id,tag)=>$(id).querySelector(tag);

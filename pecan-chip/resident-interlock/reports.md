@@ -38,6 +38,7 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/anchor-01, lab/press-01 | Placement and local approval |
 | lab/click-01 | First contact, quality, repeated contacts and transfer timing |
 | lab/light-01 | Three sensor returns, wiring, timing histories and mapped logic |
+| lab/settle-01 | Pre-press agreement, delayed acceptance and continuing veto |
 
 ## At the Click
 
@@ -58,6 +59,14 @@ The simulated panel has six independent light positions. Only the fixture knows 
 Compare histories 1 and 5 in `lab/light-01/trials/all.txt`. The first two readings agree between histories while the third resolves what was lit. In history 6, a single optical source is connected twice. A label change cannot create independent evidence. The fourteen separate delay histories per policy show why unanimous agreement may still be stale.
 
 The inductive check covers stable events in either order, with no analog ties. Separate symbolic checks cover the whole-word voter and a necessary condition on grant writes. Run `python3 -B replay.py --show lab/light-01/proofs/order-0.txt` for the event result. No physical timing bound is inferred from a slot value in the viewer.
+
+## Hold the Light
+
+[Try the viewer](Hold-the-Light.html) · [Timing contract](settle.md) · [Gate](settle_guard.sv) · [Assembly](settle_root.py) · [Drive signals](settle_run.py) · [Proofs](settle_proof.py) · [Mapping](settle_price.py)
+
+All eight variants ran 1,766 histories. The 840 wrong-light schedules produced 192 releases on the earlier controller, 30 when checking only before the press, and zero on the selected two-sided check. The remaining histories cover 480 startups, 228 deadline cases, 170 later flashes and 48 directed examples. Two sensors can report different times even when tested on the same click. Waiting cannot recover a flash that no channel reports.
+
+Use `python3 -B replay.py --show lab/settle-01/checked/order-0-0.txt` for the event-order invariant. The single-step port check and ten witnesses are distinct from that induction. Eight mapped replays each matched 122,734 noninitial status readings. The sensor assumptions and one-period interval argument are in the guide. The times are relative model slots.
 
 ## Unresolved
 

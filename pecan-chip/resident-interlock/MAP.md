@@ -8,6 +8,8 @@
 
 28 December 2026 · Christopher D. Pang requested that Hearthline Engineering add [The Light Itself](light.md) with [sensor and timing comparisons](reports.md#the-light-itself).
 
+28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Hold the Light](settle.md) and the [verification record](reports.md#hold-the-light).
+
 The selector in the first column works with `python3 -B replay.py --lab NAME`. The index uses `--lab index`.
 
 | Selector | Experiment | Question or hardware boundary |
@@ -34,6 +36,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | press | [When You Press](When-You-Press.html) | [Eight local observations for owner review](press.md) |
 | click | [At the Click](At-the-Click.html) | [Observe the first press between ticks](click.md) |
 | light | [The Light Itself](The-Light-Itself.html) | [Actual light versus three independent reports](light.md) |
+| settle | [Hold the Light](Hold-the-Light.html) | [Wait for the sensor returns](settle.md) |
 
 ## Unresolved
 
