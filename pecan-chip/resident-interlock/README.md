@@ -6,6 +6,10 @@ A resident circuit proposes an action. A replaceable helper writes a draft. An o
 
 This is a public bench for **digital hardware design and verification**. The examples use SystemVerilog, simulation drivers, small finite models and formal checks. The deliberate omissions are controls for our own gate designs. We model no operating system or application that may later run on a device.
 
+**New experiment** · [At the Click](click.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/At-the-Click.html)
+
+Start with **Wrong card**. Press between ticks while the panel reports B. It returns to A before the next clock. Then try **Quick tap**, which leaves an observation without authorizing the action.
+
 ## See it in under a minute
 
 Extract the repository and open `pecan-chip/resident-interlock/Bench.html` locally. The HTML files are self-contained. Their navigation links use the surrounding folders.
@@ -15,7 +19,7 @@ Extract the repository and open `pecan-chip/resident-interlock/Bench.html` local
 3. In [One Last Edge](One-Last-Edge.html) freeze the reader right after release. Then stop both clocks. A high lamp needs a way to go low.
 4. In [One Borrowed Piece](One-Borrowed-Piece.html) compare two readers with identical total starts. Twenty-six stale endings and twenty-six missed good replies cancel out in that total.
 
-The latest reader here uses 59 volatile flip-flops included in 814 or 759 mapped cells, plus seven modeled retained positions. These are two source orders using one research library. The E4 blink policy is a tiny fixture. Physical identity provisioning, protected wiring, storage technology, full model weights, power, clock quality and actuator feedback are separate engineering costs.
+The button-edge reader uses 71 volatile flip-flops included in 817 or 886 mapped cells, plus seven modeled retained positions. Its matched baseline uses 59 flip-flops. These are two source orders using one research library. The E4 blink policy is a tiny fixture. Physical identity provisioning, protected wiring, storage technology, full model weights, power, clock quality and actuator feedback are separate engineering costs.
 
 ## Replay
 
@@ -23,7 +27,7 @@ From this folder on Linux, run the following with Python 3.12. The verifier open
 
 ~~~sh
 python3 -B replay.py
-python3 -B replay.py --lab press --lab placement
+python3 -B replay.py --lab click --lab press --lab placement
 python3 -B replay.py --show lab/press-01/formal/sound.txt
 ~~~
 
@@ -32,7 +36,7 @@ With Icarus Verilog on PATH, the loader check also recompiles the two original t
 For an optional fresh RTL rebuild, specify a lab and a tools directory. Use one lab at a time when comparing costs. The full collection includes long single-threaded diagnostic calculations. A solver timeout is inconclusive.
 
 ~~~sh
-python3 -B replay.py --lab press --rtl --tools /path/to/inputs
+python3 -B replay.py --lab click --rtl --tools /path/to/inputs
 python3 -B replay.py --lab pieces --rtl --tools /path/to/inputs
 ~~~
 
@@ -43,4 +47,4 @@ The measured environment used Linux x86-64, Python 3.12, Icarus Verilog 12, Yosy
 
 ## Unresolved
 
-What if the entire card change occurs between local clock observations? The last sampled controller here cannot distinguish that history. Try **Blind spot** in the press viewer. The hardware still needs a truthful physical observation at the button, an independent stop path and a trusted procedure for replacing a resident or exhausted bank.
+A button edge captures what the sensor reports. What independent evidence would establish that the right lamp actually lit? Compare **False report** with **Clean press** in [At the Click](At-the-Click.html).

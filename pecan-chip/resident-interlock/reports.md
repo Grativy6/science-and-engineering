@@ -36,6 +36,17 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/bell-01, lab/ink-01, lab/store-01, lab/seven-01 | Local proposal and retained evidence |
 | lab/ceiling-01, lab/stopped-01, lab/edge-01 | Two timing limits, stopped clocks and registered outlet |
 | lab/anchor-01, lab/press-01 | Placement and local approval |
+| lab/click-01 | First contact, quality, repeated contacts and transfer timing |
+
+## At the Click
+
+[Try a press](At-the-Click.html) · [Circuit and assumptions](click.md) · [Test schedule](click_run.py) · [Formal checks](click_proof.py) · [Mapping](click_price.py)
+
+The [capture register](click_capture.sv) records the first six-bit return. Across 64 raw patterns, five subcycle offsets and both recipients, it kept every one of the 640 short taps. Those taps alone authorized no lamp. Another 640 held contacts and 32 additional histories cover mismatches, repeats, loss of supervision and late stops. Each of six variants ran all 1,312 histories.
+
+Trace 264 holds the button on B while A was requested. Trace 328 releases it before the next local tick. Compare the lines beginning with “end 264” or “end 328” in `lab/click-01/verified/first.txt` and `lab/click-01/verified/poll.txt`. Times are in twentieths of the local period. Use `python3 -B replay.py --show lab/click-01/guard/first-0.txt` to read the first induction result.
+
+Two inductive results check the event recorder with separate, stable edges. Eight witnesses include positive and deliberately weakened versions. A single-step proof checks a necessary condition at the write port. Each of six mapped replays checked 17,870 detailed samples and every final disposition. The model cannot resolve a coincident analog transition or certify a sensor. The click is volatile.
 
 ## Unresolved
 

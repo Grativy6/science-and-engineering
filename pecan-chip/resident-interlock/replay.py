@@ -10,7 +10,7 @@ LABS={
     "names":"job_results.py", "pieces":"writer_results.py", "banks":"bank_results.py",
     "pair":"pair_results.py", "event":"post_results.py", "bell":"bell_results.py",
     "receipt":"ink_results.py", "deadline":"ceiling_results.py", "outlet":"edge_results.py",
-    "placement":"anchor_results.py","press":"press_results.py","index":"bench.py",
+    "placement":"anchor_results.py","press":"press_results.py","click":"click_results.py","index":"bench.py",
 }
 def require(ok,msg):
     if not ok:raise ValueError(msg)

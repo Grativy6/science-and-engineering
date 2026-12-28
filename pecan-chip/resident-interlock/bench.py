@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","At the Click","At-the-Click.html","Capture the exact panel report when a button moves between ticks."),
  ("Approval","When You Press","When-You-Press.html","Hold a button while the card changes during a pause."),
  ("Resident","What Has to Stay","What-Has-to-Stay.html","Swap two equally labeled cards. Test all seven positions on the chip."),
  ("Approval","One Last Edge","One-Last-Edge.html","Pause the reader while the lamp is on. Can it still turn off?"),
