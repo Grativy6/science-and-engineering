@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Last Pulse](../pecan-chip/last-pulse/MAP.md) with a device-bound permission gate and a separate recorder.
+
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Why It Closed](why-it-closed/MAP.md) with reason recovery, matched histories and interrupted-write controls.
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Until Heard](until-heard/MAP.md) with the retained withdrawal handshake and interrupted-write trials.

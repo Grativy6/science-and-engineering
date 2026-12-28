@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Last Pulse**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/last-pulse/Last-Pulse.html) · Can a recorder survive a cut without changing who can act? [Inspect both circuits](pecan-chip/last-pulse/README.md).
+
 [**Why It Closed**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/why-it-closed/Why-It-Closed.html) · How much evidence distinguishes three endings? [Try the matched histories](ember-core/why-it-closed/README.md).
 
 [**Until Heard**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/until-heard/Until-Heard.html) · Can a withdrawal survive a power cut? [Inspect the two retained bytes](ember-core/until-heard/README.md).

@@ -1,0 +1,316 @@
+{
+  "frames": [
+    {
+      "cause": 34,
+      "wire": [
+        "06",
+        "02004222"
+      ],
+      "data_us": 41.5,
+      "idle_us": 42.5
+    },
+    {
+      "cause": 17,
+      "wire": [
+        "06",
+        "02004211"
+      ],
+      "data_us": 41.5,
+      "idle_us": 42.5
+    },
+    {
+      "cause": 68,
+      "wire": [
+        "06",
+        "02004244"
+      ],
+      "data_us": 41.5,
+      "idle_us": 42.5
+    }
+  ],
+  "model": {
+    "current": 500,
+    "effective": 60,
+    "rail": 3000,
+    "floor": 2200,
+    "ohm": 0.5,
+    "di": 1,
+    "us": 50
+  },
+  "ladder": [
+    10,
+    12,
+    15,
+    18,
+    22,
+    27,
+    33,
+    39,
+    47,
+    56,
+    68,
+    82,
+    100,
+    120,
+    150,
+    180,
+    220,
+    270,
+    330,
+    390,
+    470,
+    560,
+    680,
+    820,
+    1000,
+    1200,
+    1500,
+    1800,
+    2200,
+    2700,
+    3300,
+    3900,
+    4700,
+    5600,
+    6800,
+    8200
+  ],
+  "threshold": {
+    "charge_nF": 52.099614462852976,
+    "ramp_nF": 87.71929824561404,
+    "effective_nF": 52.63157894736842,
+    "minimum_nF": 87.71929824561404,
+    "first_nF": 100
+  },
+  "samples": [
+    {
+      "nF": 0,
+      "passes": false,
+      "voltage_mV": null,
+      "slope": null,
+      "window_us": 0
+    },
+    {
+      "nF": 47,
+      "passes": false,
+      "voltage_mV": 2113.2251773049647,
+      "slope": 18.23049645390071,
+      "window_us": 45.1059
+    },
+    {
+      "nF": 56,
+      "passes": false,
+      "voltage_mV": 2255.7023809523807,
+      "slope": 15.38095238095238,
+      "window_us": 53.7432
+    },
+    {
+      "nF": 68,
+      "passes": false,
+      "voltage_mV": 2387.004901960784,
+      "slope": 12.754901960784315,
+      "window_us": 65.25959999999999
+    },
+    {
+      "nF": 82,
+      "passes": false,
+      "voltage_mV": 2491.619918699187,
+      "slope": 10.66260162601626,
+      "window_us": 78.6954
+    },
+    {
+      "nF": 87,
+      "passes": false,
+      "voltage_mV": 2520.822796934866,
+      "slope": 10.078544061302681,
+      "window_us": 83.49390000000001
+    },
+    {
+      "nF": 88,
+      "passes": true,
+      "voltage_mV": 2526.2651515151515,
+      "slope": 9.96969696969697,
+      "window_us": 84.4536
+    },
+    {
+      "nF": 100,
+      "passes": true,
+      "voltage_mV": 2583.0833333333335,
+      "slope": 8.833333333333334,
+      "window_us": 95.97
+    },
+    {
+      "nF": 120,
+      "passes": true,
+      "voltage_mV": 2652.527777777778,
+      "slope": 7.444444444444445,
+      "window_us": 115.164
+    },
+    {
+      "nF": 150,
+      "passes": true,
+      "voltage_mV": 2721.972222222222,
+      "slope": 6.055555555555555,
+      "window_us": 143.955
+    },
+    {
+      "nF": 180,
+      "passes": true,
+      "voltage_mV": 2768.2685185185187,
+      "slope": 5.12962962962963,
+      "window_us": 172.746
+    },
+    {
+      "nF": 220,
+      "passes": true,
+      "voltage_mV": 2810.3560606060605,
+      "slope": 4.287878787878788,
+      "window_us": 211.134
+    },
+    {
+      "nF": 330,
+      "passes": true,
+      "voltage_mV": 2873.4873737373737,
+      "slope": 3.025252525252525,
+      "window_us": 316.701
+    },
+    {
+      "nF": 470,
+      "passes": true,
+      "voltage_mV": 2911.0975177304963,
+      "slope": 2.2730496453900706,
+      "window_us": 451.059
+    }
+  ],
+  "controls": [
+    {
+      "current": 500,
+      "effective": 60,
+      "rail": 3000,
+      "floor": 2200,
+      "ohm": 0.5,
+      "di": 1,
+      "us": 50,
+      "charge_nF": 52.099614462852976,
+      "ramp_nF": 87.71929824561404,
+      "effective_nF": 52.63157894736842,
+      "minimum_nF": 87.71929824561404,
+      "first_nF": 100
+    },
+    {
+      "current": 300,
+      "effective": 60,
+      "rail": 3000,
+      "floor": 2200,
+      "ohm": 0.5,
+      "di": 1,
+      "us": 50,
+      "charge_nF": 31.255860473838844,
+      "ramp_nF": 52.63157894736842,
+      "effective_nF": 31.57894736842105,
+      "minimum_nF": 52.63157894736842,
+      "first_nF": 56
+    },
+    {
+      "current": 1000,
+      "effective": 60,
+      "rail": 3000,
+      "floor": 2200,
+      "ohm": 0.5,
+      "di": 1,
+      "us": 50,
+      "charge_nF": 104.23181154888472,
+      "ramp_nF": 175.43859649122808,
+      "effective_nF": 105.26315789473684,
+      "minimum_nF": 175.43859649122808,
+      "first_nF": 180
+    },
+    {
+      "current": 2000,
+      "effective": 60,
+      "rail": 3000,
+      "floor": 2200,
+      "ohm": 0.5,
+      "di": 1,
+      "us": 50,
+      "charge_nF": 208.59407592824363,
+      "ramp_nF": 350.87719298245617,
+      "effective_nF": 210.52631578947367,
+      "minimum_nF": 350.87719298245617,
+      "first_nF": 390
+    },
+    {
+      "current": 500,
+      "effective": 40,
+      "rail": 3000,
+      "floor": 2200,
+      "ohm": 0.5,
+      "di": 1,
+      "us": 50,
+      "charge_nF": 78.14942169427947,
+      "ramp_nF": 131.57894736842104,
+      "effective_nF": 52.63157894736842,
+      "minimum_nF": 131.57894736842104,
+      "first_nF": 150
+    },
+    {
+      "current": 500,
+      "effective": 80,
+      "rail": 3000,
+      "floor": 2200,
+      "ohm": 0.5,
+      "di": 1,
+      "us": 50,
+      "charge_nF": 39.074710847139734,
+      "ramp_nF": 65.78947368421052,
+      "effective_nF": 52.63157894736842,
+      "minimum_nF": 65.78947368421052,
+      "first_nF": 68
+    },
+    {
+      "current": 500,
+      "effective": 60,
+      "rail": 3000,
+      "floor": 2200,
+      "ohm": 0.5,
+      "di": 1,
+      "us": 100,
+      "charge_nF": 104.19922892570595,
+      "ramp_nF": 87.71929824561404,
+      "effective_nF": 62.51953735542357,
+      "minimum_nF": 104.19922892570595,
+      "first_nF": 120
+    },
+    {
+      "current": 500,
+      "effective": 60,
+      "rail": 2500,
+      "floor": 2200,
+      "ohm": 0.5,
+      "di": 1,
+      "us": 50,
+      "charge_nF": 139.00472616068947,
+      "ramp_nF": 87.71929824561404,
+      "effective_nF": 83.40283569641367,
+      "minimum_nF": 139.00472616068947,
+      "first_nF": 150
+    },
+    {
+      "current": 5500,
+      "effective": 60,
+      "rail": 3000,
+      "floor": 2200,
+      "ohm": 0.5,
+      "di": 1,
+      "us": 50,
+      "charge_nF": 574.8928608759277,
+      "ramp_nF": 964.9122807017544,
+      "effective_nF": 578.9473684210526,
+      "minimum_nF": 964.9122807017544,
+      "first_nF": 1000
+    }
+  ],
+  "crosschecks": 23328,
+  "cut_points": 344,
+  "max_uA_at_100nF": 570.0
+}

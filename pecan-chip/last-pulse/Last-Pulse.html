@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Pulse · PECAN</title>
+<style>
+:root{--ink:#162e38;--dim:#52666b;--line:#c8d2cb;--paper:#f7f4ec;--panel:#102b35;--mint:#79e8c7;--gold:#ffba74;--teal:#00664d;--rust:#93401c;--white:#fffefa}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,"Segoe UI",sans-serif}
+main{width:min(1010px,94%);margin:auto;padding:24px 0 40px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(42px,6vw,66px);line-height:1.12;letter-spacing:-.055em;font-weight:680}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.3;letter-spacing:-.035em}h3{font-size:18px;line-height:1.3}
+.k,.label,code,output,.lamp{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.k,.label{font-size:12px;font-weight:650;letter-spacing:.075em;text-transform:uppercase}
+.k{color:var(--teal);margin-bottom:5px}.label,footer{color:var(--dim)}
+header,.row,.choices,footer{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap}
+.lead{color:var(--dim);max-width:74ch;margin:10px 0 17px;font-size:16px}
+select,button{cursor:pointer;border-radius:9px;background:var(--white);min-height:41px;border:1px solid #adbfba;font:600 14px/1.35 system-ui;color:inherit;padding:9px 12px;min-width:0}
+select{width:100%}label{min-width:0;display:grid;gap:5px}header label{min-width:245px}
+button:hover,select:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #ce7725;outline-offset:3px}
+.domains{display:grid;grid-template-columns:1fr 42px 1fr;align-items:stretch;margin:0 0 16px}
+.domain{border-radius:16px;background:var(--white);border:1px solid var(--line);padding:16px 20px}
+.domain h2{margin:7px 0 3px}.domain p{font-size:14px;color:var(--dim);min-height:43px}
+.link{display:grid;place-items:center;color:var(--teal);font-size:30px}
+.lamp{width:21px;height:21px;border-radius:50%;background:#dce6e2;border:2px solid #6f8b8b}
+.lamp.lit{background:#ffbc54;border-color:#995321;box-shadow:0 0 0 5px #ffe8b3}
+code{font-size:13px;font-weight:600}#audit[data-pass=yes]{color:var(--teal)}#audit[data-pass=no]{color:var(--rust)}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.panel{background:var(--panel);color:var(--white);border-radius:16px;padding:18px 21px}
+.panel .label{color:#c3d6d9;text-transform:none}.panel .key{font-size:13px;color:var(--mint)}
+#grade{font-weight:600;font-size:15px}.plot{display:grid;grid-template-columns:1fr 227px;gap:20px;align-items:center;margin-top:12px}
+#chart{width:100%;display:block;min-width:0}
+.metrics{display:grid;gap:8px}.metrics>div{border-bottom:1px solid #39525b;padding:4px 0 10px}
+.metrics>div:last-child{border-bottom:0}.metrics output{display:block;font-size:20px;margin-top:1px}
+.choices{justify-content:flex-start;gap:7px;margin-top:12px}
+.choices button{font-size:13px;padding:8px 12px;min-height:37px}.choices button[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+#minimum{font-weight:680;color:var(--teal)}
+.comment{margin:14px 0 17px;max-width:91ch}.comment p{margin-top:5px}
+details{padding:13px 1px;border-top:1px solid var(--line)}
+details p{margin-top:9px;max-width:90ch;color:var(--dim)}summary{cursor:pointer;font-weight:630}
+footer{font-size:13px;border-top:1px solid var(--line);padding-top:14px}a{color:var(--teal);text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:750px){.panel{padding:15px}.plot{grid-template-columns:minmax(0,1fr);gap:8px}.metrics{grid-template-columns:1fr 1fr 1fr}.metrics>div{border-bottom:none}.metrics output{font-size:17px}.k,.label{font-size:11px}.domain{padding:14px}.domains{grid-template-columns:1fr 24px 1fr}.link{font-size:20px}}
+@media(max-width:570px){header label{width:100%;min-width:0}.domains{grid-template-columns:1fr;gap:0}.link{transform:rotate(90deg);line-height:1.15}.domain p{min-height:0}.controls{grid-template-columns:1fr 1fr;gap:9px}.controls label:first-child{grid-column:1/3}.metrics{grid-template-columns:1fr;gap:0}.metrics>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0}.metrics output{font-size:15px}.choices button{flex:auto}main{padding-top:14px}.panel{padding:12px}.lead,.comment p{font-size:15px}.label{font-size:10px}.plot{margin-top:3px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="k">PECAN · Permission lab</div><h1>Last Pulse</h1></div>
+<label><span class="label">Attempt · Seat 2, amber lamp</span>
+<select id="scene"><option value="0">Approved load</option><option value="1">Owner withdraws</option><option value="2">Swap the model</option><option value="3">Different enrolled chip</option><option value="4">Host repeats the name</option><option value="5">Power lost before decision</option></select></label></header>
+<p class="lead">One chip, one grant, one chance to blink. Cut main power just after the decision. Give the recorder a little energy and watch what changes.</p>
+<section class="domains" aria-live="polite">
+<div class="domain"><div class="row"><span class="label">01 · Fixed ID D9 · Gate</span><span class="lamp" id="lamp"></span></div>
+<h2 id="action"></h2><p id="reason"></p><code id="word"></code></div>
+<div class="link" aria-label="One-way event">→</div>
+<div class="domain"><div class="row"><span class="label">02 · Isolated recorder</span><code id="byte"></code></div>
+<h2 id="audit"></h2><p id="evidence"></p><code id="serial"></code></div>
+</section>
+<div class="controls">
+<label><span class="label">Shared reserve</span><select id="cap"></select></label>
+<label><span class="label">Total load</span><select id="load"><option value="300">0.30 mA</option><option value="500" selected>0.50 mA</option><option value="1000">1.00 mA</option><option value="2000">2.00 mA</option><option value="5500">5.50 mA · backfeed</option></select></label>
+<label><span class="label">Capacitance available</span><select id="fraction"><option>40%</option><option selected>60%</option><option>80%</option><option>100%</option></select></label>
+</div>
+<section class="panel">
+<div class="row"><span class="label">Hold-up rail · 50 µs test</span><span id="grade"></span></div>
+<div class="plot">
+<svg id="chart" role="img" aria-label="Recorder voltage after main power loss"></svg>
+<div class="metrics">
+<div><span class="label">At 50 µs · Min 2.2 V</span><output id="volts"></output></div>
+<div><span class="label">Fall · Max 10 mV/µs</span><output id="slope"></output></div>
+<div><span class="label">Nominal floor</span><output id="floor"></output></div>
+</div></div>
+</section>
+<div class="choices"><button id="off">No reserve</button><button id="below">One size down</button><button id="use">First passing size</button><button id="back">Reset</button></div>
+<div class="comment" aria-live="polite"><h3 id="minimum"></h3><p id="note"></p></div>
+<details><summary>How does it know when to use the capacitor?</summary>
+<p>A charged capacitor is already connected to the small recording circuit. A one-way supply path keeps the main load from emptying it. The recorded event starts one write on every accepted decision. No software notices the outage or decides to save a particular transistor.</p>
+<p>The two domains use an ideal shared time base in the simulation. The recorder needs a working local clock and a captured event. A voltage monitor disables the gate on main power loss. The reserve cannot keep the lamp, model or permission gate alive.</p></details>
+<details><summary>What exactly did we measure?</summary><p>The gate and serial bus traces come from compiled digital circuits. The voltage line is a constant-current bound from 3.0 V, with 0.5 Ω total resistance. The falling-rate check includes 0.5 mV/µs for changes in current. The write ends at 42.5 µs and the budget runs to 50 µs. The same assumed rail load stays on screen even if no event was captured.</p>
+<p>The reference memory accepts whole bytes. One completed write saves the full reason. A failed voltage check leaves the result unqualified. No component has been measured here. The fixed ID represents an independently enrolled device with a protected request path. A public ID alone cannot authenticate a requester.</p></details>
+<footer><span>Digital traces · Modeled supply · One preallocated receipt</span><a href="README.md">Assumptions and checks ↗</a></footer>
+</main>
+<script>
+const lab={"frames":[{"cause":34,"wire":["06","02004222"],"data_us":41.5,"idle_us":42.5},{"cause":17,"wire":["06","02004211"],"data_us":41.5,"idle_us":42.5},{"cause":68,"wire":["06","02004244"],"data_us":41.5,"idle_us":42.5}],"model":{"current":500,"effective":60,"rail":3000,"floor":2200,"ohm":0.5,"di":1,"us":50},"ladder":[10,12,15,18,22,27,33,39,47,56,68,82,100,120,150,180,220,270,330,390,470,560,680,820,1000,1200,1500,1800,2200,2700,3300,3900,4700,5600,6800,8200],"threshold":{"charge_nF":52.099614462852976,"ramp_nF":87.71929824561404,"effective_nF":52.63157894736842,"minimum_nF":87.71929824561404,"first_nF":100},"samples":[{"nF":0,"passes":false,"voltage_mV":null,"slope":null,"window_us":0},{"nF":47,"passes":false,"voltage_mV":2113.2251773049647,"slope":18.23049645390071,"window_us":45.1059},{"nF":56,"passes":false,"voltage_mV":2255.7023809523807,"slope":15.38095238095238,"window_us":53.7432},{"nF":68,"passes":false,"voltage_mV":2387.004901960784,"slope":12.754901960784315,"window_us":65.25959999999999},{"nF":82,"passes":false,"voltage_mV":2491.619918699187,"slope":10.66260162601626,"window_us":78.6954},{"nF":87,"passes":false,"voltage_mV":2520.822796934866,"slope":10.078544061302681,"window_us":83.49390000000001},{"nF":88,"passes":true,"voltage_mV":2526.2651515151515,"slope":9.96969696969697,"window_us":84.4536},{"nF":100,"passes":true,"voltage_mV":2583.0833333333335,"slope":8.833333333333334,"window_us":95.97},{"nF":120,"passes":true,"voltage_mV":2652.527777777778,"slope":7.444444444444445,"window_us":115.164},{"nF":150,"passes":true,"voltage_mV":2721.972222222222,"slope":6.055555555555555,"window_us":143.955},{"nF":180,"passes":true,"voltage_mV":2768.2685185185187,"slope":5.12962962962963,"window_us":172.746},{"nF":220,"passes":true,"voltage_mV":2810.3560606060605,"slope":4.287878787878788,"window_us":211.134},{"nF":330,"passes":true,"voltage_mV":2873.4873737373737,"slope":3.025252525252525,"window_us":316.701},{"nF":470,"passes":true,"voltage_mV":2911.0975177304963,"slope":2.2730496453900706,"window_us":451.059}],"controls":[{"current":500,"effective":60,"rail":3000,"floor":2200,"ohm":0.5,"di":1,"us":50,"charge_nF":52.099614462852976,"ramp_nF":87.71929824561404,"effective_nF":52.63157894736842,"minimum_nF":87.71929824561404,"first_nF":100},{"current":300,"effective":60,"rail":3000,"floor":2200,"ohm":0.5,"di":1,"us":50,"charge_nF":31.255860473838844,"ramp_nF":52.63157894736842,"effective_nF":31.57894736842105,"minimum_nF":52.63157894736842,"first_nF":56},{"current":1000,"effective":60,"rail":3000,"floor":2200,"ohm":0.5,"di":1,"us":50,"charge_nF":104.23181154888472,"ramp_nF":175.43859649122808,"effective_nF":105.26315789473684,"minimum_nF":175.43859649122808,"first_nF":180},{"current":2000,"effective":60,"rail":3000,"floor":2200,"ohm":0.5,"di":1,"us":50,"charge_nF":208.59407592824363,"ramp_nF":350.87719298245617,"effective_nF":210.52631578947367,"minimum_nF":350.87719298245617,"first_nF":390},{"current":500,"effective":40,"rail":3000,"floor":2200,"ohm":0.5,"di":1,"us":50,"charge_nF":78.14942169427947,"ramp_nF":131.57894736842104,"effective_nF":52.63157894736842,"minimum_nF":131.57894736842104,"first_nF":150},{"current":500,"effective":80,"rail":3000,"floor":2200,"ohm":0.5,"di":1,"us":50,"charge_nF":39.074710847139734,"ramp_nF":65.78947368421052,"effective_nF":52.63157894736842,"minimum_nF":65.78947368421052,"first_nF":68},{"current":500,"effective":60,"rail":3000,"floor":2200,"ohm":0.5,"di":1,"us":100,"charge_nF":104.19922892570595,"ramp_nF":87.71929824561404,"effective_nF":62.51953735542357,"minimum_nF":104.19922892570595,"first_nF":120},{"current":500,"effective":60,"rail":2500,"floor":2200,"ohm":0.5,"di":1,"us":50,"charge_nF":139.00472616068947,"ramp_nF":87.71929824561404,"effective_nF":83.40283569641367,"minimum_nF":139.00472616068947,"first_nF":150},{"current":5500,"effective":60,"rail":3000,"floor":2200,"ohm":0.5,"di":1,"us":50,"charge_nF":574.8928608759277,"ramp_nF":964.9122807017544,"effective_nF":578.9473684210526,"minimum_nF":964.9122807017544,"first_nF":1000}],"crosschecks":23328,"cut_points":344,"max_uA_at_100nF":570.0,"scenes":[[0,1,1,2,5122,34],[1,1,0,1,5122,17],[2,1,0,4,5122,68],[3,0,0,0,5121,0],[4,0,0,0,5121,0],[5,1,0,0,5122,0]],"cost":{"pin_gate":{"cells":277,"registers":31,"area_um2":467.096},"witness_spi":{"cells":101,"registers":13,"area_um2":166.782},"last_pulse":{"cells":359,"registers":44,"area_um2":609.14}},"old":{"pin_gate":{"cells":335,"registers":44,"area_um2":585.2},"witness_spi":{"cells":101,"registers":13,"area_um2":166.782},"last_pulse":{"cells":425,"registers":57,"area_um2":735.756}}};
+const $=id=>document.getElementById(id);
+const mint='#79e8c7',gold='#ffba74',muted='#c2d5d8';
+function format(n){return n>=1000?Number((n/1000).toPrecision(3))+' µF':n+' nF'}
+function hex(n,d=2){return n.toString(16).padStart(d,'0').toUpperCase()}
+for(const n of [0,...lab.ladder])$('cap').add(new Option(n?format(n):'None · 0 nF',n));
+let first=100,below=82;
+function draw(n,I,f,ok){
+ const el=$('chart'),W=Math.max(254,Math.round(el.getBoundingClientRect().width)),H=W<440?185:202;
+ const L=38,R=W-11,T=25,B=H-29,x=t=>L+t*(R-L)/50,y=v=>T+(3.15-v)*(B-T)/1.35;
+ let s='';
+ function line(x1,y1,x2,y2,c,w=1,d=''){s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+ function label(a,b,t,c=muted,align='start'){s+='<text x="'+a+'" y="'+b+'" fill="'+c+'" font-size="'+(W<440?10:12)+'" font-family="ui-monospace, monospace" text-anchor="'+align+'">'+t+'</text>'}
+ s+='<rect x="'+x(42.5)+'" y="'+T+'" width="'+(R-x(42.5))+'" height="'+(B-T)+'" fill="#1b3943"/>';
+ for(const v of [3,2.6,2.2,1.8]){line(L,y(v),R,y(v),v===2.2?gold:'#405961',1,v===2.2?'4 4':'');label(L-7,y(v)+4,v.toFixed(1),'#d5e4e6','end')}
+ for(let j=0;j<50;j+=10)label(x(j),B+18,j+'',muted,'middle');
+ label(L,T-10,'V',muted);label(R+6,B+18,'50 µs',muted,'end');
+ line(x(42.5),T,x(42.5),B,muted,1,'3 4');label(x(42.5)-4,T-10,'CS high · 42.5 µs',muted,'end');
+ if(n){
+    const v0=3-.5*I/1e6,rate=I/(1000*f*n),end=Math.min(50,(v0-1.8)/rate),v1=v0-rate*end,color=ok?mint:gold;
+    line(L,y(v0),x(end),y(v1),color,3);
+    s+='<circle cx="'+x(end)+'" cy="'+y(v1)+'" r="4" fill="'+color+'"/>';
+ }else label((L+R)/2,y(2.57),'No hold-up rail',gold,'middle');
+ el.setAttribute('viewBox','0 0 '+W+' '+H);el.innerHTML=s;
+ el.setAttribute('aria-label',$('volts').textContent+' after the hold-up test. '+$('grade').textContent);
+}
+function paint(){
+ const n=+$('cap').value,I=+$('load').value,f=parseInt($('fraction').value)/100;
+ const charge=I*50/((800-.5*I/1000)*f),ramp=I/(9.5*f),bound=Math.max(charge,ramp);
+ first=lab.ladder.find(c=>c>=bound);below=lab.ladder[lab.ladder.indexOf(first)-1]||0;
+ const V=n?3-.5*I/1e6-I*50/(1000*f*n):0,S=n?I/(f*n)+.5:Infinity,ok=n&&V>=2.2&&S<=10;
+ const [k,w,fire,cause,word,byte]=lab.scenes[+$('scene').value];
+ $('lamp').classList.toggle('lit',!!fire);
+ $('action').textContent=fire?'One start':'No start';
+ $('reason').textContent=[
+ 'The enrolled chip, active model and grant match. The gate confirms retirement before starting.',
+ 'The owner withdrew before release. The grant stays retired.',
+ 'The approved load changed before release. The same device ID cannot carry the old grant across the swap.',
+ 'The owner enrolled DA. D9 cannot spend that chip’s grant.',
+ 'The message repeats the right tag without a verified local source.',
+ 'Power fell after retirement and before the decision. The grant stays retired.'][k];
+ $('word').textContent='Ledger 1401 → '+hex(word,4)+' · '+(w?'retired':'unchanged');
+ $('audit').dataset.pass=!cause?'none':ok?'yes':'no';
+ $('audit').textContent=!cause?'No captured event':ok?'Write fits the model':!n?'No backup power':'Outside the limits';
+ $('byte').textContent=cause&&ok?'A · '+hex(byte):'A · —';
+ $('evidence').textContent=!cause?'There is no decision for the capacitor to preserve.':!ok?'The gate result stands. The recorder cannot promise an intact reason.':[
+ '', 'The recorder can save the withdrawal.', 'The recorder can save the local start. It cannot confirm that the lamp lit.', '', 'The recorder can save a closed turn with no start.'][cause];
+ $('serial').textContent=cause?'Target · 06  /  02 00 42 '+hex(byte):'No serial frame';
+ $('grade').textContent=!n?'No reserve':ok?'Within both limits':V<2.2?'Below the voltage floor':'Voltage falls too fast';
+ $('grade').style.color=ok?mint:gold;
+ $('volts').textContent=!n?'Off':V<=0?'Depleted':V.toFixed(3)+' V';
+ $('slope').textContent=!n?'—':S.toFixed(2)+' mV/µs';
+ $('floor').textContent=bound.toFixed(1)+' nF';
+ $('use').textContent='First pass · '+format(first);
+ $('below').textContent='Try '+format(below);
+ for(const [id,value] of [['use',first],['below',below],['off',0]])$(id).setAttribute('aria-pressed',n===value);
+ $('minimum').textContent='First passing E12 size · '+format(first);
+ $('note').textContent='Charge alone calls for '+charge.toFixed(1)+' nF. The allowed fall rate raises that to '+ramp.toFixed(1)+' nF nominal. '+(I===500&&f===.6?'The 100 nF candidate leaves 70 µA of load margin under these assumptions.':'The permission gate follows the same rules at every size.');
+ draw(n,I,f,ok);
+}
+function reset(){for(const [id,v] of [['cap',100],['load',500],['fraction','60%'],['scene',0]])$(id).value=v;paint()}
+for(const id of ['cap','load','fraction','scene'])$(id).onchange=paint;
+for(const id of ['off','below','use'])$(id).onclick=()=>{$('cap').value=id==='use'?first:id==='below'?below:0;paint()};
+$('back').onclick=reset;window.addEventListener('resize',paint);reset();
+</script>
+</body>
+</html>

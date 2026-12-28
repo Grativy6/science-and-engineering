@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**Last Pulse**](last-pulse/README.md) · [Swap the model or cut power](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/last-pulse/Last-Pulse.html) · [Examine the results](last-pulse/reports.md)
+
 [**Why It Closed**](../ember-core/why-it-closed/README.md) · [Compare three endings](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/why-it-closed/Why-It-Closed.html) · [Replay the evidence](../ember-core/why-it-closed/reports.md)
 
 [**Until Heard**](../ember-core/until-heard/README.md) · [Interrupt the acknowledgment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/until-heard/Until-Heard.html) · [Replay the cuts](../ember-core/until-heard/reports.md)

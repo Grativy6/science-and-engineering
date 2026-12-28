@@ -1,0 +1,157 @@
+{
+  "inputs": {
+    "seat_reader.sv": "d96b8c0ddc2d4745cdd30697938794d1af9c0c2c560f66c40f747215641dcb9b",
+    "receipt.sv": "acf4cbc0df469c1c5adae905f62a003ea82254bb147988d4c5ce9ed0baa63013",
+    "pin_gate.sv": "86088eda0f1958328f122fdfe479cb9016622fc5ed1a552fabd0ec58b14a9a50",
+    "witness_spi.sv": "69b09199d5539fbba3d1362d27006c6f217804f09bac1c6d0f91fbe632392889",
+    "last_pulse.sv": "7ebae95f90b1318409c69537fd398877eb32060057439686be18187a1da8dee6",
+    "bench.sv": "8678be7191b86cf96ed9872de73ce20a9c7a56c047a224d120d2306d96cf56ac",
+    "identity_check.sv": "129c02c5e3d6486d98828efe4090bc285620bbfa462bca5b85a43605d3362d76"
+  },
+  "cones": {
+    "ready": [
+      "approve",
+      "approved_load",
+      "changed",
+      "clk",
+      "enrolled",
+      "live_load",
+      "main_ok",
+      "owner_live",
+      "tag",
+      "verified_local",
+      "word_q"
+    ],
+    "wr": [
+      "approve",
+      "approved_load",
+      "changed",
+      "clk",
+      "enrolled",
+      "live_load",
+      "main_ok",
+      "owner_live",
+      "tag",
+      "verified_local",
+      "word_q"
+    ],
+    "wdata": [
+      "approve",
+      "approved_load",
+      "changed",
+      "clk",
+      "enrolled",
+      "live_load",
+      "main_ok",
+      "owner_live",
+      "tag",
+      "verified_local",
+      "word_q"
+    ],
+    "blink": [
+      "approve",
+      "approved_load",
+      "changed",
+      "clk",
+      "durable",
+      "enrolled",
+      "live_load",
+      "main_ok",
+      "owner_live",
+      "tag",
+      "verified_local",
+      "word_q"
+    ],
+    "event_out": [
+      "approve",
+      "approved_load",
+      "changed",
+      "clk",
+      "durable",
+      "enrolled",
+      "live_load",
+      "main_ok",
+      "owner_live",
+      "tag",
+      "verified_local",
+      "word_q"
+    ],
+    "done": [
+      "approve",
+      "approved_load",
+      "changed",
+      "clk",
+      "durable",
+      "enrolled",
+      "hold_ok",
+      "live_load",
+      "main_ok",
+      "owner_live",
+      "tag",
+      "verified_local",
+      "word_q"
+    ],
+    "mosi": [
+      "approve",
+      "approved_load",
+      "changed",
+      "clk",
+      "durable",
+      "enrolled",
+      "hold_ok",
+      "live_load",
+      "main_ok",
+      "owner_live",
+      "tag",
+      "verified_local",
+      "word_q"
+    ],
+    "cs_n": [
+      "approve",
+      "approved_load",
+      "changed",
+      "clk",
+      "durable",
+      "enrolled",
+      "hold_ok",
+      "live_load",
+      "main_ok",
+      "owner_live",
+      "tag",
+      "verified_local",
+      "word_q"
+    ],
+    "sck": [
+      "approve",
+      "approved_load",
+      "changed",
+      "clk",
+      "durable",
+      "enrolled",
+      "hold_ok",
+      "live_load",
+      "main_ok",
+      "owner_live",
+      "tag",
+      "verified_local",
+      "word_q"
+    ]
+  },
+  "estimates": {
+    "pin_gate": {
+      "cells": 277,
+      "registers": 31,
+      "area_um2": 467.096
+    },
+    "witness_spi": {
+      "cells": 101,
+      "registers": 13,
+      "area_um2": 166.782
+    },
+    "last_pulse": {
+      "cells": 359,
+      "registers": 44,
+      "area_um2": 609.14
+    }
+  }
+}
