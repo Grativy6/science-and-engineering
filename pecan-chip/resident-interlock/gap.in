@@ -98,7 +98,7 @@ article small{font-size:10px;min-height:27px}.controls select{padding:7px 5px;fo
 <div class="scroll"><table><thead><tr><th>Variant</th><th>Registers</th><th>Cells</th><th>Library area</th></tr></thead><tbody id="cost"></tbody></table></div>
 <p>Two source orders. The sensor arrays, reference source, conditioning, cable, link protocol, power and physical timing are outside these prices. The single-bit option borrows an already-stable reference.</p>
 </details>
-<footer><a href="gap.md">Design and proof</a><a href="reports.md#across-the-gap">Verification record</a><a href="Hold-the-Light.html">Earlier timing experiment</a></footer>
+<footer><a href="gap.md">Design and proof</a><a href="reports.md#across-the-gap">Verification record</a><a href="Hold-the-Light.html">Earlier timing experiment</a><a href="Say-No-First.html">Check the wire</a></footer>
 </main><script>
 "use strict";
 const kit=__DATA__, $=x=>document.getElementById(x),part=(id,sel)=>$(id).querySelector(sel);

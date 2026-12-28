@@ -40,6 +40,7 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/light-01 | Three sensor returns, wiring, timing histories and mapped logic |
 | lab/settle-01 | Pre-press agreement, delayed acceptance and continuing veto |
 | lab/gap-01 | Panel memory, continuous and windowed return paths, mapped comparisons |
+| lab/pilot-01 | Wire tests, late input faults, paired clocks, proofs and mapped gates |
 
 ## At the Click
 
@@ -78,6 +79,16 @@ Each of nine circuits ran 2,892 histories. There were 1,140 short disturbances o
 Inspect `lab/gap-01/run/panel.txt` and `lab/gap-01/run/after.txt`. Runs 0 and 1 have the same three ordinary reports. The earlier pickup sees the difference. In run 4 the fixture sees a change after every pickup. In run 14 the panel drops the signal but the receiver still sees high. Divide the falling times in the last two fields of the line record by 320 to get ticks. A missing event uses −1.
 
 Two inductive sender results and two single-step reader checks have separate scopes. See `python3 -B replay.py --show lab/gap-01/proofs/event-0-0.txt` and [the panel monitor](gap_order.sv). Eight mapped runs reproduced 214,202 noninitial bus samples apiece. The proofs assume the declared observation paths and an eligible arm.
+
+## Say No First
+
+[Viewer](Say-No-First.html) · [Design](pilot.md) · [Two endpoints](pilot_link.sv) · [Trial definitions](pilot_run.py) · [Clock pairs](pilot_pair.py) · [Formal checks](pilot_proof.py) · [Mapping](pilot_price.py)
+
+Each version ran 1,084 trials for two recipients. Read `lab/pilot-01/runs/results.json` with `python3 -B replay.py --show lab/pilot-01/runs/results.json`. Runs 0, 1 and 2 give clean, veto and veto plus high. Runs 18 and 19 force high and low on the last edge. In run 8 the signal is already wrong before encoding. Divide slot times by 20 for ticks. A negative time means the event was absent. See the [signal order](pilot_run.py) for the detailed rows.
+
+The eight additional direct-link runs in `lab/pilot-01/twins/pair.txt` compare a real veto on a healthy path with a high fault on an otherwise good panel. Both refuse at 46. With clocks running, the broken line fails at 46.25. Stopping both link clocks keeps that test from taking place.
+
+Three inductive checks compare link behavior to an independent schedule. Two single-step checks cover the installed low and middle readers. Ten bounded witnesses and three deliberately falsified assertions check the controls. The latter are the expected SAT models in `port-1-1`, `port-2-2` and `port-3-3`. Eight cell mappings reproduced 290,110 noninitial bus samples each. The middle symbol assumes an external voltage window.
 
 ## Unresolved
 

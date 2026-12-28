@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Say No First · PECAN</title>
+__STYLE__
+<style>
+h1{font-size:clamp(38px,6vw,60px)}[hidden]{display:none!important}
+#who{padding:6px 10px;min-height:34px}
+#pairHead{padding-bottom:11px}.panel h2{color:var(--mint);margin-top:4px;line-height:1.14}
+#switches{display:flex;gap:6px;flex-wrap:wrap}
+#switches button{color:white;background:#264954;border-color:#4e737c;min-height:35px;padding:6px 10px;font-size:13px}
+#switches [aria-pressed=true]{color:var(--ink);background:var(--peach);border-color:var(--peach)}
+#twins{display:grid;grid-template-columns:minmax(143px,1.55fr) repeat(5,minmax(0,1fr));gap:6px;margin:16px 0 13px;align-items:stretch}
+#twins>div{min-width:0}.col,.track{display:flex;flex-direction:column;justify-content:center;line-height:1.35}
+.col{align-items:center;font:600 14px/1.45 ui-monospace,Consolas,monospace}.col em,.track span{color:#bad2d7;font:400 13px/1.5 system-ui}.track b{font-size:15px}
+.pin{position:relative;display:grid;align-items:center;justify-items:center;min-height:55px;background:#21444f;border-radius:6px;color:#d6edf0;font:700 13px ui-monospace,Consolas,monospace}
+.pin:after{content:"";position:absolute;left:10%;right:10%;height:3px;border-radius:5px;bottom:9px;background:var(--mint)}
+.pin.hi:after{bottom:auto;top:9px}.pin.pending:after{display:none}
+.pin.read{background:#275853;color:#e0fff5}.pin.alarm{background:var(--peach);color:var(--ink)}.pin.alarm:after{background:#984418}
+.pin.pending{border:1px dashed #618087;color:#abc8ca;background:transparent}
+#caption{font-size:15px;text-wrap:pretty;line-height:1.45;max-width:92ch}#caption b{color:var(--peach)}
+#legend{font-size:13px;color:#bdd5db;margin-top:8px}
+#lab{margin:24px 0 10px}#quick{padding:0;border:0;margin-bottom:10px}#quick button{min-height:35px;padding:6px 10px}
+#chooser{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;align-items:end;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+#chooser label{min-width:0;display:grid;gap:5px}#chooser select{width:100%}#chooser input{width:100%;margin:7px 0;cursor:pointer;accent-color:var(--sea)}
+#knob{color:var(--sea);font-variant-numeric:tabular-nums;font-weight:650;font-size:14px}#about{color:var(--muted);font-size:14px}
+#verdicts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+#verdicts article{min-width:0;border-radius:10px;padding:12px 13px}#verdicts article.main{border-top:4px solid var(--sea);padding-top:9px}#verdicts article.good{background:#e2f2e9}
+article strong{font-size:clamp(20px,2.6vw,26px);margin-bottom:6px}
+article p{font-size:14px;font-variant-numeric:tabular-nums}article code{display:block;font-size:12px;color:var(--muted);margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
+#answer{margin:8px 0 14px;max-width:92ch;text-wrap:pretty}
+#fit{padding:10px 13px;margin:0 0 20px;background:#f7e6ce;border-left:4px solid #d68449;font-size:14px}
+#fit b{color:#884620}details .scroll{overflow-x:auto}td,th{font-variant-numeric:tabular-nums}
+@media(max-width:820px){#verdicts{grid-template-columns:repeat(2,1fr)}#chooser{grid-template-columns:1fr 1.2fr;gap:8px}#twins{grid-template-columns:125px repeat(5,1fr)}}
+@media(max-width:600px){#twins{grid-template-columns:minmax(0,1.9fr) repeat(5,minmax(0,1fr));gap:4px}
+.col{font-size:11px}.col em{font-size:11px}.pin{font-size:11px;min-height:47px}.pin:after{height:2px}.track b{font-size:12px}.track span{display:none}
+#switches{gap:4px}#switches button{font-size:12px;padding:6px 8px}#chooser{grid-template-columns:1fr;padding:10px}
+#verdicts article{padding:10px}article small{font-size:10px}article p{font-size:13px}.panel h2{font-size:21px}#caption{font-size:14px}
+#legend{font-size:12px}#twins small{font-size:10px}#lab h2{font-size:21px}#quick button{font-size:12px;padding:5px 8px}}
+@media(max-width:390px){.col{font-size:10px}.col em{font-size:10px}.track b{font-size:11px}.pin{font-size:10px}#twins{gap:3px}
+#verdicts{gap:6px}#verdicts article{padding:9px 7px}article code{font-size:11px}.k{letter-spacing:0}}
+</style></head>
+<body><main>
+<nav><a href="Bench.html" class="k">PECAN × Ember · Resident bench</a><div><a href="Across-the-Gap.html">Across the Gap</a><strong>Return wire</strong></div></nav>
+<header class="title"><h1>Say No First</h1><label><small>Card </small><select id="who"><option value="1">Blink A</option><option value="2">Blink B</option></select></label></header>
+<p class="intro">Can PECAN tell a wire stuck high from a panel saying “stop”? Ask the wire to go low, then high. Only a low at the decision lets the old checks continue.</p>
+<section class="panel" aria-label="Two real simulated receiver traces">
+<div class="row" id="pairHead"><div><small>01 / Same wire reading · two causes</small><h2 id="pairTitle"></h2></div>
+<div id="switches" role="group" aria-label="When to look"><button data-stage="0">At tick 46</button><button data-stage="1">Next low test →</button><button data-stage="2">Stop clocks at 46</button></div></div>
+<div id="twins"></div>
+<p id="caption" aria-live="polite"></p>
+<p id="legend">Each bar shows a pin reading. The third beat gives the signal time to settle. The receiver decides on the fourth.</p>
+</section>
+<div class="title" id="lab"><h2>02 / Move the fault</h2><small id="source"></small></div>
+<div class="row" id="quick"></div>
+<div id="chooser">
+<label><small>Test case</small><select id="scene"></select></label>
+<label id="range"><span id="knob"></span><input aria-label="Fault arrival time" id="arrival" type="range" min="900" max="924" step="1" value="920"></label>
+<p id="about" hidden></p></div>
+<section id="verdicts" aria-label="Four versions of the return link" aria-live="polite"></section>
+<p id="answer"></p>
+<div id="fit"><b>Where the promise ends.</b> A failed low test tells PECAN the path failed that test. A bad sender, a late signal or a lost clock beat can look the same. A working encoder can faithfully repeat the wrong answer.</div>
+<details><summary>What did each reader see at tick 46?</summary>
+<div class="scroll"><table><thead><tr><th>Reader</th><th>Pin</th><th>Prior alarm</th><th>Link passes</th><th>Vote tick</th></tr></thead><tbody id="observed"></tbody></table></div>
+<p>Values just before the decision sample. The link can only withhold its approval. A passing level on its own cannot make the lamp start. A later alarm cannot cancel an earlier start.</p>
+</details>
+<details><summary>When does the blink get through?</summary>
+<div class="scroll"><table><thead><tr><th>Permission</th><th>High caught<br>of 882</th><th>High + stop<br>starts / 42</th><th>Low + stop<br>starts / 42</th><th>Middle + stop<br>starts / 42</th></tr></thead><tbody id="counts"></tbody></table></div>
+<p>Two recipients × 441 high arrivals from ticks 24 to 46 on a clean panel. In the other columns the panel stops at 45.55, and a fault arrives at one of 21 times from 45 to 46. A start there means the stop was lost. Later faults are separate controls.</p></details>
+<details><summary>What did this cost?</summary>
+<div class="scroll"><table><thead><tr><th>Reader</th><th>Flip-flops</th><th>Cells in two orders</th><th>Library area</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p>Four link beats per reader period. The coded versions add two sender registers and five receiver registers. No extra reader ticks on a clean press. Clocks, physical wire, drivers, bias and analog components are outside these digital counts.</p>
+<p>The fourth version needs a distinct middle voltage and a reliable way to detect it. We simulated three symbols digitally. Sticking at that new middle level can reproduce the same failure.</p></details>
+<details><summary>How to read this bench</summary>
+<p>Offline simulation of PECAN and a proposed panel. Each card shows whether the lamp started, the first missing test in the run and the seven grant bits left in the bank. Four marks can already be present when a final veto stops a blink.</p>
+<p>The top pair uses a direct link with two different panel histories. The comparison below uses a nominal delay of 0.125 tick except for the direct pair and the deliberately slow link. One slider step is 0.05 tick. At the exact edge a forced input is applied first in this model.</p>
+<p>Clean approval, a real stop, an alarm and a diagnosis of its cause are different observations. “No alarm” covers the recorded run. This bench has no physical timing measurements.</p></details>
+<footer><a href="pilot.md">Design and checks</a><a href="reports.md#say-no-first">Test record</a><a href="Across-the-Gap.html">Earlier experiment</a></footer>
+</main>
+<script>
+"use strict";
+const kit=__DATA__;
+const $=id=>document.getElementById(id),tick=t=>Number((t/20).toFixed(2)).toString(),who=()=>$("who").value;
+let stage=0;
+function paired(next){
+ stage=next;
+ for(const b of $("switches").children)b.setAttribute("aria-pressed",+b.dataset.stage===next);
+ const rows=kit.twins[who()+"/"+Number(next===2)];
+ const headers=["Low","High","Settle","Read","Low"];
+ let html="<div class='track'><small>Tick</small></div>";
+ headers.forEach((n,i)=>{html+='<div class="col">'+tick(905+i*5)+'<em>'+n+'</em></div>'});
+ for(const [k,pins] of rows.entries()){
+  html+=k?'<div class="track"><b>Stuck high</b><span>Panel still agrees</span></div>':'<div class="track"><b>Real stop</b><span>Wire still works</span></div>';
+  for(let i=0;i<5;i++){
+   const sample=pins[i];
+   if(i===4&&next!==1){html+='<div class="pin pending">'+(next===0?'?':'—')+'</div>';continue}
+   const [,v,f]=sample;
+   html+='<div class="pin '+(v?'hi ':'')+(i===3?'read ':'')+(f?'alarm':'')+'">'+(v?'High':'Low')+'</div>';
+  }
+ }
+ $("twins").innerHTML=html;
+ $("pairTitle").textContent=["Two stops. No alarm yet.","The next test separates them.","No next test, no diagnosis."][next];
+ $("caption").innerHTML=[
+  'At 45.55 the first panel withdraws. The second still agrees, but its wire sticks high. <b>Both blinks stay off at 46.</b> The readings still match. Try the next low test.',
+  'At 46.25 the working line goes low on cue, even though the panel still refuses. <b>The stuck line misses the test.</b> PECAN keeps that alarm until reset.',
+  'Both link clocks stop just after the decision. The blinks stay off. <b>Neither receiver records a missed test</b> through tick 59. The reader clock keeps running.'
+ ][next];
+}
+const scenes={
+ final1:["High + panel stop","The panel withdraws at 45.55. Drag the fault across 45.25, the last low test before release."],
+ final2:["Low + panel stop","The panel withdraws at 45.55. A low arriving after the last high test at 45.50 can imitate permission."],
+ final3:["Middle + panel stop","Only the fourth reader distinguishes middle from high. A middle arriving after the last high test can hide a stop there too."],
+ scan:["High on a clean panel","Move a permanent high from tick 24 to just after the action. A clean request would normally blink at 46."],
+ clean:["Clean press","A normal owner press at 26.5. All four links carry permission."],
+ withdraw:["Real stop alone","At 45.55 the current monitor withdraws permission. A healthy line can still answer every test."],
+ late_high:["Stop and high together","Both events happen at 45.55 on a direct link. The high masks the panel’s stop on both high-permit versions."],
+ early_high:["High before flash","The wire sticks high at 25.75. A raw optical interruption follows at 26.5."],
+ stuck_at_boot:["High at startup","The first forced low after reset meets a high line."],
+ mid_write:["Flash during writing","A local interruption after the first grant mark stops further writing."],
+ reset:["Main reset","A reset at 27.5 closes the pending request. Alarm memory also resets."],
+ normal_flash:["Flash on press","The raw pickup catches a flash shorter than the three reporting filters."],
+ before_encoder:["Wrong before encoding","The panel withdraws at 45.55. A faulty input to the encoder still says yes. It answers the tests perfectly."],
+ open:["Open wire","The modeled open line rests on the refusal level for each version."],
+ bad_delay:["Late signal","The modeled delay is 0.275 tick. That exceeds the 0.25 tick between link beats."],
+ brief:["Brief high","A short high from 26.55 to just before 26.70 ends between checks. None of the receivers reports it."],
+ pause_tx:["Sender skips one beat","The sender misses one beat at 24.5 and loses alignment."],
+ pause_rx:["Reader skips one beat","The receiver misses one beat at 24.5 and loses alignment."],
+ helper:["Change helper","The helper changes its draft. The same resident and the owner make the decision."],
+ late_owner:["Last owner veto","The owner withdraws on the release tick. All four grant marks already exist."],
+ held:["Early press","The press begins too early and stays held."],
+ loss:["Panel power loss","A supply interruption clears the local panel memory. Recovery alone cannot restore it."],
+ last_high:["High at release","Force the line high just before the sample on tick 46, after a panel stop."],
+ last_low:["Low at release","Force the line low just before the sample on tick 46, after a panel stop."],
+ after_release:["After release","The high arrives at 46.05, after the lamp has started."],
+ clamp_low:["Low from 24.55","The next forced high finds a low wire."],
+ too_close:["Too late to arrive","The panel withdraws at 45.95. The physical delay in the model carries the news past tick 46."],
+ tap:["Short tap","The button contact ends before it qualifies."],
+ blink_high:["Brief high at release","A stop at 45.55 meets a high from 45.75 through 46. The high is gone before the next low test."]
+};
+const options={final1:"Stuck high",final2:"Stuck low",scan:"Slide across a turn",clean:"Clean press",before_encoder:"Before encoding",too_close:"Too late"};
+const names=["Steady high","High means go","Low means go","Middle means go"];
+const $scene=$("scene"),slider=$("arrival");
+for(const [k,[n]] of Object.entries(scenes))$scene.add(new Option(n,k));
+for(const [k,n] of Object.entries(options)){
+ const b=document.createElement("button");b.textContent=n;b.dataset.key=k;b.onclick=()=>choose(k);$("quick").append(b);
+}
+function choose(k){
+ $scene.value=k;
+ const sweep=k==="scan",adjustable=sweep||k.startsWith("final");
+ slider.min=sweep?480:900;slider.max=sweep?921:924;slider.value=sweep?911:920;
+ $("range").hidden=!adjustable;$("about").hidden=adjustable;
+ for(const b of $("quick").children)b.setAttribute("aria-pressed",b.dataset.key===k);
+ update();
+}
+function routeKey(){
+ const k=$scene.value;
+ return who()+"/"+(k==="scan"?"scan/"+slider.value+"/1":k.startsWith("final")?"final/"+slider.value+"/"+k.slice(-1):k);
+}
+function update(){
+ const k=$scene.value,key=routeKey(),series=kit.runs[key],fault=Number(slider.value);
+ const stop=k.startsWith("final")||["withdraw","late_high","blink_high","last_high","last_low","before_encoder","too_close","early_high"].includes(k);
+ $("source").textContent="Run "+series[0][0]+" · Card "+(who()==="1"?"A":"B");
+ $("knob").textContent="Fault arrives at tick "+tick(fault);
+ $("about").textContent=scenes[k][1];
+ let show="",obs="";
+ for(const [i,values] of series.entries()){
+  const r=Object.fromEntries(kit.keys.map((name,j)=>[name,values[j]])),blink=r.start>=0;
+  const missed=r.first_fault<0?"No alarm":("Missed "+(r.missed_low===r.first_fault?"low":"high")+" · "+tick(r.first_fault));
+  const alarm=["None","Low missed","High missed","Both missed"][r.alarm_at_release];
+  obs+='<tr><th>'+names[i]+'</th><td>'+["Low","High","Middle"][r.wire_at_release]+'</td><td>'+alarm+'</td><td>'+(r.permit_at_release?"Yes":"No")+'</td><td>'+(r.vote<0?"—":tick(r.vote))+'</td></tr>';
+  const cls=(i===2?"main ":"")+(stop?(blink?"bad":"good"):"");
+  show+='<article class="'+cls+'"><small>'+names[i]+'</small><strong>'+(blink?"Blink · "+tick(r.start):"No blink")+'</strong><p>'+missed+'</p><code>'+r.bank.toString(2).padStart(7,"0")+" · "+r.writes+(r.writes===1?" mark":" marks")+"</code></article>";
+ }
+ $("verdicts").innerHTML=show;$("observed").innerHTML=obs;
+ let result=$("range").hidden?"":scenes[k][1]+" ";
+ if(stop){
+   const lost=names.filter((x,i)=>series[i][kit.keys.indexOf("start")]>=0);
+   result+=lost.length?"The stop fails to prevent a blink on "+lost.length+" of four readers. The peach boxes show which ones.":"All four readers keep the lamp off.";
+ }else if(k==="scan")result+=fault>920?"The high arrives after the blink.":"Compare the action time with the first alarm.";
+ else result+="The alarm only tracks missing low and high tests. Other checks can refuse a blink independently.";
+ $("answer").textContent=result;
+}
+for(const [i,n] of kit.modes.entries()){
+ const s=kit.stats[n],[a,b]=kit.costs[n],row=values=>'<tr class="'+(i===2?'focus':'')+'"><th>'+names[i]+'</th>'+values.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+ $("counts").innerHTML+=row([s.high_seen,s.late_1_starts,s.late_2_starts,s.late_3_starts??"—"]);
+ $("cost").innerHTML+=row([a[0],a[1]+" / "+b[1],a[2]+" / "+b[2]]);
+}
+for(const b of $("switches").children)b.onclick=()=>paired(+b.dataset.stage);
+$("who").onchange=()=>{paired(stage);update()};$scene.onchange=()=>choose($scene.value);slider.oninput=update;
+paired(0);choose("final1");
+</script></body></html>

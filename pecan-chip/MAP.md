@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering added [Say No First](resident-interlock/pilot.md). [Circuit checks](resident-interlock/reports.md#say-no-first).
+
 28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Across the Gap](resident-interlock/gap.md). [Verification](resident-interlock/reports.md#across-the-gap).
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Hold the Light](resident-interlock/settle.md). [Verification](resident-interlock/reports.md#hold-the-light).

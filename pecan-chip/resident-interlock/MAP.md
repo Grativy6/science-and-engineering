@@ -12,6 +12,8 @@
 
 28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Across the Gap](gap.md) with the [timing and panel checks](reports.md#across-the-gap).
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Say No First](pilot.md), including [paired histories and the clock-stop control](reports.md#say-no-first).
+
 The selector in the first column works with `python3 -B replay.py --lab NAME`. The index uses `--lab index`.
 
 | Selector | Experiment | Question or hardware boundary |
@@ -40,6 +42,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | light | [The Light Itself](The-Light-Itself.html) | [Actual light versus three independent reports](light.md) |
 | settle | [Hold the Light](Hold-the-Light.html) | [Wait for the sensor returns](settle.md) |
 | gap | [Across the Gap](Across-the-Gap.html) | [What crosses the gap?](gap.md) |
+| pilot | [Say No First](Say-No-First.html) | [Check the return wire before release](pilot.md) |
 
 ## Unresolved
 
