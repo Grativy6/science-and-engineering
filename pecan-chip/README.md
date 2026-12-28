@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**Both Ends**](../ember-core/both-ends/README.md) · [Try the eight-edge reader](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/both-ends/Both-Ends.html) · [Reproduce the measurements](../ember-core/both-ends/reports.md)
+
 [**Short Circuit**](../ember-core/short-circuit/README.md) · [Try the two-edge readers](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/short-circuit/Short-Circuit.html) · [Compare the critical paths](../ember-core/short-circuit/reports.md)
 
 [**Against the Clock**](../ember-core/against-the-clock/README.md) · [Try the timing lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/against-the-clock/Against-the-Clock.html) · [Reports](../ember-core/against-the-clock/reports.md)

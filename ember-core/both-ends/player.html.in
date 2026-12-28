@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Both Ends · PECAN</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f1e6;--paper:#fffdf6;--ink:#192e2b;--pine:#12463f;--muted:#50635d;--rule:#d9d9c9;--gold:#f7c15b;--rust:#993a27;--font:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,94%);margin:auto}
+header,footer,.flex,.head,.key,nav,.track,.row,.numbers,.labels{display:flex;align-items:center}
+header,footer,.flex,.head,.key,.labels{justify-content:space-between;gap:12px}
+header{padding:23px 0 17px}
+footer{font-size:14px;padding:20px 0 36px;color:var(--muted)}
+b,strong{font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:normal;line-height:1.11;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.55vw,62px)}
+h2{font-size:clamp(27px,3.05vw,39px)}
+h3{font-size:24px}
+small,.hint,.result em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.label,header strong,.badge{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header strong{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--pine)}
+header .label{color:var(--muted)}
+button,select{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:inherit;border:0;background:none}
+nav{background:#ebe9dc;border:1px solid #d9d7c5;border-radius:12px;padding:4px;gap:3px}
+nav button{border-radius:8px;padding:10px 17px;white-space:nowrap}
+button:hover{background:#e2dac0}
+button[aria-pressed=true]{background:var(--pine);color:#fffdf3;box-shadow:0 2px 4px #05221c1f}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce621e;outline-offset:4px}
+.hero{position:relative;isolation:isolate;background:#123f42;border-radius:23px;padding:27px 34px;color:#fffaf0;overflow:hidden}
+.hero .label{color:#eec984}
+.hero nav{background:#092f29;border-color:#618177;color:#f8fcf2}
+.hero button:hover{background:#276557}
+.hero button[aria-pressed=true]{background:var(--gold);color:#193831}
+.hero h1{margin:5px 0 10px}
+.hero p,.hero small{color:#d2e5d7}
+.hero p{font-size:16px}
+.sun{width:216px;position:absolute;z-index:-1;top:-37px;right:26%;opacity:.15}
+.numbers{margin:22px 0 0;padding-top:17px;border-top:1px solid #62847b}
+.numbers>div{flex:1;padding:0 0 0 4%;border-left:1px solid #62847b}
+.numbers>div:first-child{padding-left:0;border:none}
+.numbers b{display:block;font-size:clamp(29px,3.3vw,46px);font-family:var(--font);line-height:1.15;font-weight:400}
+.numbers div:nth-child(2) b,.numbers div:nth-child(4) b{color:#ffd37a}
+
+.panel{background:var(--paper);padding:23px 26px;border-radius:20px;border:1px solid var(--rule);min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1.09fr;gap:16px;margin:16px 0}
+h2{font-size:clamp(24px,2.5vw,31px);margin-bottom:6px}
+.panel p{font-size:15px;color:var(--muted)}
+nav button{padding:10px 15px}
+.mode,#labels{display:grid;grid-template-columns:minmax(80px,1fr) 44px 66px 54px;gap:13px;align-items:center;text-align:right;font-size:14px}
+.mode{border-bottom:1px solid var(--rule);width:100%;padding:9px 4px;min-height:43px}
+.mode>:first-child,#labels>:first-child{text-align:left}
+#labels{color:var(--muted);margin:16px 0 3px;padding:0 4px}
+.mode[aria-pressed=true]{background:#f9e4ab;box-shadow:-7px 0 #f9e4ab,7px 0 #f9e4ab;color:#153831}
+.mode .win{color:#106348}.mode .lose{color:var(--rust)}
+.mode b,.mono,#numbers{font-family:var(--mono)}
+.mode b{font-size:17px}
+#comment{margin-top:15px;min-height:3em}
+#turn{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0 9px}
+#turn button{background:#e5ede6;padding:9px 0;border-radius:8px;font:600 16px/1.35 var(--mono);color:var(--pine)}
+#turn button[aria-pressed=true]{background:var(--pine);color:var(--paper)}
+#turn button[aria-pressed=false].idle{color:var(--rust);background:#f7dbca}
+#turn button:hover{box-shadow:0 0 0 2px #c58840}
+#scope{background:#123e3b;border-radius:14px;margin:15px 0 8px;padding:7px 10px}
+#scope svg{display:block;width:100%;font:600 15px var(--mono);min-height:100px}
+#explain{font-size:14px;min-height:3em}
+#costs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+#costs>div{border-left:3px solid #ebaf49;padding-left:13px}
+#costs b{font:normal 28px var(--font);display:block}
+#costs small{margin-top:5px}
+#costs .mono{display:block;color:var(--pine);margin:5px 0;font-size:14px}
+#loading{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+#cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;margin:14px 0}
+#cells button{background:#e6eee3;border-radius:8px;padding:8px 0;font:600 14px var(--mono)}
+#cells button.high{background:#fae2ad}#cells button[aria-pressed=true]{background:var(--pine);color:white}
+#cells button:hover{box-shadow:0 0 0 2px #f2b044}
+#bars .pair{display:grid;align-items:center;gap:15px;grid-template-columns:97px 1fr 75px;margin:11px 0;font-size:14px}
+.rail{background:#e9ebdf;overflow:hidden;display:flex;height:17px;border-radius:4px}
+.rail i{display:block;background:#235951}.rail i+i{background:#e8a443}.count{text-align:right;font-family:var(--mono)}
+.graphIntro{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#peak{font-size:14px;color:#134b3c;border:1px solid #b3c7b8;border-radius:10px;padding:8px 12px}
+.legend{font-size:14px;display:flex;gap:19px;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;background:#235951;margin-right:6px;border-radius:2px}.legend span+span:before{background:#e8a443}
+#detail{margin-top:17px}.timing{margin-top:16px}
+footer{flex-wrap:wrap}details{margin:18px 0 0;color:var(--muted);max-width:95ch}
+summary{color:var(--ink);font-weight:600;cursor:pointer}details p{margin-top:10px}
+@media(max-width:1010px){.grid{grid-template-columns:1fr}.hero .flex{flex-wrap:wrap}.hero nav{margin-top:6px}.numbers b{font-size:4.1vw}.hero .sun{right:0}.mode,#labels{grid-template-columns:1fr 70px 80px 85px}#comment{min-height:0}#scope svg{max-height:185px}}
+@media(max-width:700px){.hero,.panel{padding:20px}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:13px}.numbers b{font-size:34px}.numbers>div:nth-child(odd){padding:0;border:0}#cells{grid-template-columns:repeat(8,1fr)}#costs{grid-template-columns:1fr}.hero nav{width:100%}.hero button{flex:1;padding:9px 2px;font-size:14px}header .label{font-size:10px}.hero .label{font-size:11px}#turn{gap:4px}.mode,#labels{grid-template-columns:1fr 44px 62px 52px;gap:8px}.panel p{font-size:14px}}
+@media(max-width:436px){.hero,.panel{padding:16px}header .label{display:none}.hero p{font-size:15px}.hero .label{font-size:10px}.mode,#labels{grid-template-columns:1fr 33px 51px 40px;gap:6px;font-size:13px}.numbers b{font-size:30px}#turn button{font-size:14px}#bars .pair{grid-template-columns:82px 1fr 51px;gap:9px}#scope{padding:3px}#costs b{font-size:25px}.numbers small{font-size:13px}}
+</style></head>
+<body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#15463d" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h24M1 13h24M1 19h24M7 1v24M13 1v24M19 1v24"/><rect x="4" y="4" width="18" height="18" rx="4" fill="#f7c15b"/><ellipse cx="13" cy="13" rx="3.6" ry="6.2" transform="rotate(24 13 13)" fill="#15463d"/></g></svg>PECAN / Ember Core</strong><span class="label">One lane · 16 routes · 192 B</span></header>
+<main>
+<section class="hero">
+<svg class="sun" viewBox="-100 -100 200 200" aria-hidden="true" fill="#ffcf67" id="flower"></svg>
+
+<div class="flex"><div><div class="label">Clocked simulation &nbsp; / &nbsp; target &lt; 256</div>
+<h1>Both Ends</h1><p>Which end of the group is closer to the saved address?</p></div>
+<nav id="format" aria-label="Reader"><button>Compact · 32</button><button>General · 33</button></nav></div>
+<div class="numbers" aria-live="polite">
+<div><small>Private steps</small><b id="work"></b></div>
+<div><small>First reply · tick</small><b id="reply"></b></div>
+<div><small>Work slots per tick</small><b id="slots"></b></div>
+<div><small>Under 256?</small><b id="pass"></b></div></div></section>
+<div class="grid">
+<section class="panel">
+<h2>Count the work</h2>
+<p>Pick a run. Try <b>Old divider</b>, then <b>Seven slots</b>.</p>
+<div id="labels"><span>Run</span><span>Slots</span><span>Steps</span><span>Reply</span></div>
+<div id="modes"></div>
+<p id="comment"></p></section>
+<section class="panel">
+<h2>One turn of the clock</h2>
+<p>Tap an edge to see what the reader can do. Only the primary rising edge can release a reply.</p>
+<div id="scope"><svg viewBox="0 0 432 176" id="scopeSVG" role="img" aria-label="Clock edges across one primary period"></svg></div>
+<div id="turn"></div>
+<p id="explain"></p>
+</section></div>
+<section class="panel">
+<div class="graphIntro"><h2>Inside the 16 routes</h2><button id="peak">Find the slowest section</button></div>
+<p>The saved address selects one guide row. PECAN expands one of its three sections. Each bar shows the longest search in that section.</p>
+<div id="cells" aria-label="Select a route"></div>
+<div class="legend"><span>Scan</span><span>Replay</span></div>
+<div id="bars"></div>
+<p id="detail"></p>
+</section>
+<section class="panel timing"><h2>Did it actually save time?</h2>
+<p>These two estimates always compare the fastest Short Circuit control with all eight work slots enabled.</p>
+<div id="costs"></div>
+<p id="loading"></p>
+<details><summary>How to read these numbers</summary>
+<p>Only the eight-slot result and the earlier two-edge control have cell timings here. With four staggered clocks, one step has only an eighth of a primary period. The seven-slot experiment keeps all eight edges and uses the last one for vetoes alone. The scope is an ideal repeating waveform with equal high and low time.</p>
+<p>The first rise launches the reader. Count the private steps, round up to a whole number of work periods and add eleven for capture, neutral arming and the immediate approved response. The gate can still withhold its answer. The 192 bytes are guide storage per format. Extra banks cost working state and gates.</p>
+<p>OpenSTA timing on an unplaced Nangate45 model, typical 1.10 V and 25 °C. The estimate includes wire loads and 50 ps uncertainty on setup and hold. The limits assume ideal clocks, available memory and a first request at the earliest opportunity. Silicon, clock-tree skew, model inference and energy remain unmeasured.</p>
+</details></section></main>
+<footer><span>Hearthline Engineering · PECAN</span><span>27 December 2026 &nbsp; / &nbsp; Offline bench</span></footer>
+<script>
+const all=__RESULTS__;
+const $=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i),fmt=(n,d=2)=>n.toFixed(d),num=n=>n.toLocaleString('en-US');
+$('flower').innerHTML=range(16).map(i=>'<ellipse cy="-63" rx="10" ry="33" transform="rotate('+i*22.5+')"/>').join('')+range(90).map(i=>'<circle cx="'+Math.sqrt(i)*3+'" r="1.9" transform="rotate('+i*137.508+')"/>').join('');
+let side=0,pick=5,edge=0,route=0;
+function put(id,s){$(id).textContent=s}
+function mark(id,i){[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))}
+function button(id,label,fn,cls=''){
+ let b=document.createElement('button');b.className=cls;b.innerHTML=label;b.onclick=fn;$(id).append(b);return b
+}
+const opinions=[
+ 'Keep the improved arithmetic and use both edges of one clock. This is the control with the fewest clocks.',
+ 'A second clock adds two work edges. The arithmetic count stays fixed.',
+ 'Keep the original walk and division. Extra edges alone clear the target. The amount of work stays the same.',
+ 'Search from either end. The old divider consumes one leading bit, then sixteen pairs. The last edge watches for a veto.',
+ 'Read three leading bits and fifteen pairs instead. One saved step can remove a whole tick. The last edge still watches for a veto.',
+ 'Use all eight edges for arithmetic. Searching from either end and skipping forced zeros reduce the number of steps.'
+];
+function data(){return all[side]}
+function mode(){return data().cases[pick]}
+function clock(){
+ let r=mode().rate,n=r===7?8:r,half=n/2;
+ let names=half===1?['I']:half===2?['I','Q']:['I','E','Q','T'];
+ if(edge>=n)edge=0;
+ let x=i=>44+376*i/n,svg='';
+ for(let i=0;i<n;i++)svg+='<path d="M'+x(i)+' 4V172" stroke="#eff9d3" stroke-opacity=".16" stroke-dasharray="3 4"/>';
+ for(let j=0;j<half;j++){
+   let y=88/half+j*176/half,lo=y+11,hi=y-11;
+   svg+='<text x="9" y="'+(y+5)+'" fill="#edebcc">'+names[j]+'</text><path d="M30 '+lo+' H'+x(j)+' V'+hi+' H'+x(j+half)+' V'+lo+' H424" fill="none" stroke="#b5dfce" stroke-width="2.5" stroke-linejoin="round"/>';
+ }
+ let y=88/half+edge%half*176/half;
+ svg+='<path d="M'+x(edge)+' 1V175" stroke="#ffc86c" stroke-width="2"/><circle cx="'+x(edge)+'" cy="'+y+'" r="6" fill="#ffc86c"/>';
+ $('scopeSVG').innerHTML=svg;
+ $('turn').style.gridTemplateColumns='repeat('+n+',1fr)';
+ if($('turn').children.length!==n)$('turn').replaceChildren();
+ for(let i=0;i<n;i++){
+   const label=names[i%half]+(i<half?'↑':'↓');
+   const btn=$('turn').children[i]||button('turn',label,()=>{edge=i;clock()});
+   btn.className=i>=r?'idle':'';
+   btn.setAttribute('aria-label',label+' · '+(i>=r?'veto only':'work slot '+(i+1)));
+ }
+ mark('turn',edge);
+ put('explain',edge>=r?'Veto only. A stop, a lost binding or a changed word still blocks this turn, even here.':
+   'Work slot '+(edge+1)+' of '+r+'. '+(!edge?'The primary rising edge also handles launch and the permission gate.':'One state bank updates. The other banks hold their values. No reply is released here.'));
+}
+function longest(){let d=data(),field=v=>pick===2?v.scan+v.old:v.joint;return d.sections.reduce((a,b)=>field(b)>field(a)?b:a)}
+function paths(){
+ let d=data(),peak=longest(),part=d.sections.slice(3*route,3*route+3);
+ mark('cells',route);
+ [...$('cells').children].forEach((b,i)=>b.className=i===peak.route?'high':'');
+ let depth=v=>pick===2?v.old:v.depth;
+ $('bars').innerHTML=part.map(v=>'<div class="pair"><span>'+v.scan+' + '+depth(v)+'</span><span class="rail"><i style="width:'+v.scan/19+'%"></i><i style="width:'+depth(v)/19+'%"></i></span><span class="count">'+num(v.scan+depth(v))+'</span></div>').join('');
+ let v=part.reduce((a,b)=>b.scan+depth(b)>a.scan+depth(a)?b:a);
+ put('detail','Route '+route.toString(16).toUpperCase()+' · Section '+v.piece+' takes '+num(v.scan)+' scan steps and '+num(depth(v))+' replay steps at most. '+(pick===2?'This control walks forward through every candidate.':'Its deepest example is saved word '+num(v.key)+'. '+(v.reverse?'The search counts backward from the far end.':'The search starts at the front.'))+' The release deadline stays fixed across routes.');
+}
+function draw(){
+ let d=data(),u=mode(),t=d.timing;
+ mark('format',side);put('work',num(u.work));put('reply',u.tick);put('slots',u.rate);put('pass',u.tick<256?'Yes':'No');
+ d.cases.forEach((v,i)=>{
+    $('modes').children[i].innerHTML='<span>'+v.name+'</span><span>'+v.rate+'</span><span class="mono">'+num(v.work)+'</span><b class="'+(v.tick<256?'win':'lose')+'">'+v.tick+'</b>'
+ });
+ mark('modes',pick);put('comment',opinions[pick]+' Reply tick = '+(Math.ceil(u.work/u.rate))+' + 11 = '+u.tick+'.');
+ $('costs').innerHTML=[['Short Circuit · two edges',d.oldTick,t.priorMHz,t.before,t.priorCells],['Both Ends · eight edges',d.cases[5].tick,t.mhz,t.us,t.cells]].map(a=>'<div><small>'+a[0]+'</small><b>'+fmt(a[3])+' µs</b><span class="mono">'+a[1]+' ticks · '+fmt(a[2],3)+' MHz</span><small>'+num(a[4])+' mapped cells</small></div>').join('');
+ put('loading','The eight-slot reader uses '+num(d.oldSteps-d.cases[5].work)+' fewer private steps. At its modeled limit the first reply takes '+fmt(100*Math.abs(1-t.us/t.before),1)+'% '+(t.us<t.before?'less':'more')+' time. It needs '+fmt(t.tieMHz,3)+' MHz to tie the old elapsed time.');
+ clock();paths()
+}
+function reset(){route=longest().route;edge=mode().rate===7?7:0;draw()}
+for(let i=0;i<2;i++)$('format').children[i].onclick=()=>{side=i;reset()};
+range(6).forEach(i=>button('modes','',()=>{pick=i;reset()},'mode'));
+range(16).forEach(i=>button('cells',i.toString(16).toUpperCase(),()=>{route=i;paths()}).setAttribute('aria-label','Route '+i.toString(16).toUpperCase()));
+$('peak').onclick=()=>{route=longest().route;paths()};
+reset();
+</script>
+</body>
+</html>

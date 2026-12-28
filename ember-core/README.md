@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[**Both Ends**](both-ends/README.md) · [Try the eight-edge reader](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/both-ends/Both-Ends.html) · [Reproduce the measurements](both-ends/reports.md)
+
 [**Short Circuit**](short-circuit/README.md) · [Try the two-edge readers](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/short-circuit/Short-Circuit.html) · [Compare the critical paths](short-circuit/reports.md)
 
 [Against the Clock](against-the-clock/README.md) compares estimated clock rates and elapsed time for both formats. [Inspect the paths and margins](against-the-clock/reports.md).
