@@ -93,7 +93,7 @@ article .bar{padding-top:7px;margin-top:7px}article small{display:block}
 <div class="scroll"><table><thead><tr><th>Installed rule</th><th>Registers</th><th>Cells</th><th>Library area</th></tr></thead><tbody id="costs"></tbody></table></div>
 <p>Two source orders using the same research library. Sensors, conditioning, permanent memory, clock generation, power and physical layout cost extra.</p>
 </details>
-<footer><a href="settle.md">Design and assumptions</a><a href="reports.md#hold-the-light">Verification record</a><a href="The-Light-Itself.html">Return to the sensors</a></footer>
+<footer><a href="settle.md">Design and assumptions</a><a href="reports.md#hold-the-light">Verification record</a><a href="The-Light-Itself.html">Return to the sensors</a><a href="Across-the-Gap.html">Try a local memory</a></footer>
 </main><script>
 "use strict";
 const kit=__DATA__, $=id=>document.getElementById(id),node=(id,s)=>$(id).querySelector(s);

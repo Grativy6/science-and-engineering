@@ -10,6 +10,8 @@
 
 28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Hold the Light](settle.md) and the [verification record](reports.md#hold-the-light).
 
+28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Across the Gap](gap.md) with the [timing and panel checks](reports.md#across-the-gap).
+
 The selector in the first column works with `python3 -B replay.py --lab NAME`. The index uses `--lab index`.
 
 | Selector | Experiment | Question or hardware boundary |
@@ -37,6 +39,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | click | [At the Click](At-the-Click.html) | [Observe the first press between ticks](click.md) |
 | light | [The Light Itself](The-Light-Itself.html) | [Actual light versus three independent reports](light.md) |
 | settle | [Hold the Light](Hold-the-Light.html) | [Wait for the sensor returns](settle.md) |
+| gap | [Across the Gap](Across-the-Gap.html) | [What crosses the gap?](gap.md) |
 
 ## Unresolved
 

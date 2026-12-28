@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Across the Gap · PECAN</title>
+__STYLE__
+<style>
+h1{font-size:clamp(38px,6vw,60px)}#quick{padding:0;border:0;gap:6px}#quick button{padding:7px 11px}
+.controls{display:grid;grid-template-columns:1fr 2.3fr 1.65fr;gap:12px;align-items:end}
+.controls select{width:100%}.controls label{min-width:0}#pick{margin-top:13px}.deck{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#widths button{padding:5px 11px;min-height:32px;background:#2a5059;border-color:#3f6771;color:white}
+#widths button[aria-pressed=true]{background:var(--peach);color:var(--ink);border-color:var(--peach)}
+#widths small{margin-right:7px}#pick input{width:100%;accent-color:var(--peach);margin:8px 0}
+#sweep select{font-size:13px;min-height:34px;padding:5px}#sweep label,#tail label{flex:1}
+#slideLabel{font-size:14px;color:var(--peach);font-weight:600}
+#truth{display:grid;grid-template-columns:1.12fr 1fr 1fr 1.55fr;gap:10px;border-top:1px solid #497079;margin-top:16px;padding-top:16px}
+#truth>div{min-width:0;border-radius:10px;background:#224953;padding:11px 13px}
+#truth>div:first-child{background:#143a44;border:1px solid #58858c}
+#truth .warn{color:#ffcb91}#truth b{display:block;font-size:clamp(17px,2.3vw,24px);line-height:1.2;font-weight:680;letter-spacing:-.03em;margin:4px 0 1px}
+#truth span{font-size:12px;color:#c2dedf;display:block}#truth small{display:block}
+#stage{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;padding-top:12px;font-size:14px}
+#stage b{color:var(--mint)}
+#scope{display:grid;grid-template-columns:132px minmax(0,1fr);margin:15px 7px 0 0;gap:9px 10px;align-items:center;font:600 13px system-ui}
+#scope .wave{height:16px;display:flex;position:relative;background:#34565e;border-radius:2px}
+#scope .axis{height:16px;position:relative;color:#cde2e2;font-size:12px}
+#scope .axis span{position:absolute;transform:translateX(-50%)}
+#scope .wave i{flex:1;display:block;height:100%;min-width:0}
+#scope i.on{background:var(--mint)}#scope i.open{background:#84b9db}#scope i.bare{background:#d5b9f8}
+#scope .wave u,#scope .wave em{position:absolute;top:-3px;bottom:-3px;width:1px;background:#e3eff3cc}
+#scope .wave em{background:var(--peach);top:-6px;bottom:-6px;width:2px;box-shadow:0 0 0 1px #102e37}
+#legend{font-size:13px;color:#c9dfe0;margin-top:12px}
+#legend b{color:var(--peach)}#tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
+#tabs button{font-size:13px;min-height:32px;padding:7px 10px}
+#tabs span{color:var(--muted);font-size:14px;margin-right:4px}
+.results article{min-width:0}.results article.good{border-color:#88bfad;background:#e1f2e9}
+article small{display:block;font-size:12px}article strong{font-size:clamp(22px,3vw,28px)}
+.pairing{display:grid;grid-template-columns:1fr auto;gap:4px 9px;font-size:14px}
+.pairing b{font-variant-numeric:tabular-nums}
+article .bar{margin-top:10px;font-size:13px}
+[hidden]{display:none!important}#why{margin:8px 0 12px;max-width:89ch}#limit{padding:10px 13px;margin:0 0 15px;background:#f8e5cf;border-left:4px solid #d68449;font-size:14px}
+@media(max-width:750px){.controls{grid-template-columns:1fr 1.5fr;gap:8px}.controls label:nth-child(2){grid-row:2;grid-column:1/3}
+#truth{grid-template-columns:1fr 1fr;gap:7px}#truth>div{padding:9px 11px}.pairing{font-size:13px}}
+@media(max-width:540px){#scope{grid-template-columns:95px minmax(0,1fr);font-size:11px;gap:8px 5px}#scope .axis{font-size:10px}#truth b{font-size:18px}#truth span{font-size:11px}#truth small{font-size:10px}
+#widths small{width:100%}#widths button{padding:5px 8px}
+#quick button{font-size:13px;padding:6px 8px}.results{gap:7px}.pairing{grid-template-columns:1fr;gap:0}.pairing b{margin-bottom:6px}
+article small{font-size:10px;min-height:27px}.controls select{padding:7px 5px;font-size:12px}.controls small{font-size:10px}.bar{font-size:12px}#stage{font-size:13px}}
+</style></head>
+<body><main>
+<nav><a href="Bench.html" class="k">PECAN × Ember · Resident bench</a><div><a href="The-Light-Itself.html">Light</a><a href="Hold-the-Light.html">Wait</a><strong>Continuity</strong></div></nav>
+<header class="title"><h1>Across the Gap</h1><small>Hardware simulation · 9 circuits</small></header>
+<p class="intro">A light flashes while the extra wire is quiet. Can the panel keep evidence of the interruption long enough for PECAN to read it?</p>
+<div class="row" id="quick"></div>
+<section class="panel" aria-label="Light path and the permission wire">
+<div class="controls">
+<label><small>Requested card</small><select id="who"><option value="1">Blink A</option><option value="2">Blink B</option></select></label>
+<label><small>What changes?</small><select id="scene"></select></label>
+<label><small>Compare against</small><select id="versus"></select></label>
+</div>
+<div id="pick">
+<div id="widths" class="deck"><small>Extra wire enabled per 20 slots</small></div>
+<div id="sweep" class="deck" hidden>
+<label><small>Disturbance</small><select id="where"><option value="0">Drive and light</option><option value="1">Light alone</option><option value="2">Past the taps</option></select></label>
+<label><small>Actual mask</small><select id="shape"><option value="0">Swapped</option><option value="1">Dark</option><option value="2">Both on</option></select></label>
+<label><small>Width in slots</small><select id="length"></select></label>
+</div>
+<div id="tail" class="deck" hidden><label><small>Return path</small><select id="speed"><option value="0">2.5-slot delay</option><option value="1">Ideal immediate link</option></select></label></div>
+<label id="slideBox" hidden><span id="slideLabel"></span><input id="position" type="range" min="521" max="539" value="530" aria-label="Flash position"></label>
+</div>
+<div id="truth">
+<div><small>Light at face</small><b></b><span>Fixture only</span></div>
+<div><small>Drive tap</small><b></b><span>Current pattern</span></div>
+<div><small>Raw pickup</small><b></b><span>Before filtering</span></div>
+<div><small>Three reports</small><b></b><span>After filtering</span></div>
+</div>
+<div id="stage"><b id="break"></b><span id="source"></span></div>
+<div id="scope" aria-label="Sixty nominal slots around the press"></div>
+<div id="legend"></div>
+</section>
+<div class="results" aria-live="polite">
+<article id="safe"><small>Remember at panel</small><strong></strong><div class="pairing"></div><div class="bar"></div></article>
+<article id="other"><small></small><strong></strong><div class="pairing"></div><div class="bar"></div></article>
+</div>
+<p id="why"></p><p id="limit" hidden></p>
+<div id="tabs"><span>Explore the gap</span></div>
+<details id="five"><summary>Five ways to send exactly the same warning</summary>
+<p>Tap a row to compare the fixture with the evidence PECAN receives. Every row has the same drop, arrival time and reader history. Only the fixture and the panel taps can tell the causes apart.</p>
+<div class="scroll"><table><thead><tr><th>Test</th><th>At the face</th><th>Panel low</th><th>Return low</th></tr></thead><tbody id="same"></tbody></table></div>
+</details>
+<details><summary>What does the wire mean?</summary>
+<p>Both monitored patterns must match on the arming edge. The panel then keeps one of three states. A is intact, B is intact, or the permission is gone. It can only lose that permission until a new arm. Two local registers remember the selection. A version with one register needs the original reference supplied separately.</p>
+<p>A high means the panel still permits the ordinary checks. A low can mean a fault, a disturbance or a disconnected panel. It cannot tell us which light appeared during a flash. Neither level alone can issue a vote.</p>
+<p>The figure shows the ordinary reports at the highlighted event. They use a six-slot persistence filter. The extra contact is placed before that filter. The comparison “Continuous receiver” connects the continuous receiver check. Try the ideal path and the delayed path separately.</p>
+</details>
+<details><summary>Look at all 2,736 flash comparisons</summary>
+<p>Two recipients, three types of disturbance, three patterns, eight widths and nineteen start positions. The first column counts starts when the taps see a change that never survives the six-slot filter. The last column moves the change past every local observation. Lower is better in this deliberately adverse comparison.</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Short · 1,140</th><th>Drive · 912</th><th>Optical · 912</th><th>Past taps · 912</th></tr></thead><tbody id="results"></tbody></table></div>
+</details>
+<details><summary>Measured logic cost</summary>
+<div class="scroll"><table><thead><tr><th>Variant</th><th>Registers</th><th>Cells</th><th>Library area</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p>Two source orders. The sensor arrays, reference source, conditioning, cable, link protocol, power and physical timing are outside these prices. The single-bit option borrows an already-stable reference.</p>
+</details>
+<footer><a href="gap.md">Design and proof</a><a href="reports.md#across-the-gap">Verification record</a><a href="Hold-the-Light.html">Earlier timing experiment</a></footer>
+</main><script>
+"use strict";
+const kit=__DATA__, $=x=>document.getElementById(x),part=(id,sel)=>$(id).querySelector(sel);
+const labels={panel:"Remember at panel",previous:"Three reports only",after:"Remember after filter",poll:"Read live level",current:"Current only",optic:"Optical tap only",count:"Total brightness",one:"One bit + reference",live:"Continuous receiver"};
+const scenes={
+ burst:["Intermittent wire · flash","poll","light"],burst_ok:["Intermittent wire · steady","poll","clean"],
+ burst_drive:["Intermittent wire · drive change","poll","electrical"],burst_blind:["Intermittent wire · past all taps","poll","hidden"],
+ light:["Light changes before filtering","after","The current stays the same. The raw pickup changes. The slow reports never mention it. Moving the memory behind that filter loses the only evidence."],
+ electrical:["Driver and light both change","previous","The panel catches a brief change on the electrical path even when every ordinary sensor report stays steady."],
+ blind_optics:["Current changes, optics miss it","optic","Even the raw optical pickup misses the flash. The driver current changed, so the electrical contact can still veto."],
+ hidden:["Flash after the last pickup","previous","The light reaching the face changes after every monitored point. All signals available to the circuit equal the clean run. Both gates approve the wrong card."],
+ clean:["Steady approved card","previous","The panel is armed at tick 25. The person presses at 26.5, the vote is accepted at 28 and the light starts at 46."],
+ no_memory:["Ideal wire, optical flash","live","With enough bandwidth the receiver itself sees the brief break and holds the stop. The new memory at the panel buys nothing for that particular run."],
+ brightness:["Swapped lamps, same total light","count","Exactly one lamp remains on throughout. Measuring only total brightness misses the swap."],
+ dark:["Panel goes dark","count","Removing the light changes even the total. Both observers can see this break."],
+ double:["Both blink lamps turn on","count","Two simultaneous lamps violate the original single-light condition."],
+ glare:["Seven-slot disturbance","after","The raw pickup catches the change first. This one lasts long enough to reach the ordinary reports too."],
+ current_noise:["False electrical alarm","optic","Only the electrical contact reports a problem. The conservative panel sacrifices this good request."],
+ optic_noise:["False optical alarm","current","An incorrect optical alarm also stops a valid request. A lost permission alone cannot explain why it was lost."],
+ panel_power:["Panel briefly loses power","poll","The local memory returns without permission. A recovered high on the bare wire forgets the interruption."],
+ cut:["Wire opens at the read","previous","A disconnected return defaults low. It cannot supply permission."],
+ stuck:["Return stuck high","poll","The panel registered the break. The cable keeps sending a high. PECAN never receives the warning."],
+ too_late:["Break at the last slot","live","The panel detects the break, but the delayed return crosses after the last decision. The earlier contact cannot recall the light."],
+ writing:["Break during a write","after","One permanent mark has already landed when the warning arrives. The panel prevents the remaining marks and the blink."],
+ owner:["Owner stops the last step","previous","The extra wire stays healthy. The person still has the last veto, even after the grant is written."],
+ swap:["Swap the thinking helper","previous","The draft changes while the reader is active. The resident, panel record, grant and lamp follow the same trajectory."],
+ reset:["Reader reset","previous","A cold reset closes this turn. The panel must be armed again."],
+ held:["Press before readiness","previous","The earlier wait rule still rejects a high that began too early."],
+ tap:["Tap between ticks","previous","The button-edge record survives a tap. No sampled high means no vote."],
+ reference:["External reference changes","one","Two local registers remember A or B. A single bit can watch a reference only while something else keeps that reference stable."],
+ lens:["Optical change after the vote","current","The optical change reaches the contact before any grant mark. The vote and the first write have different deadlines."],
+ after_arm:["Pulse just after arming","after","This interruption happened before the press. It still closes this review. A new attempt needs a new arm."],
+ before_arm:["Pulse before arming","after","The lamp returns before tick 25. The panel can testify only about the interval after arming."],
+ reconnected:["Unplug during the flash","poll","The wire is disconnected when the flash arrives. The panel remembers the loss. The direct level has already recovered when the wire returns."],
+ disabled:["Pause the first button sample","previous","The earlier reader blocks a paused attempt. A healthy panel cannot replace a fresh local press."],
+ duplicate:["Second press","previous","A second contact closes this opportunity, even with an uninterrupted panel."],
+ clock_gap:["Pause before pressing","previous","A harmless pause ends before the button goes down. Both permit the later fresh press."],
+ grid:["Sweep the disturbance","after","Move the disturbance through the physical path or change its width. The six-slot filter affects the ordinary reports."],
+ late:["Sweep the last decision","live","Compare when the panel drops permission with the last action edge at tick 46."]
+};
+const quick=[["Wire off","burst"],["Clean press","burst_ok"],["No optical trace","blind_optics"],["Beyond the taps","hidden"],["Ideal wire","no_memory"],["Last slot","late"]];
+const extra=[["Move the flash","grid"],["Signal windows","burst"],["Unplug","reconnected"],["Stuck high","stuck"],["Last decision","late"]];
+let width=4;
+const time=n=>n<0?"—":String(Math.round(n/20*1000)/1000);
+const signalTime=x=>x<0||x>=16*1041?"No break":time(x/16);
+const card=q=>q===1?"Blink A":q===8?"Blink B":q===0?"Dark":"Both on";
+const short=q=>q===1?"A":q===8?"B":q===0?"–":"AB";
+const isPulse=k=>k.startsWith("burst");
+function button(to,title,key,fn){const b=document.createElement("button");b.textContent=title;b.dataset.key=key;b.onclick=fn;$(to).appendChild(b)}
+for(const [k,x] of Object.entries(scenes))$("scene").add(new Option(x[0],k));
+for(const k of kit.modes.slice(1))$("versus").add(new Option(labels[k],k));
+for(const i of kit.widths)button("widths",i===20?"20 · always":i,i,()=>{width=i;draw()});
+for(const [t,k] of quick)button("quick",t,k,()=>choose(k));
+for(const [t,k] of extra)button("tabs",t,k,()=>choose(k));
+for(let i=1;i<=8;i++)$("length").add(new Option(i,i));
+function choose(k){
+ $("scene").value=k;$("versus").value=scenes[k][1];$("versus").disabled=isPulse(k);
+ if(isPulse(k))width=4;
+ if(k==="late")$("speed").value="0";
+ if(k==="grid"){$("where").value="0";$("shape").value="0";$("length").value="1"}
+ if(k==="grid"||k==="late"){
+  let f=$("position");f.min=k==="grid"?521:900;f.max=k==="grid"?539:923;f.value=k==="grid"?530:919;
+ }
+ draw();
+}
+function routeKey(){
+ const k=$("scene").value,id=[$("who").value,isPulse(k)?scenes[k][2]:k];
+ if(k==="grid")id.push($("where").value,$("position").value,$("length").value,$("shape").value);
+ if(k==="late")id.push($("position").value,$("speed").value);
+ return id.join("/")
+}
+function timeline(snapshot,press){
+ const pick=(s,t,j)=>s.signals.filter(x=>x[0]<=t).at(-1)[j];
+ const axes=[520,540,560],pos=x=>(x-501+.5)*100/60;
+ let g='<span>Time · ticks</span><div class="axis">'+axes.map(x=>'<span style="left:'+pos(x)+'%">'+time(x)+'</span>').join("")+'</div>';
+ const rows=[
+   ["Wire enabled","open",t=>t%20===0||t%20>=21-width],
+   ["Panel holds","on",t=>pick(snapshot.panel,t,1)],
+   ["Actually sent","on",t=>pick(snapshot.panel,t,2)],
+   ["Receives · held","on",t=>pick(snapshot.panel,t,3)],
+   ["Receives · bare","bare",t=>pick(snapshot.poll,t,3)]
+ ];
+ for(let [tag,color,fn] of rows){
+   let r='<span>'+tag+'</span><div class="wave">';
+   for(let t=501;t<=560;t++)r+='<i class="'+(fn(t)?color:"")+'"></i>';
+   r+=axes.map(x=>'<u style="left:'+pos(x)+'%"></u>').join("");
+   g+=r+'<em style="left:'+pos(press)+'%"></em></div>';
+ }
+ $("scope").innerHTML=g;
+}
+function box(id,m,values,z,bursts){
+ const [drop,recv,vote,marks,bank,start]=values,approved=start>=0;
+ let wrong=approved&&z[1]===530&&z[4][0]!==($("who").value==="1"?1:8);
+ part(id,"small").textContent=labels[m];
+ part(id,"strong").textContent=approved?"Blink at "+time(start):vote<0?"No vote":"Stopped";
+ const q=bursts?[["High at 26",bursts[m].edges26?"Yes":"No"],["High at 27",bursts[m].edges27?"Yes":"No"]]:
+    [["Panel fell",m==="previous"?"Bypassed":signalTime(drop)],["Return fell",m==="previous"?"Bypassed":signalTime(recv)]];
+ q.push(["Accepted",vote<0?"No":"Tick "+time(vote)]);
+ part(id,".pairing").innerHTML=q.map(([l,v])=>"<span>"+l+"</span><b>"+v+"</b>").join("");
+ part(id,".bar").innerHTML="<b>"+(wrong?"Wrong start":marks+" / 4 marks")+"</b><code>"+bank.toString(2).padStart(7,"0")+"</code>";
+ $(id).className=wrong||id==="other"&&approved&&z[5][0][5]<0?"bad":id==="safe"?"good":"";
+}
+function draw(){
+ const k=$("scene").value,pulse=isPulse(k),m=$("versus").value,key=routeKey();
+ const z=kit.history[key],now=z[4],want=$("who").value==="1"?1:8;
+ const who=$("who").value;
+ if($("same").dataset.w!==who){
+   $("same").dataset.w=who;$("same").replaceChildren();
+   for(let [s,label] of [["electrical","Swap"],["dark","Dark"],["double","Both"],["current_noise","Current noise"],["optic_noise","Optical noise"]]){
+      const y=kit.history[who+"/"+s],row=document.createElement("tr");
+      row.innerHTML="<td><button>"+label+"</button></td><td>"+card(y[4][0])+"</td><td>"+signalTime(y[5][0][0])+"</td><td>"+signalTime(y[5][0][1])+"</td>";
+      row.querySelector("button").onclick=()=>{choose(s);document.querySelector(".panel").scrollIntoView({block:"start"})};$("same").appendChild(row)
+   }
+ }
+ let history=pulse?kit.bursts[key+"/"+width]:null;
+ $("pick").hidden=!pulse&&k!=="grid"&&k!=="late";$("widths").hidden=!pulse;
+ $("sweep").hidden=k!=="grid";$("tail").hidden=k!=="late";$("slideBox").hidden=!["late","grid"].includes(k);
+ $("slideLabel").textContent="Flash starts at tick "+time(z[1]);
+ document.querySelectorAll("#quick button,#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.key===k));
+ [...$("widths").children].forEach(b=>{if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",+b.dataset.key===width)});
+ [...$("truth").children].forEach((e,j)=>{
+   e.querySelector("b").textContent=j===3?now.slice(3).map(short).join(" · "):card(now[j]);
+   e.querySelector("b").classList.toggle("warn",j===3?now.slice(3).some(v=>v!==want):now[j]!==want);
+ });
+ $("source").textContent="Run "+z[0]+" · "+(z[2]?"event ":"observed ")+time(z[1]);
+ $("scope").hidden=$("legend").hidden=!pulse;
+ $("break").textContent=pulse?"Wire enabled for "+width+" / 20 slots":z[3]?"Ideal link":"2.5-slot link delay";
+ if(pulse){
+    timeline(history,530);
+    $("legend").innerHTML="The <b>gold line</b> marks the button at 26.5. White lines mark clock reads. Colored segments are high for that slot. The last two rows compare the two receiver inputs.";
+ }
+ const result=name=>{
+    if(!pulse)return z[5][kit.modes.indexOf(name)];
+    const b=history[name],read=t=>b.signals.filter(x=>x[0]<=t).at(-1)[3];
+    b.edges26=read(520);b.edges27=read(540);
+    return [-1,-1,b.vote,b.bank===0?0:4,b.bank,b.start];
+ };
+ box("safe","panel",result("panel"),z,history);box("other",m,result(m),z,history);
+ let message=scenes[k][2];
+ if(pulse){
+    message=width<=3?"The healthy return misses the read deadline. Even a clean attempt is refused.":k==="burst_ok"?"The stored permission stays high. The reader gets the required high at the scheduled checks even when the extra wire is idle between them.":
+       k==="burst_blind"?"The optical change is beyond both taps. Neither circuit knows anything changed.":
+       "The local contact drops at 26.5 and stays down. At 27 the bare signal has recovered. The remembered break keeps the grant closed.";
+    if(width===20&&k==="burst")message+=" Here the wire is always enabled, but its filter still rejects the brief pulse.";
+ }
+ if(k==="late")message=z[1]>920?"The flash occurs after the start. A later observation cannot undo an earlier action.":z[5][0][5]>=0?"The signal falls at the panel before the decision but reaches PECAN too late. Try the immediate link.":"The low reaches PECAN in time. Permanent marks already written stay spent.";
+ if(k==="grid")message=+$("where").value===2?"The change is past the last pickup. Every report matches the requested card regardless of the flash width.":z[2]<6?"The ordinary filter never reports this pulse. The earlier local observation still closes the grant.":"This pulse lasts long enough to reach the ordinary reports. The panel observes it earlier.";
+ if(m!==scenes[k][1])message+=" The original comparison is “"+labels[scenes[k][1]]+"”.";
+ $("why").textContent=message;
+ $("limit").hidden=!["hidden","stuck","too_late","burst_blind"].includes(k);
+ $("limit").textContent="A break must reach a working contact, survive as a signal or a memory, and arrive before the decision. A high reading cannot certify what happened beyond the last observation.";
+}
+$("scene").onchange=()=>choose($("scene").value);
+for(const id of ["who","versus","where","speed","shape","length","position"])$(id).oninput=draw;
+for(let k of kit.modes){
+ const s=kit.stats[k];$("results").insertAdjacentHTML("beforeend","<tr><th>"+labels[k]+"</th>"+["short","driver","optics","downstream"].map(t=>"<td>"+s[t+"_starts"]+"</td>").join("")+"</tr>");
+}
+for(let [k,rows] of Object.entries(kit.cost)){
+ const v=j=>rows[0][j]===rows[1][j]?rows[0][j]:rows[0][j]+" / "+rows[1][j];
+ $("cost").insertAdjacentHTML("beforeend","<tr><th>"+(labels[k]||"Earlier reader")+"</th><td>"+v(0)+"</td><td>"+v(1)+"</td><td>"+v(2)+"</td></tr>");
+}
+choose("burst");
+</script></body></html>

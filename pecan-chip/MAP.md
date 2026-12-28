@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Across the Gap](resident-interlock/gap.md). [Verification](resident-interlock/reports.md#across-the-gap).
+
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Hold the Light](resident-interlock/settle.md). [Verification](resident-interlock/reports.md#hold-the-light).
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering added [The Light Itself](resident-interlock/light.md). [Verification record](resident-interlock/reports.md#the-light-itself).

@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","Across the Gap","Across-the-Gap.html","Can a local memory catch an interruption while a wire is quiet?"),
  ("Approval","Hold the Light","Hold-the-Light.html","Wait for the sensors and try a press that starts before they settle."),
  ("Approval","The Light Itself","The-Light-Itself.html","Can two optical views catch a wrong panel report?"),
  ("Approval","At the Click","At-the-Click.html","Capture the exact panel report when a button moves between ticks."),

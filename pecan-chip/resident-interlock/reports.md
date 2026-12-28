@@ -39,6 +39,7 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/click-01 | First contact, quality, repeated contacts and transfer timing |
 | lab/light-01 | Three sensor returns, wiring, timing histories and mapped logic |
 | lab/settle-01 | Pre-press agreement, delayed acceptance and continuing veto |
+| lab/gap-01 | Panel memory, continuous and windowed return paths, mapped comparisons |
 
 ## At the Click
 
@@ -67,6 +68,16 @@ The inductive check covers stable events in either order, with no analog ties. S
 All eight variants ran 1,766 histories. The 840 wrong-light schedules produced 192 releases on the earlier controller, 30 when checking only before the press, and zero on the selected two-sided check. The remaining histories cover 480 startups, 228 deadline cases, 170 later flashes and 48 directed examples. Two sensors can report different times even when tested on the same click. Waiting cannot recover a flash that no channel reports.
 
 Use `python3 -B replay.py --show lab/settle-01/checked/order-0-0.txt` for the event-order invariant. The single-step port check and ten witnesses are distinct from that induction. Eight mapped replays each matched 122,734 noninitial status readings. The sensor assumptions and one-period interval argument are in the guide. The times are relative model slots.
+
+## Across the Gap
+
+[Viewer](Across-the-Gap.html) · [Circuit contract](gap.md) · [Panel](gap_panel.sv) · [Return model](gap_fixture.svh) · [Trials](gap_run.py) · [Window timing](gap_burst.py) · [Proofs](gap_proof.py) · [Mapping](gap_price.py)
+
+Each of nine circuits ran 2,892 histories. There were 1,140 short disturbances observed before the six-slot filter. Moving the latch ahead of the filter blocked all 1,140. A change after the final pickup left the reader’s history unchanged in all 912 downstream controls. A second experiment varied the return duty cycle over 260 trials. The four-slot result depends on the modeled 2.5-slot delay and phase. It is not a specification for a physical cable.
+
+Inspect `lab/gap-01/run/panel.txt` and `lab/gap-01/run/after.txt`. Runs 0 and 1 have the same three ordinary reports. The earlier pickup sees the difference. In run 4 the fixture sees a change after every pickup. In run 14 the panel drops the signal but the receiver still sees high. Divide the falling times in the last two fields of the line record by 320 to get ticks. A missing event uses −1.
+
+Two inductive sender results and two single-step reader checks have separate scopes. See `python3 -B replay.py --show lab/gap-01/proofs/event-0-0.txt` and [the panel monitor](gap_order.sv). Eight mapped runs reproduced 214,202 noninitial bus samples apiece. The proofs assume the declared observation paths and an eligible arm.
 
 ## Unresolved
 
