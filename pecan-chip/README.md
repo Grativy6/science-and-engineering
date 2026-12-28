@@ -1,5 +1,6 @@
 # PECAN · What is a machine allowed to do?
 
+[**Both Edges**](../ember-core/both-edges/README.md) · [Try the clocks](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/both-edges/Both-Edges.html) · [Timing and temporary storage](../ember-core/both-edges/design.md)
 [**Pocket Guide**](../ember-core/pocket-guide/README.md) · [Try the guide](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/pocket-guide/Pocket-Guide.html) · [Clock and storage](../ember-core/pocket-guide/design.md)
 
 [**Sixteen Doors**](../ember-core/sixteen-doors/README.md) · [Choose a route](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/sixteen-doors/Sixteen-Doors.html) · [Width arithmetic](../ember-core/sixteen-doors/design.md)

@@ -6,6 +6,7 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Both Edges](both-edges/MAP.md) with rising-only and dual-edge schedules, divider comparisons and storage checks.
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Pocket Guide](pocket-guide/MAP.md) with the 192-byte read-only aid, baseline comparisons, one-bit read tests and timing controls.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Sixteen Doors](sixteen-doors/MAP.md) with one shared phase lane, 16 private routes, residue arithmetic and one-tick controls.

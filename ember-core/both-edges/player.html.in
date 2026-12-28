@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Both Edges · PECAN</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f1e6;--paper:#fffdf6;--ink:#192e2b;--pine:#12463f;--muted:#50635d;--rule:#d9d9c9;--gold:#f7c15b;--rust:#993a27;--font:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,94%);margin:auto}
+header,footer,.flex,.head,.key,nav,.track,.row,.numbers,.labels{display:flex;align-items:center}
+header,footer,.flex,.head,.key,.labels{justify-content:space-between;gap:12px}
+header{padding:23px 0 17px}
+footer{font-size:14px;padding:20px 0 36px;color:var(--muted)}
+b,strong{font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:normal;line-height:1.11;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.55vw,62px)}
+h2{font-size:clamp(27px,3.05vw,39px)}
+h3{font-size:24px}
+small,.hint,.result em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.label,header strong,.badge{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header strong{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--pine)}
+header .label{color:var(--muted)}
+button,select{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:inherit;border:0;background:none}
+nav{background:#ebe9dc;border:1px solid #d9d7c5;border-radius:12px;padding:4px;gap:3px}
+nav button{border-radius:8px;padding:10px 17px;white-space:nowrap}
+button:hover{background:#e2dac0}
+button[aria-pressed=true]{background:var(--pine);color:#fffdf3;box-shadow:0 2px 4px #05221c1f}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce621e;outline-offset:4px}
+.hero{position:relative;isolation:isolate;background:#123f42;border-radius:23px;padding:27px 34px;color:#fffaf0;overflow:hidden}
+.hero .label{color:#eec984}
+.hero nav{background:#092f29;border-color:#618177;color:#f8fcf2}
+.hero button:hover{background:#276557}
+.hero button[aria-pressed=true]{background:var(--gold);color:#193831}
+.hero h1{margin:5px 0 10px}
+.hero p,.hero small{color:#d2e5d7}
+.hero p{font-size:16px}
+.sun{width:216px;position:absolute;z-index:-1;top:-37px;right:26%;opacity:.15}
+.numbers{margin:22px 0 0;padding-top:17px;border-top:1px solid #62847b}
+.numbers>div{flex:1;padding:0 0 0 4%;border-left:1px solid #62847b}
+.numbers>div:first-child{padding-left:0;border:none}
+.numbers b{display:block;font-size:clamp(29px,3.3vw,46px);font-family:var(--font);line-height:1.15;font-weight:400}
+.numbers div:nth-child(2) b,.numbers div:nth-child(4) b{color:#ffd37a}
+.sheet{background:var(--paper);padding:26px 33px;border-radius:22px;border:1px solid var(--rule);margin-top:19px;box-shadow:0 4px 10px #523a1504}
+.sheet .label{color:var(--rust);margin-bottom:5px}
+.sheet p{color:var(--muted);max-width:79ch;margin:10px 0}
+.head{flex-wrap:wrap}
+.badge{color:var(--pine);background:#e2eee1;display:inline-block;border-radius:7px;padding:6px 9px}
+
+.stats,.compareGrid,.lineTitle,.labels{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.compareGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}
+.detail{background:#f0f2e9;padding:20px;border-radius:14px;min-width:0}
+.detail p,details p{font-size:15px;margin-bottom:0}
+.metric{font:normal 42px var(--font);letter-spacing:-.03em}
+.badge.off{background:#fae5da;color:#883c27}
+.trace{width:100%;display:block;overflow:visible;margin:10px 0}
+.tickRow{display:grid;gap:7px;grid-template-columns:repeat(8,minmax(0,1fr));margin:7px 0 11px}
+.tickRow button{font:600 14px var(--mono);display:grid;gap:5px;padding:10px 3px;border-radius:8px;background:#fffdf7;color:#3b5145;border:1px solid #d0d6c6}
+.tickRow button em{font:500 13px 'Segoe UI',system-ui,sans-serif;color:#55665f}
+.tickRow button[aria-pressed=true]{background:#174840;color:white}
+.tickRow button[aria-pressed=true] em{color:#ffda84}
+.tickRow button:hover{border-color:var(--pine)}
+.tickRow button.idle{border-style:dashed}
+.stats b,.mono{font:600 15px var(--mono)}
+.note{background:#fcf1d7;border-left:4px solid #d79526;border-radius:2px 8px 8px 2px;padding:13px 15px;margin:13px 0 0;font-size:15px}
+.detail .key{font-size:14px;gap:8px;align-items:start}
+#zoom{font-size:15px;min-height:46px}
+.timeline{display:grid;grid-template-columns:135px 1fr 116px;gap:15px;align-items:center;margin:15px 0}
+.timeline strong{white-space:nowrap;text-align:right;font-family:var(--mono)}
+.rail{border-radius:6px;background:#e2e6dc;overflow:hidden;height:20px}
+.rail span{display:block;background:var(--pine);height:100%}
+#dualTime{background:#d98145}
+.slider{display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding:10px 0}
+input[type=range]{accent-color:var(--pine);width:min(410px,95%);flex:1}
+.btn{background:#efede2;border:1px solid #d2d4c6;border-radius:9px;padding:9px 13px}
+.btn:hover{background:#e4eadd}
+.punch{font:normal 25px var(--font);display:block;margin:8px 0}
+details{border-top:1px solid var(--rule);padding-top:12px;margin-top:17px}
+summary{font-weight:600;cursor:pointer}
+.small{color:#4d6059;font-size:14px}
+.bar{height:9px;background:#d9e2d5;margin-top:6px;border-radius:5px;overflow:hidden}
+.bar b{display:block;background:#438379;height:100%}
+#regs2 b{background:#cd733a}
+@media(max-width:1010px){.hero .flex{align-items:start;flex-direction:column}.sun{right:0}.sheet{padding:21px}.detail{padding:16px}.tickRow{gap:4px}}
+@media(max-width:795px){
+ .hero,.sheet{padding:20px}.sheet{margin-top:13px}.head nav{width:100%}nav button{padding:10px 13px;flex:1}
+ .compareGrid{grid-template-columns:1fr;gap:11px}.metric{font-size:35px}
+ .numbers{flex-wrap:wrap;row-gap:14px;margin-top:14px;padding-top:13px}
+ .numbers>div{flex:0 0 50%}.numbers>div:nth-child(3){padding-left:0;border:none}
+ .numbers b{font-size:33px}.timeline{grid-template-columns:96px 1fr 94px;gap:9px;font-size:14px}
+ header{padding:14px 3px}footer{align-items:start;flex-direction:column}.tickRow{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .slider input{flex-basis:52%}.slider .btn{font-size:14px}.detail .key{flex-wrap:wrap}
+}
+@media(max-width:450px){
+ header strong{font-size:11px}header .label{font-size:10px;text-align:right}
+ main,header,footer{width:96%}.hero,.sheet{padding:17px 14px;border-radius:16px}
+ nav button{font-size:14px;padding:10px 8px}.numbers small{font-size:13px}
+ .timeline{grid-template-columns:82px 1fr 82px;gap:5px;font-size:13px}
+ .tickRow button{font-size:13px}.label{font-size:11px}.detail{padding:13px}.badge{font-size:10px}
+}
+</style></head><body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#15463d" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h24M1 13h24M1 19h24M7 1v24M13 1v24M19 1v24"/><rect x="4" y="4" width="18" height="18" rx="4" fill="#f7c15b"/><ellipse cx="13" cy="13" rx="3.6" ry="6.2" transform="rotate(24 13 13)" fill="#15463d"/></g></svg>PECAN / Ember Core</strong><span class="label">One lane · 16 routes</span></header>
+<main>
+<section class="hero">
+<svg class="sun" viewBox="-100 -100 200 200" aria-hidden="true" fill="#ffcf67" id="flower"></svg>
+<div class="flex">
+<div><div class="label">Startup experiment &nbsp; / &nbsp; 1,024 tick limit</div>
+<h1>Both Edges</h1><p>One 192-byte guide. Two ways to clock the same lane.</p></div>
+<nav id="format" aria-label="Reader format"><button>Compact · 32</button><button>General · 33</button></nav>
+</div>
+<div class="numbers" aria-live="polite">
+<div><small>Rising-only reply</small><b id="single"></b></div>
+<div><small>Dual-edge reply</small><b id="dual"></b></div>
+<div><small>Target tick</small><b>1,024</b></div>
+<div><small id="marginTitle">Ticks to spare</small><b id="margin"></b></div>
+</div></section>
+<section class="sheet">
+<div class="head"><div><div class="label">01 &nbsp; / &nbsp; Measured replies</div><h2>Where did the ticks go?</h2></div>
+<nav id="radix" aria-label="Divider"><button>New · 17 steps</button><button>Old · 33 steps</button></nav></div>
+<p>Both readers take the same private steps. One works on the rise. The other also works on the fall. Only a rising edge can release an answer.</p>
+<div id="charts" class="compareGrid"></div>
+<div class="note" id="comparison"></div>
+</section>
+<section class="sheet">
+<div class="head"><div><div class="label">02 &nbsp; / &nbsp; The last few edges</div><h2>Watch the handoff</h2></div>
+<nav id="which" aria-label="Clock to inspect"><button>Both edges</button><button>Rising only</button></nav></div>
+<p>Pick an edge near the end of recovery. The private result must settle before the gate can accept it. The gate arms on a later rise.</p>
+<div class="detail">
+<div class="lineTitle"><span class="mono" id="key"></span><span class="badge">↑ Rise &nbsp; ↓ Fall</span></div>
+<div class="tickRow" id="zoomTicks" role="group" aria-label="Inspect a half cycle"></div>
+<div id="zoom" aria-live="polite"></div>
+</div>
+<div id="progress" class="note"></div>
+<details><summary>What happens if permission changes?</summary><p>During startup, a sampled stop, lost binding or substituted word makes this attempt fail. On the two-edge build that includes the falling edge between a private result and its handoff. In separate release tests, withdrawing the independent grant on the final rising edge suppressed the answer.</p></details>
+</section>
+<section class="sheet">
+<div class="head"><div><div class="label">03 &nbsp; / &nbsp; Time estimate</div><h2>Would it actually run faster?</h2></div><span class="badge">Hypothetical clocks</span></div>
+<p>Hold the rising-only reader at 1 MHz. Change the two-edge clock to see how long each would take between launch and reply. Neither frequency has been measured on a chip.</p>
+<div class="slider"><label for="freq"><strong id="freqLabel"></strong></label><input type="range" min="350" max="1200" value="1000" id="freq" step="1"><button class="btn" id="half">Half speed</button><button class="btn" id="equal">Same clock</button></div>
+<div class="timeline"><span>Rising only</span><div class="rail"><span id="singleTime"></span></div><strong id="us1"></strong></div>
+<div class="timeline"><span>Both edges</span><div class="rail"><span id="dualTime"></span></div><strong id="us2"></strong></div>
+<div role="status" class="note" id="estimate"></div>
+<div class="compareGrid">
+<div class="detail"><div class="label">Temporary storage</div><h3>Two banks, one lane</h3><p id="storage"></p>
+<div id="regs1" class="bar"><b></b></div><div id="regs2" class="bar"><b></b></div><p class="small">Synthesis counts for the 17-step divider builds. Each keeps the same 192-byte ROM.</p></div>
+<div class="detail"><div class="label">A lower bound</div><h3>Can moving the markers do it?</h3><p id="bound"></p></div>
+</div>
+</section></main>
+<footer><span>PECAN · Compiled digital simulation</span><span>Ember Core &nbsp; / &nbsp; 27 Dec 2026</span></footer>
+<script>
+const data=@DATA@;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),range=n=>Array.from({length:n},(_,i)=>i);
+const put=(id,x)=>$(id).textContent=x;
+let format=0,kind='new',both=1,focus=4;
+$('flower').innerHTML=range(16).map(i=>'<ellipse cy="-63" rx="10" ry="33" transform="rotate('+i*22.5+')"/>').join('')+range(90).map(i=>'<circle cx="'+Math.sqrt(i)*3+'" r="1.9" transform="rotate('+i*137.508+')"/>').join('');
+function group(id,pick){
+  const bs=Array.from($(id).querySelectorAll('button'));
+  function mark(i){bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+  bs.forEach((b,i)=>b.onclick=()=>{mark(i);pick(i)});
+  mark(0);
+}
+function diagram(dual){
+ const d="M 14 51 "+range(6).map(i=>'V16 H'+(14+i*72+36)+' V51 H'+(14+(i+1)*72)).join(' ');
+ return '<svg class="trace" viewBox="0 0 464 80" aria-label="Six clock periods with work marked on '+(dual?'both edges':'rising edges')+'" role="img">'+
+ '<path d="'+d+'" stroke="#3b5c53" stroke-width="2" fill="none"/>'+
+ range(12).map(i=>{
+    const falling=i%2,live=dual||!falling,x=14+36*i;
+    return '<circle cx="'+x+'" cy="34" r="6" fill="'+(live?(falling?'#cc6234':'#136556'):'#f0f2e9')+'" stroke="'+(live?'#fff':'#99afa2')+'" stroke-width="2"/>'+
+      '<text x="'+x+'" y="73" text-anchor="middle" font-size="14" fill="#415d50">'+(live?'+'+(dual?i+1:1+i/2):'·')+'</text>';
+ }).join('')+'</svg>';
+}
+function chart(v,d){
+ return '<article class="detail"><div class="stats"><h3>'+(d?'Both edges':'Rising only')+'</h3><span class="badge '+(v.reply<1024?'':'off')+'">'+(v.reply<1024?'Inside limit':'Over limit')+'</span></div>'+diagram(d)+
+ '<strong class="metric">'+fmt(v.private_steps)+'</strong> private steps'+
+ '<p>'+fmt(v.private_rises)+' rises + '+fmt(v.private_falls)+' falls advance startup.</p>'+
+ '<div class="key"><span>Ready at '+fmt(v.ready)+'</span><b>Reply at '+fmt(v.reply)+'</b></div></article>';
+}
+function zoom(){
+ const a=data[format],v=a[kind][both],last=both?v.private_steps:2*v.private_steps-1;
+ const capture=2*v.capture-1,arm=2*v.ready-1;
+ const start=capture-4;
+ const rows=range(8).map(i=>{
+    let h=start+i,t=Math.ceil(h/2),rise=h%2;
+    const active=h<=last&&(both||rise);
+    let name='Hold',text='The state is held. No new private step or public answer.';
+    if(active){
+        const j=both?h:t;
+        name=h===last?'Finish':'Work';
+        text='Private step '+fmt(j)+' of '+fmt(v.private_steps)+'. '+(h===last?'The owner result is ready inside the reader. No answer can leave yet.':'The shared lane advances one step.');
+    }else if(h===capture){name='Capture';text='The rising-edge register accepts the stable private result after checking the binding and stop signal.'}
+    else if(h===arm){name='Arm';text='The gate arms on neutral inputs. The next rising edge can accept a new request.'}
+    else if(h===arm+1){text='The permission gate waits for a rising edge, even in the two-edge build.'}
+    else if(h>last&&h<capture){text='The private result waits for the next rise. The two-edge build still checks for a stop or changed word.'}
+    return {h,t,rise,name,text};
+ });
+ put('key','Saved word '+fmt(a.example));
+ $('zoomTicks').innerHTML=rows.map((v,i)=>'<button aria-pressed="'+(i===focus)+'" class="'+(v.name==='Hold'?'idle':'')+'">'+(v.rise?'↑ ':'↓ ')+fmt(v.t)+'<em>'+v.name+'</em></button>').join('');
+ Array.from($('zoomTicks').children).forEach((b,i)=>b.onclick=()=>{focus=i;zoom();$('zoomTicks').children[i].focus({preventScroll:true})});
+ let r=rows[focus];put('zoom',(r.rise?'Rise ':'Fall ')+fmt(r.t)+' · '+r.text);
+ put('progress','The gate accepts the request on rise '+fmt(v.ready+1)+' and releases “3 trays, 1 spare” on rise '+fmt(v.reply)+'. Both schedules used the same saved word and grant.');
+}
+function estimate(){
+ const a=data[format][kind],rate=+$('freq').value;
+ const single=a[0].reply-1,dual=(a[1].reply-1)*1000/rate,max=Math.max(single,dual);
+ put('freqLabel','Two-edge clock · '+fmt(rate)+' kHz');
+ put('us1',single.toFixed(0)+' µs');put('us2',dual.toFixed(1)+' µs');
+ $('singleTime').style.width=(100*single/max)+'%';$('dualTime').style.width=(100*dual/max)+'%';
+ const breakAt=(a[1].reply-1)/single;
+ put('estimate','At these clocks, both edges would be '+(Math.abs(dual-single)<0.05?'level with rising only.':Math.abs(dual-single).toFixed(1)+' µs '+(dual<single?'faster.':'slower.'))+
+ ' Break-even is '+(100*breakAt).toFixed(2)+'% of the rising-only frequency. The launch is rise 1, so '+fmt(a[1].reply)+' rises span '+fmt(a[1].reply-1)+' full periods.');
+}
+function render(){
+ const s=data[format],a=s[kind],v=a[1],spare=1024-v.reply;
+ put('single',fmt(a[0].reply));put('dual',fmt(v.reply));put('margin',fmt(Math.abs(spare)));
+ put('marginTitle',spare>0?'Ticks to spare':'Ticks over limit');
+ $('charts').innerHTML=a.map(chart).join('');
+ put('comparison','The two-edge reply moves from tick '+fmt(s.old[1].reply)+' to '+fmt(s.new[1].reply)+' when the divider processes two bits at a time after its first bit. That saves sixteen private steps and eight rising ticks.'+
+ (format?' Both versions clear the limit.':' Compact needs both changes to clear the limit.'));
+ put('storage','Temporary register bits rose from '+fmt(s.registers[0])+' to '+fmt(s.registers[1])+'. The two banks take turns updating the same logical state.');
+ $('regs1').firstChild.style.width=100*s.registers[0]/s.registers[1]+'%';
+ $('regs2').firstChild.style.width='100%';
+ put('bound','The busiest route has '+fmt(s.floor.longest)+' scan steps. Even an ideal split into three sections leaves at least '+fmt(s.floor.ideal_floor)+' steps in one of them. That alone exceeds the limit for a rising-only reader. Changing the scan arithmetic could change the bound.');
+ focus=4;zoom();estimate();
+}
+group('which',i=>{both=1-i;focus=4;zoom()});
+group('radix',i=>{kind=i?'old':'new';render()});
+group('format',i=>{format=i;render()});
+$('freq').oninput=estimate;
+$('half').onclick=()=>{$('freq').value=500;estimate()};
+$('equal').onclick=()=>{$('freq').value=1000;estimate()};
+render();
+</script></body></html>
