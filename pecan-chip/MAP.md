@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Wait for Both](resident-interlock/catchup.md). [Timing results](resident-interlock/reports.md#wait-for-both).
+
 28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Opposite Day](resident-interlock/rails.md). [Circuit checks](resident-interlock/reports.md#opposite-day).
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering added [Say No First](resident-interlock/pilot.md). [Circuit checks](resident-interlock/reports.md#say-no-first).

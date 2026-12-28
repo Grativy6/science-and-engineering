@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wait for Both · PECAN</title>
+__STYLE__
+<style>
+[hidden]{display:none!important}h1{font-size:clamp(38px,6vw,60px)}
+#quick{border:0;padding:0}#quick button{min-height:34px;padding:6px 10px}
+#who{min-height:34px;padding:5px 9px}
+.tune{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:12px;align-items:end}
+.tune select{font-size:14px;width:100%;min-height:38px;padding:7px 9px}
+#about{grid-column:2/-1;align-self:center;font-size:15px;color:#daeeee}
+#timing{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;margin:15px 0 0;padding:12px 15px;background:#204652;border-radius:10px}
+#timing output{font-size:20px;font-weight:650;color:var(--peach);font-variant-numeric:tabular-nums;min-width:4.2em;text-align:right}
+#timing input{display:block;width:100%;cursor:pointer;margin:0;accent-color:var(--peach)}
+#ticks{min-width:0}#ticks>.endpoints{display:flex;justify-content:space-between;color:#c3dade;font:12px ui-monospace,monospace;margin-top:4px}
+#frame{margin:18px 0 15px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,0.42fr);gap:21px}
+#lines{display:grid;grid-template-columns:84px repeat(5,minmax(0,1fr));gap:5px;align-items:center}
+#lines small{font:12px ui-monospace,monospace;letter-spacing:0;text-transform:none}
+#lines .digit{display:block;padding:5px;background:#214650;border-radius:6px;position:relative;text-align:center;font:600 20px ui-monospace,monospace;letter-spacing:.12em;color:#e3f6f7}
+#lines .reading{background:#275956;color:var(--mint)}
+#lines .miss{color:var(--ink);background:var(--peach)}
+#lines .off{background:none;border:1px dashed #54777e;color:#c7dbdc}
+#lines button{font:600 14px ui-monospace,monospace;border:1px solid transparent;min-height:30px;padding:4px 1px;color:#d5eaef;background:none;border-radius:5px}
+#lines button:hover{border-color:var(--mint)}#lines button[aria-pressed=true]{color:var(--ink);background:var(--paper)}
+#lines .job{font-size:12px;color:#c1d9dd;text-align:center}#lines .job.active{color:white;font-weight:700}
+#inspector{border-left:1px solid #4d7179;padding-left:20px;align-self:stretch}
+#reading{font-size:14px;color:#d4e5e8}#inspectTitle{color:var(--mint);line-height:1.18;font-size:22px;margin:4px 0 7px}
+#inspector.warn h2{color:var(--peach)}
+#strip{border-top:1px solid #426670;padding-top:12px;color:#d0e4e7;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+#strip b{color:var(--mint)}#step{padding:5px 10px;font-size:13px;min-height:31px;background:#254e59;color:white;border:1px solid #598089}
+#step:hover{border-color:var(--mint)}
+#answer{margin:14px 0;max-width:91ch;text-wrap:pretty}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:9px 0 15px}
+#cards article{padding:13px 15px;border-radius:11px}
+article.main{background:#def1e9;border-color:#83bdac}
+article strong{font-size:clamp(21px,2.8vw,27px);margin:4px 0 7px}
+article .data{display:flex;justify-content:space-between;gap:6px;align-items:baseline;font-size:14px}
+article .data:last-child{padding-top:6px;border-top:1px solid var(--line);margin-top:6px}
+#watch{margin-bottom:16px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+#watch p{font-size:14px;color:var(--muted);margin-top:7px}
+#bars{display:grid;grid-template-columns:95px 1fr;align-items:center;gap:5px;margin-top:10px}
+#bars b{font-size:13px}.cells{display:grid;grid-template-columns:repeat(28,1fr);gap:3px}
+.cells button{min-width:0;min-height:23px;background:#96d5c0;border:1px solid transparent;padding:0;border-radius:4px;font:600 13px ui-monospace,monospace}
+.cells .blink{background:#ffc185;color:#6e3716}.cells .later{color:#4f686d;background:#d4e1e4}
+.cells button[aria-pressed=true]{border:2px solid var(--ink);color:var(--ink)}
+#bars .axis{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:var(--muted)}
+#titleRow{margin-top:8px}#titleRow small{font-size:12px}
+#cost td,#cost th{font-variant-numeric:tabular-nums}
+@media(max-width:820px){#frame{grid-template-columns:1fr;gap:15px}#inspector{border-left:0;padding:10px 0 0;border-top:1px solid #45656d}#inspectTitle{font-size:20px}
+#cards{gap:6px}#cards article{padding:11px}article .data{font-size:13px}#bars{grid-template-columns:78px 1fr}.cells{gap:2px}}
+@media(max-width:630px){.tune{grid-template-columns:1fr 1fr;gap:7px}.tune label:first-child,#about{grid-column:1/-1}
+.tune select{font-size:13px}#about{font-size:14px}#quick button{font-size:13px;padding:6px 8px}
+#timing{margin-top:11px;grid-template-columns:1fr auto;gap:4px;padding:9px 11px}#ticks{grid-row:2;grid-column:1/-1}
+#timing output{font-size:18px}#lines{grid-template-columns:56px repeat(5,minmax(0,1fr));gap:4px}#lines .digit{font-size:17px;padding:5px 2px}
+#lines .job,#lines small,#lines button{font-size:11px}#strip{font-size:13px}#answer{font-size:15px}
+#cards article{padding:10px 8px}article small{font-size:11px}article strong{font-size:19px}
+article .data{flex-wrap:wrap;gap:2px;font-size:12px}article .data b{width:100%}
+#watch{padding:10px}#bars{display:block}#bars b{font-weight:550}#bars .cells{margin:3px 0}.cells button{font-size:10px;min-height:26px}
+#watch p{font-size:13px}}
+@media(max-width:415px){#lines{grid-template-columns:42px repeat(5,minmax(0,1fr));gap:3px}#lines small,#lines .job,#lines button{font-size:10px}
+#cards{grid-template-columns:1fr}#cards article{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px}article strong{text-align:right;margin:0;font-size:20px}
+article small{font-size:11px;align-self:center}article .data,article .data:last-child{padding-top:4px;border-top:1px solid var(--line);margin:2px 0 0}
+article .data b{width:auto}.cells{gap:1px}.cells button{font-size:9px}}
+</style></head>
+<body><main>
+<nav><a href="Bench.html" class="k">PECAN × Ember · Resident bench</a><div><a href="Opposite-Day.html">Opposite Day</a><strong>Timing</strong></div></nav>
+<header class="title"><h1>Wait for Both</h1><label><small>Recipient </small><select id="who"><option value="1">Card 1</option><option value="2">Card 2</option></select></label></header>
+<p class="intro">The panel says stop. One wire sticks. The other is still on its way. Give PECAN one more tick to read both wires again. <b>10</b> means continue, <b>01</b> means stop. Equal bits block a blink.</p>
+<div class="row" id="quick"></div>
+<section class="panel" aria-label="Two-wire test">
+<div class="tune">
+<label><small>Experiment</small><select id="scene"></select></label>
+<label id="speedLabel"><small>Travel time</small><select id="speed"><option value="0">Both direct</option><option value="1">B delayed</option><option value="2">A delayed</option><option value="3">Both delayed</option></select></label>
+<label id="jamLabel"><small>Fault at receiver</small><select id="jam"></select></label>
+<p id="about"></p></div>
+<label id="timing"><small>Panel stop</small><span id="ticks"><input id="arrival" type="range" min="914" max="941" value="920" step="1" aria-label="Panel stop time"><span class="endpoints"><span>45.7</span><span>47.05</span></span></span><output id="stamp" for="arrival"></output></label>
+<div id="frame">
+<div id="lines" aria-label="Five link samples"></div>
+<div id="inspector" aria-live="polite"><small id="when"></small><h2 id="inspectTitle"></h2><p id="reading"></p></div>
+</div>
+<div id="strip"><span id="statusLine"></span><button id="step">Next beat →</button></div>
+</section>
+<p id="answer" aria-live="polite"></p>
+<div class="title" id="titleRow"><h2>Three ways to decide</h2><small id="source"></small></div>
+<div id="cards"></div>
+<section id="watch">
+<div class="title"><h2>Move the stop</h2><small>One square per 0.05 tick</small></div>
+<div id="bars"></div><p id="legend">Pick any square. Green means the lamp stayed off. Orange marks a blink even though the stop was due. Gray means the blink preceded the stop.</p>
+</section>
+<details><summary>What does a fresh reading cost?</summary>
+<div class="scroll"><table id="cost"><thead><tr><th>Reader</th><th>Clean blink</th><th>Flip-flops</th><th>Old deadline<br>misses / 224</th><th>New deadline<br>misses / 224</th></tr></thead><tbody></tbody></table></div>
+<p>The old grid moves the panel stop up to tick 46 with one pin stuck starting at 46. The new grid moves both by a full tick. The immediate reader acts at the old deadline. The dash marks a decision time it never uses.</p>
+<p>One tick buys a full frame. The two tests check the 01 and 10 symbols, the third beat lets the data settle and the fourth reads it. The live reader checks for a change in a local bit that toggles at the second test. That bit alone cannot prove the sender is honest.</p>
+</details>
+<details><summary>What if the probes or clocks disappear?</summary>
+<div class="scroll"><table><thead><tr><th>Reader in this run</th><th>Pins at 46</th><th>Pins at 47</th><th>First alarm</th><th>Lamp</th></tr></thead><tbody id="versions"></tbody></table></div>
+<p>The plain pair keeps checking the live pins and omits the test symbols. The unmarked version checks both wires again without checking whether the receiver clock advanced. Select <b>Freeze link</b>. A motionless 10 can pass both of those controls. The fresh reader refuses it. In a frozen run the comparison table shows the physical pin values, even without a new link sample.</p>
+</details>
+<details><summary>When can a newly stuck pin escape the probes?</summary>
+<p>In <b>Slow B</b>, A sticks at 1. That value passes the 10 test. The last test that would expose it is 01 at 46.25. The same reasoning holds for B stuck at 0 in <b>Slow A</b>.</p>
+<p>In a separate run, we moved the fault through all 21 slots from 46 to 47 in steps of 0.05. Each row combines both cards and the two mirrored faults. The entries count blinks after a stop.</p>
+<table><thead><tr><th>Panel stop</th><th>Fault by 46.25</th><th>Fault from 46.30</th></tr></thead><tbody>
+<tr class="focus"><th>46.85</th><td>0 / 24</td><td>0 / 60</td></tr>
+<tr><th>46.90</th><td>0 / 24</td><td>60 / 60</td></tr>
+<tr><th>47.00</th><td>0 / 24</td><td>60 / 60</td></tr></tbody></table>
+<p>The good wire has enough time in the first row. In the other two rows, only a fault caught by the earlier test prevents a blink.</p></details>
+<details><summary>How long is long enough?</summary>
+<p>Each delayed input takes 0.125 tick. The last tested stop guaranteed to reach either input by 47 is at 46.85. A stop at 46.90 may arrive late. In this simulation a direct change in the labeled slot precedes the sample. No physical setup time was measured.</p>
+<p>A stop stays latched at the source until a new turn. If the encoder itself gives false approval, two good wires can carry the wrong answer. If the delay has no upper bound, a fixed wait cannot guarantee delivery.</p>
+</details>
+<footer><a href="catchup.md">Design and proof</a><a href="reports.md#wait-for-both">Test record</a><a href="Opposite-Day.html">Earlier experiment</a></footer>
+</main><script>
+"use strict";
+const kit=__DATA__;
+const $=s=>document.getElementById(s),val=s=>$(s).value,time=t=>t<0?"—":String(+(t/20).toFixed(2)),bits=n=>n.toString(2).padStart(2,"0");
+const names=["Fresh read","Immediate","Saved yes","Plain pair","No clock check"];
+const cases={
+ grid:["Move the stop",""],
+ clean:["Clean press","The owner presses at 26.5. The panel keeps showing the same card. No fault."],
+ slow_b:["Original Slow B","A sticks high at 46. B needs 0.125 tick to deliver a stop sent at 46."],
+ slow_a:["Original Slow A","B sticks low at 46. A needs 0.125 tick to deliver a stop sent at 46."],
+ late_fault:["New deadline","A sticks high just as the panel withdraws at 47. B is still carrying the old permission."],
+ probe_only:["Fault without veto","The panel allows the blink. A sticks high at 46. Watch the next low test."],
+ early_no:["First veto","The panel stops at 46. Both wires are direct. A later opportunity cannot grant a refused request."],
+ tap:["Stop during wait","A brief change at 46.35 is remembered by the panel. No wire is broken."],
+ open:["Open link","The connection opens at 46.35. Both inputs return to the modeled stop level."],
+ frozen:["Freeze link","The two link clocks stop before advancing at 46. The reader clock keeps running."],
+ miss_probe:["Skip one beat","Both link clocks miss the second test beat. The phases no longer line up at 47."],
+ no_step:["Miss the first step","The reader misses its first decision opportunity at 46. The new gate forfeits the turn."],
+ pause:["Miss the second step","The step at 47 disappears. The waiting reader cannot retry at 48."],
+ short_owner:["Brief owner veto","The owner withdraws at 46.35 and restores the signal before 47. The original owner ticket has already cleared."],
+ owner:["Last owner veto","The owner withdraws just before the sample at 47. Both wires still say yes."],
+ swap:["Change helper","The helper draft changes. The resident and the recorded grant stay the same."],
+ reset:["Main reset","A reset interrupts the extra frame. Four grant marks remain spent."],
+ power:["Panel power loss","The panel loses power briefly during the wait. Restoring the supply never rearms it."],
+ flash:["Flash at press","An optical interruption closes the turn before any vote."],
+ write:["Flash during write","The panel withdraws after the first grant mark. The other marks stay empty."],
+ before:["Wrong at source","The panel wanted a stop, but the encoder receives an approval. Its two outputs agree with the wrong decision."],
+ both:["Both wires forced","At the new decision both pins are forced to 10 together. This exceeds the one-wire assumption."],
+ after:["After release","The stop starts at 47.05, after both decision edges."],
+ ref:["Reference reset","A brief loss of the local reference cancels the opportunity."],
+ wire_blip:["Brief bad pair","B is wrong on the first decision only. Later correct levels cannot revive it."],
+ source_late:["Both late","The panel stops at 47. Both healthy wires are delayed by 0.125 tick. Neither carries the new answer in time."]
+};
+const examples=[
+ ["Slow B","grid",1,"A1/920",920],["Slow A","grid",2,"B0/920",920],
+ ["During the wait","tap"],["Just in time","grid",1,"A1/940",937],
+ ["Move both","grid",1,"A1/940",940],["Freeze link","frozen"],["Clean press","clean"]
+];
+for(const [k,[label]] of Object.entries(cases))$("scene").add(new Option(label,k));
+for(const t of [920,940])for(const [f,n] of Object.entries({A1:"A high",A0:"A low",B1:"B high",B0:"B low"}))$("jam").add(new Option(n+" from "+time(t),f+"/"+t));
+$("jam").add(new Option("No fault","ok/920"));
+function key(t=val("arrival")){
+ const s=val("scene");
+ return val("who")+"/"+s+(s==="grid"?"/"+val("speed")+"/"+val("jam")+"/"+t:"");
+}
+function setCase(s,w=1,j="A1/920",t=920){
+ $("scene").value=s;$("speed").value=w;$("jam").value=j;$("arrival").value=t;
+ for(const id of ["speedLabel","jamLabel","timing","watch"])$(id).hidden=s!=="grid";
+ $("about").hidden=s==="grid";$("about").textContent=cases[s][1];render();
+}
+let beat=5;
+function inspect(i){
+ beat=i;
+ const trace=kit.detail[key()],s=val("scene"),v=trace[i],disabled=s==="frozen"&&i>1;
+ const jobs=["","Hold","Test 01","Test 10","Settle","Read"],word=v[2];
+ let h='<small>Tick</small>';
+ for(let k=1;k<=5;k++)h+='<button data-id="'+k+'" aria-pressed="'+(i===k)+'" aria-label="Inspect tick '+time(915+5*k)+'">'+time(915+5*k)+'</button>';
+ for(const [line,title] of [[1,"Sent"],[2,"Read"]]){
+   h+='<small>'+title+'</small>';
+   for(let k=1;k<=5;k++){
+     const p=trace[k],off=s==="frozen"&&k>1,drop=s==="miss_probe"&&k===3;
+     const miss=line===2&&(p[2]!==p[1]||p[2]===0||p[2]===3);
+     h+='<span class="digit '+(off||drop?'off':miss?'miss':line===2?'reading':'')+'">'+(off||drop?'—':bits(p[line]))+'</span>';
+   }
+ }
+ h+='<small>Use</small>';
+ for(let k=1;k<=5;k++)h+='<span class="job '+(i===k?'active':'')+'">'+(s==="frozen"&&k>1?"Off":s==="miss_probe"&&k>=3?k===3?"Skip":"Shift":jobs[k])+'</span>';
+ $("lines").innerHTML=h;
+ for(const b of $("lines").querySelectorAll("button"))b.onclick=()=>{let j=+b.dataset.id;inspect(j);$("lines").querySelector('[data-id="'+j+'"]').focus({preventScroll:true})};
+ $("when").textContent="Tick "+time(915+5*i)+" · Fresh reader";
+ let title,reading;
+ if(disabled){title="No new frame";reading="The pins still show "+bits(word)+". The receiver has no new clock evidence."}
+ else if(s==="miss_probe"&&i>=3){title="Out of step";reading="The omitted beat leaves the receiver outside the data phase at tick 47."}
+ else if(i===1){
+  title=trace[5][8]?"Hold the decision":"No first approval";
+  reading=v[1]!==word?"The panel drives "+bits(v[1])+", but PECAN still sees "+bits(word)+".":v[4]?"A 10 can keep the turn open. The lamp must wait.":"The old checks can stop the turn on the first reading.";
+ }else if(i===2||i===3){
+  const expected=i===2?1:2;
+  title=word===expected?"Probe passed":"Probe missed";
+  reading="Expected "+bits(expected)+". "+(word===expected?"Both pins responded.":(expected^word)===3?"Both pins missed.":((expected^word)===2?"A":"B")+" did not change as required.");
+ }else if(i===4){title="Let the data settle";reading="The probes are over. No action can start on this beat."}
+ else{
+  title=kit.runs[key()][0][7]===940?"Blink at 47":"No blink";
+  reading=kit.runs[key()][0][7]===940&&!v[0]?"The panel has stopped. The pins still read 10, and the lamp starts.":v[3]&4?"A mismatch was recorded. The pins now read "+bits(word)+".":word===1?"The panel’s veto has arrived.":word!==2?"The pair is invalid.":"PECAN sees 10. The earlier grant and the owner’s veto still matter.";
+ }
+ $("inspectTitle").textContent=title;$("reading").textContent=reading;
+ $("inspector").className=(v[3]&4)||v[1]!==word?"warn":"";
+ const alarm=["General mismatch","B missed","A missed","Both missed"][v[3]&3];
+ $("statusLine").innerHTML='After this beat · <b>'+(v[3]&4?alarm:"No wire alarm")+'</b> · '+(v[0]?"Panel agrees":"Panel closed");
+ $("step").textContent=i===5?"Back to tick 46":"Next beat →";
+}
+function drawBars(){
+ let html="";
+ for(const i of [1,0]){
+   html+='<b>'+names[i]+'</b><div class="cells">';
+   for(let t=914;t<=941;t++){
+     const at=kit.runs[key(t)][i][7],status=at<0?"off":at<t?"earlier blink":"missed stop";
+     html+='<button data-time="'+t+'" data-mode="'+i+'" title="'+time(t)+' · '+status+'" aria-label="'+names[i]+', stop at '+time(t)+', '+status+'" aria-pressed="'+(t===+val("arrival"))+'" class="'+(at<0?"":at<t?"later":"blink")+'">'+(at<0?"·":at<t?"‹":"!")+'</button>';
+   }
+   html+='</div>';
+ }
+ $("bars").innerHTML=html+'<b></b><div class="axis"><span>45.70</span><span>47.05</span></div>';
+ for(const b of $("bars").querySelectorAll("button"))b.onclick=()=>{const {time:t,mode:m}=b.dataset;$("arrival").value=t;render();$("bars").querySelector('[data-mode="'+m+'"][data-time="'+t+'"]').focus({preventScroll:true})};
+}
+function render(){
+ const k=key(),s=val("scene"),t=+val("arrival"),data=kit.runs[k],live=data[0],p=kit.detail[k];
+ for(const [i,b] of [...$("quick").children].entries()){
+  const [,n,w,j,v]=examples[i];b.setAttribute("aria-pressed",s===n&&(s!=="grid"||(+val("speed")===w&&val("jam")===j&&t===v)));
+ }
+ $("stamp").textContent=time(t);inspect(s==="grid"&&t<=920?1:5);
+ let story="";
+ if(s==="grid"){
+  const late=live[7]>=0&&t<=940;
+  story="The panel withdraws at "+time(t)+". ";
+  if(t>940)story+="The new decision has already happened.";
+  else if(late)story+="The receiver still sees 10 at 47. Moving the deadline alone cannot deliver a veto still in flight.";
+  else if(t<=920&&data[1][7]>=0)story+="The first 10 is stale. Saving it for a tick still lets the lamp blink. The fresh check blocks it.";
+  else if(t<=920)story+="The first reading already blocks the action. No second reading can reopen the turn.";
+  else if(live[1]===925||live[1]===930)story+="A probe catches the stuck pin before the second decision.";
+  else story+="The reader checks again before acting. The second pair is "+bits(live[9])+".";
+  drawBars();
+ }else if(s==="frozen")story="A frozen 10 is identical to a healthy 10 at the pins. The missing clock change keeps the fresh reader closed.";
+ else if(["slow_a","slow_b","tap"].includes(s))story="Waiting only helps if the new evidence gets a vote. Compare the saved yes with the fresh reading.";
+ else if(["before","both","late_fault","source_late"].includes(s))story="The false approval reaches the decision as 10. This is a control where even the fresh reader starts the lamp.";
+ else if(s==="after")story="A later stop cannot recall a blink that already started.";
+ else if(live[7]>=0)story="All the original checks still pass at 47. The extra frame adds one tick and no grant writes.";
+ else if(s==="probe_only")story="The first value is plausible. The test at 46.25 exposes A before the lamp starts.";
+ else story="The new reader stays closed. A later return to normal cannot spend the same turn again.";
+ $("answer").textContent=story;
+ $("source").textContent="Run "+live[0]+" · "+(live[4]<0?"No vote":"Vote "+time(live[4]))+" · "+live[5]+(live[5]===1?" mark":" marks");
+ $("cards").innerHTML=[1,2,0].map(i=>{
+   const z=data[i],at=z[7],bad=at>=0&&((s==="grid"?t<=at:!p[at===920?1:5][0])||s==="frozen"||s==="owner"&&at===940);
+   const decision=i===0?"Live at 47":i===1?"Live at 46":"Held from 46";
+   return '<article class="'+(bad?"bad":i===0?"main":"")+'"><small>'+names[i]+'</small><strong>'+(at>=0?"Blink · "+time(at):"No blink")+'</strong><div class="data"><span>'+decision+'</span><b>'+bits(z[i===0?9:8])+'</b></div><div class="data"><span>First alarm</span><b>'+time(z[1])+'</b></div></article>';
+ }).join("");
+ $("versions").innerHTML=data.map((z,i)=>'<tr class="'+(!i?"focus":"")+'"><th>'+names[i]+'</th><td>'+bits(z[8])+'</td><td>'+bits(z[9])+'</td><td>'+time(z[1])+'</td><td>'+(z[7]<0?"Off":time(z[7]))+'</td></tr>').join("");
+}
+for(const [label,...args] of examples){const b=document.createElement("button");b.textContent=label;b.onclick=()=>setCase(...args);$("quick").append(b)}
+$("scene").onchange=()=>setCase(val("scene"));
+for(const id of ["who","speed","jam"])$(id).onchange=render;
+$("arrival").oninput=render;$("step").onclick=()=>inspect(beat===5?1:beat+1);
+$("cost").querySelector("tbody").innerHTML=kit.modes.map((m,i)=>{
+ const q=kit.stats[m],r=kit.runs["1/clean"][i];
+ return '<tr class="'+(!i?"focus":"")+'"><th>'+names[i]+'</th><td>'+time(r[7])+'</td><td>'+kit.costs[m][0][0]+'</td><td>'+q.original_starts+'</td><td>'+(i===1?"—":q.moved_starts)+'</td></tr>';
+}).join("");
+setCase("grid");
+</script></body></html>

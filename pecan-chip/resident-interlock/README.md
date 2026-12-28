@@ -6,7 +6,11 @@ A resident circuit proposes an action. A replaceable helper writes a draft. An o
 
 This is a public bench for **digital hardware design and verification**. The examples use SystemVerilog, simulation drivers, small finite models and formal checks. The deliberate omissions are controls for our own gate designs. We model no operating system or application that may later run on a device.
 
-**New experiment** · [Opposite Day](rails.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/Opposite-Day.html)
+**New experiment** · [Wait for Both](catchup.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/Wait-for-Both.html)
+
+Start on **Slow B**. Compare the immediate blink, a saved answer and a second reading. Then try **Move both** to see how a stop can still arrive too late.
+
+**Two wires** · [Opposite Day](rails.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/Opposite-Day.html)
 
 Choose **Last tick** and **Same 11**. Both wires read high at the decision. Step forward to see which pin fails. Then try **Slow B** and move the panel stop earlier until the working signal catches up.
 
@@ -47,7 +51,7 @@ From this folder on Linux, run the following with Python 3.12. The verifier open
 
 ~~~sh
 python3 -B replay.py
-python3 -B replay.py --lab rails --lab pilot --lab gap --lab settle --lab light --lab click --lab press --lab placement
+python3 -B replay.py --lab catchup --lab rails --lab pilot --lab gap --lab settle --lab light --lab click --lab press --lab placement
 python3 -B replay.py --show lab/press-01/formal/sound.txt
 ~~~
 
@@ -56,6 +60,7 @@ With Icarus Verilog on PATH, the loader check also recompiles the two original t
 For an optional fresh RTL rebuild, specify a lab and a tools directory. Use one lab at a time when comparing costs. The full collection includes long single-threaded diagnostic calculations. A solver timeout is inconclusive.
 
 ~~~sh
+python3 -B replay.py --lab catchup --rtl --tools /path/to/inputs
 python3 -B replay.py --lab rails --rtl --tools /path/to/inputs
 python3 -B replay.py --lab pilot --rtl --tools /path/to/inputs
 python3 -B replay.py --lab gap --rtl --tools /path/to/inputs

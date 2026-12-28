@@ -42,6 +42,7 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/gap-01 | Panel memory, continuous and windowed return paths, mapped comparisons |
 | lab/pilot-01 | Wire tests, late input faults, paired clocks, proofs and mapped gates |
 | lab/rails-01 | Two-wire decisions, delayed signals, matching inputs, proofs and gate counts |
+| lab/catchup-01 | One extra frame, old versus fresh samples, late stops and timing sweeps |
 
 ## At the Click
 
@@ -100,6 +101,16 @@ Each of three readers ran 766 schedules. Inspect `python3 -B replay.py --show la
 The 168 direct vetoes assume the underlying stop has reached both inputs. None slipped through the live check. The separate travel sweep deliberately violates that assumption. A 0.125-tick wire delay and a stuck partner can leave both old approval bits visible. The 24 missed stops in 224 travel cases are counts over this chosen grid.
 
 One inductive monitor checks an aligned digital link and two single-step checks cover the installed live and plain readers. Seven bounded witnesses and two intentionally false assertions exercise the controls. The FAIL labels for `port-1-1` and `port-0-2` are expected. All six gate mappings reproduced 267,336 noninitial bus samples each.
+
+## Wait for Both
+
+[Viewer](Wait-for-Both.html) · [Circuit and timing limits](catchup.md) · [Guard](catchup_guard.sv) · [Main trials](catchup_run.py) · [Extra onset times](catchup_onset.py) · [Monitor](catchup_monitor.sv) · [Proofs](catchup_proof.py) · [Mapping](catchup_price.py)
+
+The five readers each ran 2,066 schedules. Check `python3 -B replay.py --show lab/catchup-01/trials/summary.json`. Run 1 moves a stop through a slow B input. Run 3 moves the fault and stop to the new decision. Run 8 freezes the link. Divide time slots by 20 to read ticks. The original 320 travel outcomes match [Opposite Day](rails.md).
+
+The fresh reader blocked all 224 stops through the original deadline. Reusing the first answer one tick later still let 24 through. Moving both the fault and the veto to the new deadline reproduced 24 misses on the fresh reader too. The separate 252-case sweep in `lab/catchup-01/onset` tests faults arriving between the two decisions.
+
+Two inductive checks and two installed decision checks have different timing assumptions. Seven bounded witnesses and two intentionally false assertions cover the controls. The FAIL labels for `port-2-1` and `port-0-2` are expected. Ten cell mappings each reproduced 578,484 noninitial packed samples. The modeled link delay and local clock assumptions are separate from physical measurements.
 
 ## Unresolved
 
