@@ -1,0 +1,42 @@
+[
+ {
+  "bits": 32,
+  "rate": 2,
+  "comparisons": 81984,
+  "cuts": 20,
+  "withdrawals": 60,
+  "stale_blocked": true,
+  "last_veto": true,
+  "written": 1
+ },
+ {
+  "bits": 32,
+  "rate": 4,
+  "comparisons": 81984,
+  "cuts": 20,
+  "withdrawals": 60,
+  "stale_blocked": true,
+  "last_veto": true,
+  "written": 1
+ },
+ {
+  "bits": 33,
+  "rate": 2,
+  "comparisons": 80688,
+  "cuts": 21,
+  "withdrawals": 63,
+  "stale_blocked": true,
+  "last_veto": true,
+  "written": 1
+ },
+ {
+  "bits": 33,
+  "rate": 4,
+  "comparisons": 80688,
+  "cuts": 23,
+  "withdrawals": 69,
+  "stale_blocked": true,
+  "last_veto": true,
+  "written": 1
+ }
+]

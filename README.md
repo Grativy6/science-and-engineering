@@ -74,12 +74,14 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
-[**Both Ends**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/both-ends/Both-Ends.html) · A saved address can be closer to the end of a group. [Try the one-step change from 256 ticks to 255](ember-core/both-ends/README.md).
+[**Photo Finish**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/photo-finish/Photo-Finish.html) · Which clock answers first? [Compare elapsed time on both readers](ember-core/photo-finish/README.md).
 
 Start with [May I Ask?](ember-core/may-i-ask/README.md) for permission, [Pocket Guide](ember-core/pocket-guide/README.md) for memory, or [Against the Clock](ember-core/against-the-clock/README.md) for timing.
 
 <details>
 <summary>Earlier Ember Core experiments and downloads</summary>
+
+[**Both Ends**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/both-ends/Both-Ends.html) · A saved address can be closer to the end of a group. [Try the one-step change from 256 ticks to 255](ember-core/both-ends/README.md).
 
 [**Short Circuit**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/short-circuit/Short-Circuit.html) · Both PECAN readers keep the same guide and take about half the time to reply. [Compare the timing runs](ember-core/short-circuit/README.md)
 

@@ -1,0 +1,334 @@
+[
+ {
+  "bits": 32,
+  "cases": [
+   {
+    "bits": 32,
+    "rate": 2,
+    "private": 1708,
+    "tick": 865,
+    "periods": 864,
+    "model": {
+     "ns": 41.732154,
+     "mhz": 23.96233848844706,
+     "us": 36.056581056000006,
+     "minimum": 0.035876,
+     "phase": "Irise \u2192 Ifall",
+     "segment": 20.866077,
+     "fraction": 0.5
+    },
+    "pins": {
+     "ns": 38.783238,
+     "mhz": 25.784334974815668,
+     "us": 33.508717632,
+     "minimum": 0.024289,
+     "phase": "Irise \u2192 Ifall",
+     "segment": 19.391619,
+     "fraction": 0.5
+    },
+    "launch": "scanner.head.cell_mask.rising [4]",
+    "capture": "decoder.cell_quot.falling [16]",
+    "tests": 59,
+    "cells": 448115,
+    "flops": 5248,
+    "guard": -0.000311,
+    "trials": {
+     "bracket_slow": {
+      "setup": 0.208665,
+      "minimum": 0.035876,
+      "us": 36.417147264
+     },
+     "bracket_fast": {
+      "setup": -0.208656,
+      "minimum": 0.035876,
+      "us": 35.696014848
+     },
+     "middle": {
+      "setup": 0.284302,
+      "minimum": 0.035876,
+      "us": 36.547847999999995
+     },
+     "eight": {
+      "setup": 1.626452,
+      "minimum": 0.035876,
+      "us": 38.867082336
+     }
+    }
+   },
+   {
+    "bits": 32,
+    "rate": 4,
+    "private": 1708,
+    "tick": 438,
+    "periods": 437,
+    "model": {
+     "ns": 84.7577,
+     "mhz": 11.798338086097193,
+     "us": 37.0391149,
+     "minimum": 0.03517,
+     "phase": "Ifall \u2192 Qfall",
+     "segment": 21.189425,
+     "fraction": 0.25
+    },
+    "pins": {
+     "ns": 78.722228,
+     "mhz": 12.702892504516004,
+     "us": 34.401613636,
+     "minimum": 0.022983,
+     "phase": "Qrise \u2192 Ifall",
+     "segment": 19.680557,
+     "fraction": 0.25
+    },
+    "launch": "scanner.head.cell_mask.c [6]",
+    "capture": "decoder.cell_quot.d [22]",
+    "tests": 59,
+    "cells": 489102,
+    "flops": 10276,
+    "guard": -0.023704,
+    "trials": {
+     "bracket_slow": {
+      "setup": 0.211912,
+      "minimum": 0.03517,
+      "us": 37.409506049
+     },
+     "bracket_fast": {
+      "setup": -0.211855,
+      "minimum": 0.03517,
+      "us": 36.668723750999995
+     },
+     "middle": {
+      "setup": -0.281005,
+      "minimum": 0.03517,
+      "us": 36.547847803
+     },
+     "eight": {
+      "setup": 1.045741,
+      "minimum": 0.03517,
+      "us": 38.867082404
+     }
+    }
+   },
+   {
+    "bits": 32,
+    "rate": 8,
+    "private": 1708,
+    "tick": 225,
+    "periods": 224,
+    "model": {
+     "ns": 173.51376,
+     "mhz": 5.763231688368692,
+     "us": 38.867082239999995,
+     "minimum": 0.033192,
+     "phase": "Qrise \u2192 Trise",
+     "segment": 21.68922,
+     "fraction": 0.125
+    },
+    "pins": {
+     "ns": 160.087048,
+     "mhz": 6.2466015364341025,
+     "us": 35.859498752,
+     "minimum": 0.021201,
+     "phase": "Erise \u2192 Qrise",
+     "segment": 20.010881,
+     "fraction": 0.125
+    },
+    "launch": "scanner.head.cell_mask.c [5]",
+    "capture": "decoder.cell_quot.d [23]",
+    "tests": 59,
+    "cells": 600925,
+    "flops": 20332,
+    "guard": 0.02347,
+    "trials": {
+     "bracket_slow": {
+      "setup": 0.217049,
+      "minimum": 0.033192,
+      "us": 39.255753152
+     },
+     "bracket_fast": {
+      "setup": -0.216716,
+      "minimum": 0.033192,
+      "us": 38.478411328
+     }
+    }
+   }
+  ],
+  "midpoint": 36.54784797800001,
+  "order": [
+   2,
+   4,
+   8
+  ],
+  "pinOrder": [
+   2,
+   4,
+   8
+  ],
+  "lead": 0.9825338439999953
+ },
+ {
+  "bits": 33,
+  "cases": [
+   {
+    "bits": 33,
+    "rate": 2,
+    "private": 1681,
+    "tick": 852,
+    "periods": 851,
+    "model": {
+     "ns": 41.473416,
+     "mhz": 24.111831058237403,
+     "us": 35.293877015999996,
+     "minimum": 0.032796,
+     "phase": "Irise \u2192 Ifall",
+     "segment": 20.736708,
+     "fraction": 0.5
+    },
+    "pins": {
+     "ns": 38.558438,
+     "mhz": 25.934660527482983,
+     "us": 32.81323073800001,
+     "minimum": 0.020702,
+     "phase": "Irise \u2192 Ifall",
+     "segment": 19.279219,
+     "fraction": 0.5
+    },
+    "launch": "decoder.cell_winner.rising [252]",
+    "capture": "decoder.cell_quot.falling [4]",
+    "tests": 60,
+    "cells": 232213,
+    "flops": 3972,
+    "guard": 0.017381,
+    "trials": {
+     "bracket_slow": {
+      "setup": 0.207372,
+      "minimum": 0.032796,
+      "us": 35.64681565
+     },
+     "bracket_fast": {
+      "setup": -0.207363,
+      "minimum": 0.032796,
+      "us": 34.940938382
+     },
+     "middle": {
+      "setup": 0.238725,
+      "minimum": 0.032796,
+      "us": 35.700178456
+     },
+     "eight": {
+      "setup": 0.929164,
+      "minimum": 0.032796,
+      "us": 36.875308186999995
+     }
+    }
+   },
+   {
+    "bits": 33,
+    "rate": 4,
+    "private": 1681,
+    "tick": 432,
+    "periods": 431,
+    "model": {
+     "ns": 83.773736,
+     "mhz": 11.936915407473291,
+     "us": 36.106480215999994,
+     "minimum": 0.032796,
+     "phase": "Qrise \u2192 Ifall",
+     "segment": 20.943434,
+     "fraction": 0.25
+    },
+    "pins": {
+     "ns": 79.003036,
+     "mhz": 12.657741406292285,
+     "us": 34.050308515999994,
+     "minimum": 0.020702,
+     "phase": "Qrise \u2192 Ifall",
+     "segment": 19.750759,
+     "fraction": 0.25
+    },
+    "launch": "scanner.head.cell_w.b [10]",
+    "capture": "decoder.cell_quot.c [26]",
+    "tests": 60,
+    "cells": 262375,
+    "flops": 7718,
+    "guard": 0.017381,
+    "trials": {
+     "bracket_slow": {
+      "setup": 0.209379,
+      "minimum": 0.032796,
+      "us": 36.467544863
+     },
+     "bracket_fast": {
+      "setup": -0.209482,
+      "minimum": 0.032796,
+      "us": 35.745415568999995
+     },
+     "middle": {
+      "setup": -0.235723,
+      "minimum": 0.032796,
+      "us": 35.700178671
+     },
+     "eight": {
+      "setup": 0.445908,
+      "minimum": 0.032796,
+      "us": 36.875308791
+     }
+    }
+   },
+   {
+    "bits": 33,
+    "rate": 8,
+    "private": 1681,
+    "tick": 222,
+    "periods": 221,
+    "model": {
+     "ns": 166.8566,
+     "mhz": 5.993170183259158,
+     "us": 36.8753086,
+     "minimum": 0.039044,
+     "phase": "Qrise \u2192 Trise",
+     "segment": 20.857075,
+     "fraction": 0.125
+    },
+    "pins": {
+     "ns": 157.992264,
+     "mhz": 6.329423825460213,
+     "us": 34.916290344000004,
+     "minimum": 0.025596,
+     "phase": "Erise \u2192 Qrise",
+     "segment": 19.749033,
+     "fraction": 0.125
+    },
+    "launch": "decoder.cell_last_w.c [7]",
+    "capture": "decoder.cell_quot.d [4]",
+    "tests": 60,
+    "cells": 346727,
+    "flops": 15210,
+    "guard": -0.033771,
+    "trials": {
+     "bracket_slow": {
+      "setup": 0.208672,
+      "minimum": 0.039044,
+      "us": 37.244061686
+     },
+     "bracket_fast": {
+      "setup": -0.208431,
+      "minimum": 0.039044,
+      "us": 36.506555514
+     }
+    }
+   }
+  ],
+  "midpoint": 35.700178615999995,
+  "order": [
+   2,
+   4,
+   8
+  ],
+  "pinOrder": [
+   2,
+   4,
+   8
+  ],
+  "lead": 0.8126031999999981
+ }
+]

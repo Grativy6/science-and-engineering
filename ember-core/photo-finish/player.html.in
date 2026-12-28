@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Photo Finish · PECAN</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f1e6;--paper:#fffdf6;--ink:#192e2b;--pine:#12463f;--muted:#50635d;--rule:#d9d9c9;--gold:#f7c15b;--rust:#993a27;--font:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,94%);margin:auto}
+header,footer,.flex,.head,.key,nav,.track,.row,.numbers,.labels{display:flex;align-items:center}
+header,footer,.flex,.head,.key,.labels{justify-content:space-between;gap:12px}
+header{padding:23px 0 17px}
+footer{font-size:14px;padding:20px 0 36px;color:var(--muted)}
+b,strong{font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:normal;line-height:1.11;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.55vw,62px)}
+h2{font-size:clamp(27px,3.05vw,39px)}
+h3{font-size:24px}
+small,.hint,.result em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.label,header strong,.badge{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header strong{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--pine)}
+header .label{color:var(--muted)}
+button,select{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:inherit;border:0;background:none}
+nav{background:#ebe9dc;border:1px solid #d9d7c5;border-radius:12px;padding:4px;gap:3px}
+nav button{border-radius:8px;padding:10px 17px;white-space:nowrap}
+button:hover{background:#e2dac0}
+button[aria-pressed=true]{background:var(--pine);color:#fffdf3;box-shadow:0 2px 4px #05221c1f}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce621e;outline-offset:4px}
+.hero{position:relative;isolation:isolate;background:#123f42;border-radius:23px;padding:27px 34px;color:#fffaf0;overflow:hidden}
+.hero .label{color:#eec984}
+.hero nav{background:#092f29;border-color:#618177;color:#f8fcf2}
+.hero button:hover{background:#276557}
+.hero button[aria-pressed=true]{background:var(--gold);color:#193831}
+.hero h1{margin:5px 0 10px}
+.hero p,.hero small{color:#d2e5d7}
+.hero p{font-size:16px}
+.sun{width:216px;position:absolute;z-index:-1;top:-37px;right:26%;opacity:.15}
+.numbers{margin:22px 0 0;padding-top:17px;border-top:1px solid #62847b}
+.numbers>div{flex:1;padding:0 0 0 4%;border-left:1px solid #62847b}
+.numbers>div:first-child{padding-left:0;border:none}
+.numbers b{display:block;font-size:clamp(29px,3.3vw,46px);font-family:var(--font);line-height:1.15;font-weight:400}
+.numbers div:nth-child(2) b,.numbers div:nth-child(4) b{color:#ffd37a}
+
+.panel{background:var(--paper);padding:21px 27px;border-radius:19px;border:1px solid var(--rule);min-width:0;margin-top:16px}
+h2{font-size:clamp(23px,2.3vw,30px);margin-bottom:5px}
+h3{font-size:23px}
+.panel p{color:var(--muted);font-size:15px}
+.head,.controls,.modes,.clockinfo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav button{padding:10px 14px}
+.hero .flex{flex-wrap:wrap}
+.numbers b{font-size:clamp(28px,3.1vw,40px)}
+.sun{right:29%}
+.modes{margin:15px 0 -1px}.modes nav button{font-size:14px;padding:8px 13px}
+#play{padding:10px 20px;border-radius:10px;background:var(--pine);color:var(--paper);font-size:14px}
+#play:hover{background:#257464}
+#tracks{margin:21px 0 15px}
+.lane{display:grid;grid-template-columns:105px 1fr 137px;gap:24px;align-items:center;padding:14px 0;border-top:1px solid #e3e3d6}
+.lane:last-child{border-bottom:1px solid #e3e3d6}
+.lane strong{font-size:17px}.lane small{font-size:13px}
+.track{position:relative;background:#eeeee1;height:30px;border-radius:7px;background-image:linear-gradient(90deg,#d5d5c5 1px,transparent 1px);background-size:10% 100%;isolation:isolate}
+.track:before{position:absolute;content:"";height:100%;right:0;width:8px;background:repeating-conic-gradient(#4a5750 0 25%,#fffef2 0 50%) 50%/8px 8px;opacity:.65}
+.track i{display:block;height:15px;border-radius:4px;background:var(--line);width:0;position:relative}
+.track i:after{content:"";background:var(--line);border:2px solid var(--paper);position:absolute;right:-8px;top:-2px;width:15px;height:15px;border-radius:50%}
+
+
+.lane .time{text-align:right}.time b{font:600 20px var(--mono);display:block}
+.time small{color:var(--muted)}.winner small.place{color:var(--pine);font-weight:750}.winner .time b{color:var(--pine)}
+#when{flex:1;min-width:120px;accent-color:var(--pine);cursor:ew-resize}
+#now{font:600 16px var(--mono);min-width:90px;text-align:right}
+#state{font-size:14px;margin-top:12px;color:var(--ink)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}.twocol section{margin-top:16px}
+#tie{margin:14px 0 6px}.test{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--rule);color:var(--ink);font-size:15px}
+.test b{font-family:var(--mono)}.pass{color:#127053}.miss{color:var(--rust)}
+#tieLabel{font:normal 25px var(--font);display:block;margin:10px 0}
+#parts{width:100%;border-collapse:collapse;text-align:right;margin-top:12px;font-size:14px}
+#parts td,#parts th{padding:9px 0;border-top:1px solid var(--rule)}#parts th{font-weight:600;color:var(--muted)}#parts :first-child{text-align:left}
+#parts td:first-child{font-weight:600}
+#work{font-size:14px;padding-top:6px}.small{font-size:13px;color:var(--muted)}
+details{margin-top:18px;color:var(--muted);max-width:94ch;font-size:15px}summary{color:var(--ink);cursor:pointer;font-weight:600}
+details p{margin:10px 0}footer{flex-wrap:wrap}
+@media(max-width:900px){.twocol{grid-template-columns:1fr}.twocol section+section{margin-top:0}.numbers b{font-size:3.6vw}.numbers>div{padding-left:2%}.hero .sun{right:1%}.panel,.hero{padding:21px}.lane{grid-template-columns:98px 1fr 124px;gap:14px}.time b{font-size:17px}}
+@media(max-width:720px){.numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}.numbers>div:nth-child(odd){padding-left:0;border:none}.numbers>div:nth-child(even){padding-left:11px}.numbers b{font-size:clamp(23px,5vw,36px)}.modes nav{width:100%}.modes button{flex:1}.hero nav{width:100%}.hero button{flex:1;padding:10px 3px}.panel,.hero{padding:17px}.hero .label{font-size:11px}header .label{font-size:10px}}
+@media(max-width:520px){header .label{display:none}.numbers small{font-size:12px}.hero p,.panel p{font-size:14px}.modes nav button{padding:8px 2px;font-size:13px}.lane{grid-template-columns:1fr 1fr;gap:13px 0;padding:13px 0 19px}.track{grid-row:2;grid-column:1/-1;margin:0 8px 0 3px;height:21px}.track i{height:11px}.track i:after{top:-4px}.time b{font-size:18px}#play{padding:9px 11px}.panel{border-radius:15px}#parts{font-size:13px}#now{min-width:73px;font-size:14px}.controls{gap:8px}#when{min-width:84px}.test{font-size:14px}.hero .label{font-size:10px}}
+</style></head>
+<body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#15463d" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h24M1 13h24M1 19h24M7 1v24M13 1v24M19 1v24"/><rect x="4" y="4" width="18" height="18" rx="4" fill="#f7c15b"/><ellipse cx="13" cy="13" rx="3.6" ry="6.2" transform="rotate(24 13 13)" fill="#15463d"/></g></svg>PECAN / Ember Core</strong><span class="label">Both Ends · 192 B</span></header>
+<main>
+<section class="hero">
+<svg class="sun" viewBox="-100 -100 200 200" aria-hidden="true" fill="#ffcf67" id="flower"></svg>
+
+<div class="flex">
+<div><div class="label">Pre-layout timing &nbsp; / &nbsp; one lane · 16 routes</div>
+<h1>Photo Finish</h1><p>Same work. Three ways to clock it. Which reply arrives first?</p></div>
+<nav id="format" aria-label="Saved word format"><button>Compact · 32</button><button>General · 33</button></nav></div>
+<div class="numbers" aria-live="polite">
+<div><small>Fastest reply</small><b id="best"></b></div>
+<div><small>Elapsed time</small><b id="winner"></b></div>
+<div><small>Lead over second</small><b id="lead"></b></div>
+<div><small>Private steps each</small><b id="workcount"></b></div>
+</div></section>
+<div class="modes">
+<nav id="speed" aria-label="Rate comparison"><button>At each limit</button><button>Same MHz</button></nav>
+<nav id="load" aria-label="Wire load"><button>Estimated wires</button><button>Pins only</button></nav>
+</div>
+<section class="panel">
+<div class="head"><div><h2>Race to the first answer</h2><p id="rule"></p></div><button id="play" type="button">Replay finish</button></div>
+<div id="tracks"></div>
+<div class="controls"><label for="when" class="label">Elapsed</label><input type="range" id="when" min="0" max="10000" value="10000"><output id="now" for="when"></output></div>
+<p id="state"></p>
+</section>
+<div class="twocol">
+<section class="panel"><h2>One deadline for both</h2>
+<p>We set a deadline halfway between the two-edge and four-phase estimates and tested the clock rate each would need.</p>
+<b id="tieLabel"></b><div id="tie"></div>
+<p id="verdict"></p>
+<small>Fixed test with estimated wires and each clock set independently.</small></section>
+<section class="panel"><h2>What a tick costs</h2>
+<p>Each reader finishes the same private work. More edges fit into a tick only if there is enough time between them.</p>
+<table id="parts"><thead><tr><th>Edges</th><th>Period</th><th>Step budget</th><th>Flip-flops</th></tr></thead><tbody></tbody></table>
+<p id="work"></p></section>
+</div>
+<details><summary>Assumptions, cases and checks</summary>
+<p>The first rising edge is tick 1. Subtract one to count elapsed periods. Each response includes neutral arming, an immediate human grant and the same final check. A shorter tick count can still require more time.</p>
+<p>The first setting uses the model’s shortest acceptable primary period per circuit with zero remaining setup margin. Same MHz sets all three clocks to the slowest limit in the selected model. This is a calculated comparison. Replay slows down the timeline and uses the precomputed reply times.</p>
+<p>Each format uses one lane and the original 16 × 96-bit guide. Both Ends supplied the eight-edge reports. The two- and four-edge versions used the same generator, arithmetic, synthesis settings and clock margins. OpenSTA covered all 4, 16 and 64 ordered edge pairs per layout. Every gate replay matched the original expected answer.</p>
+<p>Nangate45 typical, 1.10 V, 25 °C. Ideal external clocks, 50 ps setup and hold uncertainty. Pins only removes the statistical wire-load estimate. No routing, physical clock tree, memory wake delay, energy or device measurement is included.</p></details>
+</main>
+<footer><span>Hearthline Engineering · PECAN</span><span>28 December 2026 &nbsp; / &nbsp; Local timing bench</span></footer>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i),fmt=(n,d=2)=>n.toFixed(d),num=n=>n.toLocaleString('en-US');
+$('flower').innerHTML=range(16).map(i=>'<ellipse cy="-63" rx="10" ry="33" transform="rotate('+i*22.5+')"/>').join('')+range(90).map(i=>'<circle cx="'+Math.sqrt(i)*3+'" r="1.9" transform="rotate('+i*137.508+')"/>').join('');
+let side=0,same=0,pins=0,rows=[],best=[],finish=0,frame=0;
+const title=['Two edges','Four phases','Eight edges'],color=['#126657','#be7317','#6874a8'];
+function put(id,s){$(id).textContent=s}
+function press(id,p){[...$(id).children].forEach((el,i)=>el.setAttribute('aria-pressed',i===p))}
+function stop(){
+ cancelAnimationFrame(frame);frame=0;put('play','Replay finish')
+}
+function scrub(){
+ const pos=Number($('when').value),snap=Math.round(10000*best[0].us/finish),now=pos===snap?best[0].us:pos/10000*finish;
+ let ready=0;
+ rows.forEach((v,i)=>{
+   const done=now+1e-8>=v.us;
+   if(done)ready++;
+   $('progress'+i).style.width=100*Math.min(now,v.us)/v.us+'%';
+   put('place'+i,done?(v.order===1?'First':('+'+fmt(v.us-best[0].us)+' µs')):'Working');
+ });
+ put('now',fmt(now,3)+' µs');
+ $('when').setAttribute('aria-valuetext',fmt(now,3)+' microseconds');
+ put('state',ready===3?'All three have replied. The lead over third place is '+fmt(best[2].us-best[0].us,3)+' µs.':
+    ready===0?'No reply yet. Each dot tracks the fraction of time to its first answer.':
+    (ready===1?'One reply in. ':'Two replies in. ')+'Next reply in '+fmt(best[ready].us-now,3)+' µs.');
+}
+function draw(){
+ stop();
+ const a=data[side],m=pins?'pins':'model';
+ press('format',side);press('load',pins);press('speed',same);
+ const common=Math.max(...a.cases.map(v=>v[m].ns));
+ rows=a.cases.map((v,i)=>{
+   let period=same?common:v[m].ns;
+   return {...v,title:title[i],mhz:1000/period,period,us:v.periods*period/1000}
+ });
+ best=rows.slice().sort((a,b)=>a.us-b.us);best.forEach((r,i)=>r.order=i+1);
+ finish=best[2].us;
+ put('best',best[0].title);put('winner',fmt(best[0].us)+' µs');put('lead',fmt(best[1].us-best[0].us,3)+' µs');
+ put('workcount',num(best[0].private));
+ put('rule',same?'All three use '+fmt(rows[0].mhz,3)+' MHz, the slowest modeled limit.':'Each uses its own modeled clock limit. Try Same MHz to see the order change.');
+ $('tracks').innerHTML=rows.map((v,i)=>'<div class="lane '+(v.order===1?'winner':'')+'" style="--line:'+color[i]+'"><div><strong>'+v.title+'</strong><small>'+v.tick+' ticks</small></div><div class="track"><i id="progress'+i+'"></i></div><div class="time"><b>'+fmt(v.us,3)+' µs</b><small>'+fmt(v.mhz,3)+' MHz</small><small class="place" id="place'+i+'"></small></div></div>').join('');
+ put('tieLabel',fmt(a.midpoint,3)+' µs from launch');
+ $('tie').innerHTML=a.cases.slice(0,2).map((v,i)=>{
+    const s=1000*v.trials.middle.setup;
+    return '<div class="test"><span>'+title[i]+'</span><b class="'+(s>0?'pass':'miss')+'">'+fmt(Math.abs(s),1)+' ps '+(s>0?'spare':'late')+'</b></div>';
+ }).join('');
+ put('verdict','Positive slack means the calculation can settle before the next required edge. Only the two-edge design meets this deadline.');
+ $('parts').querySelector('tbody').innerHTML=rows.map(v=>'<tr><td>'+v.rate+'</td><td>'+fmt(v.period)+' ns</td><td>'+fmt(v.period/v.rate)+' ns</td><td>'+num(v.flops)+'</td></tr>').join('');
+ put('work',same?'Giving every design the same long period leaves the two-edge and four-phase readers with unused time.':'With '+num(rows[0].cells)+' mapped cells, the two-edge design also has the lowest cell count.');
+ $('when').value=Math.round(10000*best[0].us/finish);scrub();
+}
+for(const id of ['format','speed','load']){
+ [...$(id).children].forEach((b,i)=>b.onclick=()=>{if(id==='format')side=i;else if(id==='speed')same=i;else pins=i;draw()})
+}
+$('when').oninput=()=>{stop();scrub()};
+$('play').onclick=()=>{
+ if(frame){stop();return}
+ const start=performance.now(),first=best[0].us/finish;
+ const near=Math.max(0,first-0.03);put('play','Pause');
+ function tick(t){
+   const p=Math.max(0,(t-start)/4400);
+   const f=p<0.33?p/0.33*near:near+Math.min(1,(p-.33)/.67)*(1-near);
+   $('when').value=Math.round(10000*f);scrub();
+   if(p<1)frame=requestAnimationFrame(tick);else stop()
+ }
+ frame=requestAnimationFrame(tick)
+};
+draw();
+</script>
+</body>
+</html>

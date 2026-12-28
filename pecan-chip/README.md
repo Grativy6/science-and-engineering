@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**Photo Finish**](../ember-core/photo-finish/README.md) · [Replay the race](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/photo-finish/Photo-Finish.html) · [Reproduce the measurements](../ember-core/photo-finish/reports.md)
+
 [**Both Ends**](../ember-core/both-ends/README.md) · [Try the eight-edge reader](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/both-ends/Both-Ends.html) · [Reproduce the measurements](../ember-core/both-ends/reports.md)
 
 [**Short Circuit**](../ember-core/short-circuit/README.md) · [Try the two-edge readers](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/short-circuit/Short-Circuit.html) · [Compare the critical paths](../ember-core/short-circuit/reports.md)
