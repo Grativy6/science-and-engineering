@@ -1,0 +1,11 @@
+fixtures 60
+samples 1703
+gaps 1703
+sign_cuts 2304
+exact 1728
+unknown 576
+half 1152
+collision 3
+reused 3
+reply 852
+turns 5776

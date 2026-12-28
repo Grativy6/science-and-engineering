@@ -1,0 +1,34 @@
+{
+ "masks": {
+  "no_bit": 64,
+  "one_bit": 128,
+  "four_yes": 55,
+  "both": 64,
+  "four_blank": 15
+ },
+ "states": 34,
+ "edges": 128,
+ "collision": [
+  255,
+  0
+ ],
+ "compact_control": {
+  "requested": 3,
+  "mask": 1,
+  "decoded": 1
+ },
+ "codebook": {
+  "1": 1,
+  "2": 2,
+  "4": 4,
+  "8": 8,
+  "16": 1,
+  "17": 1,
+  "32": 2,
+  "34": 2,
+  "64": 4,
+  "68": 4,
+  "128": 8,
+  "136": 8
+ }
+}

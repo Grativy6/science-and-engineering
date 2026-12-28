@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Why It Closed](../ember-core/why-it-closed/MAP.md) with reason recovery, matched histories and interrupted-write controls.
+
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Until Heard](../ember-core/until-heard/MAP.md) with the retained withdrawal handshake and interrupted-write trials.
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Last Call](../ember-core/last-call/MAP.md) with two PECAN veto circuits, their controls and timing checks.

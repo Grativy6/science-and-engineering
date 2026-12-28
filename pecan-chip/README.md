@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**Why It Closed**](../ember-core/why-it-closed/README.md) · [Compare three endings](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/why-it-closed/Why-It-Closed.html) · [Replay the evidence](../ember-core/why-it-closed/reports.md)
+
 [**Until Heard**](../ember-core/until-heard/README.md) · [Interrupt the acknowledgment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/until-heard/Until-Heard.html) · [Replay the cuts](../ember-core/until-heard/reports.md)
 
 [**Last Call**](../ember-core/last-call/README.md) · [Move the withdrawal by half a tick](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/last-call/Last-Call.html) · [Check the results](../ember-core/last-call/reports.md)

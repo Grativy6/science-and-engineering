@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why It Closed · PECAN</title>
+<style>
+:root{--paper:#f6f3ea;--ink:#162f39;--dim:#53676a;--line:#cbd2c9;--white:#fffef9;--dark:#112934;--muted:#b5c9cc;--teal:#006553;--amber:#ffba7f;--mint:#8de9d0;--lilac:#c6b7ff;--gray:#c3d3db}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{width:min(984px,93%);margin:auto;padding:29px 0 44px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(40px,6.2vw,68px);line-height:1.1;letter-spacing:-.056em;font-weight:670}
+h2{font-size:clamp(19px,3vw,25px);line-height:1.25;letter-spacing:-.03em}
+.k,.num,.small,code,.digit,output{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.k,.small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:650}
+.k{color:var(--teal);margin-bottom:6px}.small{color:var(--dim)}
+.row,footer,.group,header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row,footer,header{justify-content:space-between}
+.group{gap:5px}
+button,select{background:var(--white);font:600 14px/1.3 system-ui;color:inherit;border:1px solid #b4c4be;padding:10px 14px;border-radius:9px;min-height:42px;cursor:pointer}
+button:hover,select:hover{border-color:#137e70}
+[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#modes{padding:4px;background:#e3e8df;border-radius:12px}
+#modes button{background:transparent;border:0}
+#modes [aria-pressed=true]{background:var(--teal);color:white}
+:focus-visible{outline:3px solid #c27326;outline-offset:3px}
+.lead{font-size:17px;color:var(--dim);max-width:78ch;margin:11px 0 20px}
+.panel{background:var(--dark);color:#fbfff9;border-radius:16px;padding:21px 25px;margin:14px 0}
+.panel .small{color:var(--muted)}.sub{color:var(--muted);font-size:14px}
+.trail{display:flex;flex-wrap:wrap;gap:5px;min-height:38px;align-items:center;margin:13px 0}
+.chit,.digit{display:grid;place-items:center;line-height:1.3;text-align:center;border-radius:6px;color:var(--dark);background:var(--c,var(--gray))}
+.chit{font:bold 15px/1.2 ui-monospace,monospace;width:min(36px,5.2%);min-height:32px}
+.c1{--c:var(--amber)}.c2{--c:var(--mint)}.c4{--c:var(--lilac)}.c8{--c:var(--gray)}
+span[data-key]{color:var(--c);font-family:ui-monospace,monospace;margin-right:5px}
+#legend{display:flex;flex-wrap:wrap;gap:5px 18px;color:#e2eeec;font-size:13px}
+table{width:100%;border-collapse:collapse;text-align:left;margin-top:20px;table-layout:fixed}
+th,td{padding:12px 5px 12px 0;vertical-align:middle;border-top:1px solid #39515a}
+th{font-weight:500}thead .small{font-size:11px;letter-spacing:.075em}
+th:first-child{width:35%}th:nth-child(2){width:24%}
+td.num{font-size:18px;letter-spacing:.05em;white-space:nowrap}
+td b{color:var(--c);font-weight:600}
+#recovery{margin-top:7px;display:flex;gap:14px;align-items:center}
+input{min-width:0;flex:1;accent-color:var(--mint);cursor:pointer}
+#sample{font:13px ui-monospace,monospace;color:#e6f2ed}
+.caption{padding:5px 1px 8px}.caption p{margin-top:6px;max-width:86ch}
+#length{margin-left:8px}
+footer{border-top:1px solid var(--line);margin-top:12px;padding-top:14px;font-size:13px;color:var(--dim)}
+a{color:var(--teal);text-underline-offset:3px}
+#lab .settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.settings label{display:grid;align-content:start;gap:5px}
+.settings select{width:100%;min-width:0}
+.counter{font-size:13px;color:var(--muted)}
+.nibbles{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:22px 0 15px}
+.nibble{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.digit{font-size:clamp(22px,3.5vw,34px);min-height:72px;font-weight:bold;background:#20434f;color:var(--muted);border:1px solid #41616c}
+.digit.on{background:var(--c);color:var(--dark);border-color:transparent}
+.digit small{display:block;font-size:11px;font-weight:500}
+.badge{border-radius:8px;padding:5px 10px;background:#264651;font-size:15px}
+#why{color:var(--c);font-size:clamp(21px,3.5vw,31px);letter-spacing:-.02em}
+#steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+#steps button{flex:1 0 auto}
+details{border-top:1px solid var(--line);padding:13px 0 2px;margin-top:15px}summary{font-weight:600;cursor:pointer}details p{margin:8px 0;color:var(--dim);max-width:86ch}
+[hidden]{display:none!important}
+@media(max-width:730px){header{gap:16px}.panel{padding:17px 15px}.lead{font-size:16px;margin:12px 0}.chit{min-height:25px;font-size:13px}.trail{gap:3px}td.num{font-size:15px}th,td{font-size:14px}.small,.k{font-size:11px}.row{gap:8px}.group button{padding:10px 12px}}
+@media(max-width:515px){main{padding-top:18px}.panel{padding:15px 12px}.chit{width:calc((100% - 21px)/8);min-height:25px}.trail{margin:10px 0}.small,thead .small{letter-spacing:.03em;font-size:10px}.sub,#legend{font-size:12px}#legend{gap:4px 9px}table{margin-top:13px}th,td{font-size:13px;line-height:1.3}th:first-child{width:34%}th:nth-child(2){width:24%}td.num{font-size:14px;letter-spacing:0}td b{font-size:13px}#recovery{flex-wrap:wrap;gap:6px}#sample{min-width:100%}#steps button{flex:1 1 28%;padding:8px 5px}#lab .settings{grid-template-columns:1fr}.nibbles{gap:4%;margin-top:12px}.nibble{gap:3px}.digit{min-height:52px}.digit small{font-size:9px}#modes{width:100%}#modes button{flex:1;padding:9px 5px}.caption p{font-size:15px}.counter{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="k">Ember Core × PECAN &nbsp; / &nbsp; Receipt lab</div><h1>Why It Closed</h1></div>
+<div class="group" id="modes" role="group" aria-label="Experiment"><button>Same past</button><button>Torn receipt</button></div>
+</header>
+<section id="past">
+<p class="lead">Give PECAN every previous receipt. Change just the last event, cut the power at the same instant, then compare what a reader can recover.</p>
+<div class="row">
+<label><span class="small">Earlier receipts</span><select id="length"><option>0</option><option>1</option><option>4</option><option selected>16</option></select></label>
+<div class="group" id="mark" role="group" aria-label="Surviving evidence"><button>No new bit</button><button>One new bit</button></div>
+</div>
+<div class="panel">
+<div class="row"><div class="small">Same history in all three runs</div><div class="sub">Oldest → latest</div></div>
+<div id="trail" class="trail"></div>
+<div id="legend"><div><span data-key class="c1">11</span>Withdrawal</div><div><span data-key class="c2">22</span>Data released</div><div><span data-key class="c4">44</span>No data by deadline</div></div>
+<table>
+<thead><tr><th class="small">Last event</th><th class="small">Bytes W · A</th><th class="small">Final receipt</th></tr></thead><tbody id="rows"></tbody>
+</table>
+<div id="recovery"><label for="time" class="small">Restart</label><input id="time" type="range" min="0" max="6" value="0" step="1"><output for="time" id="sample"></output></div>
+</div>
+<div class="caption" aria-live="polite"><h2 id="summary"></h2><p id="explain"></p></div>
+</section>
+<section id="lab" hidden>
+<p class="lead">Each reason has two places to leave a mark in the same byte. Follow a simulated power cut from the first write to collection of the receipt.</p>
+<div class="settings">
+<label><span class="small">Closing event</span><select id="event"><option value="1">Owner withdrew</option><option value="2">Data released</option><option value="4">No data by deadline</option></select></label>
+<label><span class="small">Which half was written?</span><select id="cut"><option value="0">Neither half</option><option value="1" selected>Lower half</option><option value="2">Upper half</option><option value="3">Both halves</option></select></label>
+</div>
+<div class="panel">
+<div class="row"><span class="small">PECAN · Receipt byte A</span><div class="group"><code id="byte" class="badge"></code><code id="sender" class="badge"></code></div></div>
+<div class="nibbles" id="bits"><div class="nibble"></div><div class="nibble"></div></div>
+<div class="row"><strong id="why"></strong><div class="counter" id="status"></div></div>
+</div>
+<div id="steps" role="group" aria-label="Jump to stage"><button>1 · Write</button><button>2 · Cut</button><button>3 · Reboot</button><button>4 · Seal</button><button>5 · Read</button><button>6 · Collect</button></div>
+<div class="caption" aria-live="polite"><h2 id="head"></h2><p id="body"></p></div>
+</section>
+<details><summary>What counts as halfway?</summary>
+<p>Only two bits change from zero to one. Either complete half of the byte contains exactly one of them. If four arbitrary positions finish instead, 15 of the 70 possible groups miss both. These are counts of bit patterns. The lab assigns no physical failure probabilities.</p>
+<p>A mark in two different reason columns is a conflict. PECAN locks the slot for inspection. A full matching pair lets it clear the sender’s mark. The reason stays until a separate collector takes it.</p>
+</details>
+<details><summary>What can a receipt establish?</summary>
+<p>W is the sender’s reservation. A is PECAN’s acknowledgment. The first experiment gives the observer an additional archive of earlier receipts, even though the chip itself keeps just one. The last event is shown to you as ground truth and hidden from the recovering observer.</p>
+<p>Data released means a local answer strobe. Delivery elsewhere is unverified. The no-data label groups a policy hold with a silent deadline. An empty slot after collection has no remaining history. The simulated memory may write a subset of the intended bits and cannot change unrelated bits.</p>
+</details>
+<footer><span>Both readers · 4,608 interrupted signatures · 48 history comparisons</span><a href="README.md">Bench notes and checks ↗</a></footer>
+</main>
+<script>
+const data={"traces":{"1-0":[[255,0,2,17,0,0,0],[255,0,0,0,0,0,0],[255,0,0,0,0,0,0],[255,136,3,0,1,0,0],[0,136,0,0,0,1,8],[0,0,0,0,0,0,0]],"1-1":[[255,0,2,17,0,0,0],[255,1,0,0,0,0,0],[255,1,0,0,0,0,0],[255,17,3,0,1,0,0],[0,17,0,0,0,1,1],[0,0,0,0,0,0,0]],"1-2":[[255,0,2,17,0,0,0],[255,16,0,0,0,0,0],[255,16,0,0,0,0,0],[255,17,3,0,1,0,0],[0,17,0,0,0,1,1],[0,0,0,0,0,0,0]],"1-3":[[255,0,2,17,0,0,0],[255,17,0,0,0,0,0],[255,17,3,0,1,0,0],[255,17,3,0,1,0,0],[0,17,0,0,0,1,1],[0,0,0,0,0,0,0]],"2-0":[[255,0,2,34,0,0,0],[255,0,0,0,0,0,0],[255,0,0,0,0,0,0],[255,136,3,0,1,0,0],[0,136,0,0,0,1,8],[0,0,0,0,0,0,0]],"2-1":[[255,0,2,34,0,0,0],[255,2,0,0,0,0,0],[255,2,0,0,0,0,0],[255,34,3,0,1,0,0],[0,34,0,0,0,1,2],[0,0,0,0,0,0,0]],"2-2":[[255,0,2,34,0,0,0],[255,32,0,0,0,0,0],[255,32,0,0,0,0,0],[255,34,3,0,1,0,0],[0,34,0,0,0,1,2],[0,0,0,0,0,0,0]],"2-3":[[255,0,2,34,0,0,0],[255,34,0,0,0,0,0],[255,34,3,0,1,0,0],[255,34,3,0,1,0,0],[0,34,0,0,0,1,2],[0,0,0,0,0,0,0]],"4-0":[[255,0,2,68,0,0,0],[255,0,0,0,0,0,0],[255,0,0,0,0,0,0],[255,136,3,0,1,0,0],[0,136,0,0,0,1,8],[0,0,0,0,0,0,0]],"4-1":[[255,0,2,68,0,0,0],[255,4,0,0,0,0,0],[255,4,0,0,0,0,0],[255,68,3,0,1,0,0],[0,68,0,0,0,1,4],[0,0,0,0,0,0,0]],"4-2":[[255,0,2,68,0,0,0],[255,64,0,0,0,0,0],[255,64,0,0,0,0,0],[255,68,3,0,1,0,0],[0,68,0,0,0,1,4],[0,0,0,0,0,0,0]],"4-3":[[255,0,2,68,0,0,0],[255,68,0,0,0,0,0],[255,68,3,0,1,0,0],[255,68,3,0,1,0,0],[0,68,0,0,0,1,4],[0,0,0,0,0,0,0]]},"past":{"0-0":[{"before":"","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8},{"before":"","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8},{"before":"","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8}],"0-1":[{"before":"","w":255,"a":1,"path":[[255,1,0,0],[255,1,2,0],[255,17,3,0],[0,17,0,1],[0,17,0,1],[0,17,0,1],[0,17,0,1]],"receipt":1},{"before":"","w":255,"a":2,"path":[[255,2,0,0],[255,2,2,0],[255,34,3,0],[0,34,0,2],[0,34,0,2],[0,34,0,2],[0,34,0,2]],"receipt":2},{"before":"","w":255,"a":4,"path":[[255,4,0,0],[255,4,2,0],[255,68,3,0],[0,68,0,4],[0,68,0,4],[0,68,0,4],[0,68,0,4]],"receipt":4}],"1-0":[{"before":"2","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8},{"before":"2","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8},{"before":"2","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8}],"1-1":[{"before":"2","w":255,"a":1,"path":[[255,1,0,0],[255,1,2,0],[255,17,3,0],[0,17,0,1],[0,17,0,1],[0,17,0,1],[0,17,0,1]],"receipt":1},{"before":"2","w":255,"a":2,"path":[[255,2,0,0],[255,2,2,0],[255,34,3,0],[0,34,0,2],[0,34,0,2],[0,34,0,2],[0,34,0,2]],"receipt":2},{"before":"2","w":255,"a":4,"path":[[255,4,0,0],[255,4,2,0],[255,68,3,0],[0,68,0,4],[0,68,0,4],[0,68,0,4],[0,68,0,4]],"receipt":4}],"4-0":[{"before":"2142","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8},{"before":"2142","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8},{"before":"2142","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8}],"4-1":[{"before":"2142","w":255,"a":1,"path":[[255,1,0,0],[255,1,2,0],[255,17,3,0],[0,17,0,1],[0,17,0,1],[0,17,0,1],[0,17,0,1]],"receipt":1},{"before":"2142","w":255,"a":2,"path":[[255,2,0,0],[255,2,2,0],[255,34,3,0],[0,34,0,2],[0,34,0,2],[0,34,0,2],[0,34,0,2]],"receipt":2},{"before":"2142","w":255,"a":4,"path":[[255,4,0,0],[255,4,2,0],[255,68,3,0],[0,68,0,4],[0,68,0,4],[0,68,0,4],[0,68,0,4]],"receipt":4}],"16-0":[{"before":"2142112422144212","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8},{"before":"2142112422144212","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8},{"before":"2142112422144212","w":255,"a":0,"path":[[255,0,0,0],[255,0,2,0],[255,136,3,0],[0,136,0,8],[0,136,0,8],[0,136,0,8],[0,136,0,8]],"receipt":8}],"16-1":[{"before":"2142112422144212","w":255,"a":1,"path":[[255,1,0,0],[255,1,2,0],[255,17,3,0],[0,17,0,1],[0,17,0,1],[0,17,0,1],[0,17,0,1]],"receipt":1},{"before":"2142112422144212","w":255,"a":2,"path":[[255,2,0,0],[255,2,2,0],[255,34,3,0],[0,34,0,2],[0,34,0,2],[0,34,0,2],[0,34,0,2]],"receipt":2},{"before":"2142112422144212","w":255,"a":4,"path":[[255,4,0,0],[255,4,2,0],[255,68,3,0],[0,68,0,4],[0,68,0,4],[0,68,0,4],[0,68,0,4]],"receipt":4}]}};
+const $=id=>document.getElementById(id),hex=n=>n.toString(16).toUpperCase().padStart(2,'0');
+const labels={1:'Withdrawal',2:'Data released',4:'No data by deadline',8:'Cause unknown'};
+const group=(id,fn)=>Array.from($(id).children).forEach((b,i)=>b.onclick=()=>fn(i));
+function press(id,j){Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===j))}
+group('modes',i=>{press('modes',i);$('past').hidden=i!==0;$('lab').hidden=i!==1});press('modes',0);
+let evidence=0,frame=1;
+function historyView(){
+ const n=+$('length').value,k=+$('time').value,list=data.past[n+'-'+evidence];
+ press('mark',evidence);
+ $('trail').innerHTML=n?[...list[0].before].map(c=>'<span class="chit c'+c+'" title="'+labels[c]+'">'+hex(+c*17)+'</span>').join(''):'<span class="sub">Begin with an empty archive</span>';
+ $('trail').setAttribute('aria-label',list[0].before.split('').map(c=>labels[c]).join(', ')||'No earlier receipts');
+ $('rows').innerHTML=list.map((r,i)=>{
+   const [w,a]=r.path[k];
+   return '<tr><th scope="row">'+labels[1<<i]+'</th><td class="num">'+hex(w)+' · '+hex(a)+'</td><td><b class="c'+r.receipt+'">'+labels[r.receipt]+'</b></td></tr>';
+ }).join('');
+ $('sample').textContent=['Power back','Ready to write','Signed','Sender clear','Waiting','Waiting','Still waiting'][k]+' · '+(k+1)+'/7';
+ $('summary').textContent=evidence?'One surviving bit separates all three endings.':'Three endings. One surviving record.';
+ $('explain').textContent=evidence?'The position of the new bit identifies the event. Slide through recovery to see PECAN restore its matching partner. The earlier receipts are identical.':'The earlier receipts stop just before the decision. Without a new mark, every restart sample is identical. Choose “One new bit” to give PECAN a clue.';
+}
+group('mark',i=>{evidence=i;historyView()});$('length').onchange=historyView;$('time').oninput=historyView;historyView();
+function trace(){
+ const n=+$('event').value,m=+$('cut').value;
+ const [w,a,cmd,target,ack,present,reason]=data.traces[n+'-'+m][frame];
+ const lane=(a&15)|(a>>4);
+ $('sender').textContent='W '+hex(w);$('byte').textContent='A '+hex(a);
+ Array.from($('bits').children).forEach((el,j)=>el.innerHTML=[8,4,2,1].map((bit,i)=>{
+    let lit=(a & (bit<<(j?0:4)))!==0;
+    return '<span class="digit c'+bit+(lit?' on':'')+'">'+(+lit)+'<small>'+['GAP','NONE','DATA','STOP'][i]+'</small></span>';
+ }).join(''));
+ $('why').className='c'+(lane||8);
+ $('why').textContent=lane?labels[lane]:frame===5?'Slot empty':'No persistent mark';
+ $('status').textContent=frame===1?'Power off · stored view':present?'Ready for pickup':ack?'Closure signed':frame===5?'Grant closed':'Output held';
+ press('steps',frame);
+ $('head').textContent=['Target byte '+hex(17*n),'Power fails','PECAN restarts',m?'The pair is complete':'The missing evidence is recorded','The receipt is available','The collector has it'][frame];
+ $('body').textContent=[
+ 'PECAN observed the closing event and checked that the reader went quiet. The sender still holds FF. Nothing has reached the receipt byte yet.',
+ m===0?'The interrupted write changed nothing. Any of the three events could have left this record.':m===3?'Both marks made it to memory before power disappeared. The original reason is intact.':'Only one mark reached memory. Its position identifies the reason. The sender keeps its reservation.',
+ !m?'The volatile observation is gone. With A still zero, PECAN cannot identify the closing event.':m===3?'PECAN can accept the complete pair already on file.':'PECAN sees a partial pair. It checks silence again and writes the partner in the same column.',
+ m?'The two marks agree. Only now may the sender clear its reservation.':'The two GAP marks say the cause was lost. An interrupted write is never upgraded to a definite event.',
+ 'The sender has cleared W. The private receipt survives another restart. A held collection request cannot take it.',
+ 'Collection cleared A. A new read still needs neutral controls and another grant.'][frame];
+}
+group('steps',i=>{frame=i;trace()});$('event').onchange=trace;$('cut').onchange=trace;trace();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+cold 3327 62208 1
+cleanup 2048
+check.sv:99: $finish called at 656026 (1s)

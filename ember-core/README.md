@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[**Why It Closed**](why-it-closed/README.md) · [Compare three endings](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/why-it-closed/Why-It-Closed.html) · [Replay the evidence](why-it-closed/reports.md)
+
 [**Until Heard**](until-heard/README.md) · [Interrupt the acknowledgment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/until-heard/Until-Heard.html) · [Replay the cuts](until-heard/reports.md)
 
 [**Last Call**](last-call/README.md) · [Move the withdrawal by half a tick](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/last-call/Last-Call.html) · [Check the results](last-call/reports.md)
