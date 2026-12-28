@@ -11,6 +11,7 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 ## Try it
 
 [Both Edges](both-edges/README.md) compares the rising-only reader with dual-edge replies at 1,020 and 976. [Follow the handoff](both-edges/design.md).
+
 [Pocket Guide](pocket-guide/README.md) brings both first replies below 2,048 ticks. [See how a single ROM read changes the clock](pocket-guide/design.md).
 
 [Sixteen Doors](sixteen-doors/README.md) brings both first replies below 4,096 ticks. [Count a width in twelve steps](sixteen-doors/design.md).
