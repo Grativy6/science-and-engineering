@@ -1,0 +1,29 @@
+{
+  "period_ns": 43.42194,
+  "pin": "_173_",
+  "early": {
+    "lead_ns": 1.0,
+    "slack_ns": 0.863548,
+    "worst_setup_ns": 0.863548,
+    "min_ns": 0.045231
+  },
+  "late": {
+    "lead_ns": 0.05,
+    "slack_ns": -0.086455,
+    "worst_setup_ns": -0.086455,
+    "min_ns": 0.045231
+  },
+  "lead_ns": 0.13645200000000002,
+  "pass": {
+    "lead_ns": 0.14645200000000003,
+    "slack_ns": 0.010001,
+    "worst_setup_ns": 0.010001,
+    "min_ns": 0.045231
+  },
+  "miss": {
+    "lead_ns": 0.126452,
+    "slack_ns": -0.010001,
+    "worst_setup_ns": -0.010001,
+    "min_ns": 0.045231
+  }
+}

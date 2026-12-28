@@ -1,0 +1,9 @@
+read_liberty -lib -ignore_miss_func cells.lib
+read_verilog -sv last_call.sv capture.sv
+chparam -set LAST 865 capture
+synth -flatten -top capture -noabc
+dfflibmap -liberty cells.lib
+abc -exe berkeley-abc -liberty cells.lib
+clean; check -assert
+stat -liberty cells.lib
+write_verilog -noattr -noexpr -nodec -nohex -simple-lhs mapped.v

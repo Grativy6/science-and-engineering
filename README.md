@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Last Call**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/last-call/Last-Call.html) · Can a withdrawal on the final tick stop a reply? [Compare the readers](ember-core/last-call/README.md).
+
 [**On the Wire**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/on-the-wire/On-the-Wire.html) · Do two edges still win after routing? [Inspect the wires and timing](ember-core/on-the-wire/README.md).
 
 [**Photo Finish**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/photo-finish/Photo-Finish.html) · Which clock answers first? [Compare elapsed time on both readers](ember-core/photo-finish/README.md).

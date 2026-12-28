@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Last Call](last-call/MAP.md) with two PECAN veto circuits, their controls and timing checks.
+
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [On the Wire](on-the-wire/MAP.md) with six routed readers, electrical repairs and timing checks.
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Photo Finish](photo-finish/MAP.md) with two-, four- and eight-edge timing comparisons.

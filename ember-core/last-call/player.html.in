@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Call · PECAN</title>
+<style>
+:root{--ink:#142a32;--dim:#51666a;--paper:#f8f5ed;--line:#ccd2c9;--night:#102934;--aqua:#80e1c7;--orange:#ffb278;--green:#00664e;--rust:#9b3e10}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1030px,94%);margin:auto;padding:26px 0 44px}
+h1,h2,p{margin:0}h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em;line-height:1.1;font-weight:650}h2{font-size:1.05rem}
+header,.line,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{margin-bottom:15px}.kicker,.mono{font:600 12px/1.45 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.kicker{color:var(--green);margin-bottom:5px}.lead{font-size:1.04rem;max-width:68ch;margin:8px 0 18px;color:var(--dim)}
+button,input{font:inherit;cursor:pointer}button{border-radius:9px;border:1px solid var(--line);background:transparent;color:inherit;font-size:14px;font-weight:600;padding:9px 13px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:hover{box-shadow:inset 0 0 0 1px currentColor}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d57936;outline-offset:3px}
+.group{display:flex;gap:6px;flex-wrap:wrap}
+#cases{margin:4px 0 14px}
+.scope{background:var(--night);color:#f5f4e9;border-radius:16px;padding:17px 22px 20px}
+.scope .mono{color:#abd7dd;letter-spacing:.05em}.scope b{color:var(--orange)}.scope .line{gap:6px}
+svg{width:100%;display:block;margin:8px 0 10px;font:13px ui-monospace,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--orange);margin:0;height:22px}
+.scope button{border-color:#4a6973;font-size:13px;padding:7px 11px}.scope button[aria-pressed=true]{background:var(--aqua);color:var(--night);border-color:var(--aqua)}
+#where{font-size:14px;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+article{background:#fffdf7;border:1px solid var(--line);padding:16px 19px;border-radius:13px}
+article strong{font-size:clamp(19px,3vw,30px);letter-spacing:-.035em;display:block}
+[data-result="yes"] strong{color:var(--rust)}
+[data-result="no"] strong{color:var(--green)}
+article .mono{color:var(--dim)}
+#story{padding:0 3px;font-size:17px;max-width:87ch}
+details{margin:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 2px}
+summary{cursor:pointer;font-weight:620}
+details p{max-width:87ch;margin:8px 0;color:var(--dim)}
+footer{color:var(--dim);font-size:13px}
+a{color:var(--green);text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:660px){.scope{padding:13px 10px}article{padding:11px}.cards{gap:6px}.mono,article .mono{font-size:10px}button{font-size:13px;padding:8px 9px}#cases button{flex:1 0 auto}main{padding-top:17px}.scope button{padding:7px 9px}.lead,#story{font-size:15px}header{margin-bottom:12px}}
+@media(max-width:380px){article strong{font-size:17px}.cards{grid-template-columns:1fr}article{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;align-items:center}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker">Ember Core × PECAN &nbsp; / &nbsp; Reader lab</div><h1>Last Call</h1></div>
+<div class="group" id="formats" role="group" aria-label="Reader format">
+<button>Compact · 32 bits</button><button>General · 33 bits</button>
+</div>
+</header>
+<p class="lead">Ember asks how many peaches fit on a tray. The answer is two. If permission changes while PECAN is checking, does that answer still get out?</p>
+<div id="cases" class="group" role="group" aria-label="Recorded experiment">
+<button>Permit drops</button><button>Grant renewed</button><button>Between edges</button><button>Hold a notice</button><button>No change</button>
+</div>
+<div class="scope">
+<div class="line"><span class="mono" id="heading"></span><b id="when"></b></div>
+<svg id="plot" role="img" aria-label="Clock, permission and change notice waveforms"></svg>
+<div id="scrub">
+<input id="position" aria-label="Move the permit loss by half a clock cycle" type="range" min="0" step="1">
+<div class="line"><span id="where"></span><div id="snap" class="group" role="group" aria-label="Jump to a sample">
+<button>Start</button><button>Last fall</button><button>Decision</button><button>After</button>
+</div></div>
+</div>
+</div>
+<div aria-live="polite">
+<div class="cards">
+<article id="old"><div class="mono">Original reader</div><strong></strong></article>
+<article id="fresh"><div class="mono">With stop circuit</div><strong></strong></article>
+</div>
+<p id="story"></p>
+</div>
+<details><summary>How close to the edge?</summary>
+<p id="timing"></p>
+<p>The timing check covers the stop circuit and one answer register with an ideal clock and estimated wire loads. The notice is already at the gate. Sensing the change and carrying it across a chip take additional time. A missed setup check means capture is uncertain.</p>
+</details>
+<footer><span>Compiled digital trials · <span id="trials"></span> veto tests · One read per launch</span><a href="README.md">Method and controls ↗</a></footer>
+</main>
+<script>
+const runs=__RUNS__;
+const $=id=>document.getElementById(id),buttons=id=>Array.from($(id).querySelectorAll("button"));
+let idx=0,mode=0,edge=(runs[0].reply-1)*2-1;
+function chosen(id,k){buttons(id).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===k)))}
+function mark(el,out){
+ const ok=out===2;$(el).dataset.result=ok?"yes":"no";
+ $(el).querySelector("strong").textContent=ok?"Answered · 2":"Silent";
+}
+function name(e){return (1+Math.floor(e/2))+(e%2?" ↓":" ↑")}
+function chart(D,e){
+ const box=$("plot"),w=Math.max(254,Math.round(box.getBoundingClientRect().width)),small=w<535;
+ const n=small?4:8,base=Math.max(0,Math.min(e-1,D+2-n)),pad=small?60:91;
+ const dx=(w-pad-11)/n,X=i=>pad+(i-base+.5)*dx;
+ const c="#80e1c7",a="#ffb278",light="#d7e7ec";
+ let svg="";
+ const line=(x,y,x1,y1,color,wide=1,dash="")=>svg+='<line x1="'+x+'" y1="'+y+'" x2="'+x1+'" y2="'+y1+'" stroke="'+color+'" stroke-width="'+wide+'" stroke-dasharray="'+dash+'"/>';
+ const label=(x,y,t,color=light,anchor="start",size=small?11:13)=>svg+='<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+anchor+'" font-size="'+size+'">'+t+'</text>';
+ box.setAttribute("viewBox","0 0 "+w+" 174");
+ [["Clock",51],["Permit",91],["Notice",131]].forEach(([t,y])=>label(0,y-4,t));
+ for(let i=base;i<base+n;i++){
+    const x=X(i);
+    line(x,26,x,142,i===D?c:"#3b5863",i===D?1.7:1,"3 4");
+    if(i%2===0)label(x,17,"↑ "+(i/2+1),i===D?c:light,"middle");
+    if(i===D)label(x,163,"release",c,"middle");
+    if(i===e&&mode===0)svg+='<rect x="'+(x-dx*.37)+'" y="25" width="'+dx*.74+'" height="116" rx="4" fill="#ffb278" opacity=".13"/>';
+    line(x-dx*.5,i%2?31:51,x,i%2?31:51,light,1.7);
+    line(x,31,x,51,light,1.7);
+    line(x,i%2?51:31,x+dx*.5,i%2?51:31,light,1.7);
+ }
+ const trace=(y,which,color,l,r)=>{
+    const top=y-20,h=which?top:y,low=which?y:top,A=X(base)-dx*.5,B=A+n*dx;
+    if(l===undefined){line(A,h,B,h,color,2.5);return}
+    let u=Math.max(A,X(l)),v=Math.min(B,X(r));
+    svg+='<path fill="none" stroke="'+color+'" stroke-width="2.5" d="M '+A+' '+h+' H '+u+' V '+low+' H '+v+' V '+h+' H '+B+'"/>';
+ };
+ if(mode===0)trace(91,true,a,e-.32,e+.32);
+ else if(mode===2||mode===3)trace(91,true,a,D-.78,D-.25);
+ else trace(91,true,a);
+ if(mode===3||mode===1)trace(131,false,c,D-(mode===3?.78:.32),D+.32);
+ else trace(131,false,c);
+ for(let i=base;i<base+n;i++){
+    for(let lane=0;lane<2;lane++){
+       let h=lane?((mode===1||mode===3)&&i===D):!(mode===0&&i===e);
+       svg+='<circle cx="'+X(i)+'" cy="'+(91+lane*40-(h?20:0))+'" r="3.3" fill="'+(lane?c:a)+'" stroke="#102934" stroke-width="1"/>';
+    }
+ }
+ if(base+n<=D)label(w-2,163,"Release at "+name(D)+" →",c,"end");
+ box.innerHTML=svg;
+ box.setAttribute("aria-label",$("when").textContent+". Dots show the levels at each clock edge. Decision on rise "+(D/2+1)+".");
+}
+function paint(){
+ const row=runs[idx],D=(row.reply-1)*2;
+ chosen("formats",idx);chosen("cases",mode);chosen("snap",[0,D-1,D,D+1].indexOf(edge));
+ $("position").max=D+1;$("position").value=edge;$("position").setAttribute("aria-valuetext",name(edge));
+ $("scrub").hidden=mode!==0;
+ $("heading").textContent="Decision · rise "+row.reply;
+ $("where").textContent=edge===D?"At release":edge>D?"Half a tick later":(D-edge)/2+" ticks before release";
+ $("when").textContent=[(edge%2?"Fall ":"Rise ")+(1+Math.floor(edge/2)),"New grant, same rights","Brief loss, no record","Revision held to release","Permission stays high"][mode];
+ let orig=row.first,g=row.guard;
+ const key=["raw","renew","gap","reported","clean"][mode];
+ const value=x=>mode?x[key]:edge>D?x.after:(x.raw[edge]==="1"?2:-1);
+ mark("old",value(orig));mark("fresh",value(g));
+ let why;
+ if(mode===0){
+    if(edge>D)why="The answer has already left. A later change can only affect future work.";
+    else if(edge===D)why="Both readers check the permission at release. The new circuit also sees a fresh veto even when its stored flags are still clear.";
+    else if(value(orig)===-1)why="The original reader also checks this rising edge during confirmation or review. Both suppress the answer.";
+    else why="The permit comes back before the original reader needs it. Last Call remembers the interruption and retires this attempt.";
+ }else why=["","The permission bits stay identical. A revision arrives on the decision edge. Only the new reader receives that notice, and it wins immediately.","The permit disappears and returns between the dots. Both readers miss it. A faster reader alone cannot guarantee that every event was recorded.","Same brief loss. This time the source keeps a notice high until PECAN samples it. The notice can only cancel the pending answer.","Both readers answer on the original tick. The new guard cannot produce a reply by itself."][mode];
+ $("story").textContent=why;
+ $("timing").textContent="For this isolated "+row.bits+"-bit reader test, the rising veto needs about "+row.lead.toFixed(0)+" ps of lead time at the guard input. At 1 ns the modeled setup check passes. At 50 ps it misses.";
+ $("trials").textContent=row.guard.swept.toLocaleString("en-US");
+ chart(D,mode===0?edge:D);
+}
+buttons("formats").forEach((b,i)=>b.onclick=()=>{const delta=(runs[idx].reply-1)*2-edge;idx=i;edge=Math.max(0,2*(runs[i].reply-1)-delta);paint()});
+buttons("cases").forEach((b,i)=>b.onclick=()=>{mode=i;paint()});
+buttons("snap").forEach((b,i)=>b.onclick=()=>{const D=(runs[idx].reply-1)*2;edge=[0,D-1,D,D+1][i];paint()});
+$("position").oninput=()=>{edge=Number($("position").value);paint()};
+window.addEventListener("resize",paint);paint();
+</script>
+</body>
+</html>

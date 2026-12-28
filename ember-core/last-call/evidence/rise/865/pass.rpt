@@ -1,0 +1,46 @@
+CHECKS
+PATH
+Startpoint: current_veto (input port clocked by I)
+Endpoint: _173_ (rising edge-triggered flip-flop clocked by I)
+Path Group: I
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+  21.710970   21.710970   clock I (fall edge)
+   0.000000   21.710970   clock network delay (ideal)
+  21.564518   43.275486 ^ input external delay
+   0.000000   43.275486 ^ current_veto (in)
+   0.017231   43.292717 v _124_/ZN (NOR3_X1)
+   0.035737   43.328453 v _171_/ZN (AND4_X1)
+   0.000007   43.328461 v _173_/D (DFFR_X1)
+              43.328461   data arrival time
+
+  43.421940   43.421940   clock I (rise edge)
+   0.000000   43.421940   clock network delay (ideal)
+  -0.050000   43.371937   clock uncertainty
+   0.000000   43.371937   clock reconvergence pessimism
+              43.371937 ^ _173_/CK (DFFR_X1)
+  -0.033478   43.338463   library setup time
+              43.338463   data required time
+-----------------------------------------------------------------
+              43.338463   data required time
+             -43.328461   data arrival time
+-----------------------------------------------------------------
+               0.010001   slack (MET)
+
+
+GENERAL
+Startpoint                           Endpoint                                   Slack
+------------------------------------------------------------------------------------
+
+current_veto (input)                 _173_/D (DFFR_X1)                       0.010001
+
+Startpoint                           Endpoint                                   Slack
+------------------------------------------------------------------------------------
+
+_182_/QN (DFFR_X1)                   _182_/D (DFFR_X1)                       0.045231
+
+ELECTRICAL
+DONE
+Saving command history

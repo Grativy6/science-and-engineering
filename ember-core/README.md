@@ -10,6 +10,8 @@ Open either HTML file locally. No installation is needed to play. The full ZIP i
 
 ## Try it
 
+[**Last Call**](last-call/README.md) · [Move the withdrawal by half a tick](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/last-call/Last-Call.html) · [Check the results](last-call/reports.md)
+
 [**On the Wire**](on-the-wire/README.md) · [Explore six routed layouts](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/on-the-wire/On-the-Wire.html) · [Check the measurements](on-the-wire/reports.md)
 
 [**Photo Finish**](photo-finish/README.md) · [Replay the race](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/photo-finish/Photo-Finish.html) · [Reproduce the measurements](photo-finish/reports.md)
