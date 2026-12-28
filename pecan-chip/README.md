@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**Against the Clock**](../ember-core/against-the-clock/README.md) · [Try the timing lab](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/against-the-clock/Against-the-Clock.html) · [Reports](../ember-core/against-the-clock/reports.md)
+
 [**Quarter Turn**](../ember-core/quarter-turn/README.md) · [Try the clock controls](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/quarter-turn/Quarter-Turn.html) · [Arithmetic and timing](../ember-core/quarter-turn/design.md)
 
 [**Both Edges**](../ember-core/both-edges/README.md) · [Try the clocks](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/both-edges/Both-Edges.html) · [Timing and temporary storage](../ember-core/both-edges/design.md)

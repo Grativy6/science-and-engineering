@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Against the Clock**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/against-the-clock/Against-the-Clock.html) · Fewer periods can still take more time. [Compare four mapped PECAN readers](ember-core/against-the-clock/README.md)
+
 [**Quarter Turn**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/quarter-turn/Quarter-Turn.html) · A quarter period between clocks. [Compare both builds and their shared deadline](ember-core/quarter-turn/README.md)
 
 [**Both Edges**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/both-edges/Both-Edges.html) · One lane on both edges of a clock. [Compare elapsed periods and work](ember-core/both-edges/README.md)

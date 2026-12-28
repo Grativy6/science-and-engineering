@@ -6,6 +6,8 @@
 
 ## Routes
 
+27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Against the Clock](../ember-core/against-the-clock/MAP.md) with standard-cell timing estimates and checks for all four Quarter Turn designs.
+
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Quarter Turn](../ember-core/quarter-turn/MAP.md) with a shared deadline for scanning and recovery, two clocks and their delay controls.
 
 27 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Both Edges](../ember-core/both-edges/MAP.md) with rising-only and dual-edge schedules, divider comparisons and storage checks.

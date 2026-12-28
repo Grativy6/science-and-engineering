@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Against the Clock · PECAN</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f1e6;--paper:#fffdf6;--ink:#192e2b;--pine:#12463f;--muted:#50635d;--rule:#d9d9c9;--gold:#f7c15b;--rust:#993a27;--font:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,94%);margin:auto}
+header,footer,.flex,.head,.key,nav,.track,.row,.numbers,.labels{display:flex;align-items:center}
+header,footer,.flex,.head,.key,.labels{justify-content:space-between;gap:12px}
+header{padding:23px 0 17px}
+footer{font-size:14px;padding:20px 0 36px;color:var(--muted)}
+b,strong{font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:normal;line-height:1.11;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.55vw,62px)}
+h2{font-size:clamp(27px,3.05vw,39px)}
+h3{font-size:24px}
+small,.hint,.result em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.label,header strong,.badge{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header strong{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--pine)}
+header .label{color:var(--muted)}
+button,select{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:inherit;border:0;background:none}
+nav{background:#ebe9dc;border:1px solid #d9d7c5;border-radius:12px;padding:4px;gap:3px}
+nav button{border-radius:8px;padding:10px 17px;white-space:nowrap}
+button:hover{background:#e2dac0}
+button[aria-pressed=true]{background:var(--pine);color:#fffdf3;box-shadow:0 2px 4px #05221c1f}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce621e;outline-offset:4px}
+.hero{position:relative;isolation:isolate;background:#123f42;border-radius:23px;padding:27px 34px;color:#fffaf0;overflow:hidden}
+.hero .label{color:#eec984}
+.hero nav{background:#092f29;border-color:#618177;color:#f8fcf2}
+.hero button:hover{background:#276557}
+.hero button[aria-pressed=true]{background:var(--gold);color:#193831}
+.hero h1{margin:5px 0 10px}
+.hero p,.hero small{color:#d2e5d7}
+.hero p{font-size:16px}
+.sun{width:216px;position:absolute;z-index:-1;top:-37px;right:26%;opacity:.15}
+.numbers{margin:22px 0 0;padding-top:17px;border-top:1px solid #62847b}
+.numbers>div{flex:1;padding:0 0 0 4%;border-left:1px solid #62847b}
+.numbers>div:first-child{padding-left:0;border:none}
+.numbers b{display:block;font-size:clamp(29px,3.3vw,46px);font-family:var(--font);line-height:1.15;font-weight:400}
+.numbers div:nth-child(2) b,.numbers div:nth-child(4) b{color:#ffd37a}
+.sheet{background:var(--paper);padding:26px 33px;border-radius:22px;border:1px solid var(--rule);margin-top:19px;box-shadow:0 4px 10px #523a1504}
+.sheet .label{color:var(--rust);margin-bottom:5px}
+.sheet p{color:var(--muted);max-width:79ch;margin:10px 0}
+.head{flex-wrap:wrap}
+.badge{color:var(--pine);background:#e2eee1;display:inline-block;border-radius:7px;padding:6px 9px}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:16px 0}
+.row,.stats,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card{min-width:0;padding:18px;background:#eef1e7;border-radius:15px;border:1px solid #dee3d3}
+.card:nth-child(2){background:#faf0dc;border-color:#f0dfbc}
+.card p,details p{font-size:15px!important}
+.card h3{font-size:25px}
+.sub{font:600 14px/1.4 var(--mono);color:#435954}
+.measure{font:normal 40px/1.2 var(--font)}
+.slot{background:#dbe2d5;overflow:hidden;border-radius:5px;height:16px;margin:10px 0 7px}
+.slot span{display:block;height:100%;background:#286d5c}
+.card:nth-child(2) .slot{background:#efdfbf}
+.card:nth-child(2) .slot span{background:#c16d36}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.chips button{border:1px solid #dadac9;border-radius:8px;padding:9px 13px}
+.chips button[aria-pressed=true]{background:var(--pine)}
+.footnote{font-size:14px!important}
+.note{padding:13px 16px;background:#f9f0d9;border-left:4px solid #db9f36;border-radius:3px 10px 10px 3px;font-size:15px;line-height:1.55;margin:14px 0 0}
+.controls{display:grid;grid-template-columns:1.14fr 1fr;gap:21px;margin-top:20px;align-items:center}
+.wave{background:#123d39;color:#eaf4e6;border-radius:15px;padding:17px}
+.wave .label{color:#f9cf79}
+.wave small{color:#d1e0d2}
+#wave{display:block;width:100%}
+input[type=range]{width:100%;accent-color:var(--pine);margin:20px 0 10px}
+.ticks{display:flex;justify-content:space-between;font:13px var(--mono)}
+.status{display:inline-block;border-radius:6px;padding:5px 9px;font:600 13px var(--mono);color:#215143;background:#dbeadb}
+.status.bad{background:#fbded2;color:#8d3624}
+.engine{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.engine div{padding:16px;border-top:1px solid #dcdacc}
+.engine p{margin:4px 0}
+.mono{font-size:14px;font-family:var(--mono);overflow-wrap:anywhere}
+details{border-top:1px solid #d7d6c7;padding-top:13px;margin-top:17px}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:980px){.hero .flex{align-items:flex-start;flex-direction:column}.sun{right:0}.sheet{padding:22px}.pair{gap:12px}.card{padding:15px}}
+@media(max-width:740px){
+ header{padding:14px 3px}footer{align-items:start;flex-direction:column}.hero,.sheet{padding:19px}.sheet{margin-top:13px}
+ .head nav{width:100%}nav button{padding:10px 10px;flex:1}.pair,.controls,.engine{grid-template-columns:1fr}
+ .numbers{flex-wrap:wrap;row-gap:14px;margin-top:14px;padding-top:13px}
+ .numbers>div{flex:0 0 50%}.numbers>div:nth-child(3){padding-left:0;border:none}
+ .numbers b{font-size:31px}.metric{font-size:32px}.line{gap:6px}.chips button{padding:8px 10px}
+}
+@media(max-width:445px){
+ header strong{font-size:11px}header .label{font-size:10px;text-align:right}
+ main,header,footer{width:96%}.hero,.sheet{padding:17px 14px;border-radius:16px}.numbers small{font-size:13px}
+ nav button{font-size:13px;padding:9px 7px}.label{font-size:11px}.card{padding:13px}.sub{font-size:13px}.chips{gap:6px}.chips button{font-size:13px;padding:8px}
+ .numbers b{font-size:26px}.measure{font-size:34px}.engine div{padding:13px 2px}
+}
+</style></head><body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#15463d" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h24M1 13h24M1 19h24M7 1v24M13 1v24M19 1v24"/><rect x="4" y="4" width="18" height="18" rx="4" fill="#f7c15b"/><ellipse cx="13" cy="13" rx="3.6" ry="6.2" transform="rotate(24 13 13)" fill="#15463d"/></g></svg>PECAN / Ember Core</strong><span class="label">Quarter Turn · 192 B</span></header>
+<main>
+<section class="hero">
+<svg class="sun" viewBox="-100 -100 200 200" aria-hidden="true" fill="#ffcf67" id="flower"></svg>
+<div class="flex">
+<div><div class="label">Pre-layout estimate &nbsp; / &nbsp; Nangate45 typical</div>
+<h1>Against the Clock</h1><p>Fewer ticks can still take more time. Compare the first reply from the same lane.</p></div>
+<nav id="format" aria-label="Reader format"><button>Compact · 32</button><button>General · 33</button></nav>
+</div>
+<div class="numbers" aria-live="polite">
+<div><small>Two-edge clock</small><b id="a"></b></div>
+<div><small>Two-edge reply</small><b id="at"></b></div>
+<div><small>Four-phase clock</small><b id="b"></b></div>
+<div><small>Four-phase reply</small><b id="bt"></b></div>
+</div></section>
+<section class="sheet">
+<div class="head"><div><div class="label">01 &nbsp; / &nbsp; Same starting line</div><h2>Which one answers first?</h2></div>
+<nav id="loads" aria-label="Estimated wire loads"><button>Wire-load model</button><button>Pin loads only</button></nav></div>
+<p>The clock rate is the estimated setup limit for each mapped reader. The time runs from the launch rise to the first approved reply. There is one fewer elapsed period than the reply tick.</p>
+<div class="pair" id="race"></div>
+<div id="gap" class="note"></div>
+<p class="footnote">OpenSTA timing against research cells at 1.10 V, 25 °C, with 50 ps of clock uncertainty. The clock trees are ideal. Pin-only removes the library’s estimated wiring loads. Neither view measures a physical chip.</p>
+</section>
+<section class="sheet">
+<div class="head"><div><div class="label">02 &nbsp; / &nbsp; Try a clock</div><h2>How much time does one step get?</h2></div>
+<nav id="which" aria-label="Reader clocking"><button>Two edges</button><button>Four phases</button></nav></div>
+<p>Move the primary clock speed. A step gets half a period on two edges and a quarter period with four phases. The slowest path must settle inside that window.</p>
+<div class="controls">
+<div class="wave"><div class="label">One primary period</div>
+<svg id="wave" viewBox="0 0 440 148" role="img" aria-label="Primary clock with the limiting edge interval highlighted"></svg>
+<small id="path"></small></div>
+<div>
+<div class="line"><label for="freq" class="measure" id="rate"></label><span class="status" id="state"></span></div>
+<input type="range" min="200" max="1600" value="1000" step="1" id="freq" aria-label="Primary clock in MHz">
+<div class="ticks"><span>2 MHz</span><span>16 MHz</span></div>
+<div class="chips"><button id="trial">Test clock</button><button id="below">1% longer period</button><button id="above">1% shorter</button></div>
+<div role="status" id="room"></div>
+</div></div>
+<div class="note" id="bracket"></div>
+<details><summary>Trace the limiting path</summary><p class="mono" id="pins"></p><p id="explain"></p></details>
+</section>
+<section class="sheet">
+<div class="label">03 &nbsp; / &nbsp; Short paths count too</div><h2>The reset that arrived too soon</h2>
+<p>At the test clock, the logic had time to finish. The permission gate still failed a separate check on when its reset could safely release. Slowing the clock alone would leave that same-edge problem in place.</p>
+<div class="engine"><div><span class="sub">Before the last change</span><p class="measure" id="before"></p><small>Reset removal slack, with uncertainty</small></div>
+<div><span class="sub">After the last change</span><p class="measure" id="after"></p><small>Worst remaining minimum-delay slack</small></div></div>
+<div id="fix" class="note"></div>
+<details><summary>What this estimate can tell us</summary>
+<p>The original RTL was synthesized and mapped in Yosys and ABC. Fanout buffers and delay buffers were added to the timing netlists. The reported MHz is a model-based estimate for this specific implementation. The library is for research. A device target, routing, clock distribution, environmental corners and hardware testing would be needed to specify an operating frequency.</p>
+<p>All speeds refer to the PECAN reader and its permission gate. They exclude model inference, storage startup and the time to stabilize physical clocks.</p></details>
+</section>
+</main><footer><span>Hearthline Engineering · PECAN</span><span>Pre-layout timing lab &nbsp; / &nbsp; 27 Dec 2026</span></footer>
+<script>
+const data=[{"bits":32,"events":2,"cells":592295,"flops":5246,"tests":59,"periods":951,"reply":952,"ready":943,"steps":1882,"model":{"ns":82.226584,"mhz":12.161517010119258,"us":78.197481384},"pins":{"ns":76.629752,"mhz":13.049761664372868,"us":72.874894152},"pinphase":"Irise to Ifall","pinfraction":0.5,"pin_segment":38.314876,"phase":"Irise to Ifall","start":"decoder.cell_winner.rising [252]","end":"decoder.cell_quot.falling [31]","fraction":0.5,"segment_ns":41.113292,"guard_min":-0.023704,"margin_min":0.03517,"raw_min":-0.262119,"workpoint":100.0,"margin_setup":8.886708,"test_slacks":[[83.04885,0.411134,0.03517],[81.404318,-0.411131,0.03517]],"raw_slew":178,"repairs":53,"pairs":4},{"bits":32,"events":4,"cells":634610,"flops":10272,"tests":59,"periods":481,"reply":482,"ready":473,"steps":1882,"model":{"ns":164.262824,"mhz":6.08780474880914,"us":79.01041834399999},"pins":{"ns":153.49020000000002,"mhz":6.5150739265438435,"us":73.8287862},"pinphase":"Ifall to Qfall","pinfraction":0.25,"pin_segment":38.372550000000004,"phase":"Ifall to Qfall","start":"scanner.tail.cell_f.c [5]","end":"scanner.tail.cell_mask.d [23]","fraction":0.25,"segment_ns":41.065706,"guard_min":-0.023704,"margin_min":0.03517,"raw_min":-0.262119,"workpoint":200.0,"margin_setup":8.934294,"test_slacks":[[165.905452,0.41058,0.03517],[162.620196,-0.410751,0.03517]],"raw_slew":222,"repairs":61,"pairs":16},{"bits":33,"events":2,"cells":301630,"flops":3970,"tests":60,"periods":943,"reply":944,"ready":935,"steps":1866,"model":{"ns":80.486628,"mhz":12.42442409191251,"us":75.898890204},"pins":{"ns":76.30892,"mhz":13.104627873124137,"us":71.95931156},"pinphase":"Irise to Ifall","pinfraction":0.5,"pin_segment":38.15446,"phase":"Irise to Ifall","start":"scanner.tail.cell_f.rising [6]","end":"scanner.tail.cell_mask.falling [7]","fraction":0.5,"segment_ns":40.243314,"guard_min":-0.0237,"margin_min":0.041465,"raw_min":-0.264237,"workpoint":100.0,"margin_setup":9.756686,"test_slacks":[[81.291494,0.402434,0.041465],[79.681762,-0.40243,0.041465]],"raw_slew":142,"repairs":45,"pairs":4},{"bits":33,"events":4,"cells":332688,"flops":7714,"tests":60,"periods":477,"reply":478,"ready":469,"steps":1866,"model":{"ns":162.649608,"mhz":6.148185736789479,"us":77.58386301600001},"pins":{"ns":153.666588,"mhz":6.507595522326558,"us":73.298962476},"pinphase":"Ifall to Qfall","pinfraction":0.25,"pin_segment":38.416647,"phase":"Ifall to Qfall","start":"scanner.tail.cell_f.c [1]","end":"scanner.tail.cell_mask.d [6]","fraction":0.25,"segment_ns":40.662402,"guard_min":-0.0237,"margin_min":0.041465,"raw_min":-0.264237,"workpoint":200.0,"margin_setup":9.337598,"test_slacks":[[164.276104,0.406089,0.041465],[161.023112,-0.407155,0.041465]],"raw_slew":142,"repairs":45,"pairs":16}];
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),range=n=>Array.from({length:n},(_,i)=>i);
+const put=(id,x)=>$(id).textContent=x;
+let format=0,rate=0,key='model';
+$('flower').innerHTML=range(16).map(i=>'<ellipse cy="-63" rx="10" ry="33" transform="rotate('+i*22.5+')"/>').join('')+range(90).map(i=>'<circle cx="'+Math.sqrt(i)*3+'" r="1.9" transform="rotate('+i*137.508+')"/>').join('');
+function group(id,pick){
+  const bs=Array.from($(id).querySelectorAll('button'));
+  function mark(i){bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+  bs.forEach((b,i)=>b.onclick=()=>{mark(i);pick(i)});
+  mark(0);
+}
+function selected(){return data[2*format+rate]}
+function wave(){
+ const v=selected(),tag=key==='model'?v.phase:v.pinphase;
+ const point=tag.split(' to ')[0],shifts={Irise:0,Ifall:2,Qrise:1,Qfall:3};
+ const x=28+98*shifts[point],w=392*(key==='model'?v.fraction:v.pinfraction);
+ $('wave').innerHTML='<rect x="'+x+'" y="6" width="'+w+'" height="130" rx="7" fill="#35655c"/>'+
+ [0,1,2,3,4].map(i=>'<path d="M'+(28+98*i)+' 6v129" stroke="#86a79c" stroke-width="1" stroke-dasharray="3 5"/>').join('')+
+ '<g fill="none" stroke-width="4" stroke-linejoin="round"><path d="M12 59H28V24H224V59H420V24h15" stroke="#91e1bc"/>'+
+ (rate?'<path d="M12 122H126V87H322V122H433" stroke="#efad69"/>':'<path d="M12 104H433" stroke-width="1.5" stroke="#7fa7a2"/>')+
+ '</g><g font-family="monospace" font-size="16" fill="#eefff2"><text x="5" y="20">I</text><text x="5" y="86">'+(rate?'Q':'')+'</text></g>'+
+ '<path d="M'+x+' 72h'+w+'" stroke-width="3" stroke="#ffd67f"/><circle cx="'+x+'" cy="72" r="5" fill="#ffd67f"/><circle cx="'+(x+w)+'" cy="72" r="5" fill="#ffd67f"/>';
+ put('path',tag.replaceAll('rise',' ↑').replaceAll('fall',' ↓')+' · '+(rate?'quarter':'half')+' a period for the limiting path');
+}
+function update(){
+ const v=selected(),m=v[key],f=+$('freq').value/100;
+ const gap=key==='model'?v.fraction:v.pinfraction;
+ const available=1000/f*gap,required=m.ns*gap,slack=available-required;
+ put('rate',f.toFixed(2)+' MHz');
+ $('freq').setAttribute('aria-valuetext',f.toFixed(2)+' MHz');
+ $('state').classList.toggle('bad',slack<0);put('state',slack<0?'Short on time':'Fits setup');
+ put('room','This window gives '+available.toFixed(2)+' ns for a path needing '+required.toFixed(2)+' ns. '+(slack<0?'The signal is '+(-slack).toFixed(2)+' ns late. A correct reply is no longer assured.':slack.toFixed(2)+' ns remains. Estimated reply in '+(v.periods/f).toFixed(2)+' µs.'));
+}
+function setFreq(f){$('freq').value=Math.round(f*100);update()}
+function cards(){
+ const a=data.slice(2*format,2*format+2);
+ for(let i=0;i<2;i++){
+  const k=i?'b':'a';
+  put(k,a[i][key].mhz.toFixed(2)+' MHz');put(k+'t',a[i][key].us.toFixed(2)+' µs');
+ }
+ $('race').innerHTML=a.map((d,i)=>'<div class="card"><div class="line"><h3>'+(i?'Four phases':'Two edges')+'</h3><span class="sub">'+fmt(d.reply)+' ticks</span></div><div class="measure">'+d[key].us.toFixed(2)+' µs</div><div class="slot"><span style="width:'+d[key].us+'%"></span></div><span class="sub">'+d.periods+' periods × '+d[key].ns.toFixed(2)+' ns</span><p>'+fmt(d.steps)+' private steps. '+(i?'Four work opportunities per period require a second, phase-shifted clock.':'The single clock advances private work on both edges.')+'</p></div>').join('');
+ const delta=a[1][key].us-a[0][key].us;
+ put('gap','The two-edge reader finishes '+delta.toFixed(2)+' µs earlier here. Four phases would need '+(a[1].periods/a[0][key].us).toFixed(2)+' MHz to tie. That is '+(100*delta/a[0][key].us).toFixed(1)+'% above its estimated limit. A layout change could reverse a gap this small.');
+}
+function detail(){
+ const v=selected(),m=v[key];
+ wave();setFreq(1000/v.workpoint);
+ put('before',(v.guard_min*1000).toFixed(1)+' ps');put('after','+'+(v.margin_min*1000).toFixed(1)+' ps');
+ put('fix','In the wire-load run at '+(1000/v.workpoint)+' MHz, the mapping needed '+v.repairs+' added buffers. The final six delayed the release of the internal reset tree. The buffered gates reproduced all '+v.tests+' expected replies in zero-delay checks.');
+ put('pins',v.start+' → '+v.end);
+ put('explain','The register names above are from the wire-load run. '+(v.start.includes('cell_winner')?'A packet field in the decoder feeds the next quotient value.':'The crate scanner’s phase value feeds its next capacity mask.')+' These are endpoints of the longest timed path. Other paths have similar delays.');
+ put('bracket',key==='model'?'Fresh timing passes at 1% longer and shorter periods gave '+v.test_slacks[0][1].toFixed(3)+' ns and '+v.test_slacks[1][1].toFixed(3)+' ns of setup slack. The slider interpolates from the edge delays and rounds to 0.01 MHz.':'Pin-only timing keeps the same cells and output loads and removes the library wire estimate. Its clock limit is calculated from the worst edge pair. The ±1% checks were run with wire loads.');
+}
+group('format',i=>{format=i;cards();detail()});
+group('loads',i=>{key=i?'pins':'model';cards();detail()});
+group('which',i=>{rate=i;detail()});
+$('freq').oninput=update;
+$('trial').onclick=()=>setFreq(1000/selected().workpoint);
+$('below').onclick=()=>setFreq(selected()[key].mhz/1.01);
+$('above').onclick=()=>setFreq(selected()[key].mhz/.99);
+cards();detail();
+</script></body></html>

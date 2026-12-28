@@ -1,0 +1,198 @@
+[
+ {
+  "bits": 32,
+  "events": 2,
+  "cells": 592295,
+  "flops": 5246,
+  "tests": 59,
+  "periods": 951,
+  "reply": 952,
+  "ready": 943,
+  "steps": 1882,
+  "model": {
+   "ns": 82.226584,
+   "mhz": 12.161517010119258,
+   "us": 78.197481384
+  },
+  "pins": {
+   "ns": 76.629752,
+   "mhz": 13.049761664372868,
+   "us": 72.874894152
+  },
+  "pinphase": "Irise to Ifall",
+  "pinfraction": 0.5,
+  "pin_segment": 38.314876,
+  "phase": "Irise to Ifall",
+  "start": "decoder.cell_winner.rising [252]",
+  "end": "decoder.cell_quot.falling [31]",
+  "fraction": 0.5,
+  "segment_ns": 41.113292,
+  "guard_min": -0.023704,
+  "margin_min": 0.03517,
+  "raw_min": -0.262119,
+  "workpoint": 100.0,
+  "margin_setup": 8.886708,
+  "test_slacks": [
+   [
+    83.04885,
+    0.411134,
+    0.03517
+   ],
+   [
+    81.404318,
+    -0.411131,
+    0.03517
+   ]
+  ],
+  "raw_slew": 178,
+  "repairs": 53,
+  "pairs": 4
+ },
+ {
+  "bits": 32,
+  "events": 4,
+  "cells": 634610,
+  "flops": 10272,
+  "tests": 59,
+  "periods": 481,
+  "reply": 482,
+  "ready": 473,
+  "steps": 1882,
+  "model": {
+   "ns": 164.262824,
+   "mhz": 6.08780474880914,
+   "us": 79.01041834399999
+  },
+  "pins": {
+   "ns": 153.49020000000002,
+   "mhz": 6.5150739265438435,
+   "us": 73.8287862
+  },
+  "pinphase": "Ifall to Qfall",
+  "pinfraction": 0.25,
+  "pin_segment": 38.372550000000004,
+  "phase": "Ifall to Qfall",
+  "start": "scanner.tail.cell_f.c [5]",
+  "end": "scanner.tail.cell_mask.d [23]",
+  "fraction": 0.25,
+  "segment_ns": 41.065706,
+  "guard_min": -0.023704,
+  "margin_min": 0.03517,
+  "raw_min": -0.262119,
+  "workpoint": 200.0,
+  "margin_setup": 8.934294,
+  "test_slacks": [
+   [
+    165.905452,
+    0.41058,
+    0.03517
+   ],
+   [
+    162.620196,
+    -0.410751,
+    0.03517
+   ]
+  ],
+  "raw_slew": 222,
+  "repairs": 61,
+  "pairs": 16
+ },
+ {
+  "bits": 33,
+  "events": 2,
+  "cells": 301630,
+  "flops": 3970,
+  "tests": 60,
+  "periods": 943,
+  "reply": 944,
+  "ready": 935,
+  "steps": 1866,
+  "model": {
+   "ns": 80.486628,
+   "mhz": 12.42442409191251,
+   "us": 75.898890204
+  },
+  "pins": {
+   "ns": 76.30892,
+   "mhz": 13.104627873124137,
+   "us": 71.95931156
+  },
+  "pinphase": "Irise to Ifall",
+  "pinfraction": 0.5,
+  "pin_segment": 38.15446,
+  "phase": "Irise to Ifall",
+  "start": "scanner.tail.cell_f.rising [6]",
+  "end": "scanner.tail.cell_mask.falling [7]",
+  "fraction": 0.5,
+  "segment_ns": 40.243314,
+  "guard_min": -0.0237,
+  "margin_min": 0.041465,
+  "raw_min": -0.264237,
+  "workpoint": 100.0,
+  "margin_setup": 9.756686,
+  "test_slacks": [
+   [
+    81.291494,
+    0.402434,
+    0.041465
+   ],
+   [
+    79.681762,
+    -0.40243,
+    0.041465
+   ]
+  ],
+  "raw_slew": 142,
+  "repairs": 45,
+  "pairs": 4
+ },
+ {
+  "bits": 33,
+  "events": 4,
+  "cells": 332688,
+  "flops": 7714,
+  "tests": 60,
+  "periods": 477,
+  "reply": 478,
+  "ready": 469,
+  "steps": 1866,
+  "model": {
+   "ns": 162.649608,
+   "mhz": 6.148185736789479,
+   "us": 77.58386301600001
+  },
+  "pins": {
+   "ns": 153.666588,
+   "mhz": 6.507595522326558,
+   "us": 73.298962476
+  },
+  "pinphase": "Ifall to Qfall",
+  "pinfraction": 0.25,
+  "pin_segment": 38.416647,
+  "phase": "Ifall to Qfall",
+  "start": "scanner.tail.cell_f.c [1]",
+  "end": "scanner.tail.cell_mask.d [6]",
+  "fraction": 0.25,
+  "segment_ns": 40.662402,
+  "guard_min": -0.0237,
+  "margin_min": 0.041465,
+  "raw_min": -0.264237,
+  "workpoint": 200.0,
+  "margin_setup": 9.337598,
+  "test_slacks": [
+   [
+    164.276104,
+    0.406089,
+    0.041465
+   ],
+   [
+    161.023112,
+    -0.407155,
+    0.041465
+   ]
+  ],
+  "raw_slew": 142,
+  "repairs": 45,
+  "pairs": 16
+ }
+]

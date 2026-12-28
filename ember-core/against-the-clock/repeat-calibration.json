@@ -1,0 +1,209 @@
+[
+ {
+  "period": 10.0,
+  "rate": 4,
+  "model": "library",
+  "banks": {
+   "I": [
+    1,
+    1
+   ],
+   "Q": [
+    1,
+    1
+   ]
+  },
+  "paths": [
+   {
+    "start": "ii/Q",
+    "end": "qq/D",
+    "slack": 2.378366,
+    "launch": "Irise",
+    "capture": "Qrise",
+    "fraction": 0.25,
+    "delay": 0.1216339999999998,
+    "required": 0.4865359999999992
+   },
+   {
+    "start": "ib/Q",
+    "end": "qb/D",
+    "slack": 2.378366,
+    "launch": "Ifall",
+    "capture": "Qfall",
+    "fraction": 0.25,
+    "delay": 0.1216339999999998,
+    "required": 0.4865359999999992
+   },
+   {
+    "start": "qq/Q",
+    "end": "ib/D",
+    "slack": 2.378366,
+    "launch": "Qrise",
+    "capture": "Ifall",
+    "fraction": 0.25,
+    "delay": 0.1216339999999998,
+    "required": 0.4865359999999992
+   },
+   {
+    "start": "qb/Q",
+    "end": "ii/D",
+    "slack": 2.374949,
+    "launch": "Qfall",
+    "capture": "Irise",
+    "fraction": 0.25,
+    "delay": 0.12505100000000002,
+    "required": 0.5002040000000001
+   }
+  ],
+  "required": 0.5002040000000001,
+  "max": {
+   "start": "qb/Q",
+   "end": "ii/D",
+   "slack": 2.374949
+  },
+  "min": {
+   "start": "qq/Q",
+   "end": "ib/D",
+   "slack": 7.580473
+  },
+  "warnings": 0
+ },
+ {
+  "period": 0.52,
+  "rate": 4,
+  "model": "library",
+  "banks": {
+   "I": [
+    1,
+    1
+   ],
+   "Q": [
+    1,
+    1
+   ]
+  },
+  "paths": [
+   {
+    "start": "ii/Q",
+    "end": "qq/D",
+    "slack": 0.008366,
+    "launch": "Irise",
+    "capture": "Qrise",
+    "fraction": 0.25,
+    "delay": 0.121634,
+    "required": 0.486536
+   },
+   {
+    "start": "ib/Q",
+    "end": "qb/D",
+    "slack": 0.008366,
+    "launch": "Ifall",
+    "capture": "Qfall",
+    "fraction": 0.25,
+    "delay": 0.121634,
+    "required": 0.486536
+   },
+   {
+    "start": "qq/Q",
+    "end": "ib/D",
+    "slack": 0.008366,
+    "launch": "Qrise",
+    "capture": "Ifall",
+    "fraction": 0.25,
+    "delay": 0.121634,
+    "required": 0.486536
+   },
+   {
+    "start": "qb/Q",
+    "end": "ii/D",
+    "slack": 0.00495,
+    "launch": "Qfall",
+    "capture": "Irise",
+    "fraction": 0.25,
+    "delay": 0.12505,
+    "required": 0.5002
+   }
+  ],
+  "required": 0.5002,
+  "max": {
+   "start": "qb/Q",
+   "end": "ii/D",
+   "slack": 0.00495
+  },
+  "min": {
+   "start": "qq/Q",
+   "end": "ib/D",
+   "slack": 0.470473
+  },
+  "warnings": 0
+ },
+ {
+  "period": 0.48,
+  "rate": 4,
+  "model": "library",
+  "banks": {
+   "I": [
+    1,
+    1
+   ],
+   "Q": [
+    1,
+    1
+   ]
+  },
+  "paths": [
+   {
+    "start": "ii/Q",
+    "end": "qq/D",
+    "slack": -0.001634,
+    "launch": "Irise",
+    "capture": "Qrise",
+    "fraction": 0.25,
+    "delay": 0.12163399999999999,
+    "required": 0.48653599999999997
+   },
+   {
+    "start": "ib/Q",
+    "end": "qb/D",
+    "slack": -0.001634,
+    "launch": "Ifall",
+    "capture": "Qfall",
+    "fraction": 0.25,
+    "delay": 0.12163399999999999,
+    "required": 0.48653599999999997
+   },
+   {
+    "start": "qq/Q",
+    "end": "ib/D",
+    "slack": -0.001634,
+    "launch": "Qrise",
+    "capture": "Ifall",
+    "fraction": 0.25,
+    "delay": 0.12163399999999999,
+    "required": 0.48653599999999997
+   },
+   {
+    "start": "qb/Q",
+    "end": "ii/D",
+    "slack": -0.00505,
+    "launch": "Qfall",
+    "capture": "Irise",
+    "fraction": 0.25,
+    "delay": 0.12505,
+    "required": 0.5002
+   }
+  ],
+  "required": 0.5002,
+  "max": {
+   "start": "qb/Q",
+   "end": "ii/D",
+   "slack": -0.00505
+  },
+  "min": {
+   "start": "qq/Q",
+   "end": "ib/D",
+   "slack": 0.440473
+  },
+  "warnings": 0
+ }
+]
