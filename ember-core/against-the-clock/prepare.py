@@ -59,9 +59,7 @@ def prepare(root,bits,rate):
 
 def compare(root):
     rows={}
-    for f,key in PINS.items():
-        if digest(INPUTS/f)!=key:raise ValueError(f)
-    if digest(root/"cells.lib")!=PINS["cells.lib"]:raise ValueError("local copy")
+    if digest(root/"cells.lib")!=PIN:raise ValueError("library")
     with tempfile.TemporaryDirectory(prefix="timing-check-") as t:
         for b in (32,33):
             for r in (2,4):
@@ -80,29 +78,6 @@ if __name__=="__main__":
     root=Path(sys.argv[2]).resolve()
     if what=="prepare":prepare(root,int(sys.argv[3]),int(sys.argv[4]))
     elif what=="setup":setup(root,Path(sys.argv[3]))
-    elif what=="compare":
-        hashes=compare(root)
-        with Path(sys.argv[3]).open("x") as out:json.dump(hashes,out,indent=1)
-    elif what=="pins":remove_default(root)
-    else:raise ValueError(what    if digest(root/"cells.lib")!=PIN:raise ValueError("library")
-    with tempfile.TemporaryDirectory(prefix="timing-check-") as t:
-        for b in (32,33):
-            for r in (2,4):
-                d=export(Path(t),b,r)
-                files={}
-                for item in (d/"src").iterdir():
-                    if digest(item)!=digest(root/d.name/"src"/item.name):raise ValueError(str(item))
-                    files[item.name]=digest(item)
-                rows[d.name]=files
-                print("PASS",d.name,len(files),"identical inputs")
-    return rows
-
-
-if __name__=="__main__":
-    what=sys.argv[1]
-    root=Path(sys.argv[2]).resolve()
-    if what=="prepare":prepare(root,int(sys.argv[3]),int(sys.argv[4]))
-    elif what=="setup":setup(root)
     elif what=="compare":
         hashes=compare(root)
         with Path(sys.argv[3]).open("x") as out:json.dump(hashes,out,indent=1)

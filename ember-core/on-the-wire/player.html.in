@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>On the Wire · PECAN</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f1e6;--paper:#fffdf6;--ink:#192e2b;--pine:#12463f;--muted:#50635d;--rule:#d9d9c9;--gold:#f7c15b;--rust:#993a27;--font:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,94%);margin:auto}
+header,footer,.flex,.head,.key,nav,.track,.row,.numbers,.labels{display:flex;align-items:center}
+header,footer,.flex,.head,.key,.labels{justify-content:space-between;gap:12px}
+header{padding:23px 0 17px}
+footer{font-size:14px;padding:20px 0 36px;color:var(--muted)}
+b,strong{font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:normal;line-height:1.11;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.55vw,62px)}
+h2{font-size:clamp(27px,3.05vw,39px)}
+h3{font-size:24px}
+small,.hint,.result em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.label,header strong,.badge{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header strong{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--pine)}
+header .label{color:var(--muted)}
+button,select{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:inherit;border:0;background:none}
+nav{background:#ebe9dc;border:1px solid #d9d7c5;border-radius:12px;padding:4px;gap:3px}
+nav button{border-radius:8px;padding:10px 17px;white-space:nowrap}
+button:hover{background:#e2dac0}
+button[aria-pressed=true]{background:var(--pine);color:#fffdf3;box-shadow:0 2px 4px #05221c1f}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce621e;outline-offset:4px}
+
+h1{font-size:clamp(39px,4vw,56px);margin:4px 0 8px}
+h2{font-size:clamp(24px,2.2vw,31px);margin:4px 0 8px}
+h3{font-size:23px}
+.label,.fine{color:var(--muted)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #c9cbb8;padding:18px 0 22px}
+.top p{color:var(--muted)}
+.main{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:16px}
+.scope,.box{border-radius:20px;min-width:0}
+.box{background:var(--paper);border:1px solid var(--rule);padding:23px 24px}
+.box p{color:var(--muted);font-size:15px}
+.scope{isolation:isolate;background:#092f32;padding:19px 22px;color:#fff8e5;display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.scope .label{color:#f1c879}
+.scope nav{background:#0a292b;border:1px solid #496b62;display:grid;grid-template-columns:repeat(3,1fr);border-radius:10px}
+.scope nav button{padding:8px 4px;font-weight:550;font-size:14px;color:#dcf0e2}
+.scope nav button:hover{background:#28524b}
+.scope nav button[aria-pressed=true]{color:#172e29;background:#f7c15b}
+#probe{padding-top:8px;border-top:1px solid #527577;font:13px/1.4 var(--mono);color:#f0e2bf;min-height:2.3em}
+#field{cursor:crosshair;width:100%;aspect-ratio:1;display:block;border:1px solid #46736d;box-shadow:0 1px 12px #0002;border-radius:5px}
+.flex,.head{justify-content:space-between;gap:12px}
+.head{flex-wrap:wrap}
+#scale{font-size:13px;color:#d3e3d8}#key{font-size:13px;color:#cde1d7;min-height:39px}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.side .box:last-child{flex:1}
+#status{font-size:13px;font-weight:600;color:var(--pine);background:#e7ecdc;border-radius:8px;padding:6px 8px;display:inline-block}
+#status.warn{background:#f8e0c1;color:#8e3822}
+#reply{font:normal clamp(32px,3.7vw,47px)/1.1 var(--font);color:var(--pine);display:block;margin:14px 0 3px}
+#compare{font-size:14px;margin-bottom:17px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px;border-top:1px solid var(--rule);padding-top:16px}
+.metrics strong{display:block;font:normal clamp(22px,2.15vw,28px)/1.2 var(--font)}
+.metrics small{font-size:13px;margin-top:2px}
+button.choice{width:100%;margin-top:8px;display:grid;grid-template-columns:88px 1fr 92px;align-items:center;padding:12px 8px;gap:9px;text-align:left;border-radius:8px}
+button.choice[aria-pressed=true]{background:#f9e7bb;color:var(--ink);box-shadow:none}
+button.choice strong{font-weight:630;font-size:15px}
+button.choice b{text-align:right;font:650 15px var(--mono);white-space:nowrap}
+.rail{display:block;background:#e2e5d9;border-radius:3px;position:relative}
+.rail i{height:12px;border-radius:3px;display:block;background:#397366}
+.rail::before{content:"";height:22px;width:2px;position:absolute;left:var(--before);top:-5px;background:#222e27}
+#controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--rule);padding-top:13px;margin-top:16px}
+#controls button{background:#e4ecdf;border-radius:8px;padding:8px 11px;font-size:13px}
+#controls button[aria-pressed=true]{background:var(--pine)}
+#layers{display:flex;flex-wrap:wrap;gap:4px}
+#layers button{padding:4px 8px;font:600 13px var(--mono);border:1px solid #4e7469;border-radius:6px}
+#layers button:hover{background:#35634c}
+#layers button[aria-pressed=true]{background:#fff1c8;color:#123e39}
+#tableArea{margin-top:16px}
+#grid{border-collapse:collapse;width:100%;margin:14px 0 6px;text-align:right;font-size:14px}
+#grid th,#grid td{border-bottom:1px solid var(--rule);padding:10px 0}
+#grid th{font-weight:600;color:var(--muted)}
+#grid :is(th,td):first-child{text-align:left}
+#grid tr.selected{background:#fff1ce}
+#grid :is(th,td):last-child{padding-right:6px}
+#change{padding:10px 0 13px;color:#16483e;font-size:14px}
+details{margin-top:18px;font-size:15px;color:var(--muted)}
+summary{font-weight:630;color:var(--ink);cursor:pointer}
+details p{margin:10px 0;max-width:91ch}
+#trail{overflow-wrap:anywhere;font:13px/1.55 var(--mono)}
+footer{flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:980px){.main{grid-template-columns:1fr 1fr}.box{padding:18px}.scope{padding:14px;justify-content:center}.scope nav button{font-size:13px}button.choice{grid-template-columns:80px 1fr 90px;gap:6px}.metrics strong{font-size:22px}}
+@media(max-width:780px){.main{display:flex;flex-direction:column}.scope,.box{padding:18px}#grid :is(td,th):nth-child(3),#grid :is(td,th):nth-child(6){display:none}.metrics strong{font-size:25px}.top nav{width:100%}.top nav button{flex:1}#field{max-width:580px;align-self:center}.top{padding-bottom:15px}header .label{font-size:10px}}
+@media(max-width:495px){header .label{display:none}header{padding:15px 0}.box,.scope{padding:15px;border-radius:16px}#grid :is(td,th):nth-child(5){display:none}#grid{font-size:13px}.scope nav button{font-size:12px}#scale{font-size:12px}.metrics strong{font-size:21px}.top p{font-size:15px}.top nav button{padding:9px 4px}button.choice strong{font-size:14px}#key{font-size:13px}button.choice{grid-template-columns:76px 1fr 84px;padding:12px 6px}.metrics{gap:10px}}
+</style>
+</head>
+<body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#15463d" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h24M1 13h24M1 19h24M7 1v24M13 1v24M19 1v24"/><rect x="4" y="4" width="18" height="18" rx="4" fill="#f7c15b"/><ellipse cx="13" cy="13" rx="3.6" ry="6.2" transform="rotate(24 13 13)" fill="#15463d"/></g></svg>PECAN / Ember Core</strong><span class="label">Physical design · Nangate45</span></header>
+<main>
+
+<div class="top"><div>
+<div class="label">One lane &nbsp;/&nbsp; 16 routes &nbsp;/&nbsp; 192-byte guide</div>
+<h1>On the Wire</h1>
+<p id="result"></p></div>
+<nav id="format" aria-label="Reader"></nav></div>
+<div class="main">
+<section class="scope">
+<div class="head"><span class="label" id="mapTitle"></span><span id="scale"></span></div>
+<nav id="views" aria-label="Layout view"><button>Clock tree</button><button>Critical nets</button><button>26 µm window</button></nav>
+<canvas width="1400" height="1400" id="field" aria-label="Routed layout from the physical DEF file"></canvas>
+<div id="layers" aria-label="Metal layer" hidden></div>
+<p id="key"></p><div id="probe"></div>
+</section>
+<div class="side">
+<section class="box">
+<div class="head"><span class="label" id="tag"></span><span id="status"></span></div>
+<strong id="reply"></strong><p id="compare"></p>
+<div class="metrics" id="metrics"></div>
+</section>
+<section class="box"><h2>Time to first reply</h2>
+<p>Select a row to inspect the wires. The green bar shows routed time. The narrow tick marks the earlier estimate.</p>
+<div id="choices"></div>
+<div id="controls"><small id="floor"></small><button id="zoom" aria-pressed="false">Zoom the finish</button></div>
+</section></div></div>
+<section class="box" id="tableArea">
+<h2>Timing checks</h2>
+<p id="limit"></p>
+<table id="grid"><thead><tr><th>Edges</th><th>Clock</th><th>Reply tick</th><th>Hold¹</th><th>Vias</th><th>Cells</th><th>DRC²</th></tr></thead><tbody></tbody></table>
+<p id="change"></p>
+<small>¹ Minimum slack including hold and removal. &nbsp; ² Final detailed-router violations.</small>
+<details><summary>What is in this map?</summary>
+<p>Each large map represents one complete reader die. Cell origins are binned into a 224 × 224 grid. Lighter teal areas contain more wiring. Traces follow the DEF coordinates. The clock view includes nets marked CLOCK, and critical nets include their other branches. Move across the map to sample wire length and cell origins in one bin. Long wires contribute in proportion to the length sampled there. The center window draws the actual metal segments inside a 26 µm square. Pin polygons, supply rails and individual via shapes are omitted.</p>
+<p id="trail"></p>
+<p>Wire effects come from OpenRCX extraction on the routed design. OpenSTA includes propagated clocks, nominal input and output constraints, 50 ps clock uncertainty and the same one-corner research library. Tick one launches the search. The same work and guide are used for every clocking of a format. Elapsed time is the number of complete periods up to the reply, multiplied by the estimated minimum period.</p>
+<p>The result is for a non-manufacturable research process. Timing at one corner and router checks do not establish foundry signoff, power integrity, fault tolerance or behavior on a physical device.</p>
+</details></section>
+</main>
+<footer><span>Hearthline Engineering · PECAN</span><span>OpenROAD &nbsp; / &nbsp; Local layout bench</span></footer>
+<script>
+const sets=__DATA__;
+const $=id=>document.getElementById(id), fmt=(x,d=2)=>x.toFixed(d), num=n=>n.toLocaleString('en-US'), put=(id,x)=>$(id).textContent=x;
+const tint=['#f5d491','#f79d55','#86ebde','#96b6fd','#ffe686','#d89bdd','#a9e776','#edcfa6','#92d2eb','#f5f6e3'];
+const prog=$('field'),ctx=prog.getContext('2d'), W=prog.width;
+let side=0,choice=0,view=0,zoom=false,layer=0,drawID=0;
+const selection=()=>sets[side].cases[choice];
+function mark(id,v){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===v))}
+function button(id,s,fn){const e=document.createElement('button');e.innerHTML=s;e.onclick=fn;$(id).append(e);return e}
+const cache=new Map();
+async function unpack(base,Type){
+ if(!cache.has(base))cache.set(base,(async()=>{
+   const bytes=Uint8Array.from(atob(base),j=>j.charCodeAt(0));
+   return new Type(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer())
+ })());
+ return cache.get(base)
+}
+async function paint(){
+ const id=++drawID, item=selection(), m=item.map,g=item.geometry, cut=view===2;
+ prog.dataset.state="drawing";
+ mark('views',view);mark('layers',layer);$('layers').hidden=!cut;
+ put('mapTitle',(item.bits===32?'Compact':'General')+' · '+item.edges+' edges');
+ put('scale',cut?'26 × 26 µm':fmt(g.die)+' µm square');
+ const [cells,metal,lines]=await Promise.all([unpack(m.cells,Uint16Array),unpack(m.metal,Uint32Array),unpack([m.clocks,m.path,m.detail][view],Uint16Array)]);
+ if(id!==drawID)return;
+ ctx.fillStyle='#07262b';ctx.fillRect(0,0,W,W);
+ if(!cut){
+   let c=document.createElement('canvas');c.width=c.height=m.n;
+   let d=c.getContext('2d'),a=d.createImageData(m.n,m.n);
+   for(let j=0;j<cells.length;j++){
+     const u=Math.min(1.25,metal[j]/m.q95wire),v=Math.min(1.4,cells[j]/m.q95cells);
+     a.data.set([6+u*u*24+v*9,32+u*54+v*24,37+u*53+v*15,255],j*4)
+   }
+   d.putImageData(a,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(c,0,0,W,W);
+   ctx.strokeStyle='#668979';ctx.lineWidth=1.5;const l=g.core;ctx.strokeRect(W*l[0]/g.die,W*(1-l[3]/g.die),W*(l[2]-l[0])/g.die,W*(l[3]-l[1])/g.die)
+ }else{
+   ctx.strokeStyle='#17444b';ctx.lineWidth=1.5;ctx.beginPath();
+   for(let i=0;i<26;i++){let a=i*W/26;ctx.moveTo(0,a);ctx.lineTo(W,a);ctx.moveTo(a,0);ctx.lineTo(a,W)}
+   ctx.stroke()
+ }
+ ctx.lineCap='round';let n=0,k=W/(cut?m.window:65535);
+ for(let level=1;level<=10;level++){
+   if(cut&&layer&&level!==layer)continue;
+   ctx.beginPath();
+   ctx.lineWidth=cut?[0,.07,.07,.07,.14,.14,.14,.4,.4,.8,.8][level]*W/26:view===1?3.8:1.55;
+   ctx.strokeStyle=cut?tint[level-1]:view===1?'#ffca6b':level>4?'#ffd37a':'#90e0d0';
+   ctx.globalAlpha=cut?.87:view===0?.8:.97;
+   for(let j=0;j<lines.length;j+=5)if(lines[j+4]===level){
+       ctx.moveTo(lines[j]*k,W-lines[j+1]*k);ctx.lineTo(lines[j+2]*k,W-lines[j+3]*k);n++
+   }ctx.stroke()
+ }
+ ctx.globalAlpha=1;
+ if(view===0)put('key',num(g.clock_nets)+' clock nets. Gold shows upper metal layers, mint shows lower layers. The background shows the placed cells and wire density.');
+ if(view===1)put('key',num(g.traced)+' nets on the limiting launch and data path, including fanout branches. The destination is '+(item.critical.end==='match_here'?'the private match indicator.':item.critical.end+'.'));
+ if(view===2)put('key',num(n)+' line segments in the center window. '+(layer?'Metal '+layer+' selected. ':'Colors distinguish metal layers. ')+'Each grid square spans one micrometre.');
+ const help=cut?'Move over the window for local coordinates.':'Point at the die to inspect a small square of wiring.';
+ put('probe',help);
+ prog.onpointerleave=()=>put('probe',help);
+ prog.onpointermove=prog.onpointerdown=e=>{
+    const a=prog.getBoundingClientRect();
+    let x=Math.min(.999999,Math.max(0,(e.clientX-a.left)/a.width)),y=Math.min(.999999,Math.max(0,(e.clientY-a.top)/a.height));
+    const k=Math.floor(y*m.n)*m.n+Math.floor(x*m.n);
+    let px=cut?(x-.5)*26+g.die/2:x*g.die,py=cut?(.5-y)*26+g.die/2:(1-y)*g.die;
+    put('probe',fmt(px,1)+', '+fmt(py,1)+' µm'+(cut?' · die coordinates':' · '+num(cells[k])+' cell origins · ~'+fmt(metal[k]/g.dbu,1)+' µm of wire'));
+ };
+ prog.dataset.state='ready';
+}
+function draw(){
+ const set=sets[side],active=selection(),cases=set.cases,ranked=cases.slice().sort((a,b)=>a.us-b.us);
+ const first=ranked[0],full=cases.length===3;
+ mark('format',side);$('zoom').setAttribute('aria-pressed',zoom);
+ put('result',!full?'Layout preview · more readers are being routed.':set.complete?'At its own timing limit the '+first.edges+'-edge reader leads by '+fmt(ranked[1].us-first.us,3)+' µs.':'A failed constraint leaves the ranking provisional.');
+ put('tag','First reply · '+active.tick+' ticks');
+ put('status',active.passes?'Checks passed':'Review required');$('status').className=active.passes?'':'warn';
+ put('reply',fmt(active.us,3)+' µs');
+ put('compare',fmt(100*Math.abs(active.us/active.prior-1),1)+'% '+(active.us>active.prior?'longer':'shorter')+' than the '+fmt(active.prior)+' µs pre-layout estimate.');
+ $('metrics').innerHTML=[[fmt(active.clock,3)+' MHz','Clock limit'],[fmt(active.geometry.wire_um/1e6,3)+' m','Routed wire'],[num(active.cellCount),'Placed cells'],[num(active.geometry.via_records),'Vias']].map(x=>'<div><strong>'+x[0]+'</strong><small>'+x[1]+'</small></div>').join('');
+ const all=cases.flatMap(z=>[z.us,z.prior]),lo=zoom?Math.floor(Math.min(...all)-.4):0,hi=Math.ceil(Math.max(...all)+.45),pct=x=>fmt((x-lo)/(hi-lo)*100);
+ $('choices').replaceChildren();
+ cases.forEach((x,j)=>{
+    const el=button('choices','<strong>'+x.edges+' edges</strong><span class="rail"><i style="width:'+pct(x.us)+'%"></i></span><b>'+fmt(x.us,3)+' µs</b>',()=>{choice=j;draw()});
+    el.className='choice';el.style.setProperty('--before',pct(x.prior)+'%')
+ });
+ mark('choices',choice);put('floor','Scale from '+lo+' to '+hi+' µs');
+ put('limit',num(active.steps)+' private steps, one unchanged read-only guide. Timing includes the clock distribution trees.');
+ $('grid').querySelector('tbody').innerHTML=cases.map((v,i)=>'<tr class="'+(i===choice?'selected':'')+'"><td>'+v.edges+'</td><td>'+fmt(v.clock,3)+' MHz</td><td>'+v.tick+'</td><td>'+fmt(1000*v.minSlack,1)+' ps</td><td>'+num(v.geometry.via_records)+'</td><td>'+num(v.cellCount)+'</td><td>'+v.drc.at(-1)+'</td></tr>').join('');
+ const fix=active.repair;
+ put('change',!active.passes?'Timing is provisional until all electrical checks pass.':(fix?'We strengthened '+fix.changes.length+(fix.changes.length===1?' driver':' drivers')+(fix.previous?' over '+(fix.previous.previous?'three':'two')+' rounds.':'.')+' The new route passes the load checks.':'No additional gate changes were needed after the first extraction.')+' All '+active.tests+' gate replay cases matched.');
+ put('trail',active.critical.launch+' → '+active.critical.capture+'  /  '+active.critical.start+' → '+active.critical.end);
+ paint().catch(e=>{console.error(e);put('key','This map requires a browser with DecompressionStream support.')})
+}
+sets.forEach((g,j)=>button('format',g.bits===32?'Compact · 32':'General · 33',()=>{side=j;choice=Math.min(choice,g.cases.length-1);draw()}));
+[...$('views').children].forEach((e,j)=>e.onclick=()=>{view=j;layer=0;draw()});
+button('layers','All',()=>{layer=0;paint()});
+for(let k=1;k<=10;k++){let b=button('layers','M'+k,()=>{layer=k;paint()});b.style.borderColor=tint[k-1]}
+$('zoom').onclick=()=>{zoom=!zoom;draw()};
+draw()
+</script></body></html>

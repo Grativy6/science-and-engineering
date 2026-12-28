@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [On the Wire](../ember-core/on-the-wire/MAP.md) with six routed readers, electrical repairs and timing checks.
+
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Photo Finish](../ember-core/photo-finish/MAP.md) with two-, four- and eight-edge timing comparisons.
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Both Ends](../ember-core/both-ends/MAP.md) with the eight-edge reader, directional search and verification records.

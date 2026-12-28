@@ -1,0 +1,799 @@
+[
+ {
+  "bits": 32,
+  "cases": [
+   {
+    "tag": "32x2",
+    "bits": 32,
+    "edges": 2,
+    "steps": 1708,
+    "tick": 865,
+    "prior": 36.056581056000006,
+    "periods": 864,
+    "us": 37.51655616,
+    "clock": 23.02983238427394,
+    "cellCount": 456973,
+    "ff": 5248,
+    "before": 448115,
+    "geometry": {
+     "dbu": 2000,
+     "die": 1290.29,
+     "core": [
+      8.17,
+      8.4,
+      1282.12,
+      1281.0
+     ],
+     "total_cells": 456973,
+     "clock_nets": 2895,
+     "traced": 389,
+     "trace_missing": [],
+     "wire_segments": 2793047,
+     "via_records": 3067084,
+     "wire_um": 7062217.935,
+     "layers_um": [
+      0.0,
+      2010757.315,
+      2601070.985,
+      1213190.145,
+      861595.505,
+      273498.16,
+      78644.225,
+      7472.0,
+      15442.4,
+      547.2
+     ],
+     "isolated_outputs": 5236,
+     "unconnected_load_outputs": 277,
+     "unannotated": 5513,
+     "clock_segments": 20087,
+     "path_segments": 3731,
+     "detail_segments": 1506
+    },
+    "tests": 59,
+    "drc": [
+     77126,
+     21480,
+     17659,
+     340,
+     5,
+     0
+    ],
+    "passes": true,
+    "minSlack": 0.063564,
+    "critical": {
+     "launch": "Ifall",
+     "capture": "Irise",
+     "start": "_892399_/Q",
+     "end": "match_here",
+     "slack": 28.28903,
+     "gap": 0.5,
+     "period": 43.42194
+    },
+    "checks": {
+     "slow": {
+      "period": 43.639049699999994,
+      "setup": 0.108525,
+      "hold": 0.063564,
+      "violations": 0
+     },
+     "fast": {
+      "period": 43.2048303,
+      "setup": -0.108589,
+      "hold": 0.063564,
+      "violations": 0
+     }
+    },
+    "electrical": [],
+    "rc": [
+     465940,
+     2242055,
+     2242055,
+     4730045
+    ],
+    "oldBuffers": 280,
+    "fixes": [],
+    "pairs": 4,
+    "repair": {
+     "sub": "repaired",
+     "changes": [
+      "_639242_ XNOR2_X1 XNOR2_X2",
+      "_598302_ AOI21_X1 AOI21_X2"
+     ],
+     "earlier_errors": [
+      "_639242_/ZN                            26.016199   28.137417   -2.121218 (VIOLATED)",
+      "_598302_/ZN                            25.329599   26.563251   -1.233653 (VIOLATED)"
+     ],
+     "earlier_us": 37.514798784,
+     "previous": null,
+     "prior_misses": [
+      "_639242_/ZN                            26.016199   28.137417   -2.121218 (VIOLATED)",
+      "_598302_/ZN                            25.329599   26.563251   -1.233653 (VIOLATED)"
+     ],
+     "moved": 2,
+     "affected": 10
+    },
+    "signature": {
+     "instances": 456973,
+     "inputs": 964369,
+     "outputs": 75,
+     "functional": 397761,
+     "registers": 5248,
+     "dummy": 277,
+     "strength_changes": 1327,
+     "clock_and_signal_buffers": 59212
+    }
+   },
+   {
+    "tag": "32x4",
+    "bits": 32,
+    "edges": 4,
+    "steps": 1708,
+    "tick": 438,
+    "prior": 37.0391149,
+    "periods": 437,
+    "us": 39.03776062,
+    "clock": 11.194289658513716,
+    "cellCount": 499040,
+    "ff": 10276,
+    "before": 489102,
+    "geometry": {
+     "dbu": 2000,
+     "die": 1372.415,
+     "core": [
+      8.17,
+      8.4,
+      1364.39,
+      1363.6
+     ],
+     "total_cells": 499040,
+     "clock_nets": 5947,
+     "traced": 390,
+     "trace_missing": [],
+     "wire_segments": 3016211,
+     "via_records": 3328067,
+     "wire_um": 7767982.5,
+     "layers_um": [
+      0.0,
+      2198256.52,
+      2824585.665,
+      1279976.175,
+      988645.7,
+      336224.38,
+      103885.26,
+      10458.4,
+      24526.4,
+      1424.0
+     ],
+     "isolated_outputs": 10262,
+     "unconnected_load_outputs": 695,
+     "unannotated": 10957,
+     "clock_segments": 43354,
+     "path_segments": 3480,
+     "detail_segments": 2038
+    },
+    "tests": 59,
+    "drc": [
+     83594,
+     21663,
+     17815,
+     486,
+     9,
+     2,
+     2,
+     0
+    ],
+    "passes": true,
+    "minSlack": 0.064924,
+    "critical": {
+     "launch": "Qfall",
+     "capture": "Irise",
+     "start": "_972436_/Q",
+     "end": "match_here",
+     "slack": 27.667185,
+     "gap": 0.25,
+     "period": 89.33126
+    },
+    "checks": {
+     "slow": {
+      "period": 89.77791629999999,
+      "setup": 0.111427,
+      "hold": 0.064924,
+      "violations": 0
+     },
+     "fast": {
+      "period": 88.8846037,
+      "setup": -0.111896,
+      "hold": 0.064924,
+      "violations": 0
+     }
+    },
+    "electrical": [],
+    "rc": [
+     512618,
+     2418296,
+     2418296,
+     5094501
+    ],
+    "oldBuffers": 560,
+    "fixes": [
+     "wire11836 BUF_X4 BUF_X8",
+     "_572692_ BUF_X2 BUF_X4"
+    ],
+    "pairs": 16,
+    "repair": {
+     "sub": "repaired",
+     "changes": [
+      "_833649_ OR2_X1 OR2_X2",
+      "_785343_ XNOR2_X1 XNOR2_X2",
+      "_844098_ MUX2_X1 MUX2_X2"
+     ],
+     "earlier_errors": [
+      "_833649_/ZN                            60.577396   65.732231   -5.154832 (VIOLATED)",
+      "_844098_/Z                             60.501095   62.841862   -2.340765 (VIOLATED)",
+      "_785343_/ZN                            26.016199   27.458687   -1.442489 (VIOLATED)"
+     ],
+     "earlier_us": 39.069308524,
+     "previous": null,
+     "prior_misses": [
+      "_833649_/ZN                            60.577396   65.732231   -5.154832 (VIOLATED)",
+      "_844098_/Z                             60.501095   62.841862   -2.340765 (VIOLATED)",
+      "_785343_/ZN                            26.016199   27.458687   -1.442489 (VIOLATED)"
+     ],
+     "moved": 2,
+     "affected": 11
+    },
+    "signature": {
+     "instances": 499040,
+     "inputs": 1037964,
+     "outputs": 75,
+     "functional": 430191,
+     "registers": 10276,
+     "dummy": 695,
+     "strength_changes": 1668,
+     "clock_and_signal_buffers": 68849
+    }
+   },
+   {
+    "tag": "32x8",
+    "bits": 32,
+    "edges": 8,
+    "steps": 1708,
+    "tick": 225,
+    "prior": 38.867082239999995,
+    "periods": 224,
+    "us": 40.053993728,
+    "clock": 5.592451067954588,
+    "cellCount": 615443,
+    "ff": 20332,
+    "before": 600925,
+    "geometry": {
+     "dbu": 2000,
+     "die": 1575.125,
+     "core": [
+      8.17,
+      8.4,
+      1567.12,
+      1566.6
+     ],
+     "total_cells": 615443,
+     "clock_nets": 13050,
+     "traced": 406,
+     "trace_missing": [],
+     "wire_segments": 3638771,
+     "via_records": 4060378,
+     "wire_um": 9460145.46,
+     "layers_um": [
+      0.0,
+      2690200.125,
+      3404356.675,
+      1622863.36,
+      1163071.995,
+      430329.13,
+      102940.975,
+      21971.2,
+      23271.2,
+      1140.8
+     ],
+     "isolated_outputs": 20316,
+     "unconnected_load_outputs": 2309,
+     "unannotated": 22625,
+     "clock_segments": 101060,
+     "path_segments": 3627,
+     "detail_segments": 1188
+    },
+    "tests": 59,
+    "drc": [
+     100196,
+     23989,
+     20134,
+     516,
+     1,
+     0
+    ],
+    "passes": true,
+    "minSlack": 0.048837,
+    "critical": {
+     "launch": "Erise",
+     "capture": "Qrise",
+     "start": "_1192341_/Q",
+     "end": "_1195947_/D",
+     "slack": 27.648441,
+     "gap": 0.125,
+     "period": 178.812472
+    },
+    "checks": {
+     "slow": {
+      "period": 179.70653436,
+      "setup": 0.111815,
+      "hold": 0.048837,
+      "violations": 0
+     },
+     "fast": {
+      "period": 177.91840964000002,
+      "setup": -0.111697,
+      "hold": 0.048837,
+      "violations": 0
+     }
+    },
+    "electrical": [],
+    "rc": [
+     637465,
+     2913639,
+     2913639,
+     6145109
+    ],
+    "oldBuffers": 1120,
+    "fixes": [
+     "max_cap18261 BUF_X4 BUF_X8"
+    ],
+    "pairs": 64,
+    "repair": {
+     "sub": "revision-3",
+     "changes": [
+      "_0916164_ XNOR2_X1 XNOR2_X2",
+      "_0973252_ CLKBUF_X2 CLKBUF_X3",
+      "_0696992_ INV_X2 INV_X4",
+      "_0952692_ OAI21_X1 OAI21_X2",
+      "_0952658_ AOI222_X2 AOI222_X4",
+      "_0701026_ NOR3_X2 NOR3_X4",
+      "_0952352_ AOI222_X2 AOI222_X4"
+     ],
+     "earlier_errors": [
+      "_0916164_/ZN                           26.016199   29.974361   -3.958163 (VIOLATED)",
+      "_0973252_/Z                           121.459999  124.303314   -2.843320 (VIOLATED)",
+      "_0696992_/ZN                          121.459999  123.684967   -2.224972 (VIOLATED)",
+      "_0952692_/ZN                           26.054399   28.028168   -1.973768 (VIOLATED)",
+      "_0952658_/ZN                           25.634800   27.566925   -1.932124 (VIOLATED)"
+     ],
+     "earlier_us": 39.973799936000006,
+     "previous": {
+      "sub": "revision-2",
+      "changes": [
+       "_0916164_ XNOR2_X1 XNOR2_X2",
+       "_0973252_ CLKBUF_X2 CLKBUF_X3",
+       "_0696992_ INV_X2 INV_X4",
+       "_0952692_ OAI21_X1 OAI21_X2",
+       "_0952658_ AOI222_X2 AOI222_X4",
+       "_0701026_ NOR3_X2 NOR3_X4"
+      ],
+      "earlier_errors": [
+       "_0916164_/ZN                           26.016199   29.974361   -3.958163 (VIOLATED)",
+       "_0973252_/Z                           121.459999  124.303314   -2.843320 (VIOLATED)",
+       "_0696992_/ZN                          121.459999  123.684967   -2.224972 (VIOLATED)",
+       "_0952692_/ZN                           26.054399   28.028168   -1.973768 (VIOLATED)",
+       "_0952658_/ZN                           25.634800   27.566925   -1.932124 (VIOLATED)"
+      ],
+      "earlier_us": 39.973799936000006,
+      "previous": {
+       "sub": "repaired",
+       "changes": [
+        "_0916164_ XNOR2_X1 XNOR2_X2",
+        "_0973252_ CLKBUF_X2 CLKBUF_X3",
+        "_0696992_ INV_X2 INV_X4",
+        "_0952692_ OAI21_X1 OAI21_X2",
+        "_0952658_ AOI222_X2 AOI222_X4"
+       ],
+       "earlier_errors": [
+        "_0916164_/ZN                           26.016199   29.974361   -3.958163 (VIOLATED)",
+        "_0973252_/Z                           121.459999  124.303314   -2.843320 (VIOLATED)",
+        "_0696992_/ZN                          121.459999  123.684967   -2.224972 (VIOLATED)",
+        "_0952692_/ZN                           26.054399   28.028168   -1.973768 (VIOLATED)",
+        "_0952658_/ZN                           25.634800   27.566925   -1.932124 (VIOLATED)"
+       ],
+       "earlier_us": 39.973799936000006,
+       "previous": null,
+       "prior_misses": [
+        "_0916164_/ZN                           26.016199   29.974361   -3.958163 (VIOLATED)",
+        "_0973252_/Z                           121.459999  124.303314   -2.843320 (VIOLATED)",
+        "_0696992_/ZN                          121.459999  123.684967   -2.224972 (VIOLATED)",
+        "_0952692_/ZN                           26.054399   28.028168   -1.973768 (VIOLATED)",
+        "_0952658_/ZN                           25.634800   27.566925   -1.932124 (VIOLATED)"
+       ],
+       "moved": 2,
+       "affected": 17
+      },
+      "prior_misses": [
+       "_0701026_/ZN                           31.738300   32.751373   -1.013072 (VIOLATED)"
+      ],
+      "moved": 3,
+      "affected": 24
+     },
+     "prior_misses": [
+      "_0952352_/ZN                           25.634800   27.848745   -2.213946 (VIOLATED)"
+     ],
+     "moved": 3,
+     "affected": 31
+    },
+    "signature": {
+     "instances": 615443,
+     "inputs": 1247329,
+     "outputs": 75,
+     "functional": 524804,
+     "registers": 20332,
+     "dummy": 2309,
+     "strength_changes": 1941,
+     "clock_and_signal_buffers": 90639
+    }
+   }
+  ],
+  "order": [
+   2,
+   4,
+   8
+  ],
+  "complete": true,
+  "lead": 1.5212044599999999,
+  "common": []
+ },
+ {
+  "bits": 33,
+  "cases": [
+   {
+    "tag": "33x2",
+    "bits": 33,
+    "edges": 2,
+    "steps": 1681,
+    "tick": 852,
+    "prior": 35.293877015999996,
+    "periods": 851,
+    "us": 36.896621482,
+    "clock": 23.064442374897656,
+    "cellCount": 236193,
+    "ff": 3972,
+    "before": 232213,
+    "geometry": {
+     "dbu": 2000,
+     "die": 946.65,
+     "core": [
+      8.17,
+      8.4,
+      938.6,
+      938.0
+     ],
+     "total_cells": 236193,
+     "clock_nets": 2175,
+     "traced": 382,
+     "trace_missing": [],
+     "wire_segments": 1419831,
+     "via_records": 1559061,
+     "wire_um": 3336914.195,
+     "layers_um": [
+      0.0,
+      1102155.625,
+      1296595.705,
+      578755.13,
+      272378.575,
+      79236.64,
+      6674.92,
+      183.2,
+      934.4,
+      0.0
+     ],
+     "isolated_outputs": 3960,
+     "unconnected_load_outputs": 208,
+     "unannotated": 4168,
+     "clock_segments": 15237,
+     "path_segments": 3576,
+     "detail_segments": 1382
+    },
+    "tests": 60,
+    "drc": [
+     37651,
+     9159,
+     7496,
+     140,
+     0
+    ],
+    "passes": true,
+    "minSlack": 0.064888,
+    "critical": {
+     "launch": "Ifall",
+     "capture": "Irise",
+     "start": "_460917_/Q",
+     "end": "match_here",
+     "slack": 28.321609,
+     "gap": 0.5,
+     "period": 43.356782
+    },
+    "checks": {
+     "slow": {
+      "period": 43.57356591,
+      "setup": 0.108315,
+      "hold": 0.064888,
+      "violations": 0
+     },
+     "fast": {
+      "period": 43.13999809,
+      "setup": -0.108457,
+      "hold": 0.064888,
+      "violations": 0
+     }
+    },
+    "electrical": [],
+    "rc": [
+     242852,
+     1169641,
+     1169641,
+     2364983
+    ],
+    "oldBuffers": 208,
+    "fixes": [],
+    "pairs": 4,
+    "signature": {
+     "instances": 236193,
+     "inputs": 508891,
+     "outputs": 76,
+     "functional": 206980,
+     "registers": 3972,
+     "dummy": 208,
+     "strength_changes": 415,
+     "clock_and_signal_buffers": 29213
+    }
+   },
+   {
+    "tag": "33x4",
+    "bits": 33,
+    "edges": 4,
+    "steps": 1681,
+    "tick": 432,
+    "prior": 36.106480215999994,
+    "periods": 431,
+    "us": 38.466518984000004,
+    "clock": 11.204549082782167,
+    "cellCount": 267356,
+    "ff": 7718,
+    "before": 262375,
+    "geometry": {
+     "dbu": 2000,
+     "die": 1028.645,
+     "core": [
+      8.17,
+      8.4,
+      1020.49,
+      1020.6
+     ],
+     "total_cells": 267356,
+     "clock_nets": 4367,
+     "traced": 381,
+     "trace_missing": [],
+     "wire_segments": 1575868,
+     "via_records": 1743289,
+     "wire_um": 3804164.57,
+     "layers_um": [
+      0.0,
+      1241474.265,
+      1448116.225,
+      708056.395,
+      298490.085,
+      92803.92,
+      10827.68,
+      1889.6,
+      1946.4,
+      560.0
+     ],
+     "isolated_outputs": 7704,
+     "unconnected_load_outputs": 481,
+     "unannotated": 8185,
+     "clock_segments": 32503,
+     "path_segments": 3467,
+     "detail_segments": 1181
+    },
+    "tests": 60,
+    "drc": [
+     42898,
+     9443,
+     7639,
+     150,
+     0
+    ],
+    "passes": true,
+    "minSlack": 0.065092,
+    "critical": {
+     "launch": "Qfall",
+     "capture": "Irise",
+     "start": "_518768_/Q",
+     "end": "match_here",
+     "slack": 27.687634,
+     "gap": 0.25,
+     "period": 89.249464
+    },
+    "checks": {
+     "slow": {
+      "period": 89.69571131999999,
+      "setup": 0.11142,
+      "hold": 0.065092,
+      "violations": 0
+     },
+     "fast": {
+      "period": 88.80321668,
+      "setup": -0.111704,
+      "hold": 0.065092,
+      "violations": 0
+     }
+    },
+    "electrical": [],
+    "rc": [
+     277489,
+     1300880,
+     1300880,
+     2625138
+    ],
+    "oldBuffers": 416,
+    "fixes": [],
+    "pairs": 16,
+    "signature": {
+     "instances": 267356,
+     "inputs": 561959,
+     "outputs": 76,
+     "functional": 230379,
+     "registers": 7718,
+     "dummy": 481,
+     "strength_changes": 596,
+     "clock_and_signal_buffers": 36977
+    }
+   },
+   {
+    "tag": "33x8",
+    "bits": 33,
+    "edges": 8,
+    "steps": 1681,
+    "tick": 222,
+    "prior": 36.8753086,
+    "periods": 221,
+    "us": 38.221066,
+    "clock": 5.782151654273588,
+    "cellCount": 354271,
+    "ff": 15210,
+    "before": 346727,
+    "geometry": {
+     "dbu": 2000,
+     "die": 1228.77,
+     "core": [
+      8.17,
+      8.4,
+      1220.75,
+      1219.4
+     ],
+     "total_cells": 354271,
+     "clock_nets": 9480,
+     "traced": 394,
+     "trace_missing": [],
+     "wire_segments": 2010035,
+     "via_records": 2256229,
+     "wire_um": 4850196.695,
+     "layers_um": [
+      0.0,
+      1595323.315,
+      1861377.025,
+      845543.14,
+      403870.255,
+      119645.12,
+      14970.64,
+      6140.8,
+      3056.0,
+      270.4
+     ],
+     "isolated_outputs": 15192,
+     "unconnected_load_outputs": 1616,
+     "unannotated": 16808,
+     "clock_segments": 73956,
+     "path_segments": 3151,
+     "detail_segments": 1132
+    },
+    "tests": 60,
+    "drc": [
+     52539,
+     10827,
+     8851,
+     165,
+     0
+    ],
+    "passes": true,
+    "minSlack": 0.064384,
+    "critical": {
+     "launch": "Qrise",
+     "capture": "Trise",
+     "start": "_682354_/Q",
+     "end": "_686803_/D",
+     "slack": 28.38175,
+     "gap": 0.125,
+     "period": 172.946
+    },
+    "checks": {
+     "slow": {
+      "period": 173.81072999999998,
+      "setup": 0.108031,
+      "hold": 0.064384,
+      "violations": 0
+     },
+     "fast": {
+      "period": 172.08127,
+      "setup": -0.108145,
+      "hold": 0.064384,
+      "violations": 0
+     }
+    },
+    "electrical": [],
+    "rc": [
+     370763,
+     1668401,
+     1668401,
+     3324954
+    ],
+    "oldBuffers": 832,
+    "fixes": [
+     "wire11089 BUF_X4 BUF_X8"
+    ],
+    "pairs": 64,
+    "repair": {
+     "sub": "repaired",
+     "changes": [
+      "_537041_ NAND2_X1 NAND2_X2"
+     ],
+     "earlier_errors": [
+      "_537041_/ZN                            59.356701   62.033710   -2.677010 (VIOLATED)"
+     ],
+     "earlier_us": 38.221117272,
+     "previous": null,
+     "prior_misses": [
+      "_537041_/ZN                            59.356701   62.033710   -2.677010 (VIOLATED)"
+     ],
+     "moved": 0,
+     "affected": 3
+    },
+    "signature": {
+     "instances": 354271,
+     "inputs": 721100,
+     "outputs": 76,
+     "functional": 302154,
+     "registers": 15210,
+     "dummy": 1616,
+     "strength_changes": 717,
+     "clock_and_signal_buffers": 52117
+    }
+   }
+  ],
+  "order": [
+   2,
+   8,
+   4
+  ],
+  "complete": true,
+  "lead": 1.324444518,
+  "common": [
+   {
+    "tag": "33x4",
+    "target": 38.343792492000006,
+    "margin": -0.071331,
+    "minimum": 0.065092
+   },
+   {
+    "tag": "33x8",
+    "target": 38.343792492000006,
+    "margin": 0.069349,
+    "minimum": 0.064384
+   }
+  ]
+ }
+]

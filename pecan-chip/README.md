@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**On the Wire**](../ember-core/on-the-wire/README.md) · [Explore six routed layouts](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/on-the-wire/On-the-Wire.html) · [Check the measurements](../ember-core/on-the-wire/reports.md)
+
 [**Photo Finish**](../ember-core/photo-finish/README.md) · [Replay the race](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/photo-finish/Photo-Finish.html) · [Reproduce the measurements](../ember-core/photo-finish/reports.md)
 
 [**Both Ends**](../ember-core/both-ends/README.md) · [Try the eight-edge reader](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/both-ends/Both-Ends.html) · [Reproduce the measurements](../ember-core/both-ends/reports.md)

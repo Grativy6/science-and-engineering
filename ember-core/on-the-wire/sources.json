@@ -1,0 +1,115 @@
+{
+ "openroad": {
+  "name": "openroad-26Q4-4911-gb6acd764df-linux-x86_64.tar.gz",
+  "browser_download_url": "https://github.com/The-OpenROAD-Project/OpenROAD/releases/download/26Q4-4911-gb6acd764df/openroad-26Q4-4911-gb6acd764df-linux-x86_64.tar.gz",
+  "size": 63109333,
+  "digest": "sha256:ae40b773296942b4da4bb5604ca6b8f70f8592e22ddf83913ab512fd1210da64"
+ },
+ "binary_sha256": "80ffda0f309cb67fba8c966f85cec5f4dcdbe66fa1480f23300f57960b03585d",
+ "runtime": [
+  {
+   "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-wm/libxcb-icccm4_0.4.1-1.1build3_amd64.deb",
+   "name": "libxcb-icccm4_0.4.1-1.1build3_amd64.deb",
+   "sha256": "9e0e349f3904cd5bc07fea45498c4d03527a5d1178edd78555e84fdbd3793708",
+   "apt": "SHA512:dd3fdb207680ea1f45ebb3e53b47d77145f68645a13ba86139204ca5800dcad4a1a23b296f95fe522371bbc68da16024a1bb61384daeaf2246fd28c486b36453"
+  },
+  {
+   "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-image/libxcb-image0_0.4.0-2build1_amd64.deb",
+   "name": "libxcb-image0_0.4.0-2build1_amd64.deb",
+   "sha256": "6af300eeef5523aa0d8dbfab3a23c1fe7006ecc19f8abdc5c636d734d7bb5287",
+   "apt": "SHA512:4fe8047eb045f6ba9d314043fd024bc8acac39a609db6e49beb0f767403d2f08a58612a50e90deb6ec8586b3f1aca24dcadf5e5e41dbffd410bb55e8d3186501"
+  },
+  {
+   "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-keysyms/libxcb-keysyms1_0.4.0-1build4_amd64.deb",
+   "name": "libxcb-keysyms1_0.4.0-1build4_amd64.deb",
+   "sha256": "6c261aae923175b88a032018c530873ffb40f2bf96b045fdda42bd8bc74cb1c3",
+   "apt": "SHA512:b2760988448f1b437cd4af4e27c53e5eaeee2311b38316e6f3e6d15d143f2bce10c56d42549e33b598fb9d7270a7d1f39b0fa5c3ead7e530d746cea3e1ebb620"
+  },
+  {
+   "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util-renderutil/libxcb-render-util0_0.3.9-1build4_amd64.deb",
+   "name": "libxcb-render-util0_0.3.9-1build4_amd64.deb",
+   "sha256": "95d895ceb921e38e4edd85555b407b1a0564d8ad097ec7566e261764ce27787b",
+   "apt": "SHA512:93660646e949d94828eb269fdf6610ad2facf4278e250e14babd5255fab63397fe83202824aa0baf3cd9c9dc8f22ef596e2049d834805158d4156c699f13efd3"
+  },
+  {
+   "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-shape0_1.15-1ubuntu2_amd64.deb",
+   "name": "libxcb-shape0_1.15-1ubuntu2_amd64.deb",
+   "sha256": "ad57fed687ec9c2a4808b8e30ab1753d57daeddc9ad7fb883bfa0701f6da57c8",
+   "apt": "SHA512:7fb036bc8e1431103065dc734c5fa46db1a4b3ef8dfb6e65f60392fa9092fb6803a94ca7270583c8bff453d158eb907bdc2a2550cb22b54d6a99c51ec0d2c585"
+  },
+  {
+   "url": "https://archive.ubuntu.com/ubuntu/pool/main/x/xcb-util/libxcb-util1_0.4.0-1build3_amd64.deb",
+   "name": "libxcb-util1_0.4.0-1build3_amd64.deb",
+   "sha256": "b6ff05729519514bddcbcd460f8be7e55c986daa5a97ecdc612b2815614194ab",
+   "apt": "SHA512:7858725744e8e16a8e294acd01b51ab8e0d08a33d3bc4faa054f88ce148d89fb4ab675402927d6ca847c4e9d57a364aa9f13e09d9f52d1e45ae4836462baf966"
+  },
+  {
+   "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-xkb1_1.15-1ubuntu2_amd64.deb",
+   "name": "libxcb-xkb1_1.15-1ubuntu2_amd64.deb",
+   "sha256": "53bc0a58834c981fa8ce5c3ab6195387e5c8a417039d82cc7a8b49724fa53228",
+   "apt": "SHA512:519a84e5376a7aa69cb9636735530f721d03ec5d7ae6f520ddd2ce89cafd53d0097f2abb680c654c7c15e98497e000efe06937b4f44534182332b5a4e170e74e"
+  },
+  {
+   "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxkbcommon/libxkbcommon-x11-0_1.6.0-1build1_amd64.deb",
+   "name": "libxkbcommon-x11-0_1.6.0-1build1_amd64.deb",
+   "sha256": "3befe840ce612ddfc0998d8610c6eed295726722a78e75cd08520bbd75065a23",
+   "apt": "SHA512:e70392bd86aa668a31787cec3850b512367cf97c1eee9952d5b68a5ed20da0ce9893d5bda32d281a2ec07b7139265854db466a7b21d622cadbddeb887c809252"
+  },
+  {
+   "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-cursor/libxcb-cursor0_0.1.4-1build1_amd64.deb",
+   "name": "libxcb-cursor0_0.1.4-1build1_amd64.deb",
+   "sha256": "137cf52479b5a9d8c5926d70d311af04be41941a32ee777340d704cc458c06d8",
+   "apt": "SHA512:cdb4bf3afaa756eae6c01fd08a793091e76b9240aa8bb7b4de07f2074f11a1a29b81df111bfefc60e4e2b197c5d6222ed4160c2ef04030515553b68102cf3342"
+  }
+ ],
+ "tech": [
+  {
+   "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef",
+   "sha256": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+   "name": "NangateOpenCellLibrary.macro.mod.lef"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef",
+   "sha256": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+   "name": "NangateOpenCellLibrary.tech.lef"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/README.md",
+   "sha256": "0e3c8a8cbe5429552764c6531dc454d64f6aa7c1f7128175b5f06070a3de578d",
+   "name": "README.md"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/fastroute.tcl",
+   "sha256": "6ee39fe360a870b0dd4731a206882d2a2b6c1e54ad8612152460e36c9e95e0dc",
+   "name": "fastroute.tcl"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/grid_strategy-M1-M4-M7.tcl",
+   "sha256": "7a4db980e37d5cd4329f14b734ad612825d14a0365a3d2ada8d8b8fe62e4f3cf",
+   "name": "grid_strategy-M1-M4-M7.tcl"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/make_tracks.tcl",
+   "sha256": "8f8fbff8d8e0dfd232307058f6766973742e36f8f27bd1c717ea001e142cba99",
+   "name": "make_tracks.tcl"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/rcx_patterns.rules",
+   "sha256": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+   "name": "rcx_patterns.rules"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/setRC.tcl",
+   "sha256": "521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5",
+   "name": "setRC.tcl"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/tapcell.tcl",
+   "sha256": "ed63997dc12c57c5542e4058338c63e63b13773ded5e0f4b261ac41f769299c0",
+   "name": "tapcell.tcl"
+  }
+ ],
+ "library": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/20253ba8421cf2d9e57001da128d8b7e37b40468/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib",
+ "cells.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+ "pin.lib": "dd316edf663464512923d7c48ae720f49de45f84abf080b89ad3094dcef5bcdd"
+}
