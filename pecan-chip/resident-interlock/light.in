@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Light Itself · PECAN</title>
+__STYLE__
+<style>
+h1{font-size:clamp(37px,5.8vw,58px)}
+#quick{border:0;padding:0;gap:6px}#quick button{padding:8px 10px}.controls{display:grid;grid-template-columns:1fr 2.2fr 1.55fr;align-items:end;gap:12px}
+.controls select{width:100%}.actual{display:grid;grid-template-columns:.95fr 1.4fr 1fr;gap:18px;align-items:center;margin:19px 0}
+.actual strong{display:block;font-weight:680;line-height:1.1;font-size:clamp(20px,3vw,33px);letter-spacing:-.04em;margin:7px 0}
+#check{text-align:right}#check strong{color:var(--mint)}#check.error strong{color:var(--peach)}
+#check span,#asked span{font-size:13px;color:#c6dfe1}
+#face{padding:12px 13px 13px;background:#0b222b;border-radius:14px;border:1px solid #446571;text-align:center}
+#face small{color:var(--peach)}
+#lamps{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+#lamps button{padding:8px 2px;display:grid;justify-items:center;gap:4px;font-size:12px;background:#1c3b46;color:#ccdbdc;border-color:#3e6069}
+#lamps i{display:block;width:15px;height:15px;border:1px solid #577780;background:#122f39;border-radius:50%}
+#lamps [aria-pressed=true]{color:#fff1ca;border-color:#ffbf74;background:#483d32}
+#lamps [aria-pressed=true] i{box-shadow:0 0 14px #ffba6a88;border-color:#fff8d2;background:#ffcd74}
+#lamps button:hover{border-color:#fff}
+.sensors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:13px;border-top:1px solid #43616a}
+.sensors>div{padding:11px 12px;background:#204750;border-radius:10px}
+.sensors>div.warn{background:#543c35}
+.sensors b{display:block;font-size:20px;line-height:1.25;margin:4px 0 5px}
+.sensors small{display:block;color:#dbeaea}.sensors span{color:var(--mint);font:600 12px/1.2 ui-monospace,monospace}.sensors .warn span{color:#ffd2aa}
+.panel p{margin-top:10px;color:#d6e5e5;font-size:14px}
+#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:#bdd6da;margin-top:11px}#bar b{color:var(--peach)}
+.results{gap:12px}.results p{font-size:14px}.results strong{font-size:clamp(21px,2.9vw,29px)}
+article.good{background:#e4f3e9;border-color:#84bca4}.bar{margin-top:9px;padding-top:8px}.bar b{font-size:14px}
+#why{max-width:92ch;margin:9px 0 17px}
+#special{margin-top:11px;padding:12px 15px;background:#fef5e4;border-left:4px solid #e0aa56}
+#special .line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+#special p{margin:7px 0 0;font-size:14px}
+#special button{margin:6px 4px 0 0;padding:6px 8px;min-height:34px;font-size:13px}
+#lag{width:100%;accent-color:var(--sea);margin:11px 0 0}
+#bankRow select{margin:5px 6px 0 0}
+[hidden]{display:none!important}
+#delaygraph{display:grid;gap:5px;margin-top:10px}
+.wave{display:grid;grid-template-columns:68px repeat(17,minmax(0,1fr));align-items:center;gap:3px;font-size:12px}
+.wave i{display:block;background:#c3d6d4;height:13px}.wave i.hot{background:#bf5a2c}.wave i.target{outline:2px solid var(--ink)}
+tr.key{background:#ffe2bb}.scroll{max-height:360px}#key{font-size:12px;color:var(--muted)}
+@media(max-width:720px){.controls{grid-template-columns:1fr 1.55fr;gap:7px}.controls label:nth-child(2){grid-column:1/3;grid-row:2}
+.actual{gap:10px;grid-template-columns:1fr 1fr;margin:13px 0}#face{grid-row:2;grid-column:1/3}
+#lamps{grid-template-columns:repeat(6,minmax(0,1fr))}.sensors{gap:5px}.sensors>div{padding:9px 7px}.sensors b{font-size:16px}.sensors small{font-size:10px}
+#check span,#asked span{font-size:12px}
+#quick button{font-size:13px;padding:6px 8px}#face{padding:9px}
+.results{gap:7px}.results p,.bar b{font-size:13px}.results small{display:block;font-size:11px}}
+@media(max-width:490px){#lamps{grid-template-columns:repeat(3,1fr)}#lamps button{display:flex;justify-content:center;padding:6px 1px;font-size:12px;min-height:36px;gap:5px}
+#lamps i{width:11px;height:11px}.sensors small{min-height:25px}.sensors span{font-size:11px}.wave{gap:2px;grid-template-columns:53px repeat(17,minmax(0,1fr))}
+.sensors b{font-size:15px}.panel p{font-size:13px}#special{padding:10px}#special .line{display:grid}
+.controls label small{font-size:10px}.controls select{font-size:12px;padding:7px 5px}}
+</style></head><body><main>
+<nav><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="When-You-Press.html">Sample</a><a href="At-the-Click.html">Capture</a><strong>Light</strong></div></nav>
+<header class="title"><h1>The Light Itself</h1><small>Hardware simulation · 3 views</small></header>
+<p class="intro">Ember asks for A. The panel lights B while you press, yet its sensor reports A. Can two optical views settle what happened?</p>
+<div class="row" id="quick"></div>
+<section class="panel" aria-label="Panel and its independent observations">
+<div class="controls">
+<label><small>Resident asks</small><select id="who"><option value="1">Blink A</option><option value="2">Blink B</option></select></label>
+<label><small>Change the history</small><select id="story"></select></label>
+<label><small>Compare against</small><select id="compare"></select></label>
+</div>
+<div class="actual">
+<div id="asked"><small>Requested</small><strong></strong><span></span></div>
+<div id="face"><small>Actual light · fixture only</small><div id="lamps" role="group" aria-label="Toggle the physical lights for a custom case"></div></div>
+<div id="check"><small>PECAN infers</small><strong></strong><span></span></div>
+</div>
+<div class="sensors" id="sensors"><div><small>Panel return</small><b></b><span></span></div><div><small>Optical L · 2</small><b></b><span></span></div><div><small id="third">Optical R · 5</small><b></b><span></span></div></div>
+<div id="bar"><span id="where"></span><b id="route"></b></div>
+<p>Only the fixture knows which lights are on. Tap a lamp to change the simulated light pattern. Orange readings differ from that pattern or are invalid.</p>
+</section>
+<section id="special">
+<div id="roster" hidden><div class="line"><b>Swap a single connector</b><span>The replacement has the same type</span></div><div id="rosterBtns"></div><p id="routeNote"></p></div>
+<div id="lagBox" hidden><div class="line"><b>How long has the other card been lit?</b><span id="lagText"></span></div>
+<input type="range" min="0" max="6" value="0" id="lag" aria-label="Complete delay slots before contact">
+<div id="delaygraph" aria-label="Light and sensor timelines"></div>
+<p>Brown shows the unexpected card. The outlined column is the press. The three simulated delays are 1, 3 and 5 slots, each slot 1/20 of a clock period.</p></div>
+<div id="bankRow" hidden><div class="line"><b>Try a single faulty channel</b><code id="mask"></code></div>
+<select id="fault" aria-label="Which reading fails"><option value="-1">All healthy</option><option value="0">Panel return</option><option value="1">Optical L</option><option value="2">Optical R</option></select>
+<select id="error" aria-label="Fault type"><option value="0">Other blink</option><option value="1">Flip all six bits</option><option value="2">Invalid sample</option></select>
+<p>The first fault reports the request if the real pattern differs. Otherwise it reports the other person’s blink.</p></div>
+</section>
+<div class="results" aria-live="polite">
+<article id="safe"><small></small><strong></strong><p></p><div class="bar"></div></article>
+<article id="control"><small></small><strong></strong><p></p><div class="bar"></div></article>
+</div>
+<p id="why"></p>
+<details><summary>Read the evidence at the button</summary>
+<p id="detail"></p>
+<div class="scroll"><table><thead><tr><th>Tick</th><th>Lit</th><th>Return</th><th>L</th><th>R</th><th>Button</th><th>Inference</th><th>Write</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="key">The table follows the all-three circuit. Press inputs come first. The stored estimate is readable two local rising edges later. The separate seven-position bank records the grant.</p>
+</details>
+<details><summary>Why not just count votes?</summary>
+<p>When one channel can be wrong, A and B together fit two different stories. Compare <button id="firstPair">B lit</button> and <button id="secondPair">A lit</button>. The panel and left optical readings are identical in both. One more independently correct reading resolves the pair.</p>
+<p>Compare the complete six-bit words. A separate vote per lamp can create a combination nobody observed. The physical sources must also be independent. Two paths to one faulty pickup can repeat the same mistake.</p>
+</details>
+<details><summary>What the hardware checks cover</summary>
+<p>In 1,280 runs with at most one faulty channel, both three-view rules recovered the true light word every time. Eighteen correct blinks were withheld by the all-three rule because one channel disagreed or was invalid. The counts below use this deliberately constructed grid.</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Correct</th><th>Unknown</th><th>Wrong</th><th>Correct starts</th><th>Wrong starts</th></tr></thead><tbody id="counts"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Gate</th><th>Flip-flops</th><th>Cells</th><th>Library area</th></tr></thead><tbody id="prices"></tbody></table></div>
+<p>Two mapping orders. Costs exclude all physical sensors and their conditioning, clocks, wiring, display and retained memory. A common error can fool even a unanimous vote.</p>
+</details>
+<footer><a href="light.md">Design and limits</a><a href="reports.md#the-light-itself">Verification record</a><a href="At-the-Click.html">Previous experiment</a></footer>
+</main><script>
+"use strict";
+const log=__DATA__, $=id=>document.getElementById(id), child=(id,tag)=>$(id).querySelector(tag);
+const labels=["Blink A","Ask A","Guide A","Blink B","Ask B","Guide B"];
+const modes={all:"All three to act",quorum:"Two to act",single:"Panel alone",labels:"Trust labels",bits:"Bit by bit",two:"Two sensors"};
+const choices={
+ wrong:["Panel reports the wrong blink","single","Two independent optical views agree on the other card. PECAN keeps their reading and blocks the write. The original sensor alone would have let the request proceed."],
+ suspicion:["Right light, one bad return","quorum","The two optical views recover the requested card. The stricter rule refuses a disputed action. Two votes preserve this good blink if at most one channel can fail."],
+ clean:["Everything agrees","quorum","All three see the requested card. The independent human press and the original grant checks still have to succeed."],
+ tie:["Short tap between local ticks","single","The sensors remember the first contact. A tap too short to give the original reader a vote cannot use the grant."],
+ before:["Separate pickups · IDs 2 and 5","labels","One optical pickup is wrong. The other and the panel return agree on the actual light. Try changing only the third ID to 14."],
+ trade:["Swap 5 for 14 · shared pickup","labels","The new ID reads the same faulty pickup as the left channel. Counting names alone produces the requested card twice. The wired grouping says the evidence is incomplete."],
+ false_tag:["Shared pickup reported as separate","quorum","Now the grouping signal itself lies. The inferred card is wrong. Requiring all three to act still catches the dissenting primary. Two votes would spend the wrong grant."],
+ shared:["All three report the same wrong card","quorum","The entire electrical history at the reader matches the clean run. Without a truthful observation there is no way to find the error from these inputs. Both gates can be fooled."],
+ phantom:["No two reports match","bits","A vote per light invents the requested blink. None of the three reports contains that single-light pattern. Whole-card agreement is absent."],
+ after:["Right light, left sensor wrong","two","The first two reports are exactly as in the wrong-sensor case, but this time the primary is right. The right optical view breaks the tie."],
+ delay:["Late optical response","quorum","The true card changes before the button edge. Even independent channels need time to respond."],
+ grid:["Choose the actual lamps","quorum","Try all six lamps or none. The observed pattern can be known yet ineligible. Only the exact single requested blink can pass this check."],
+ out:["No lamp illuminated","single","Two observations of a dark panel establish a blank. That is different from having no evidence."],
+ all_lit:["All six lamps illuminated","single","Two readers see the entire six-lamp pattern. The proposed blink is a different card."],
+ missing:["One invalid reading","quorum","Only two valid readings remain. They can identify a card, but the stricter rule keeps the grant closed."],
+ none_valid:["No valid reading","single","No valid reading survives. The stored raw bits have no authority."],
+ uncertain:["Both optical channels invalid","single","The display reports the request. One valid view cannot corroborate itself."],
+ late:["Owner stops the final step","quorum","The three readers agree and the marks survive. The final owner veto still prevents the output."],
+ swap:["Replace the drafting helper","single","The helper changes its draft. Every protected reading and the release agree with the clean history."],
+ duplicate:["Press twice","single","A second press does not replace the first evidence. It closes this opportunity."],
+ reset:["Power lost after a quick tap","quorum","The short press produced a record at tick 27. A later reset cleared that volatile evidence. No action was triggered."],
+ old:["First press before review","single","The original blank is captured before the requested card appears. A second contact cannot move that press onto a new card."],
+ arm:["Pause at the owner's press","quorum","All views match. The earlier approval rule still refuses a press during a reader pause."],
+ shift:["Press just before the next tick","single","The return is wrong near the end of the clock interval. The optical views still identify the actual display in this stable digital model."]
+};
+const presets=[["Wrong sensor","wrong"],["Right light","suspicion"],["Shared pickup","trade"],["Invented card","phantom"],["Too late","delay"],["All wrong","shared"],["Last veto","late"]];
+const bits=q=>q.toString(2).padStart(6,"0");
+function title(q){return q<0?"Unknown":q===0?"Blank":q&(q-1)?"Multiple":labels[Math.log2(q)]}
+function tick(t){return t<0?"—":String(t/20)}
+let face=8;
+function changeScene(s){
+ $("story").value=s;
+ $("compare").value=choices[s][1];
+ if(s==="delay")$("lag").value=0;
+ for(const opt of $("compare").options)opt.disabled=s==="delay"&&opt.value!=="quorum";
+ draw()
+}
+for(const [k,z] of Object.entries(choices))$("story").add(new Option(z[0],k));
+for(const [k,lbl] of Object.entries(modes))if(k!=="all")$("compare").add(new Option(lbl,k));
+function addBtn(to,txt,fn){let b=document.createElement("button");b.textContent=txt;b.onclick=fn;$(to).appendChild(b);return b}
+for(const [label,k] of presets)addBtn("quick",label,()=>changeScene(k));
+for(const [i,k] of ["before","trade","false_tag"].entries())addBtn("rosterBtns",["2 and 5","2 and 14","False grouping"][i],()=>changeScene(k));
+for(const [j,lbl] of labels.entries()){
+ let btn=addBtn("lamps",lbl,()=>{face^=1<<j;changeScene("grid")});btn.innerHTML="<i></i>"+lbl
+}
+function compare(id,m,z){
+ const [q,s,n,bank,start,at]=z.results[m],wrong=q>=0&&q!==z.face;
+ const invalid=start&&z.face!==z.request;
+ $(id).className=invalid||wrong?"bad":q>=0?"good":"";
+ child(id,"small").textContent=modes[m];
+ child(id,"strong").textContent=start?"Blink at "+tick(at):n?"Stopped":"No blink";
+ child(id,"p").textContent=(z.recorded?"Inferred "+title(q):"Record cleared")+(wrong?" · incorrect":"");
+ child(id,".bar").innerHTML="<b>"+(invalid?"Wrong start":!z.vote||z.vote<0?"No vote":s?"All agree":"Vote sampled")+"</b><span>"+n+" / 4 marks</span>";
+}
+function draw(){
+ const w=+$("who").value,s=$("story").value,m=$("compare").value,age=+$("lag").value,f=+$("fault").value;
+ const alias=s==="trade"||s==="false_tag",trade=s==="before"||alias,late=s==="delay",manual=s==="grid";
+ const z=manual?log.grid[[w,"grid",face,f,f===-1?0:$("error").value].join("/")]:log.stories[w+"/"+(late?"delay-"+age:s)];
+ const q=z.results.all[0],sensors=[z.primary,z.left,z.right];
+ face=z.face;
+ [...$("quick").children].forEach((b,i)=>b.setAttribute("aria-pressed",presets[i][1]===s));
+ [...$("lamps").children].forEach((b,i)=>b.setAttribute("aria-pressed",!!(face&(1<<i))));
+ [...$("rosterBtns").children].forEach((b,i)=>b.setAttribute("aria-pressed",["before","trade","false_tag"][i]===s));
+ child("asked","strong").textContent=title(z.request);
+ child("asked","span").textContent="Press at tick "+tick(z.at);
+ child("check","strong").textContent=z.recorded?title(q):"Cleared";
+ child("check","span").textContent=!z.recorded?"Power lost":q===-1?"Insufficient evidence":q===face?"Correct · "+bits(q):"Incorrect · "+bits(q);
+ $("check").classList.toggle("error",q!==face);
+ $("third").textContent="Optical R · "+(alias?"14":"5");
+ [...$("sensors").children].forEach((el,j)=>{
+    const valid=z.health>>j&1;
+    el.querySelector("b").textContent=valid?title(sensors[j]):"Invalid";
+    el.querySelector("span").textContent=bits(sensors[j]);
+    el.classList.toggle("warn",!valid||sensors[j]!==face)
+ });
+ $("where").textContent=(late?"Delay run ":"Trace ")+z.id+" · input "+bits(face);
+ $("route").textContent=alias?(z.independent?"Shared · flag wrong":"Shared optical path"):"Separate paths";
+ $("special").hidden=!trade&&!late&&!manual;
+ $("roster").hidden=!trade;$("bankRow").hidden=!manual;$("lagBox").hidden=!late;
+ $("mask").textContent=bits(face);$("error").disabled=f===-1;
+ $("routeNote").textContent=alias?"ID 14 uses optical bank 0, just like ID 2. One failed pickup now supplies two readings.":"ID 2 uses optical bank 0. ID 5 uses bank 1. Each has an independent path.";
+ $("lagText").textContent=age+" complete slots";
+ if(late){
+    const rows=z.pins.filter(p=>p[0]>=502&&p[0]<=518);
+    $("delaygraph").innerHTML=["Lit","Return","Left","Right"].map((label,j)=>'<div class="wave"><b>'+label+'</b>'+rows.map(p=>'<i class="'+(p[2+j]===face?"hot ":"")+(p[0]===510?"target":"")+'"></i>').join("")+'</div>').join("");
+ }
+ compare("safe","all",z);compare("control",m,z);
+ $("why").textContent=late?["All three still see the old request. Even unanimity releases the wrong blink.","The first pickup has caught up. The two slower paths still agree on the wrong card. One dissent stops the stricter gate.","Two pickups have caught up. They recover the true card and both gates keep the lamp dark.","All three now report the unexpected card. Both gates refuse."][age<1?0:age<3?1:age<5?2:3]:choices[s][2];
+ if(!late&&m!==choices[s][1])$("why").textContent+=" The preset uses “"+modes[choices[s][1]]+"” as its comparison.";
+ $("detail").textContent=z.pins?"Six-bit readings. A dash means the first report has not been transferred or no answer is known.":"The custom grid retains summaries. Choose a preset for the full sequence.";
+ $("rows").innerHTML=(z.pins||[]).map(p=>'<tr class="'+(p[0]===z.at?"key":"")+'"><td>'+tick(p[0])+"</td>"+p.slice(2,6).map(t=>"<td>"+bits(t)+"</td>").join("")+"<td>"+(p[6]?"Down":"Up")+"</td><td>"+(p[9]?bits(p[8]):"—")+"</td><td>"+(p[11]?"Set":"—")+"</td></tr>").join("");
+}
+$("firstPair").onclick=()=>{changeScene("wrong");$("compare").value="two";draw()};
+$("secondPair").onclick=()=>changeScene("after");
+$("story").onchange=()=>changeScene($("story").value);
+$("who").onchange=$("compare").onchange=$("fault").onchange=$("error").onchange=$("lag").oninput=draw;
+for(let m of ["all","quorum","single","two","bits"]){
+ const row=log.stats[m];$("counts").insertAdjacentHTML("beforeend","<tr><th>"+modes[m]+"</th>"+["correct","unknown","wrong","good_starts","false_starts"].map(k=>"<td>"+row[k]+"</td>").join("")+"</tr>");
+}
+for(let m of ["prior","all","quorum"]){
+ const [a,b]=log.cost[m],v=i=>a[i]===b[i]?a[i]:a[i]+" / "+b[i];
+ $("prices").insertAdjacentHTML("beforeend","<tr><th>"+(m==="prior"?"At the Click":modes[m])+"</th><td>"+v(0)+"</td><td>"+v(1)+"</td><td>"+v(2)+"</td></tr>");
+}
+$("fault").value="0";changeScene("wrong");
+</script></body></html>

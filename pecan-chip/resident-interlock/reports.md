@@ -37,6 +37,7 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/ceiling-01, lab/stopped-01, lab/edge-01 | Two timing limits, stopped clocks and registered outlet |
 | lab/anchor-01, lab/press-01 | Placement and local approval |
 | lab/click-01 | First contact, quality, repeated contacts and transfer timing |
+| lab/light-01 | Three sensor returns, wiring, timing histories and mapped logic |
 
 ## At the Click
 
@@ -47,6 +48,16 @@ The [capture register](click_capture.sv) records the first six-bit return. Acros
 Trace 264 holds the button on B while A was requested. Trace 328 releases it before the next local tick. Compare the lines beginning with “end 264” or “end 328” in `lab/click-01/verified/first.txt` and `lab/click-01/verified/poll.txt`. Times are in twentieths of the local period. Use `python3 -B replay.py --show lab/click-01/guard/first-0.txt` to read the first induction result.
 
 Two inductive results check the event recorder with separate, stable edges. Eight witnesses include positive and deliberately weakened versions. A single-step proof checks a necessary condition at the write port. Each of six mapped replays checked 17,870 detailed samples and every final disposition. The model cannot resolve a coincident analog transition or certify a sensor. The click is volatile.
+
+## The Light Itself
+
+[Viewer](The-Light-Itself.html) · [Gate](light_capture.sv) · [Setup](light_fixture.svh) · [Controls](light_run.py) · [Delays](light_delay.py) · [Proofs](light_proof.py) · [Synthesis](light_price.py)
+
+The simulated panel has six independent light positions. Only the fixture knows the emitted pattern. Two valid truthful reports suffice to identify all 64 patterns when the three sources are independent. The strict rule additionally requires unanimity to spend. The 1,280 single-fault grid runs and 44 directed histories were repeated on six variants. Four mapped runs agreed on 80,772 noninitial bus readings each.
+
+Compare histories 1 and 5 in `lab/light-01/trials/all.txt`. The first two readings agree between histories while the third resolves what was lit. In history 6, a single optical source is connected twice. A label change cannot create independent evidence. The fourteen separate delay histories per policy show why unanimous agreement may still be stale.
+
+The inductive check covers stable events in either order, with no analog ties. Separate symbolic checks cover the whole-word voter and a necessary condition on grant writes. Run `python3 -B replay.py --show lab/light-01/proofs/order-0.txt` for the event result. No physical timing bound is inferred from a slot value in the viewer.
 
 ## Unresolved
 

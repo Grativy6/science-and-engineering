@@ -58,7 +58,7 @@ tr.event{background:#ffeece}tr.ready{background:#ccedde}.scroll{max-height:370px
 <div class="scroll"><table><thead><tr><th>Circuit</th><th>Registers</th><th>Cells</th><th>Area</th></tr></thead><tbody id="cost"></tbody></table></div>
 <p>Two mapping orders using the same research library. These are logic estimates. They exclude button conditioning, power, panel, nonvolatile cells, wiring and the lamp.</p>
 </details>
-<footer><a href="click.md">Design and timing</a><a href="reports.md#at-the-click">Verification record</a><a href="When-You-Press.html">Back to the missed sample</a></footer>
+<footer><a href="click.md">Design and timing</a><a href="reports.md#at-the-click">Verification record</a><a href="When-You-Press.html">Back to the missed sample</a><a href="The-Light-Itself.html">Check the light</a></footer>
 </main>
 <script>
 "use strict";

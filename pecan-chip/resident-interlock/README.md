@@ -6,7 +6,11 @@ A resident circuit proposes an action. A replaceable helper writes a draft. An o
 
 This is a public bench for **digital hardware design and verification**. The examples use SystemVerilog, simulation drivers, small finite models and formal checks. The deliberate omissions are controls for our own gate designs. We model no operating system or application that may later run on a device.
 
-**New experiment** · [At the Click](click.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/At-the-Click.html)
+**New experiment** · [The Light Itself](light.md) · [Download the viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/The-Light-Itself.html)
+
+Compare **Wrong sensor**, **Shared pickup** and **Too late**. Try to identify the lit card, then decide whether the evidence is strong enough to authorize the action. This version uses 87 volatile registers including the first-contact record. The optical sensors are modeled inputs.
+
+**Previous experiment** · [At the Click](click.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/At-the-Click.html)
 
 Start with **Wrong card**. Press between ticks while the panel reports B. It returns to A before the next clock. Then try **Quick tap**, which leaves an observation without authorizing the action.
 
@@ -27,7 +31,7 @@ From this folder on Linux, run the following with Python 3.12. The verifier open
 
 ~~~sh
 python3 -B replay.py
-python3 -B replay.py --lab click --lab press --lab placement
+python3 -B replay.py --lab light --lab click --lab press --lab placement
 python3 -B replay.py --show lab/press-01/formal/sound.txt
 ~~~
 
@@ -36,6 +40,7 @@ With Icarus Verilog on PATH, the loader check also recompiles the two original t
 For an optional fresh RTL rebuild, specify a lab and a tools directory. Use one lab at a time when comparing costs. The full collection includes long single-threaded diagnostic calculations. A solver timeout is inconclusive.
 
 ~~~sh
+python3 -B replay.py --lab light --rtl --tools /path/to/inputs
 python3 -B replay.py --lab click --rtl --tools /path/to/inputs
 python3 -B replay.py --lab pieces --rtl --tools /path/to/inputs
 ~~~
@@ -47,4 +52,4 @@ The measured environment used Linux x86-64, Python 3.12, Icarus Verilog 12, Yosy
 
 ## Unresolved
 
-A button edge captures what the sensor reports. What independent evidence would establish that the right lamp actually lit? Compare **False report** with **Clean press** in [At the Click](At-the-Click.html).
+Even separate optical paths can report the previous card if the light changes too close to the button event. Can the panel establish that the card has settled before it accepts a press?

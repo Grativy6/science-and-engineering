@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering added [The Light Itself](resident-interlock/light.md). [Verification record](resident-interlock/reports.md#the-light-itself).
+
 28 December 2026 · Christopher D. Pang requested that Hearthline Engineering share [At the Click](resident-interlock/click.md) on the resident bench. [Verification](resident-interlock/reports.md#at-the-click).
 
 28 December 2026 · Christopher D. Pang authorized Hearthline Engineering to share [Still Ember?](still-ember/MAP.md) and the [twenty-experiment resident bench](resident-interlock/MAP.md). [Results and replay limits](resident-interlock/reports.md).

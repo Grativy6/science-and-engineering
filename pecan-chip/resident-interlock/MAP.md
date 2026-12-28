@@ -6,6 +6,8 @@
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering added [At the Click](click.md) and the corresponding [proof and event records](reports.md#at-the-click).
 
+28 December 2026 · Christopher D. Pang requested that Hearthline Engineering add [The Light Itself](light.md) with [sensor and timing comparisons](reports.md#the-light-itself).
+
 The selector in the first column works with `python3 -B replay.py --lab NAME`. The index uses `--lab index`.
 
 | Selector | Experiment | Question or hardware boundary |
@@ -31,6 +33,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | placement | [What Has to Stay](What-Has-to-Stay.html) | [Grant memory on two identical cards](anchor.md) |
 | press | [When You Press](When-You-Press.html) | [Eight local observations for owner review](press.md) |
 | click | [At the Click](At-the-Click.html) | [Observe the first press between ticks](click.md) |
+| light | [The Light Itself](The-Light-Itself.html) | [Actual light versus three independent reports](light.md) |
 
 ## Unresolved
 
