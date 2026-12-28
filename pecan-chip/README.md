@@ -1,5 +1,7 @@
 # PECAN · What is a machine allowed to do?
 
+[**Until Heard**](../ember-core/until-heard/README.md) · [Interrupt the acknowledgment](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/until-heard/Until-Heard.html) · [Replay the cuts](../ember-core/until-heard/reports.md)
+
 [**Last Call**](../ember-core/last-call/README.md) · [Move the withdrawal by half a tick](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/last-call/Last-Call.html) · [Check the results](../ember-core/last-call/reports.md)
 
 [**On the Wire**](../ember-core/on-the-wire/README.md) · [Explore six routed layouts](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/on-the-wire/On-the-Wire.html) · [Check the measurements](../ember-core/on-the-wire/reports.md)

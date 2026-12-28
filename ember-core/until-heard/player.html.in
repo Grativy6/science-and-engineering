@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Until Heard · PECAN</title>
+<style>
+:root{--paper:#f6f3eb;--card:#fffefa;--ink:#192f38;--shade:#516364;--line:#cdd6cf;--night:#122a34;--hot:#ffb770;--mint:#77e2cd;--green:#016356;--rust:#96420c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1000px,94%);margin:auto;padding:26px 0 44px}
+p,h1,h2{margin:0}
+header,.row,.actions,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(42px,6vw,66px);font-weight:670;line-height:1.12;letter-spacing:-.055em}
+h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.025em}
+.hint,.tag,.lab,code,.bits,output{font-family:ui-monospace,Consolas,monospace}
+.hint,.tag,.lab{text-transform:uppercase;letter-spacing:.075em;font-size:12px;font-weight:bold}
+.hint{color:var(--green);margin-bottom:3px}
+.lead{max-width:70ch;color:var(--shade);font-size:16px;margin:8px 0 18px}
+.lab{color:var(--shade)}
+.settings{display:grid;grid-template-columns:1.24fr 1.03fr 1fr;gap:16px;margin-bottom:16px}
+.settings label{display:grid;gap:5px}
+button,select{cursor:pointer;color:inherit;background:var(--card);border:1px solid #bccac6;border-radius:9px;font:600 14px/1.35 system-ui;padding:11px 14px;min-height:43px;min-width:0}
+select{width:100%;padding:8px}
+button:hover,select:hover{border-color:var(--green)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ce6520;outline-offset:3px}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+.panel{background:var(--night);color:var(--card);border-radius:16px;padding:21px 24px}
+.panel .tag{color:#b2caca}
+.chips{display:grid;grid-template-columns:minmax(0,1fr) 15% minmax(0,1fr);align-items:center;gap:10px;margin:19px 0 16px}
+.chip{background:#1f3e48;border:1px solid #3f5f6b;border-radius:13px;padding:14px 18px}
+.chip .head{display:flex;justify-content:space-between;gap:4px;align-items:center}
+.chip b{font-size:19px;letter-spacing:-.025em}
+.rail{font-size:12px;color:var(--mint);white-space:nowrap}
+.rail::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:currentColor}
+.rail.off{color:#d1c0af}
+.rail.off::before{border:1px solid currentColor;background:none}
+.chip output{color:var(--hot);font-size:29px;font-weight:bold;line-height:1}
+#receiver output{color:var(--mint)}
+.bits{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:15px 0 17px}
+.bit{background:#0c252e;color:#b0bec2;font-size:18px;line-height:2;text-align:center;border-radius:5px;font-weight:bold}
+.bit.hi{background:var(--hot);color:var(--night)}
+#receiver .hi{background:var(--mint)}
+.note{font-size:14px;color:#deebea}
+#bridge{width:100%;text-align:center;color:#b4cbc9}
+#bridge svg{display:block;width:100%;margin:auto;max-width:142px}
+#wline,#aline{stroke:currentColor;opacity:.3}
+#wline.active{color:var(--hot);opacity:1}
+#aline.active{color:var(--mint);opacity:1}
+#gate{color:var(--mint)}
+#gate.locked{color:var(--hot)}
+#flash{font-weight:600;color:#d9ebec;font-size:14px}
+.trace{display:flex;gap:6px;align-items:center;margin:12px 0}
+.trace input{flex:1;min-width:0;cursor:pointer;accent-color:var(--green);height:24px}
+.trace output{font-size:13px}
+.text{min-height:112px;padding:11px 0 9px;max-width:80ch}
+#body{color:var(--shade);font-size:16px;margin-top:3px}
+.actions{margin-top:6px}
+.actions div{display:flex;gap:7px;flex-wrap:wrap}
+#next{background:var(--green);border-color:var(--green);color:white;min-width:142px}
+#next:hover{background:#00473e}
+#cut{color:var(--rust);border-color:#cc996d}
+details{border-top:1px solid var(--line);margin-top:21px;padding:13px 0}
+summary{cursor:pointer;font-weight:bold}
+details p{margin-top:10px;max-width:84ch}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.contrast>div{padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+code{display:block;font-weight:bold;font-size:21px;color:var(--green)}
+footer{border-top:1px solid var(--line);color:var(--shade);font-size:13px;padding-top:14px}
+a{color:var(--green);text-underline-offset:3px}
+@media(max-width:760px){.chip{padding:12px}.panel{padding:16px}.bits{gap:3px}.settings{grid-template-columns:1fr 1fr;gap:10px}.settings label:first-child{grid-column:1/3}.note{font-size:13px}.chips{grid-template-columns:1fr 9% 1fr}.bit{font-size:15px}.chip .row{gap:4px}.rail{font-size:11px}}
+@media(max-width:575px){main{padding-top:16px}.panel{padding:14px 12px}.chips{grid-template-columns:1fr;gap:7px;margin:9px 0 12px}.chip{padding:10px 13px}.chip b{font-size:16px}.bits{gap:5px;margin:7px 0}.bit{line-height:1.7}.chip output{font-size:22px}.text{min-height:0}.lab,.tag,.hint{font-size:10px}.contrast{grid-template-columns:1fr}#bridge{display:none}.lead{margin:6px 0 12px}.actions div{flex:1 1 100%}.actions div button{flex:1}.actions{gap:6px}#body,.lead{font-size:15px}.row{gap:5px}.settings{margin-bottom:10px}#flash{font-size:13px}header .lab{display:none}}
+@media(prefers-reduced-motion:no-preference){.bit{transition:background-color .18s}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="hint">Ember Core × PECAN &nbsp; / &nbsp; Power lab</div><h1>Until Heard</h1></div><div class="lab">01 turn · 02 retained bytes</div></header>
+<p class="lead">You withdrew permission. Pull the power during the handoff and see who remembers. The two rows show the memory that survives, even when the chip is off.</p>
+<div class="settings">
+<label><span class="lab">Interrupt at</span><select id="stage"></select></label>
+<label><span class="lab">Power lost</span><select id="rails"></select></label>
+<label><span class="lab">Write progress</span><select id="mask"><option value="0">Before any bit</option><option value="60">Middle four bits</option><option value="255">All eight bits</option></select></label>
+</div>
+<div class="panel">
+<div class="row"><span class="tag">Retained state</span><span class="tag" id="gate"></span></div>
+<div class="chips">
+<section class="chip" id="sender">
+<div class="head"><b>Sender</b><span class="rail"></span></div>
+<div class="bits" aria-hidden="true"></div>
+<div class="row"><output></output><span class="note"></span></div>
+</section>
+<div id="bridge" aria-hidden="true"><svg viewBox="0 0 120 70" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="wline" d="M6 20 H114 M104 10 L114 20 L104 30"/><path id="aline" d="M114 50 H6 M16 40 L6 50 L16 60"/></svg></div>
+<section class="chip" id="receiver">
+<div class="head"><b>PECAN</b><span class="rail"></span></div>
+<div class="bits" aria-hidden="true"></div>
+<div class="row"><output></output><span class="note"></span></div>
+</section>
+</div>
+<div id="flash"></div>
+</div>
+<label class="trace"><span class="lab">Events</span><input type="range" step="1" min="0" id="step" aria-label="Move through the recorded events"><output id="counter"></output></label>
+<section class="text" aria-live="polite"><h2 id="title"></h2><p id="body"></p></section>
+<div class="actions"><div><button id="start">Start over</button><button id="cut">Cut power</button></div><div><button id="prev">Back</button><button id="next">Restore power</button></div></div>
+<details><summary>Why leave a mark before the question?</summary>
+<p>Imagine PECAN falls silent, then power fails just before it can save a receipt. If the sender already erased its own mark, both memories look exactly like an unused slot.</p>
+<div class="contrast"><div>Erase on silence<code>00 → 00</code>No evidence survives.</div><div>Wait for the receipt<code>FF → 00</code>The sender still requires closure.</div></div>
+<p>PECAN can confirm that this turn is closed. The same bytes might follow a stop, a crash or a completed answer. They cannot tell you whether an answer escaped earlier.</p>
+<p>One trusted slot, one service clock and a common reset on loss of either supply. Interrupted writes can leave any mixture of old and new bits in the addressed byte. The milestones below the diagram are events, not equal intervals of real time.</p>
+</details>
+<footer><span>Digital simulation · 6,144 interrupted writes · 65,536 cold starts</span><a href="README.md">Read the bench notes ↗</a></footer>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+function options(id,names,first){names.forEach((name,i)=>$(id).add(new Option(name,first+i)))}
+options('stage',data.stages,0);options('rails',data.rails,1);
+$('stage').value=2;$('rails').value=3;$('mask').value=60;
+let seq=[],pos=0;
+function chip(id,on,val,note){
+ const root=$(id),rail=root.querySelector('.rail');
+ rail.textContent=on?'Powered':'Off';rail.classList.toggle('off',!on);
+ root.querySelector('output').textContent=val.toString(16).padStart(2,'0').toUpperCase();
+ root.querySelector('.note').textContent=note;
+ root.querySelector('.bits').innerHTML=Array.from(val.toString(2).padStart(8,'0'),b=>'<span class="bit '+(b==='1'?'hi':'')+'">'+b+'</span>').join('');
+}
+function show(i){
+ pos=Math.max(0,Math.min(seq.length-1,i));
+ const [title,body,w,a,sw,sp,pending,ack,ready,issue,kind]=seq[pos];
+ const live=kind==='live'||issue,active=sw&&sp;
+ chip('sender',sw,w,!w?'Clear':live?'Turn reserved':a===255?'Receipt available':'Closure needed');
+ chip('receiver',sp,a,!a?'No receipt':a!==255?(w?'Partial · retry':'Clearing receipt'):w?'Closure signed':'Returning to zero');
+ $('wline').classList.toggle('active',!!(active&&pending));
+ $('aline').classList.toggle('active',!!(active&&ack));
+ $('gate').textContent=live?'Read enabled':!active?'Power interlock':ready?'Ready · no grant':'Reply blocked';
+ $('gate').classList.toggle('locked',!live);
+ $('flash').textContent=live?'One temporary ticket is live.':!active?'Power is down. Memory shown for inspection.':ack?'PECAN confirms closure. The sender may clear its mark.':pending?'No live ticket. The sender is waiting for a receipt.':ready?'Waiting for a new owner action.':kind==='normal'&&a?'An old receipt blocks a new turn.':'No read can start on the old grant.';
+ $('step').value=pos;$('step').setAttribute('aria-valuetext',title);
+ $('counter').textContent=(pos+1)+' / '+seq.length;
+ $('title').textContent=title;$('body').textContent=body;
+ $('prev').disabled=!pos;
+ $('next').textContent=pos===seq.length-1?'Replay':kind==='off'?'Restore power':kind==='ready'?'Approve again':kind==='held'?'Release button':seq[pos+1][10]==='off'?'Cut power now':'Next event →';
+ const second=seq.findIndex((x,k)=>k>pos&&x[10]==='off');
+ $('cut').textContent=second>=0&&seq[second][0].includes('2')?'Cut again':'Go to cut';
+}
+function choose(){
+ $('mask').disabled=$('stage').value==='1';
+ seq=data.traces[[$('stage').value,$('rails').value,$('mask').value].join('-')];
+ $('step').max=seq.length-1;
+ show(seq.findIndex(x=>x[10]==='off'));
+}
+for(const id of ['stage','rails','mask'])$(id).onchange=choose;
+$('step').oninput=()=>show(+$('step').value);
+$('prev').onclick=()=>show(pos-1);$('start').onclick=()=>show(0);
+$('next').onclick=()=>show(pos===seq.length-1?0:pos+1);
+$('cut').onclick=()=>{let k=seq.findIndex((x,i)=>i>pos&&x[10]==='off');show(k<0?seq.findIndex(x=>x[10]==='off'):k)};
+choose();
+</script>
+</body>
+</html>

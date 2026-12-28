@@ -1,0 +1,28 @@
+{
+  "rtl": {
+    "comparisons": 23040,
+    "cold": 65536
+  },
+  "graph": {
+    "states": 28,
+    "input_cases": 3584,
+    "successors": 8272
+  },
+  "recovery": {
+    "bound": 5,
+    "classes": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "5": 4
+    }
+  },
+  "controls": {
+    "early_clear": [
+      0,
+      0
+    ],
+    "old_ack_would_clear": true
+  },
+  "rtl_sha": "8a1dfcc4a6f63b0751adf0558473b4a3c5e713c4d882e3b52d5dca67835ec500"
+}

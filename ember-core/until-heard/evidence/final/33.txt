@@ -1,0 +1,9 @@
+fixtures 60
+samples 1703
+gaps 1703
+rail_cuts 15
+write_cuts 3072
+eight_cuts_then_fresh 3
+replacement 2
+reply 852
+writes 28542

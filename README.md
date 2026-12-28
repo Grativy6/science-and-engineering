@@ -74,6 +74,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Until Heard**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/until-heard/Until-Heard.html) · Can a withdrawal survive a power cut? [Inspect the two retained bytes](ember-core/until-heard/README.md).
+
 [**Last Call**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/last-call/Last-Call.html) · Can a withdrawal on the final tick stop a reply? [Compare the readers](ember-core/last-call/README.md).
 
 [**On the Wire**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/on-the-wire/On-the-Wire.html) · Do two edges still win after routing? [Inspect the wires and timing](ember-core/on-the-wire/README.md).

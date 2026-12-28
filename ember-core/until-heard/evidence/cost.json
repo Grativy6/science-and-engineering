@@ -1,0 +1,27 @@
+{
+  "cells": 67,
+  "registers": 5,
+  "area_um2": 95.228,
+  "types": {
+    "AND2_X1": 4,
+    "AND4_X1": 1,
+    "AOI211_X1": 3,
+    "AOI21_X1": 1,
+    "DFFR_X1": 5,
+    "INV_X1": 5,
+    "MUX2_X1": 2,
+    "NAND2_X1": 8,
+    "NAND3_X1": 2,
+    "NAND4_X1": 5,
+    "NOR2_X1": 5,
+    "NOR3_X1": 7,
+    "NOR4_X1": 7,
+    "OAI211_X1": 1,
+    "OAI21_X1": 1,
+    "OAI221_X1": 1,
+    "OAI22_X1": 1,
+    "OR2_X1": 4,
+    "OR3_X1": 2,
+    "OR4_X1": 2
+  }
+}
