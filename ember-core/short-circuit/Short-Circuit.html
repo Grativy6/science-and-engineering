@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Short Circuit · PECAN</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f1e6;--paper:#fffdf6;--ink:#192e2b;--pine:#12463f;--muted:#50635d;--rule:#d9d9c9;--gold:#f7c15b;--rust:#993a27;--font:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,94%);margin:auto}
+header,footer,.flex,.head,.key,nav,.track,.row,.numbers,.labels{display:flex;align-items:center}
+header,footer,.flex,.head,.key,.labels{justify-content:space-between;gap:12px}
+header{padding:23px 0 17px}
+footer{font-size:14px;padding:20px 0 36px;color:var(--muted)}
+b,strong{font-weight:650}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font);font-weight:normal;line-height:1.11;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.55vw,62px)}
+h2{font-size:clamp(27px,3.05vw,39px)}
+h3{font-size:24px}
+small,.hint,.result em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.label,header strong,.badge{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+header strong{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--pine)}
+header .label{color:var(--muted)}
+button,select{line-height:1.35;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:inherit;border:0;background:none}
+nav{background:#ebe9dc;border:1px solid #d9d7c5;border-radius:12px;padding:4px;gap:3px}
+nav button{border-radius:8px;padding:10px 17px;white-space:nowrap}
+button:hover{background:#e2dac0}
+button[aria-pressed=true]{background:var(--pine);color:#fffdf3;box-shadow:0 2px 4px #05221c1f}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ce621e;outline-offset:4px}
+.hero{position:relative;isolation:isolate;background:#123f42;border-radius:23px;padding:27px 34px;color:#fffaf0;overflow:hidden}
+.hero .label{color:#eec984}
+.hero nav{background:#092f29;border-color:#618177;color:#f8fcf2}
+.hero button:hover{background:#276557}
+.hero button[aria-pressed=true]{background:var(--gold);color:#193831}
+.hero h1{margin:5px 0 10px}
+.hero p,.hero small{color:#d2e5d7}
+.hero p{font-size:16px}
+.sun{width:216px;position:absolute;z-index:-1;top:-37px;right:26%;opacity:.15}
+.numbers{margin:22px 0 0;padding-top:17px;border-top:1px solid #62847b}
+.numbers>div{flex:1;padding:0 0 0 4%;border-left:1px solid #62847b}
+.numbers>div:first-child{padding-left:0;border:none}
+.numbers b{display:block;font-size:clamp(29px,3.3vw,46px);font-family:var(--font);line-height:1.15;font-weight:400}
+.numbers div:nth-child(2) b,.numbers div:nth-child(4) b{color:#ffd37a}
+
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+section,aside{min-width:0}.paper{border-radius:20px;border:1px solid var(--rule);padding:23px 25px;background:var(--paper)}
+h2{font-size:clamp(24px,2.5vw,31px);margin-bottom:5px}
+p{color:var(--muted)}.paper p{font-size:15px}.hint{font-size:13px}
+.legend,.pick{display:grid;grid-template-columns:8.4em minmax(22px,1fr) 4.6em 5.4em;gap:10px;align-items:center;text-align:right}
+.legend{margin:18px 0 3px;color:var(--muted);font-size:14px}
+.pick{font-size:14px;padding:11px 0;border-bottom:1px solid #e6e4d7;width:100%;font-weight:500;border-radius:0}
+.pick span:first-child,.legend span:first-child{text-align:left}.pick span:first-child{font-weight:650}
+.pick:hover{background:#f7efd6}.pick[aria-pressed=true]{background:#fbe9be;color:var(--ink);box-shadow:-9px 0 #fbe9be,9px 0 #fbe9be}
+.track{height:11px;border-radius:3px;background:#e7e6db}.bar{display:block;background:#337367;border-radius:3px;height:100%}.pick:first-child .bar{background:#83978c}
+.pick[aria-pressed=true] .bar{background:#ba641f}.pick strong{font-family:var(--mono);font-weight:600}
+#note{margin:16px 0 8px;min-height:3em}.under{font-size:13px;color:var(--muted)}
+#controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+#controls button{border-radius:10px;padding:7px 10px;border:1px solid var(--rule);font-size:14px}
+#freq{width:100%;accent-color:var(--pine);margin:7px 0 3px;cursor:ew-resize}
+#clock{font-family:var(--mono);font-size:20px;letter-spacing:-.03em}
+#budget{position:relative;margin:22px 0 16px;border-radius:9px;background:#e9e9d9;height:42px;}
+#use{position:absolute;height:100%;top:0;left:0;border-radius:8px;background:#327060}
+#use.late{background:#b25134}
+#edge{position:absolute;left:72%;width:2px;background:var(--ink);top:-8px;bottom:-8px}
+#edge:before{content:"";position:absolute;top:0;left:-4px;border:5px solid transparent;border-top:6px solid var(--ink)}
+#delta{font-size:clamp(23px,2.35vw,31px);font-family:var(--font);line-height:1.13;color:var(--pine)}
+#delta.late{color:var(--rust)}
+#reply{margin:6px 0 14px}.label{color:var(--muted)}
+#scope{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:21px 1px 0;align-items:center}
+#scope nav button{padding:6px 13px;font-size:14px}.scale{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:16px}
+#check{font-size:13px}.term{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;padding:11px 0 0;border-top:1px solid var(--rule)}
+.term b{display:block;font:600 14px 'Segoe UI',sans-serif;margin-bottom:4px}
+details{border-top:1px solid #c7caba;margin-top:20px;padding-top:12px}summary{cursor:pointer;font-weight:600}
+details p,details ul{max-width:86ch;font-size:15px;margin:10px 0}
+footer{align-items:flex-start;flex-wrap:wrap}
+@media(max-width:984px){.grid{grid-template-columns:1fr}.hero .flex{flex-wrap:wrap}.numbers b{font-size:3.7vw}.hero nav{margin-top:7px}.hero .sun{right:1%;opacity:.1}#note{min-height:0}}
+@media(max-width:690px){.numbers{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px}.numbers b{font-size:clamp(24px,6.1vw,36px)}.numbers>div:nth-child(odd){border:none;padding-left:0}.numbers>div:nth-child(2) b{color:inherit}.numbers>div:nth-child(3) b{color:#ffd37a}.hero,.paper{padding:20px}.hero .label{font-size:11px}header .label{font-size:10px}.hero nav{width:100%}.hero button{flex:1;padding:9px 2px;font-size:14px}#scope{justify-content:start}.legend,.pick{gap:7px;grid-template-columns:7.8em minmax(10px,1fr) 4.1em 5.2em;font-size:13px}.paper .hint{font-size:12px}}
+@media(max-width:425px){.hero,.paper{padding:16px}.hero p{font-size:15px}.numbers small{font-size:12px}header .label{display:none}.legend,.pick{grid-template-columns:8em 1fr 5.5em;gap:5px}.legend span:nth-child(2){display:none}.track{display:flex;grid-area:2/1/3/-1;height:5px}.pick{padding:8px 0}.hero .label{font-size:10px;letter-spacing:.06em}.numbers b{font-size:22px}.paper p{font-size:14px}#controls button{font-size:12px;padding:6px}.scale{flex-wrap:wrap}#scope nav button{font-size:13px;padding:6px 9px}}
+</style>
+</head>
+<body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#15463d" stroke-width="1.8" stroke-linecap="round"><path d="M1 7h24M1 13h24M1 19h24M7 1v24M13 1v24M19 1v24"/><rect x="4" y="4" width="18" height="18" rx="4" fill="#f7c15b"/><ellipse cx="13" cy="13" rx="3.6" ry="6.2" transform="rotate(24 13 13)" fill="#15463d"/></g></svg>PECAN / Ember Core</strong><span class="label">Two edges · 192 B</span></header>
+<main>
+<section class="hero">
+<svg class="sun" viewBox="-100 -100 200 200" aria-hidden="true" fill="#ffcf67" id="flower"></svg>
+
+<div class="flex">
+<div><div class="label">One lane &nbsp; / &nbsp; 16 routes &nbsp; / &nbsp; pre-layout timing</div>
+<h1>Short Circuit</h1>
+<p>Same number of ticks. How short can each tick be?</p></div>
+<nav id="format" aria-label="Reader"><button>Compact · 32</button><button>General · 33</button></nav>
+</div>
+<div class="numbers" aria-live="polite">
+<div><small>Original limit</small><b id="old"></b></div>
+<div><small id="lab">Selected limit</small><b id="new"></b></div>
+<div><small>First reply at limit</small><b id="elapsed"></b></div>
+<div><small>Clock speed ratio</small><b id="ratio"></b></div>
+</div>
+</section>
+<div id="scope"><span class="label" id="schedule"></span>
+<nav id="loads" aria-label="Wiring estimate"><button>Estimated wires</button><button>Pins only</button></nav></div>
+<div class="grid">
+<section class="paper"><h2>Where the time went</h2>
+<p>Pick a build. Shorter bars mean a shorter required path.</p>
+<div class="legend"><span>Build</span><span>Half-cycle</span><span>ns</span><span>Cells</span></div>
+<div id="variants"></div>
+<p id="note"></p><div class="hint" id="saving"></div>
+</section>
+<aside class="paper">
+<h2>Race the next edge</h2>
+<p>Try 24 MHz, then switch readers. The black line is the deadline for this path.</p>
+<div class="scale"><label for="freq" class="label">Primary clock</label><output id="clock" for="freq"></output></div>
+<input type="range" id="freq" min="1000" max="3000" step="1" value="2400" aria-label="Primary clock frequency">
+<div id="controls"><button>12 MHz</button><button>23.8 MHz</button><button>24 MHz</button><button>25 MHz</button></div>
+<div class="scale hint"><span id="path"></span><span id="edgeTime"></span></div>
+<div id="budget" aria-hidden="true"><div id="use"></div><div id="edge"></div></div>
+<div aria-live="polite"><div id="delta"></div><p id="reply"></p></div>
+<div class="term"><b id="check"></b><span id="ends"></span></div>
+</aside>
+</div>
+<details><summary>Read the timing evidence</summary>
+<p>Changing the reader or wiring estimate selects the fastest build in that comparison. Choose any other design to inspect it. Clock speed is the inverse of the worst full period across all four edge pairs. Each limiting path here has half a period available.</p>
+<p id="bracket"></p>
+<p>The clock slider compares the chosen half-period with the effective path time, including a 50 ps allowance. The last two builds also have direct static timing runs at 23, 24 and 25 MHz with the library wire model. The fastest builds also have direct 23.8 MHz tests and brackets spaced 0.1 MHz apart. Pins only drops that estimate. Endpoint names and bracket checks refer to the estimated wires.</p>
+<p>Nangate45 typical at 1.10 V and 25 °C. Ideal clock with equal high and low time. The guide is mapped into gates. Placement, routing, device variation, memory wake-up, power and external reset behavior remain open.</p>
+</details>
+</main>
+<footer><span>Hearthline Engineering · PECAN</span><span>27 December 2026 &nbsp; / &nbsp; Offline timing bench</span></footer>
+<script>
+const all=[{"bits":32,"best":5,"rows":[{"version":"base","label":"Original","bits":32,"model":{"ns":82.226584,"mhz":12.161517010119258,"us":78.197481384,"segment":41.113292,"pair":"Irise \u00b7 Ifall","slack":0.03517,"edges":[41.055981,41.113292,41.059049,41.116364]},"pins":{"ns":76.629752,"mhz":13.049761664372868,"us":72.874894152,"segment":38.314876,"pair":"Irise \u00b7 Ifall","slack":0.022983,"edges":[38.261642,38.314876,38.265905000000004,38.319126]},"rates":[],"cells":592295,"flops":5246,"start":"decoder.cell_winner.rising [252]","end":"decoder.cell_quot.falling [31]","trials":[-0.411131,0.411134],"guard":-0.023704,"reply":952,"steps":1882,"loads":59,"speed":1.0,"saved":0.0,"fewer":0.0},{"version":"bench","label":"Reciprocal","bits":32,"model":{"ns":81.75076200000001,"mhz":12.232301883620362,"us":77.744974662,"segment":40.875381000000004,"pair":"Irise \u00b7 Ifall","slack":0.03517,"edges":[40.821644,40.875381000000004,40.826964000000004,40.880703]},"pins":{"ns":77.328016,"mhz":12.93192366399262,"us":73.53894321599999,"segment":38.664008,"pair":"Irise \u00b7 Ifall","slack":0.022983,"edges":[38.610775,38.664008,38.61319,38.666412]},"rates":[],"cells":1011670,"flops":5246,"start":"scanner.tail.cell_f.rising [11]","end":"scanner.tail.cell_mask.falling [30]","trials":[-0.40875,0.408757],"guard":-0.023704,"reply":952,"steps":1882,"loads":59,"speed":1.0058203983468679,"saved":0.005786717346788817,"fewer":-0.7080508868047173},{"version":"narrow","label":"Range bounds","bits":32,"model":{"ns":48.078396,"mhz":20.799362774082564,"us":45.722554595999995,"segment":24.039198,"pair":"Ifall \u00b7 Irise","slack":0.032796,"edges":[24.041427999999996,23.573708,24.039198,23.570403999999996]},"pins":{"ns":43.988342,"mhz":22.733296017385697,"us":41.832913242000004,"segment":21.994171,"pair":"Ifall \u00b7 Irise","slack":0.020702,"edges":[21.991653,21.524641,21.994171,21.520591999999994]},"rates":[],"cells":470387,"flops":5246,"start":"decoder.cell_cert.falling [189]","end":"gate.reply [1]","trials":[-0.240366,0.240419],"guard":0.018713,"reply":952,"steps":1882,"loads":59,"speed":1.710260550289573,"saved":0.4152937692267503,"fewer":0.20582311179395407},{"version":"quick","label":"Reply logic","bits":32,"model":{"ns":42.62806,"mhz":23.458726482040234,"us":40.53928506,"segment":21.31403,"pair":"Irise \u00b7 Ifall","slack":0.035876,"edges":[21.260284,21.31403,21.257906,21.311645999999996]},"pins":{"ns":39.320702,"mhz":25.43189590053606,"us":37.393987601999996,"segment":19.660351,"pair":"Irise \u00b7 Ifall","slack":0.024289,"edges":[19.607117000000002,19.660351,19.604046,19.657272000000006]},"rates":[],"cells":453862,"flops":5246,"start":"decoder.cell_winner.rising [77]","end":"decoder.cell_winner.falling [176]","trials":[-0.213134,0.213147],"guard":-0.000311,"reply":952,"steps":1882,"loads":59,"speed":1.9289309436085058,"saved":0.48157812320161564,"fewer":0.2337230602993441},{"version":"scaled","label":"Single width","bits":32,"model":{"ns":42.000798,"mhz":23.8090714371665,"us":39.942758898,"segment":21.000399,"pair":"Irise \u00b7 Ifall","slack":0.035876,"edges":[20.946663,21.000399,20.950098,21.003845]},"pins":{"ns":39.00529,"mhz":25.63754813770132,"us":37.094030790000005,"segment":19.502645,"pair":"Irise \u00b7 Ifall","slack":0.024289,"edges":[19.449409000000003,19.502645,19.450037,19.503258000000002]},"rates":[{"mhz":23,"setup":0.738732,"minimum":0.035876,"us":41.34782608695652},{"mhz":24,"setup":-0.167065,"minimum":0.035876,"us":39.625},{"mhz":25,"setup":-1.000398,"minimum":0.035876,"us":38.04}],"cells":453807,"flops":5246,"start":"scanner.head.cell_mask.rising [4]","end":"decoder.cell_winner.falling [140]","trials":[-0.210003,0.210004],"guard":-0.000311,"reply":952,"steps":1882,"loads":59,"speed":1.957738612490172,"saved":0.489206580684417,"fewer":0.23381591943203983},{"version":"ranked","label":"Rank offsets","bits":32,"model":{"ns":41.86739,"mhz":23.884937656729974,"us":39.81588789,"segment":20.933695,"pair":"Irise \u00b7 Ifall","slack":0.035876,"edges":[20.879959,20.933695,20.883293,20.937027]},"pins":{"ns":38.7644,"mhz":25.796865164945153,"us":36.8649444,"segment":19.3822,"pair":"Irise \u00b7 Ifall","slack":0.024289,"edges":[19.328971999999993,19.3822,19.329798,19.383010999999996]},"rates":[{"mhz":23,"setup":0.805441,"minimum":0.035876,"us":41.34782608695652},{"mhz":24,"setup":-0.100355,"minimum":0.035876,"us":39.625},{"mhz":25,"setup":-0.933689,"minimum":0.035876,"us":38.04},{"mhz":23.8,"setup":0.074715,"minimum":0.035876,"us":39.95798319327731},{"mhz":23.9,"setup":-0.013188,"minimum":0.035876,"us":39.7907949790795}],"cells":445805,"flops":5246,"start":"scanner.head.cell_mask.rising [5]","end":"decoder.cell_quot.falling [32]","trials":[-0.209331,0.209344],"guard":-0.000311,"reply":952,"steps":1882,"loads":59,"speed":1.9639768325658704,"saved":0.4908290243457031,"fewer":0.24732607906533066}]},{"bits":33,"best":4,"rows":[{"version":"base","label":"Original","bits":33,"model":{"ns":80.486628,"mhz":12.42442409191251,"us":75.898890204,"segment":40.243314,"pair":"Irise \u00b7 Ifall","slack":0.041465,"edges":[40.207527,40.243314,40.208707000000004,40.244499]},"pins":{"ns":76.30892,"mhz":13.104627873124137,"us":71.95931156,"segment":38.15446,"pair":"Irise \u00b7 Ifall","slack":0.027938,"edges":[38.119583,38.15446,38.122077000000004,38.156944]},"rates":[],"cells":301630,"flops":3970,"start":"scanner.tail.cell_f.rising [6]","end":"scanner.tail.cell_mask.falling [7]","trials":[-0.40243,0.402434],"guard":-0.0237,"reply":944,"steps":1866,"loads":60,"speed":1.0,"saved":0.0,"fewer":0.0},{"version":"bench","label":"Reciprocal","bits":33,"model":{"ns":81.376312,"mhz":12.288588354802808,"us":76.737862216,"segment":40.688156,"pair":"Irise \u00b7 Ifall","slack":0.041465,"edges":[40.652374,40.688156,40.654721,40.690514]},"pins":{"ns":77.180644,"mhz":12.956616428336618,"us":72.781347292,"segment":38.590322,"pair":"Irise \u00b7 Ifall","slack":0.027938,"edges":[38.555447,38.590322,38.556253999999996,38.591114]},"rates":[],"cells":680250,"flops":3970,"start":"scanner.tail.cell_f.rising [3]","end":"scanner.tail.cell_mask.falling [7]","trials":[-0.406878,0.406882],"guard":-0.0237,"reply":944,"steps":1866,"loads":60,"speed":0.9890670395581457,"saved":-0.01105381132378902,"fewer":-1.2552464940490005},{"version":"narrow","label":"Range bounds","bits":33,"model":{"ns":47.995858,"mhz":20.83513123153252,"us":45.260094094,"segment":23.997929,"pair":"Ifall \u00b7 Irise","slack":0.032796,"edges":[23.994347000000005,23.865332,23.997929,23.868385000000004]},"pins":{"ns":44.34256,"mhz":22.551697511375078,"us":41.81503408,"segment":22.17128,"pair":"Ifall \u00b7 Irise","slack":0.020702,"edges":[22.169265999999993,21.85796,22.17128,21.859893999999997]},"rates":[],"cells":245711,"flops":3970,"start":"decoder.cell_cert.falling [189]","end":"gate.reply [1]","trials":[-0.239989,0.239972],"guard":0.017264,"reply":944,"steps":1866,"loads":60,"speed":1.67694945676354,"saved":0.4036791055527882,"fewer":0.18538938434505847},{"version":"quick","label":"Reply logic","bits":33,"model":{"ns":42.559398,"mhz":23.496572954344888,"us":40.133512314,"segment":21.279699,"pair":"Irise \u00b7 Ifall","slack":0.041465,"edges":[21.246086000000005,21.279699,21.246281,21.279906999999994]},"pins":{"ns":39.189022,"mhz":25.517350241605925,"us":36.955247746,"segment":19.594511,"pair":"Irise \u00b7 Ifall","slack":0.027938,"edges":[19.559630999999996,19.594511,19.563425,19.598288999999994]},"rates":[],"cells":228961,"flops":3970,"start":"decoder.cell_winner.rising [250]","end":"decoder.cell_winner.falling [216]","trials":[-0.212793,0.2128],"guard":-0.0237,"reply":944,"steps":1866,"loads":60,"speed":1.891159926651218,"saved":0.47122399015150684,"fewer":0.24092099592215632},{"version":"scaled","label":"Single width","bits":33,"model":{"ns":41.182194,"mhz":24.282339109956112,"us":38.834808942,"segment":20.591097,"pair":"Irise \u00b7 Ifall","slack":0.041465,"edges":[20.537361000000004,20.591097,20.539448,20.593185000000005]},"pins":{"ns":39.020168,"mhz":25.62777279687776,"us":36.796018424,"segment":19.510084,"pair":"Irise \u00b7 Ifall","slack":0.027938,"edges":[19.475204000000005,19.510084,19.479034,19.513901000000004]},"rates":[{"mhz":23,"setup":1.148038,"minimum":0.041465,"us":41.0},{"mhz":24,"setup":0.242242,"minimum":0.041465,"us":39.291666666666664},{"mhz":25,"setup":-0.591092,"minimum":0.041465,"us":37.72},{"mhz":23.8,"setup":0.417312,"minimum":0.041465,"us":39.621848739495796},{"mhz":24.2,"setup":0.070065,"minimum":0.041465,"us":38.96694214876033},{"mhz":24.3,"setup":-0.01496,"minimum":0.041465,"us":38.806584362139915}],"cells":229540,"flops":3970,"start":"decoder.cell_winner.rising [251]","end":"decoder.cell_winner.falling [244]","trials":[-0.205906,0.205915],"guard":-0.0237,"reply":944,"steps":1866,"loads":60,"speed":1.9544035949128888,"saved":0.4883349567085852,"fewer":0.23900142558764048},{"version":"ranked","label":"Rank offsets","bits":33,"model":{"ns":41.422916,"mhz":24.14122656164525,"us":39.061809788,"segment":20.711458,"pair":"Irise \u00b7 Ifall","slack":0.041465,"edges":[20.654449,20.711458,20.657583,20.714584000000002]},"pins":{"ns":38.849296,"mhz":25.740492182921408,"us":36.634886128000005,"segment":19.424648,"pair":"Irise \u00b7 Ifall","slack":0.027938,"edges":[19.390808000000007,19.424648,19.392063,19.425888]},"rates":[{"mhz":23,"setup":1.027676,"minimum":0.041465,"us":41.0},{"mhz":24,"setup":0.121879,"minimum":0.041465,"us":39.291666666666664},{"mhz":25,"setup":-0.711454,"minimum":0.041465,"us":37.72}],"cells":222243,"flops":3970,"start":"decoder.cell_stage.rising [0]","end":"decoder.cell_winner.falling [251]","trials":[-0.207111,0.207118],"guard":-0.0237,"reply":944,"steps":1866,"loads":60,"speed":1.9430459217308604,"saved":0.4853441244923319,"fewer":0.26319331631469023}]}];
+const $=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i);
+$('flower').innerHTML=range(16).map(i=>'<ellipse cy="-63" rx="10" ry="33" transform="rotate('+i*22.5+')"/>').join('')+range(90).map(i=>'<circle cx="'+Math.sqrt(i)*3+'" r="1.9" transform="rotate('+i*137.508+')"/>').join('');
+const notes=[
+'The original two-edge reader runs the same guide and visits the same intervals as the new designs.',
+'Replacing constant divisions everywhere cost a lot of gates. The scanner still had four dependent waits.',
+'Use just enough bits for the counts. Compute the next multiple from a single remainder. The reply logic becomes the limit.',
+'Shorten the bill, tray and owner calculations. Read each ternary digit directly from the index.',
+'Once only one width remains, the quotient for a valid slot is zero. Preserve aligned groups and count mass in units of ten.',
+'Compute consecutive offsets independently of the earlier yes or no decisions. This saves gates on both readers and time on compact.'
+];
+let side=0,load=0,pick=all[0].best;
+function mark(id,i){[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+function show(id,s){$(id).textContent=s}
+function fmt(x,d=2){return x.toFixed(d)}
+function unit(){return load?'pins':'model'}
+function reset(){
+ const rows=all[side].rows;
+ pick=rows.reduce((a,b,i)=>b[unit()].ns<rows[a][unit()].ns?i:a,0);
+ draw()
+}
+function draw(){
+ let rows=all[side].rows,r=rows[pick],m=unit(),base=rows[0],u=r[m];
+ mark('format',side);mark('loads',load);
+ show('old',fmt(base[m].mhz)+' MHz');show('lab',r.label+' limit');show('new',fmt(u.mhz)+' MHz');
+ show('elapsed',fmt(u.us)+' µs');show('ratio',fmt(u.mhz/base[m].mhz,3)+'×');
+ show('schedule',r.steps.toLocaleString('en-US')+' private steps  /  reply on tick '+r.reply);
+ let top=Math.max(...rows.map(v=>v[m].segment));
+ rows.forEach((v,i)=>{
+   let b=$('variants').children[i];
+   b.innerHTML='<span>'+v.label+'</span><span class="track"><span class="bar" style="width:'+fmt(v[m].segment/top*100)+'%"></span></span><strong>'+fmt(v[m].segment,3)+'</strong><span>'+v.cells.toLocaleString('en-US')+'</span>'
+ });
+ mark('variants',pick);
+ show('note',notes[pick]);
+ show('saving',pick===0?'The original build is the comparison point.':fmt(Math.abs(1-u.us/base[m].us)*100,1)+'% '+(u.us<=base[m].us?'less':'more')+' time to reply · '+fmt(Math.abs(r.fewer)*100,1)+'% '+(r.fewer>=0?'fewer':'more')+' mapped cells.');
+ show('bracket','With estimated wires, a 1% shorter period misses setup by '+fmt(-r.trials[0]*1000,1)+' ps. A 1% longer period leaves '+fmt(r.trials[1]*1000,1)+' ps. The minimum-path margin at the reference run is '+fmt(r.model.slack*1000,1)+' ps. All '+r.loads+' mapped gate cases matched the expected response.');
+ show('ends',load?'Pin-only sensitivity estimate':r.start+' → '+r.end);
+ update()
+}
+function update(){
+ let mhz=Number($('freq').value)/100,r=all[side].rows[pick],u=r[unit()],half=500/mhz;
+ let run=load?null:r.rates.find(v=>v.mhz===mhz),remaining=run?run.setup:half-u.segment;
+ let late=remaining<0;
+ $('freq').setAttribute('aria-valuetext',fmt(mhz)+' megahertz');show('clock',fmt(mhz)+' MHz');show('path',fmt(u.segment,3)+' ns needed');show('edgeTime',fmt(half,3)+' ns available');
+ const scale=95/Math.max(half,u.segment);
+ $('use').style.width=fmt(u.segment*scale)+'%';$('edge').style.left=fmt(half*scale)+'%';
+ for(let id of ['use','delta'])$(id).classList.toggle('late',late);
+ show('delta',fmt(Math.abs(remaining)*1000,1)+' ps '+(late?'too late':'to spare'));
+ show('reply',late?'Setup fails at this rate. A correct reply is no longer assured.':'First reply in '+fmt((r.reply-1)/mhz)+' µs from the first rising edge.');
+ show('check',run?'Direct timing run · '+(late?'setup miss':'pass'):'Calculated from the limiting edge pair');
+ mark('controls',[12,23.8,24,25].indexOf(mhz))
+}
+for(let i of range(6)){
+ const b=document.createElement('button');b.className='pick';b.onclick=()=>{pick=i;draw()};$('variants').append(b)
+}
+for(let i of [0,1]){
+ $('format').children[i].onclick=()=>{side=i;reset()};
+ $('loads').children[i].onclick=()=>{load=i;reset()}
+}
+for(let b of $('controls').children)b.onclick=()=>{$('freq').value=parseFloat(b.textContent)*100;update()};
+$('freq').oninput=update;
+reset()
+</script>
+</body>
+</html>

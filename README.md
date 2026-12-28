@@ -74,6 +74,13 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 04 · [Ember Core](ember-core/README.md)
 
+[**Short Circuit**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/short-circuit/Short-Circuit.html) · Both PECAN readers keep the same guide and take about half the time to reply. [Compare the timing runs](ember-core/short-circuit/README.md)
+
+Start with [May I Ask?](ember-core/may-i-ask/README.md) for permission, [Pocket Guide](ember-core/pocket-guide/README.md) for memory, or [Against the Clock](ember-core/against-the-clock/README.md) for timing.
+
+<details>
+<summary>Earlier Ember Core experiments and downloads</summary>
+
 [**Against the Clock**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/against-the-clock/Against-the-Clock.html) · Fewer periods can still take more time. [Compare four mapped PECAN readers](ember-core/against-the-clock/README.md)
 
 [**Quarter Turn**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/quarter-turn/Quarter-Turn.html) · A quarter period between clocks. [Compare both builds and their shared deadline](ember-core/quarter-turn/README.md)
@@ -137,6 +144,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 [**The First Sum**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/The-First-Sum.html) · Step through a 16-bit program. Does multiplying and adding in one operation give the same answer as doing each separately?
 
 [**May I Ask?**](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/ember-core/may-i-ask/May-I-Ask.html) · Two arithmetic modes generate different requests. Follow both through PECAN. [Rebuild the synthetic demonstration](ember-core/README.md#run-the-checks) · [Check the rounding boundary](ember-core/whole-model/README.md)
+
+</details>
 
 ## Credits
 

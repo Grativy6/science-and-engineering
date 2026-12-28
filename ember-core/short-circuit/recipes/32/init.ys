@@ -1,0 +1,11 @@
+read_verilog -sv skip.sv windows.sv bundle.sv phase.sv tray.sv recipes.sv neighbor.sv gate.sv top.sv prefix.sv resolve.sv
+chparam -set BITS 32 first_light
+synth -flatten -top first_light -noabc -noshare -run begin:fine
+opt -fast -full
+memory_map
+opt -full
+wreduce
+opt_clean
+stat -width
+write_rtlil ../coarse.il
+write_json ../coarse.json
