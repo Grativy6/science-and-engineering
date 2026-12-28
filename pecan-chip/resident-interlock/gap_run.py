@@ -11,19 +11,6 @@ STORIES=("clean","light","electrical","blind_optics","hidden","no_memory","brigh
          "tap","reference","lens","after_arm","before_arm","reconnected","disabled","duplicate","clock_gap")
 def fixture():
     s=settle_run.fixture().replace("module settle_trial","module gap_trial")
-    s=change(s,"    settled_reader #(.KIND(KIND)) dut(.pending(pending_check),.*);",text(HERE/"gap_fixture.svh"))
-    s=change(s,"active=0;raw=0;pending=0;button=0;","active=0;arms=0;enabled_at=-1;first_contact=-1;first_return=-1;raw=0;pending=0;button=0;")
-    pack=lambda src:"{"+",".join("next_button" if k=="button" else k for k,_ in src)+"}"
-    s=change(s,pack(OLD)+"=vector;",pack(FIELDS)+"=vector;\n                    if(idx==0)drove_at=$time;")
-    s=change(s,"                    if(clock_edge)begin","""                    issued=clock_edge && commission;
-                    if(issued)begin arms=arms+1;enabled_at=instant;end
-                    before_send=send;before_return=returned;
-                    if(clock_edge)begin""")
-    cols="t idx instant clock_edge before_show prior_face drive_tap pickup before_seen prior_l prior_r button issued before_send before_return send returned before_vote strobe raw lamp draft recorded card".split()
-    s=s[:s.index('                    if(trace)$display')]+('                    if(trace)$display("view'+' %0d'*len(cols)+'",'+','.join(cols)+');\n')+s[s.index('                    clk=0;#2;prior_time=instant;'):]
-    return change(s,'                if(lit!=rises)', '                $display("line %0d %0d %0d %0d %0d",t,arms,enabled_at,first_contact,first_return);\n                if(lit!=rises)')
-def fixture():
-    s=settle_run.fixture().replace("module settle_trial","module gap_trial")
     pack=lambda fields:"{"+",".join("next_button" if k=="button" else k for k,_ in fields)+"}"
     s=change(s,pack(OLD)+"=vector;",pack(FIELDS)+"=vector;\n                    if(idx==0)drove_at=$time;")
     s=change(s,"    settled_reader #(.KIND(KIND)) dut(.pending(pending_check),.*);",text(HERE/"gap_fixture.svh"))
