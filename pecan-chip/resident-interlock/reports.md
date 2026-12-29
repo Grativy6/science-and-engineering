@@ -180,6 +180,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Checks](../every-handoff/records/README.md) cover all 33,554,432 selections on each of two pairs. The polynomial proof covers all names under the whole-mark rule. A split on the last mark can produce Birch.
 
+## All Five
+
+[Tests](../all-five/records/README.md) compare receiver-only observations with the actual switch. The monitored switch blocks all four ways to form false Birch. A downstream split outside the observed boundary can remain invisible.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

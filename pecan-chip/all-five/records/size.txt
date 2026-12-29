@@ -1,0 +1,4 @@
+every_reader 6708.9344 521 136 {'input': 10, 'output': 65}
+five_join 207.6992 32 0 {'input': 26, 'output': 8}
+all_five 6746.4704 583 136 {'input': 28, 'output': 65}
+PASS matching baseline logic, mapping, area and register counts

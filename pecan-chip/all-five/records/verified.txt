@@ -1,0 +1,7 @@
+PASS combinational check, all 26 input bits
+PASS frame omit slot none 36 frames, discrepancy UNSATISFIABLE
+PASS upset omit slot none 36 frames, discrepancy UNSATISFIABLE
+PASS legal handoffs, OR of all 36 discrepancies is literal zero
+PASS frame omit slot 1 36 frames, discrepancy SATISFIABLE
+PASS frame omit slot 25 36 frames, discrepancy SATISFIABLE
+PASS frame omit slot 33 36 frames, discrepancy SATISFIABLE

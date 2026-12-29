@@ -1,0 +1,87 @@
+{
+  "whole A": [
+    0,
+    170,
+    0
+  ],
+  "whole B": [
+    0,
+    170,
+    0
+  ],
+  "equal at one slot": [
+    33726,
+    66,
+    0
+  ],
+  "last wire": [
+    32,
+    0,
+    0
+  ],
+  "selected bit upset": [
+    264,
+    0,
+    0
+  ],
+  "unused bit upset": [
+    0,
+    264,
+    0
+  ],
+  "reset": [
+    0,
+    0,
+    33
+  ],
+  "after reset": [
+    0,
+    33,
+    0
+  ],
+  "between edges": [
+    0,
+    33,
+    0
+  ],
+  "sticky": [
+    125,
+    0,
+    0
+  ],
+  "held pattern": [
+    1022,
+    2,
+    0
+  ],
+  "equal switch": [
+    0,
+    2,
+    0
+  ],
+  "every gap": [
+    2,
+    0,
+    0
+  ],
+  "stale observation": [
+    0,
+    1,
+    0
+  ],
+  "intact Birch": [
+    0,
+    1,
+    0
+  ],
+  "random handoffs": [
+    512,
+    0,
+    0
+  ],
+  "random pair of splits": [
+    512,
+    0,
+    0
+  ]
+}

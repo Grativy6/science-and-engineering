@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Five · PECAN</title>
+<style>
+:root{--ink:#142739;--dim:#4e606a;--green:#006151;--night:#122638;--sub:#bfccd4;--cream:#fbf7ed;--paper:#fffef9;--rule:#d9d6ca;--a:#87e6bf;--b:#ffc77b;--bad:#ffafa6;--red:#923427;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--cream)}main{width:min(1112px,94%);margin:auto;padding:16px 0 28px}
+a{color:var(--green);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{letter-spacing:-.062em;line-height:1.04;font-size:clamp(47px,6.3vw,72px)}h2{letter-spacing:-.035em;line-height:1.19;font-size:24px}h3{font-size:18px}p{color:var(--dim)}.tag,nav b{font:700 12px/1.4 var(--mono);letter-spacing:.105em;text-transform:uppercase}
+nav,header,footer,.line,.actions,.presets,.half{display:flex;align-items:center;flex-wrap:wrap;gap:9px 13px}nav,header,footer,.line{justify-content:space-between}nav,footer{font-size:14px}nav{padding-bottom:12px;border-bottom:1px solid var(--rule)}
+header{margin:16px 0;flex-wrap:nowrap}header p{font-size:18px;margin-top:6px;max-width:770px}header svg{width:130px;flex-shrink:0}
+button,input{font:inherit;color:inherit}button{font-size:14px;font-weight:640;background:var(--paper);border:1px solid #bdc4bb;border-radius:8px;padding:8px 12px;cursor:pointer}button:hover{box-shadow:0 0 0 2px #21917f}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #318ad4;outline-offset:3px}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.presets,.actions{gap:7px}.presets{margin-bottom:12px}.presets button:last-child{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(0,1fr);gap:13px}
+.dark,.card{border-radius:17px;padding:20px}.dark{background:var(--night);color:white;box-shadow:0 4px 11px #14273916}.dark p,.dark .tag,.dark small{color:var(--sub)}
+.dark h2{margin:7px 0 4px}.dark p,.card p{font-size:15px}.dark #story{min-height:46px}
+.panel{background:#0d1f2d;border:1px solid #324858;border-radius:13px;padding:13px 14px;margin:13px 0}
+.bank{display:grid;grid-template-columns:84px repeat(5,minmax(0,1fr));align-items:center;gap:6px 9px;text-align:center}
+.bank>span{text-align:left;font-weight:650}.bank>span small{display:block;font:13px var(--mono);margin-top:1px}.bank .cap{color:var(--sub);font:12px var(--mono)}
+.bank button{padding:6px 0;font:700 19px var(--mono);color:#b4c7d5;background:#213749;border:1px solid #365268}
+.bank button.A[aria-pressed=true]{background:var(--a);color:#12392c;border-color:var(--a)}
+.bank button.B[aria-pressed=true]{background:var(--b);color:#422806;border-color:var(--b)}
+.bank .ma{color:var(--a)}.bank .mb{color:var(--b)}
+#paths{display:grid;grid-template-columns:84px repeat(5,minmax(0,1fr));gap:9px;align-items:center}
+#paths svg{width:100%;height:43px;display:block}
+.signal{border:1px solid #495f6c;background:#193044;border-radius:7px;font:700 19px var(--mono);padding:6px 2px}
+.signal.none{color:var(--bad);background:#412f36;border-color:#76504c}.signal b{font-size:11px;display:block;font-weight:500}
+.actions button{background:transparent;border-color:#628094;color:white;padding:7px 10px}.actions button:hover{box-shadow:0 0 0 1px var(--a)}.dark .note{font-size:13px;margin-top:11px}
+.card{background:var(--paper);border:1px solid var(--rule)}
+.card .tag{color:var(--green)}.card h2{margin:6px 0}.card p+p{margin-top:7px}
+.outcome{padding:14px 0;border-bottom:1px solid var(--rule)}.outcome:last-child{border:none;padding-bottom:0}
+.outcome h3{line-height:1.2;margin:3px 0 5px;letter-spacing:-.03em;font-size:22px}.outcome h3.danger{color:var(--red)}
+.outcome h3.ok{color:var(--green)}.outcome p{font-size:14px}
+.outcome.feature{margin:12px -7px 0;background:#e4f3e9;border-radius:11px;border:0;padding:13px}
+#meter{font:600 13px var(--mono);letter-spacing:.03em}
+#sweep{margin-top:13px}.rounds{display:grid;grid-template-columns:repeat(33,minmax(0,1fr));gap:4px;margin:16px 0 6px}
+.rounds i{height:21px;border-radius:4px;background:#8ec9b8}.rounds .idle{background:#d3deda}.rounds .final{background:var(--ink)}
+.rounds .late{background:#efd8ce}.rounds .hit{background:#ae3a27;outline:2px solid #ae3a27;outline-offset:1px}
+#step{width:100%;margin:3px 0 11px;accent-color:var(--green);cursor:pointer}
+#caption{font-weight:650;color:var(--red)}#facts{margin-top:13px}
+#facts .card{padding:18px 20px}#facts .tag{margin-bottom:6px}.half{gap:7px;margin-top:10px}.half button{font:600 14px var(--mono)}
+details{margin-top:13px}summary{cursor:pointer;font-weight:650}details[open] summary{margin-bottom:10px}
+footer{margin:16px 0 0}.stat{font:600 16px var(--mono);color:var(--green)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}.bank,#paths{grid-template-columns:70px repeat(5,minmax(0,1fr));gap:6px}.dark,.card{padding:16px} .presets button:last-child{margin-left:0}.panel{padding:12px 10px}.bank>span{font-size:14px}header svg{width:104px}}
+@media(max-width:755px){.grid{grid-template-columns:minmax(0,1fr)}.dark #story{min-height:0}header svg{display:none}header p{font-size:16px}.outcome{padding:12px 0}.rounds{gap:2px}.rounds i{height:17px}.presets button,.actions button{padding:7px 9px}.bank button{min-height:40px}.rounds .hit{outline-width:1px}}
+@media(max-width:470px){nav{font-size:12px}nav b,.tag{font-size:11px}.panel{padding:10px 6px}.dark,.card{padding:14px 12px}.presets,.actions{gap:6px}.actions button,.presets button{font-size:13px}.bank,#paths{grid-template-columns:54px repeat(5,minmax(0,1fr));gap:4px}.bank>span{font-size:13px}.bank>span small{font-size:11px}.signal{font-size:17px}.line{gap:5px}.rounds i{height:15px}.card h2{font-size:22px}#facts .card{padding:14px 12px}}
+@media(max-width:355px){nav b{order:-1;width:100%}.bank,#paths{grid-template-columns:48px repeat(5,minmax(0,1fr));gap:3px}.bank>span{font-size:12px}.bank .cap{font-size:10px}.dark{padding:12px 9px}}
+</style></head>
+<body><main><nav><a href="../resident-interlock/Bench.html">← Resident bench</a><b>PECAN · 39</b><a href="../every-handoff/Every-Handoff.html">Every Handoff ↗</a></nav>
+<header><div><h1>All Five</h1><p>One last mark. Five wires. Can PECAN tell when a perfectly good name arrived from two different Embers?</p></div>
+<svg viewBox="0 0 140 92" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="4">
+<path stroke="#00735f" d="M9 27H39L68 46H119M9 42H39L65 56H119M9 57H39L62 66H119M9 72H39L58 76H119"/>
+<path stroke="#c27423" d="M9 12H39L73 36H119"/><path stroke="#142739" stroke-width="3" d="M94 25V84M104 25V84"/>
+<path stroke="#142739" stroke-width="6" d="M126 36h3M126 46h3M126 56h3M126 66h3M126 76h3"/></svg></header>
+<div class="presets" id="scenes"><button>Make Birch</button><button>Invisible split</button><button>Legal handoffs</button><button>Open wire</button><button>Overlap</button><button id="reset">Reset ↻</button></div>
+<div class="grid">
+<section class="dark"><div class="line"><div class="tag">Mark 25 / 25</div><span id="meter"></span></div>
+<h2 id="heading"></h2><p id="story"></p>
+<div class="panel">
+<div id="portA" class="bank"></div>
+<div id="portB" class="bank" style="margin-top:7px"></div>
+<div id="paths"></div>
+<div class="bank" id="heard"></div></div>
+<div class="actions"><button id="onlyA"></button><button id="onlyB"></button><button id="flip">Trade top wire</button></div>
+<p class="note">Tap a bit to open or close its path. Each column needs one active path. All five columns must agree on the source.</p>
+</section>
+<section aria-label="Compare three observations" class="card" aria-live="polite">
+<div class="line"><h2>Who did we hear?</h2><span class="stat" id="word"></span></div>
+<div class="outcome"><div class="tag">Earlier reader · data alone</div><h3 id="old"></h3><p id="before"></p></div>
+<div class="outcome feature"><div class="tag">All Five · at the switch</div><h3 id="new"></h3><p id="guard"></p></div>
+<div class="outcome"><div class="tag">Control · split outside view</div><h3 id="late"></h3><p id="blind"></p></div>
+</section></div>
+<section class="card" id="sweep">
+<div class="line"><div><div class="tag">Separate timing trial</div><h2>How long does one “no” last?</h2></div><b id="when"></b></div>
+<p>Slide the fault through a valid Birch reading. The two speakers agree on the sampled value at the fault. The high wire crosses over for one tick, then returns.</p>
+<div class="rounds" id="ticks"></div><input type="range" min="1" max="33" value="25" id="step" aria-label="Split position in the 33-slot reading">
+<div class="line"><p id="caption"></p><button id="last">Try the ready tick →</button></div></section>
+<div class="grid" id="facts">
+<section class="card"><div class="tag">The four ways to make Birch</div><p>Each 1 below picks an Alder wire. Each 0 picks Rowan. Two wires already agree, so trading either leaves the same name. Try them all.</p>
+<div class="half" id="combos"></div></section>
+<section class="card"><div class="tag">Where the proof ends</div><p>PECAN must own the last switch and sample its actual choices together. A hidden splice, a late observation, or a split entirely between samples can escape this check.</p></section></div>
+<details class="card"><summary>What the circuit tested</summary><p>Only two of 1,024 path settings carry a complete source. For the other 1,022, the switch sends an internal refusal byte. The reader holds its decision until the final status sample, then releases no name on a fault. A reset starts a new read.</p><p>Changing the controls recalculates the visible wires. The first two scenes replay the clocked outputs for all 32 single-choice masks each. A gap or overlap has no assumed electrical value. The timing strip uses the verified sticky rule. The hardware model uses isolated digital inputs. The nametag does not grant any permission.</p></details>
+<footer><a href="README.md">Bench notes</a><a href="argument.md">Proof and limits</a><a href="All-Five-Source.zip">Source kit</a><a href="records/README.md">Hardware checks</a></footer></main>
+<script>
+"use strict";
+const runs=[[[0,0,27,27,null,null,null,null],[1,0,26,127,null,null,null,null],[2,0,27,127,null,null,null,null],[3,0,26,127,null,null,null,null],[4,0,27,127,null,null,null,null],[5,0,26,127,null,null,null,null],[6,0,27,127,null,null,null,null],[7,0,26,127,null,null,null,null],[8,0,19,127,null,null,null,null],[9,0,18,127,null,null,null,null],[10,0,19,127,null,null,null,null],[11,0,18,127,null,null,null,null],[12,0,19,127,null,null,null,null],[13,0,18,127,null,null,null,null],[14,0,19,127,null,null,null,null],[15,0,18,127,null,null,null,null],[16,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[17,0,10,127,null,null,null,null],[18,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[19,0,10,127,null,null,null,null],[20,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[21,0,10,127,null,null,null,null],[22,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[23,0,10,127,null,null,null,null],[24,0,3,127,null,null,null,null],[25,0,2,127,null,null,null,null],[26,0,3,127,null,null,null,null],[27,0,2,127,null,null,null,null],[28,0,3,127,null,null,null,null],[29,0,2,127,null,null,null,null],[30,0,3,127,null,null,null,null],[31,0,2,2,null,null,null,null]],[[0,0,11,11,"3000000000000000001","3000000000000000001","3000000000000000001","3000000000000000001"],[1,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[2,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[3,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[4,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[5,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[6,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[7,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[8,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[9,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[10,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[11,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[12,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[13,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[14,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[15,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[16,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[17,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[18,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[19,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[20,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[21,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[22,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[23,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[24,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[25,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[26,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[27,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[28,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[29,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[30,0,11,127,"3000000000000000001",null,"3000000000000000001",null],[31,0,11,11,"3000000000000000001","3000000000000000001","3000000000000000001","3000000000000000001"]]], $=s=>document.getElementById(s), put=(s,t)=>$(s).textContent=t;
+const digits=n=>n.toString(2).padStart(5,"0"), positions=[16,8,4,2,1], presets=[...$("scenes").children];
+const pairs=[
+["Rowan","Alder",27,2,"The high wire changes hands","Rowan and Alder have already spelled 24 marks of Birch. For the last mark, Birch needs 01011."],
+["Birch","Elm",11,11,"Same light, different source","Birch supplies the first 24 marks. Elm has a different serial but sends exactly the same final five bits."],
+["Hazel","Willow",19,16,"Two clean handoffs","Willow supplied whole marks 7 and 14. They match Hazel. Hazel can finish the name with 10011."]
+];
+let scene=0,mode=0,a=15,b=16;
+function bit(k,mask){return (k&mask)?1:0}
+function setup(){
+ for(const [r,label] of [["A","portA"],["B","portB"]]){
+  const item=$(label);
+  if(r==="A")item.innerHTML='<span class="cap">Wire</span>'+[4,3,2,1,0].map(i=>'<div class="cap">'+i+'</div>').join("");
+  const name=document.createElement("span");name.className=r==="A"?"ma":"mb";name.id=r;item.append(name);
+  positions.forEach(k=>{
+   const btn=document.createElement("button");btn.className=r;
+   btn.id=r+k;btn.onclick=()=>{if(r==="A")a^=k;else b^=k;mode=-1;draw()};item.append(btn);
+  });
+ }
+ for(const m of [16,18,20,22]){
+  const btn=document.createElement("button");btn.textContent=digits(m);btn.onclick=()=>{scene=0;mode=0;set(31^m,m);$("heading").scrollIntoView({block:"center"})};$("combos").append(btn)
+ }
+}
+function set(x,y){a=x;b=y;draw()}
+function start(i){
+ scene=i<3?i:0;mode=i;
+ if(i===2)set(31,0);else if(i===3)set(15,0);else if(i===4)set(31,16);else set(15,16);
+}
+function outcome(id,s,alert){
+ put(id,s);$(id).className=alert?"danger":s.startsWith("Accepted")?"ok":"";
+}
+function draw(){
+ const [n1,n2,x,y,h,t]=pairs[scene];
+ put("heading",h);put("story",t);put("onlyA","Only "+n1);put("onlyB","Only "+n2);
+ presets.forEach((z,i)=>{if(i!==5)z.setAttribute("aria-pressed",i===mode)});
+ [...$("combos").children].forEach((z,i)=>z.setAttribute("aria-pressed",scene===0&&a===(b^31)&&b===16+i*2));
+ $("A").innerHTML=n1+"<small>"+digits(x)+"</small>";$("B").innerHTML=n2+"<small>"+digits(y)+"</small>";
+ let lines="<span></span>",text="<span>Seen</span>",seen="";
+ const cyan="#87e6bf",gold="#ffc77b",dull="#354f61";
+ for(const k of positions){
+   const u=bit(a,k),v=bit(b,k),whole=u!==v;
+   for(const [r,z,m,name] of [["A",x,u,n1],["B",y,v,n2]]){
+     let el=$(r+k);el.textContent=bit(z,k);el.setAttribute("aria-pressed",!!m);
+     el.setAttribute("aria-label",name+", wire "+Math.log2(k)+", bit "+bit(z,k));
+   }
+   const color=whole?(u?cyan:gold):"#ffafa6";
+   lines+='<svg viewBox="0 0 50 43" aria-hidden="true" stroke-width="2.5" fill="none"><path d="M12 0V9L25 22" stroke="'+(u?cyan:dull)+'"/><path d="M38 0V9L25 22" stroke="'+(v?gold:dull)+'"/><path d="M25 22V43" stroke="'+color+'"/><circle cx="25" cy="22" r="4" stroke="'+color+'" fill="#112432"/></svg>';
+   const who=whole?(u?"A":"B"):u?"Both":"Off";
+   const digit=whole?String(bit(u?x:y,k)):"?";
+   seen+=digit;text+='<div class="signal '+(whole?'':'none')+'" style="color:'+color+'">'+digit+'<b>'+who+'</b></div>';
+ }
+ $("paths").innerHTML=lines;$("heard").innerHTML=text;
+ const valid=(a^b)===31, coherent=valid&&(b===0||b===31);
+ const base=scene===2?null:runs[scene][b];
+ const good=valid&&(scene===2?seen==="10011":base[4]!==null);
+ const accept=valid&&(scene===2?coherent&&good:base[5]!==null);
+ const person=scene===2?"Hazel":"Birch",phantom=scene===0&&good;
+ const title=good?(phantom?"False name · ":"Accepted · ")+person:valid?"Refused":"No clean sample";
+ put("meter",coherent?"Whole · "+(b?n2:n1):valid?"Split · "+digits(b):a&b?"Overlapping paths":"Open path");
+ put("word",seen);
+ outcome("old",title,phantom);
+ put("before",!valid?"An open or double-driven wire has no assumed value.":phantom?"Neither speaker is Birch. The earlier reader sees an exact match anyway.":good?"The numbers form a valid name. The data alone cannot show who supplied each bit.":"The final mark disagrees with the preceding 24.");
+ outcome("new",accept?"Accepted · "+person:"Refused",false);
+ put("guard",coherent?accept?(scene===1 && b===31?"Birch supplied the first 24 marks. Elm supplied the entire last one. It matches Birch, so the reader accepts Birch.":"A whole final mark and a valid word. PECAN releases the serial at the ready tick."):"All five paths agree. The name check still refuses this word.":"The whole-source check failed. PECAN holds the refusal through the ready tick and releases no serial.");
+ outcome("late",title,phantom);
+ put("blind",!valid?"Data alone gives no electrical guarantee.":coherent?"The earlier observer and final switch agree on this route.":"The observer reports a whole route. It cannot see a later split, so the data decides.");
+}
+function slide(){
+ const k=Number($("step").value);
+ put("when",k<=25?"Mark "+k:k===33?"Ready":"Quiet tick "+(k-25));
+ $("ticks").innerHTML=Array.from({length:33},(_,j)=>'<i title="Step '+(j+1)+'" class="'+(j+1===k?"hit":j+1>k?"late":j<25?"":"idle")+'"></i>').join("");
+ put("caption",k===33?"Refused on the ready tick itself. No name released.":"Refused at ready, even after "+(33-k)+" clean "+(k===32?"tick.":"ticks."));
+}
+presets.forEach((z,i)=>z.onclick=()=>{if(i===5){$("step").value=25;slide();start(0)}else start(i)});
+$("onlyA").onclick=()=>{mode=-1;set(31,0)};$("onlyB").onclick=()=>{mode=-1;set(0,31)};
+$("flip").onclick=()=>{mode=-1;set((a&15)|(b&16),(b&15)|(a&16))};
+$("step").oninput=slide;$("last").onclick=()=>{$("step").value=33;slide()};
+setup();start(location.hash==="#same"?1:0);slide();
+</script></body></html>

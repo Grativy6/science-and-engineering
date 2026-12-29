@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","All Five","../all-five/All-Five.html","Can a switch see a split between identical marks?"),
  ("Approval","Every Handoff","../every-handoff/Every-Handoff.html","What happens if speakers switch at every mark?"),
  ("Approval","The Fourth Handoff","../fourth-handoff/Fourth-Handoff.html","What changes at the fifth switch?"),
  ("Approval","The Third Handoff","../third-handoff/Third-Handoff.html","Can three handoffs create a third valid name?"),

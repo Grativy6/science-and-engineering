@@ -2,6 +2,8 @@
 
 ## Human notes
 
+29 December 2026 · Christopher D. Pang requested the release of [All Five](../all-five/README.md). Hearthline Engineering supplied the [switch and hardware checks](../all-five/records/MAP.md).
+
 29 December 2026 · Christopher D. Pang requested the release of [Every Handoff](../every-handoff/README.md). Hearthline Engineering supplied the [arithmetic and hardware checks](../every-handoff/records/MAP.md).
 
 29 December 2026 · Christopher D. Pang requested the release of [The Fourth Handoff](../fourth-handoff/README.md). Hearthline Engineering supplied the [rank and hardware tests](../fourth-handoff/records/MAP.md).
@@ -82,6 +84,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | third | [The Third Handoff](../third-handoff/Third-Handoff.html) | [Can a different fold survive three changes?](../third-handoff/argument.md) |
 | fourth | [The Fourth Handoff](../fourth-handoff/Fourth-Handoff.html) | [Can we protect every name through four changes?](../fourth-handoff/argument.md) |
 | every | [Every Handoff](../every-handoff/Every-Handoff.html) | [What if the speakers switch at every mark?](../every-handoff/argument.md) |
+| five | [All Five](../all-five/All-Five.html) | [Can five wires agree on the bits but disagree on the speaker?](../all-five/argument.md) |
 
 ## Unresolved
 

@@ -1,0 +1,4 @@
+PASS 353 side-by-side frames 9eff2a9fe693c2cb5ce870c02dd48fefde959b9c8e374334eba7215ef6746e07
+Alder masks 16 18 20 22 produce false Birch only with blind or misplaced observation
+Equal final mark: 30/30 splits blocked, both whole choices accepted
+Rejected byte 0x7f at mark 25, serial 8: 0x60 is the only one of 256 XOR masks that restores it

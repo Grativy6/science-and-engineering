@@ -1,0 +1,25 @@
+{
+  "top": "five_join",
+  "area": 207.6992,
+  "ff": 0,
+  "cells": 32,
+  "ports": {
+    "input": 26,
+    "output": 8
+  },
+  "counts": {
+    "sky130_fd_sc_hd__clkinv_1": 9,
+    "sky130_fd_sc_hd__nand4_1": 3,
+    "sky130_fd_sc_hd__or4b_1": 1,
+    "sky130_fd_sc_hd__or4_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__and4b_1": 2,
+    "sky130_fd_sc_hd__mux2i_1": 7,
+    "sky130_fd_sc_hd__o21ai_0": 7,
+    "sky130_fd_sc_hd__o22ai_1": 1
+  },
+  "mapped": "184fedb2a6c0209807b454672090a2c95b45e74afc3f45351ef6ca5025531a21",
+  "sources": {
+    "all_five.sv": "c876b72bf5700ad2b39cf6389a3afb53b98b867b2f33ad95c5275fcac1a89aba"
+  }
+}
