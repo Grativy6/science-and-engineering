@@ -1,0 +1,9 @@
+PASS level_proof all binary inputs
+PASS splice_proof all binary inputs
+PASS clean matches original, 36 steps, discrepancy literal 0
+PASS trace omit slot none 36 steps, discrepancy UNSATISFIABLE
+PASS trace omit slot 1 36 steps, discrepancy SATISFIABLE
+PASS trace omit slot 25 36 steps, discrepancy SATISFIABLE
+PASS trace omit slot 33 36 steps, discrepancy SATISFIABLE
+PASS probes omit slot none 36 steps, discrepancy UNSATISFIABLE
+PASS pilot_clean matches original, 36 steps, discrepancy literal 0

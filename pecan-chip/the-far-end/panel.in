@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Far End · PECAN</title>
+<style>
+:root{--ink:#162b3a;--sub:#4b5e67;--paper:#fffcf5;--bg:#f8f3e8;--border:#dad6c8;--teal:#006553;--red:#9e391d;--mint:#8aebc6;--gold:#ffc778;--navy:#102638;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.46 "Segoe UI",system-ui,sans-serif;margin:0}
+main{width:min(1110px,94%);margin:auto;padding:15px 0 30px}nav,footer,.line,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}nav,footer,.line{justify-content:space-between}nav,footer{font-size:14px}nav{border-bottom:1px solid var(--border);padding-bottom:12px}footer{padding:18px 0 0}
+a{color:var(--teal);text-underline-offset:3px}header{margin:18px 0}h1,h2,h3,p{margin:0}
+h1{letter-spacing:-.058em;font-size:clamp(42px,6vw,69px);line-height:1.02}header p{font-size:18px;margin-top:8px}p{color:var(--sub)}h2{font-size:23px;letter-spacing:-.035em;line-height:1.24}h3{font-size:16px}
+.tag,nav b{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+button,input{font:inherit}button{cursor:pointer;color:var(--ink);border:1px solid #c5c9bd;background:var(--paper);border-radius:8px;padding:8px 12px;font-weight:650;font-size:14px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+button:hover{box-shadow:0 0 0 2px #17987f}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3c92ed;outline-offset:3px}
+#scenes{gap:7px;margin-bottom:12px}#scenes button:last-child{margin-left:auto}
+main>section,.columns,details{margin-top:13px}
+.columns{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px}
+.panel,.paper{border-radius:17px;padding:20px}.panel{background:var(--navy);color:white;box-shadow:0 5px 12px #12283e15}.paper{background:var(--paper);border:1px solid var(--border)}
+.panel .tag,.panel p{color:#c7d7de}.paper .tag{color:var(--teal)}.panel h2,.paper h2{margin:6px 0}.panel p,.paper p{font-size:15px}
+#description{min-height:44px}
+.route{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:9px;margin:17px 0 16px;align-items:center}
+.end{text-align:center;border-radius:10px;background:#1d384b;padding:11px 4px;min-width:0}
+.end span,.end small{font:12px var(--mono);color:#c7d7de;display:block}.end b{display:block;font:700 clamp(20px,2.6vw,32px) var(--mono);letter-spacing:.06em;margin:3px 0;color:var(--mint)}
+#cable{width:100%;height:98px}
+#paths{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+#paths button{background:#163b3c;color:var(--mint);border-color:#3a8778;padding:7px 1px;font:700 16px var(--mono)}
+#paths button[aria-pressed=true]{background:#513c2c;color:var(--gold);border-color:#b57d47}
+#paths small{display:block;letter-spacing:0;font:12px var(--mono);margin-bottom:3px}
+#paths button:disabled{cursor:default;opacity:.72}
+.panel .note{font-size:13px;margin-top:8px}.panel hr{border:none;border-top:1px solid #385162;margin:15px 0}
+#timeline{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:12px 0}
+.tick{font:13px var(--mono);text-align:center;border-radius:6px;background:#20394b;color:#cfdee6;padding:6px 0}.tick b{color:var(--mint);font-size:17px;display:block;margin:2px 0}.tick.hot{background:#513c2c;color:var(--gold)}.tick.hot b{color:var(--gold)}
+#trace{font-size:14px;min-height:39px}
+.result{padding:12px 0;border-bottom:1px solid var(--border)}
+.result:last-child{padding-bottom:0;border-bottom:0}.result .line{font-size:15px;gap:6px}
+.result p{font-size:14px;margin-top:5px}.badge{font:700 13px var(--mono);padding:4px 7px;border-radius:5px;color:var(--teal);background:#d9f3e8}.badge.miss{color:var(--red);background:#fae0d1}.badge.neutral{color:#2d4f67;background:#e5edf1}
+#results h2{margin-bottom:0}
+#meter{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin-top:13px}
+#meter i{background:#dddcd4;height:27px;border-radius:3px;position:relative}
+#meter i.a{background:#58bf9b}#meter i.b{background:#efb261}
+#meter i.active{outline:3px solid var(--navy);outline-offset:1px}
+#meter i span{position:absolute;width:100%;text-align:center;font:600 14px/27px var(--mono)}
+input[type=range]{width:100%;margin:9px 0;cursor:pointer;accent-color:var(--teal)}
+#code{color:var(--teal);font:700 16px var(--mono)}
+#feedback{font-weight:640;color:var(--ink);min-height:24px}
+details summary{cursor:pointer;font-weight:650}details p{margin-top:8px}
+@media(max-width:980px){.columns{grid-template-columns:minmax(0,1.37fr) minmax(0,1fr)}.panel,.paper{padding:16px}#scenes button:last-child{margin-left:0}}
+@media(max-width:784px){.columns{grid-template-columns:minmax(0,1fr)}#trace,#description{min-height:0}.route{grid-template-columns:1fr 1.15fr 1fr}#scenes button{padding:7px 9px}header p{font-size:16px}.result .line{justify-content:flex-start;gap:10px}}
+@media(max-width:490px){nav{font-size:12px}.tag,nav b{font-size:11px}#scenes button{font-size:13px}.panel,.paper{padding:14px 12px}.route{gap:5px;grid-template-columns:1fr .92fr 1fr}.end span,.end small,#paths small{font-size:10px}.end b{font-size:19px;letter-spacing:0}.tick{font-size:11px}#timeline{gap:3px}#meter{gap:1px}#meter i span{font-size:11px}.tick b{font-size:14px}h2{font-size:21px}#paths button{font-size:14px}#meter i.active{outline-width:2px}}
+@media(max-width:355px){nav b{order:-1;width:100%}.end b{font-size:16px}#paths small{font-size:9px}.route{grid-template-columns:1fr .7fr 1fr}}
+</style></head>
+<body><main>
+<nav><a href="../resident-interlock/Bench.html">← Resident bench</a><b>PECAN · 40</b><a href="../all-five/All-Five.html">All Five ↗</a></nav>
+<header><h1>The Far End</h1><p>The last switch says every wire is right. What if a different Ember picks up the line on the way to the reader?</p></header>
+<div class="row" id="scenes"><button>False Birch</button><button>One quiet swap</button><button>It stays crossed</button><button>Ready tick</button><button>Exact copy</button><button>Clean path</button></div>
+<div class="columns">
+<section class="panel"><div class="line"><div class="tag">After the last switch</div><div class="tag" id="slot"></div></div>
+<h2 id="heading"></h2><p id="description"></p>
+<div class="route"><div class="end"><span id="sender"></span><b id="sent"></b><small>Sent · A</small></div>
+<svg id="cable" viewBox="0 0 160 100" preserveAspectRatio="none" aria-label="Five wires. Amber marks a wire taken from B."></svg>
+<div class="end"><span>At the reader</span><b id="arrived"></b><small id="compare"></small></div></div>
+<div id="paths"></div><p class="note" id="help"></p><hr>
+<div class="line"><b>The seven check ticks</b><span class="tag" id="probe"></span></div>
+<div id="timeline"></div><p id="trace"></p></section>
+<section class="paper" id="results" aria-live="polite"><div class="tag">Clocked results</div><h2>Who notices?</h2>
+<div class="result"><div class="line"><h3>All Five alone</h3><span id="r0" class="badge"></span></div><p id="why0"></p></div>
+<div class="result"><div class="line"><h3>Compare the bits</h3><span id="r1" class="badge"></span></div><p id="why1"></p></div>
+<div class="result"><div class="line"><h3>Check each wire</h3><span id="r2" class="badge"></span></div><p id="why2"></p></div>
+<div class="result"><div class="line"><h3>Four signal levels</h3><span id="r3" class="badge"></span></div><p id="why3"></p></div>
+</section></div>
+<section class="paper">
+<div class="line"><div class="tag">Separate sensor trial · one wire</div><span id="code"></span></div>
+<h2>Two ways to say zero</h2><p>Port A sends zero at level 4. Port B sends zero at level 20. Slide the reading to see which samples would pass for A’s zero. Gray bands are unused.</p>
+<div id="meter"></div><input type="range" id="level" min="0" max="31" value="20" aria-label="Digitized level from 0 to 31">
+<div class="line"><p id="feedback"></p><div class="row"><button id="zero">A sends 0</button><button id="cross">B sends 0</button></div></div>
+</section>
+<details class="paper"><summary>What does the reader actually know?</summary><p>The old reader sees the delivered bytes. The comparison adds a protected copy of the intended byte. The seven checks identify ten source wires during ticks 169–175, before ready at 176. The four-level option checks the arriving level against both the local choice and the intended bit on every tick. No detector receives the splice mask.</p><p>The diagrams show the five data wires. Status is separate. Refusal can also mean an invalid name. Four-level signaling uses a modeled digitizer. The numbers here are sample codes, with no physical voltage calibration. An exact copy of every observation remains indistinguishable.</p></details>
+<footer><a href="README.md">Bench notes</a><a href="argument.md">Proof and limits</a><a href="The-Far-End-Source.zip">Source kit</a><a href="records/README.md">Hardware checks</a></footer>
+</main><script>
+"use strict";
+const data=__RESULTS__, $=id=>document.getElementById(id), put=(s,t)=>$(s).textContent=t, bits=n=>n.toString(2).padStart(5,"0");
+const presets=[...$("scenes").children], marks=[16,8,4,2,1];
+const titles=["A switch no one saw","The same bit from Elm","The crossing stays put","After the checks finish","Everything looks the same","An ordinary reading"];
+const desc=[
+ "Rowan and Alder have spelled 24 marks of Birch. The last switch selects Rowan. Some wires may still come from Alder.",
+ "Birch and Elm both send 01011. The wire crosses for the last mark, then goes back before the checks.",
+ "The last marks still match. This time the selected wires stay crossed through the check ticks and ready.",
+ "Both ports present ready with 00000 on their data wires. The crossing happens only on this final tick.",
+ "Only the high wire crosses. The sensor reports the exact level it would have seen from Birch. The wire returns before any check.",
+ "Birch supplies the whole reading. All the checks see the expected signals."
+];
+let scene=0,mask=16;
+const tabs=marks.map((value,i)=>{
+ let b=document.createElement("button");b.onclick=()=>{mask^=value;if(scene===5)scene=1;draw()};$("paths").append(b);return b;
+});
+function draw(){
+ const fake=scene===0,held=scene===2,ready=scene===3,copy=scene===4;
+ const src=fake?27:ready?0:11,alt=fake?2:ready?0:11,received=(src&~mask)|(alt&mask);
+ const mode=fake?"Birch":held?"persistent":ready?"same at ready":"invisible";
+ const row=copy?data.copy:data.examples[mode][mask];
+ const first=mask?Math.floor(Math.log2(mask)):4,same=src===received;
+ presets.forEach((b,i)=>b.setAttribute("aria-pressed",i===scene));
+ put("heading",titles[scene]);put("description",desc[scene]);put("slot",ready?"176 · Ready":"168 · Mark 25");
+ put("sender",fake?"Rowan":"Birch");put("sent",bits(src));put("arrived",bits(received));
+ $("arrived").style.color=same?"var(--mint)":"var(--gold)";put("compare",same?"Bits match":"Bits changed");
+ let paths="";
+ marks.forEach((v,i)=>{
+   const b=tabs[i],on=!!(mask&v),y=10+i*20;
+   b.innerHTML="<small>Wire "+(4-i)+"</small>"+(on?"B":"A")+" · "+(received&v?1:0);
+   b.setAttribute("aria-pressed",on);b.disabled=copy;
+   const line=on?"#ffc778":"#8aebc6";
+   paths+='<path stroke="'+(on?'#426078':line)+'" stroke-width="3" fill="none" d="M0 '+y+' H160"/>';
+   if(on)paths+='<path stroke="'+line+'" stroke-width="3" fill="none" d="M50 '+(y+9)+' L80 '+y+' H160"/><circle cx="80" cy="'+y+'" r="4" fill="'+line+'"/>';
+ });
+ $("cable").innerHTML=paths;
+ put("help",copy?"This control reproduces one specific sensor error. Choose another trial to change the wires.":"Tap a wire to trade its source. A is "+(fake?"Rowan":"Birch")+" and B is "+(fake?"Alder.":"Elm."));
+ put("probe","Wire "+first);
+ $("timeline").innerHTML=Array.from({length:9},(_,i)=>{
+   const crossed=mask&&(ready?i===8:held||i===0);
+   const bit=i===0?(fake?27:11)>>first&1:i===8?0:(((first+1)&i).toString(2).split("1").length-1)%2;
+   const arrived=i===0&&fake?(received>>first)&1:bit^Number(!!crossed&&i>0&&i<8);
+   return '<div class="tick '+(crossed?"hot":"")+'">'+(168+i)+'<b>'+arrived+'</b>'+(i===0?"Last":i===8?"End":"P"+i)+'</div>';
+ }).join("");
+ put("trace",!mask?"All seven test bits match. Both ends use the same clock.":held?"All seven test bits on wire "+first+" flip. The first mismatch rules out this reading.":ready?"The tests have already passed. This wire crosses at ready.":"The crossing ends before the first test bit. A later test cannot see it.");
+ row.forEach((s,i)=>{
+    const el=$("r"+i);
+    el.className="badge"+(s===null?(mask?"":" neutral"):mask?" miss":" neutral");
+    el.textContent=s===null?"Refused":fake?"False Birch":mask?"Accepted Birch":"Birch";
+ });
+ put("why0",fake?(row[0]?"The earlier reader accepts a name neither source sent.":"The last mark fails Birch’s name check."):"The delivered bits form a valid reading of Birch.");
+ put("why1",same?"The received bits match the copy kept at launch.":"The two bytes disagree. That is enough to refuse.");
+ put("why2",mask&&held?"A test bit arrives from the other port. The refusal sticks.":!same?"The byte comparison already caught this change.":"No mismatch appears during the seven test ticks.");
+ put("why3",copy?"An exact copy of the expected signal passes all checks.":mask?"A port B level arrived while PECAN expected port A.":"All five levels agree with the selected wires.");
+}
+function start(i){scene=i;mask=i===5?0:16;draw()}
+presets.forEach((el,i)=>el.onclick=()=>start(i));
+const cells=Array.from({length:32},(_,n)=>{
+ const k=[4,12,20,28].findIndex(c=>Math.abs(c-n)<=2),el=document.createElement("i");
+ if(k>=0)el.className=k<2?"a":"b";
+ if(n%8===4)el.innerHTML="<span>"+(n<16?"A":"B")+(n>>3&1)+"</span>";
+ el.title="Code "+n;$("meter").append(el);return el;
+});
+function level(){
+ const n=Number($("level").value),k=[4,12,20,28].findIndex(c=>Math.abs(c-n)<=2);
+ cells.forEach((el,i)=>el.classList.toggle("active",i===n));
+ put("code","Sample "+n+" / 31");put("feedback",k<0?"Refused. The sample is in a gap.":k===0?"Accepted. The sample fits A’s zero.":"Refused. This reads as "+(k<2?"A":"B")+" sending "+(k&1)+".");
+}
+$("level").oninput=level;
+$("zero").onclick=()=>{$("level").value=4;level()};$("cross").onclick=()=>{$("level").value=20;level()};
+start(location.hash==="#quiet"?1:0);level();
+</script></body></html>

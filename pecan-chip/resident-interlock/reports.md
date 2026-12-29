@@ -184,6 +184,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Tests](../all-five/records/README.md) compare receiver-only observations with the actual switch. The monitored switch blocks all four ways to form false Birch. A downstream split outside the observed boundary can remain invisible.
 
+## The Far End
+
+[Checks](../the-far-end/records/README.md) compare four observation methods across 7,767 trials. The receiver checks delivered bytes, seven test patterns or digitized levels. An identical observation still passes.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

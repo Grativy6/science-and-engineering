@@ -56,6 +56,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 03 · [PECAN](pecan-chip/README.md)
 
+[**The Far End**](pecan-chip/the-far-end/README.md) · [Download the relay](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-far-end/The-Far-End.html) and compare three checks beyond the switch.
+
 [**All Five**](pecan-chip/all-five/README.md) · [Download the relay](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/all-five/All-Five.html) and try an invisible split.
 
 [**Every Handoff**](pecan-chip/every-handoff/README.md) · [Download the relay](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/every-handoff/Every-Handoff.html) and switch speakers at every mark.
@@ -72,7 +74,7 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 [**One Tile**](pecan-chip/tiny-tapeout/README.md) · [Download the viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/tiny-tapeout/One-Tile.html) and peel back the metal on three SKY130 layouts.
 
-[**Who asked for the blink?**](pecan-chip/resident-interlock/README.md) · Try 39 hardware experiments in the [resident bench](pecan-chip/resident-interlock/Bench.html). A helper can change the draft. Can the owner still recognize the exact request?
+[**Who asked for the blink?**](pecan-chip/resident-interlock/README.md) · Try 40 hardware experiments in the [resident bench](pecan-chip/resident-interlock/Bench.html). A helper can change the draft. Can the owner still recognize the exact request?
 
 [**May I Ask?**](ember-core/may-i-ask/README.md) · Connect a model to the reader. Can rounding change what appears after you withdraw permission?
 

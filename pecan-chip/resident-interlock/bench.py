@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","The Far End","../the-far-end/The-Far-End.html","Which wire reaches the reader beyond the last switch?"),
  ("Approval","All Five","../all-five/All-Five.html","Can a switch see a split between identical marks?"),
  ("Approval","Every Handoff","../every-handoff/Every-Handoff.html","What happens if speakers switch at every mark?"),
  ("Approval","The Fourth Handoff","../fourth-handoff/Fourth-Handoff.html","What changes at the fifth switch?"),

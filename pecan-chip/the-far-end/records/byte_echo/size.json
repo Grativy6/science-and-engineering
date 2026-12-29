@@ -1,0 +1,20 @@
+{
+  "top": "byte_echo",
+  "area": 141.3856,
+  "ff": 0,
+  "cells": 18,
+  "ports": {
+    "input": 16,
+    "output": 8
+  },
+  "counts": {
+    "sky130_fd_sc_hd__xor2_1": 8,
+    "sky130_fd_sc_hd__nor4_1": 2,
+    "sky130_fd_sc_hd__nand3b_1": 7,
+    "sky130_fd_sc_hd__and3_1": 1
+  },
+  "mapped": "b8b01a833534271cef0cf8609b6ef120eff26ef2d1cbed47660b21ba539e1b62",
+  "sources": {
+    "far_end.sv": "081e2a790533c5fe6ff413aa4d9ae1d92ba5386bd77e809562e2ffade40f09d7"
+  }
+}
