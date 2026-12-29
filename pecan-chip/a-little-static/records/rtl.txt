@@ -1,0 +1,17 @@
+PASS 7778 three-way frames cce9f0fed4435b89625ea46b57b39696ddfe4c1f8485abbe8ac2b00257c45aab
+every sample 2560 400 400 400
+signed sweep 1008 80 80 80
+edge of band 1650 990 990 990
+crossing boundary 1980 1598 922 398
+late veto 33 0 0 0
+reset 33 0 0 0
+after reset 33 33 33 33
+status 99 0 0 0
+shared drift 126 10 10 10
+false Birch 32 0 0 0
+legal handoffs 32 5 5 5
+bounded jitter 96 96 96 96
+independent inputs 96 0 0 0
+(4, 12, 20, 28) B0 to A1 [-10, -9, -8, -7, -6] B0 to A0 [-18, -17, -16, -15, -14] B1 to A0 [-26, -25, -24, -23, -22]
+(3, 11, 20, 28) B0 to A1 [-11, -10, -9, -8, -7] B0 to A0 [-19, -18, -17, -16, -15] B1 to A0 [-27, -26, -25, -24, -23]
+(3, 9, 22, 28) B0 to A1 [-15, -14, -13, -12, -11] B0 to A0 [-21, -20, -19, -18, -17] B1 to A0 [-27, -26, -25, -24, -23]

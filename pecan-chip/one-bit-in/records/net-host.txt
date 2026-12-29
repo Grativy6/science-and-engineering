@@ -1,0 +1,6 @@
+PASS 504543414e2d454d4245522d31e13124 slots 32897 routed 512 spends 8
+PASS 128 single-bit manifest disagreements, swapped image, exhaustive slot table and four resets
+PASS 17 host traces, tags and reports
+PASS 504543414e2d454d4245522d31e13121 slots 32897 routed 512 spends 8
+PASS 128 single-bit manifest disagreements, swapped image, exhaustive slot table and four resets
+PASS 3 host traces, tags and reports

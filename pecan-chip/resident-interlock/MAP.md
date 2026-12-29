@@ -2,6 +2,8 @@
 
 ## Human notes
 
+29 December 2026 · Hearthline Engineering published [A Little Static](../a-little-static/README.md) and [One Bit In](../one-bit-in/README.md) at Christopher D. Pang’s request.
+
 29 December 2026 · Christopher D. Pang requested the release of [The Far End](../the-far-end/README.md). Hearthline Engineering supplied the [endpoint and hardware checks](../the-far-end/records/MAP.md).
 
 29 December 2026 · Christopher D. Pang requested the release of [All Five](../all-five/README.md). Hearthline Engineering supplied the [switch and hardware checks](../all-five/records/MAP.md).
@@ -88,6 +90,8 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | every | [Every Handoff](../every-handoff/Every-Handoff.html) | [What if the speakers switch at every mark?](../every-handoff/argument.md) |
 | five | [All Five](../all-five/All-Five.html) | [Can five wires agree on the bits but disagree on the speaker?](../all-five/argument.md) |
 | far | [The Far End](../the-far-end/The-Far-End.html) | [Can the receiver detect a crossing beyond the switch?](../the-far-end/argument.md) |
+| static | [A Little Static](../a-little-static/A-Little-Static.html) | [How far can a level drift?](../a-little-static/argument.md) |
+| bit | [One Bit In](../one-bit-in/One-Bit-In.html) | [What can one proposal bit mean?](../one-bit-in/argument.md) |
 
 ## Unresolved
 

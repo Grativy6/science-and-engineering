@@ -6,7 +6,15 @@ A resident circuit proposes an action. A replaceable helper writes a draft. An o
 
 This is a public bench for **digital hardware design and verification**. The examples use SystemVerilog, simulation drivers, small finite models and formal checks. The deliberate omissions are controls for our own gate designs. We model no operating system or application that may later run on a device.
 
-**New experiment** · [The Far End](../the-far-end/README.md) · [Download the relay](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-far-end/The-Far-End.html)
+**One Bit In** · [Read the handoff](../one-bit-in/README.md) · [Download the viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/one-bit-in/One-Bit-In.html)
+
+Change the helper. Then change the resident and compare the tag.
+
+**A Little Static** · [Measure the margin](../a-little-static/README.md) · [Download the viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/a-little-static/A-Little-Static.html)
+
+Compare **Wrong port seen** with **Hidden crossing**.
+
+**Four observers** · [The Far End](../the-far-end/README.md) · [Download the relay](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/the-far-end/The-Far-End.html)
 
 Compare **One quiet swap** and **It stays crossed**. What do the seven checks catch?
 
@@ -103,11 +111,11 @@ From this folder on Linux, run the following with Python 3.12. The full replay a
 
 ~~~sh
 python3 -B replay.py
-python3 -B replay.py --lab far --lab five --lab every --lab fourth --lab third --lab voices --lab tags --lab room --lab tile --lab socket --lab lampname --lab gleam --lab atlamp --lab catchup --lab rails --lab pilot --lab gap --lab settle --lab light --lab click --lab press --lab placement
+python3 -B replay.py --lab bit --lab static --lab far --lab five --lab every --lab fourth --lab third --lab voices --lab tags --lab room --lab tile --lab socket --lab lampname --lab gleam --lab atlamp --lab catchup --lab rails --lab pilot --lab gap --lab settle --lab light --lab click --lab press --lab placement
 python3 -B replay.py --show lab/press-01/formal/sound.txt
 ~~~
 
-For The Far End use `python3 -B replay.py --lab far --rtl` with Icarus, vvp, Yosys and berkeley-abc. For All Five use `python3 -B replay.py --lab five --rtl` with Icarus, vvp, Yosys and berkeley-abc. For Every Handoff use `python3 -B replay.py --lab every --rtl` with g++, Icarus, vvp, Yosys and berkeley-abc. For The Fourth Handoff use `python3 -B replay.py --lab fourth --rtl` with g++, Icarus, vvp, Yosys and berkeley-abc. For The Third Handoff use `python3 -B replay.py --lab third --rtl` with g++, Icarus, vvp, Yosys and berkeley-abc. For Anyone Else use `python3 -B replay.py --lab voices --rtl` with Icarus, vvp and Yosys. For Two Nametags use `python3 -B replay.py --lab tags --rtl` with Icarus and vvp. For Room for Ember use `python3 -B replay.py --lab room --rtl` with Icarus and vvp. For One Tile, the [separate record guide](../tiny-tapeout/records/README.md) describes the layout files and the Icarus-only command `python3 -B replay.py --lab tile --rtl`.
+For One Bit In and A Little Static use `python3 -B replay.py --lab bit --lab static --rtl` with Icarus, vvp, Yosys and berkeley-abc. For The Far End use `python3 -B replay.py --lab far --rtl` with Icarus, vvp, Yosys and berkeley-abc. For All Five use `python3 -B replay.py --lab five --rtl` with Icarus, vvp, Yosys and berkeley-abc. For Every Handoff use `python3 -B replay.py --lab every --rtl` with g++, Icarus, vvp, Yosys and berkeley-abc. For The Fourth Handoff use `python3 -B replay.py --lab fourth --rtl` with g++, Icarus, vvp, Yosys and berkeley-abc. For The Third Handoff use `python3 -B replay.py --lab third --rtl` with g++, Icarus, vvp, Yosys and berkeley-abc. For Anyone Else use `python3 -B replay.py --lab voices --rtl` with Icarus, vvp and Yosys. For Two Nametags use `python3 -B replay.py --lab tags --rtl` with Icarus and vvp. For Room for Ember use `python3 -B replay.py --lab room --rtl` with Icarus and vvp. For One Tile, the [separate record guide](../tiny-tapeout/records/README.md) describes the layout files and the Icarus-only command `python3 -B replay.py --lab tile --rtl`.
 
 With Icarus Verilog on PATH, the loader check also recompiles the two original timelines. Without it, the default checks use the archived loader rows. Each label in the [map](MAP.md) is a `--lab` selector. The [record index](evidence.sha256) lists the members of [evidence.zip](evidence.zip). Hashes check agreement with the included records. They do not attest to an individual device.
 

@@ -1,0 +1,4 @@
+PASS all 128 manifest bits and two complete slots, zero differences
+PASS altered copy detected name_bit!=owner_manifest_bit
+PASS altered copy detected proposal && asks
+PASS altered copy detected step==130 && pending && live

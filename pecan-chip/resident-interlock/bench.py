@@ -5,6 +5,8 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","One Bit In","../one-bit-in/One-Bit-In.html","Who supplies the model tag when software can send one bit?"),
+ ("Approval","A Little Static","../a-little-static/A-Little-Static.html","When can noise hide a crossing?"),
  ("Approval","The Far End","../the-far-end/The-Far-End.html","Which wire reaches the reader beyond the last switch?"),
  ("Approval","All Five","../all-five/All-Five.html","Can a switch see a split between identical marks?"),
  ("Approval","Every Handoff","../every-handoff/Every-Handoff.html","What happens if speakers switch at every mark?"),

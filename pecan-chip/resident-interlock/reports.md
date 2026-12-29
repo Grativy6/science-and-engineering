@@ -188,6 +188,14 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Checks](../the-far-end/records/README.md) compare four observation methods across 7,767 trials. The receiver checks delivered bytes, seven test patterns or digitized levels. An identical observation still passes.
 
+## A Little Static
+
+[Signals and comparisons](../a-little-static/records/README.md). Three four-level designs replay 7,778 frames each. A missed crossing and a changed serial are different outcomes.
+
+## One Bit In
+
+[Clocked handoffs](../one-bit-in/records/README.md). Two fixed resident programs share a one-bit proposal interface. A later approval and a current slot remain necessary.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

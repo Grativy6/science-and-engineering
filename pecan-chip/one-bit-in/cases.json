@@ -1,0 +1,1062 @@
+[
+  {
+    "case": "fresh",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": true,
+    "software_reply": "11",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "unknown",
+    "used": 1
+  },
+  {
+    "case": "reused",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 1
+  },
+  {
+    "case": "no grant",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "quiet resident",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 0,
+    "asked": false,
+    "proposal": 1,
+    "route": false,
+    "decision": false,
+    "software_reply": "00",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "silent software",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 0,
+    "route": false,
+    "decision": false,
+    "software_reply": "00",
+    "wires": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "uncertain",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": false,
+    "decision": false,
+    "software_reply": "00",
+    "wires": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "revoked",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "early",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": false,
+    "decision": false,
+    "software_reply": "00",
+    "wires": [
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "other unit",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit B",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "other target",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "new helper",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 71",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": true,
+    "software_reply": "11",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "unknown",
+    "used": 1
+  },
+  {
+    "case": "stale helper",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 71",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "reopened",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "old manifest",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13121",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13121",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 33,
+    "cue": 0,
+    "asked": true,
+    "proposal": 1,
+    "route": false,
+    "decision": false,
+    "software_reply": "00",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "new resident",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13121",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13121",
+    "manifest": "504543414e2d454d4245522d31e13121",
+    "image": 33,
+    "cue": 0,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": true,
+    "software_reply": "11",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "unknown",
+    "used": 1
+  },
+  {
+    "case": "same cue",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13121",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13121",
+    "manifest": "504543414e2d454d4245522d31e13121",
+    "image": 33,
+    "cue": 1,
+    "asked": false,
+    "proposal": 1,
+    "route": false,
+    "decision": false,
+    "software_reply": "00",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "yesterday",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 10,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "expired",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 9,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "fresh pulse",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 10,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  },
+  {
+    "case": "old pulse",
+    "slot": {
+      "account": "house",
+      "version": 3,
+      "turn": 10,
+      "device": "unit A",
+      "model": "504543414e2d454d4245522d31e13124",
+      "helper": "helper 2A",
+      "candidate": "draft 7",
+      "action": "blink once",
+      "target": "amber",
+      "purpose": "test",
+      "policy": 2
+    },
+    "tag": "504543414e2d454d4245522d31e13124",
+    "manifest": "504543414e2d454d4245522d31e13124",
+    "image": 36,
+    "cue": 1,
+    "asked": true,
+    "proposal": 1,
+    "route": true,
+    "decision": false,
+    "software_reply": "10",
+    "wires": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "effect": "no dispatch",
+    "used": 0
+  }
+]
