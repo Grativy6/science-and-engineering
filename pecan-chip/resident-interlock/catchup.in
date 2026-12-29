@@ -109,7 +109,7 @@ article .data b{width:auto}.cells{gap:1px}.cells button{font-size:9px}}
 <p>Each delayed input takes 0.125 tick. The last tested stop guaranteed to reach either input by 47 is at 46.85. A stop at 46.90 may arrive late. In this simulation a direct change in the labeled slot precedes the sample. No physical setup time was measured.</p>
 <p>A stop stays latched at the source until a new turn. If the encoder itself gives false approval, two good wires can carry the wrong answer. If the delay has no upper bound, a fixed wait cannot guarantee delivery.</p>
 </details>
-<footer><a href="catchup.md">Design and proof</a><a href="reports.md#wait-for-both">Test record</a><a href="Opposite-Day.html">Earlier experiment</a></footer>
+<footer><a href="catchup.md">Design and proof</a><a href="reports.md#wait-for-both">Test record</a><a href="Opposite-Day.html">Earlier experiment</a><a href="At-the-Lamp.html">Try a local stop</a></footer>
 </main><script>
 "use strict";
 const kit=__DATA__;

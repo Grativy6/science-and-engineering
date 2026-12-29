@@ -43,6 +43,7 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/pilot-01 | Wire tests, late input faults, paired clocks, proofs and mapped gates |
 | lab/rails-01 | Two-wire decisions, delayed signals, matching inputs, proofs and gate counts |
 | lab/catchup-01 | One extra frame, old versus fresh samples, late stops and timing sweeps |
+| lab/atlamp-01 | Local veto, transitions, interruptions, stopped clocks and mapped drivers |
 
 ## At the Click
 
@@ -111,6 +112,16 @@ The five readers each ran 2,066 schedules. Check `python3 -B replay.py --show la
 The fresh reader blocked all 224 stops through the original deadline. Reusing the first answer one tick later still let 24 through. Moving both the fault and the veto to the new deadline reproduced 24 misses on the fresh reader too. The separate 252-case sweep in `lab/catchup-01/onset` tests faults arriving between the two decisions.
 
 Two inductive checks and two installed decision checks have different timing assumptions. Seven bounded witnesses and two intentionally false assertions cover the controls. The FAIL labels for `port-2-1` and `port-0-2` are expected. Ten cell mappings each reproduced 578,484 noninitial packed samples. The modeled link delay and local clock assumptions are separate from physical measurements.
+
+## At the Lamp
+
+[Viewer](At-the-Lamp.html) · [Design](atlamp.md) · [Gate](atlamp_gate.sv) · [Probe](atlamp_probe.svh) · [Trials](atlamp_run.py) · [Monitor](atlamp_monitor.sv) · [Proofs](atlamp_proof.py) · [Mapping](atlamp_price.py)
+
+Four drivers ran 1,516 schedules each. See `python3 -B replay.py --show lab/atlamp-01/runs/summary.json`. In `lab/atlamp-01/runs/held.txt`, run 1 observes the withdrawal beside the lamp. Run 2 has only the two remote signals, run 3 forwards the withdrawal over an extra delayed path. The 224 old schedules still generate 24 requests. A timely local stop blocks all of them.
+
+The contact and light rows give the trial, time relative to tick 47 in steps of 1/320 tick and new logic value. Run 5 rises at step 0 and falls at +1, before the +3 sample. These records describe the electrical output. No optical observation was used.
+
+One induction checks the local veto and two one-step checks examine the installed decision. Seven bounded witnesses and two deliberately false assertions exercise the controls. The FAIL labels in `port-1-1` and `port-0-2` are expected. All eight mappings reproduced the driver transitions and 424,484 noninitial samples per mapping.
 
 ## Unresolved
 

@@ -18,6 +18,8 @@
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Wait for Both](catchup.md) with the [timing sweeps and probe controls](reports.md#wait-for-both).
 
+28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [At the Lamp](atlamp.md) and the [electrical transition records](reports.md#at-the-lamp).
+
 The selector in the first column works with `python3 -B replay.py --lab NAME`. The index uses `--lab index`.
 
 | Selector | Experiment | Question or hardware boundary |
@@ -49,6 +51,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | pilot | [Say No First](Say-No-First.html) | [Check the return wire before release](pilot.md) |
 | rails | [Opposite Day](Opposite-Day.html) | [Test the last sample on two wires](rails.md) |
 | catchup | [Wait for Both](Wait-for-Both.html) | [Give the remaining wire time to deliver a stop](catchup.md) |
+| atlamp | [At the Lamp](At-the-Lamp.html) | [Veto an output beside the lamp](atlamp.md) |
 
 ## Unresolved
 

@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","At the Lamp","At-the-Lamp.html","How much light can fit between a release and the next reading?"),
  ("Approval","Wait for Both","Wait-for-Both.html","Does waiting help if the reader keeps the old answer?"),
  ("Approval","Opposite Day","Opposite-Day.html","Can two complementary wires catch a single fault on the last tick?"),
  ("Approval","Say No First","Say-No-First.html","Can a stuck-high wire pass a deliberate low test?"),
