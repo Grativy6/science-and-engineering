@@ -208,6 +208,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Clocked comparisons](../still-no/records/README.md) follow 20 synthetic retirements, two standing refusals and one explicit reopening. The public replay checks the saved control inputs.
 
+## Your Key
+
+[Recorded checks](../your-key/records/README.md) cover six synthetic cases. The simulated owner grants one review. The lamp grant stays off throughout.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

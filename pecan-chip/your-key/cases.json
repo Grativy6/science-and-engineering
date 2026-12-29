@@ -1,0 +1,50 @@
+[
+  [
+    "Pair",
+    "00",
+    "Key paired \u00b7 still closed",
+    "This step registers a public credential for this experiment.",
+    "A separate local credential",
+    "The test used a virtual external security key with user verification. Pairing did not authorize the request. A different credential could not reopen it."
+  ],
+  [
+    "Approve",
+    "10",
+    "One review \u00b7 no spend",
+    "The grant input remained zero.",
+    "A decision about one refusal",
+    "A fresh challenge covered the owner credential, exact refusal, ledger entry, resident, lamp, purpose, deadline and turn 21. The host recorded a review. The simulator kept execution blocked."
+  ],
+  [
+    "Ask again",
+    "00",
+    "Second request held",
+    "The allowance was already consumed.",
+    "A real second retirement",
+    "The original simulated core retired OFFER again. The controller held the next review. The first approval could not authorize another attempt."
+  ],
+  [
+    "Old reply",
+    "00",
+    "Replay refused",
+    "An old or expired response cannot supply this decision.",
+    "A new challenge every time",
+    "A used response failed on the same request and on a new challenge. A second session could not commit another review after the first session won."
+  ],
+  [
+    "Changed scope",
+    "00",
+    "Binding mismatch",
+    "The saved signature does not verify a different permission.",
+    "Thirteen changes checked",
+    "The test changed the refusal, action, endpoint, model, turn and other context fields separately. No altered decision was accepted."
+  ],
+  [
+    "No report",
+    "00",
+    "Original hold preserved",
+    "A missing circuit report prevented the update.",
+    "Commit only after the check",
+    "The host verifies the response, advances a disposable copy and requires both circuit results. A failed check leaves the original local state unchanged."
+  ]
+]

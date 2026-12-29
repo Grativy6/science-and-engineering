@@ -1,0 +1,6 @@
+PASS no silent enrollment, verification and presence required, sync and platform controls, immutable pairing
+PASS wrong credential, handle, origin, RP, cross-origin, counter, expiry, flags and old challenges
+PASS 13 changed context fields refused
+PASS offline readback verified signature and receipt through both gate outcomes
+PASS missing report leaves refusal in force, one successful review, replay and competing approval blocked, receipt reverified after restart
+PASS altered saved receipt refused
