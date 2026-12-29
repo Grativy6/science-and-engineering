@@ -196,6 +196,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Clocked handoffs](../one-bit-in/records/README.md). Two fixed resident programs share a one-bit proposal interface. A later approval and a current slot remain necessary.
 
+## Made This Turn
+
+[Clocked comparisons](../made-this-turn/records/README.md) distinguish late deliveries from fresh local offers. Identical levels at capture remain indistinguishable.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

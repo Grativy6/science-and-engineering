@@ -1,0 +1,25 @@
+PASS 1024 echo schedules, first replay at delay 6
+GRID 504543414e2d454d4245522d31e13124 106496 trials, 896 reviews 96 spends
+PRIOR 5632 reviews 896 spends, old only 848 new only 48
+PASS manifest 128, reset 6, clean reboot 6
+PASS 37 bounded cooldowns and live recovery
+CASE 0 10 10
+CASE 1 11 00
+CASE 2 11 11
+CASE 3 00 11
+CASE 4 10 10
+CASE 5 11 00
+CASE 6 11 00
+CASE 7 00 00
+CASE 8 10 10
+CASE 9 00 00
+CASE 10 11 11
+CASE 11 11 11
+CASE 12 00 00
+CASE 13 10 10
+CASE 14 11 11
+CASE 15 11 11
+PASS 1024 echo schedules, first replay at delay 6
+GRID 504543414e2d454d4245522d31e13121 106496 trials, 896 reviews 96 spends
+PASS manifest 128, reset 6, clean reboot 6
+PASS 37 bounded cooldowns and live recovery

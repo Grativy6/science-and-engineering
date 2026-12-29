@@ -1,0 +1,3 @@
+prior delayed, then live 11 10 used 1
+local delayed, then live 00 11 used 1
+PASS 11 frozen fields per path, expiry, replay, one use, late stop and aligned ambiguity

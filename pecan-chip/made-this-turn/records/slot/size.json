@@ -1,0 +1,48 @@
+{
+  "top": "made_this_turn",
+  "area": 660.6336,
+  "ff": 10,
+  "cells": 78,
+  "ports": {
+    "input": 9,
+    "output": 3
+  },
+  "counts": {
+    "sky130_fd_sc_hd__clkinv_1": 6,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__nand2b_1": 2,
+    "sky130_fd_sc_hd__xnor2_1": 5,
+    "sky130_fd_sc_hd__nand3_1": 6,
+    "sky130_fd_sc_hd__o21ai_0": 5,
+    "sky130_fd_sc_hd__nor2_1": 7,
+    "sky130_fd_sc_hd__nand2_1": 3,
+    "sky130_fd_sc_hd__nor3_1": 5,
+    "sky130_fd_sc_hd__a221o_1": 1,
+    "sky130_fd_sc_hd__nand3b_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__and2_0": 2,
+    "sky130_fd_sc_hd__and3_1": 3,
+    "sky130_fd_sc_hd__o31ai_1": 2,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__o2111ai_1": 1,
+    "sky130_fd_sc_hd__a21o_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 4,
+    "sky130_fd_sc_hd__o221a_1": 1,
+    "sky130_fd_sc_hd__or2_0": 1,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__nor3b_1": 1,
+    "sky130_fd_sc_hd__o21ba_1": 1,
+    "sky130_fd_sc_hd__o31a_1": 1,
+    "sky130_fd_sc_hd__nor4b_1": 1,
+    "sky130_fd_sc_hd__nand4_1": 1,
+    "sky130_fd_sc_hd__or3_1": 1,
+    "sky130_fd_sc_hd__a2111oi_0": 1,
+    "sky130_fd_sc_hd__dfstp_2": 1,
+    "sky130_fd_sc_hd__dfrtp_1": 9
+  },
+  "mapped": "e601f3d5a08dbc62a87806b295c299928b513388ac8690f50023772b4093e327",
+  "sources": {
+    "made_this_turn.sv": "67563eba596a2f5fa20e3399f6c241d4c9bc29a0117ad087f3dec5b16decd6f6"
+  }
+}

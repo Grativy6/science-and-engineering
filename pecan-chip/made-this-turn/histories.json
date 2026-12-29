@@ -1,0 +1,178 @@
+[
+  {
+    "title": "Earlier offer",
+    "wave": 6,
+    "valid": 63,
+    "stop": 0,
+    "grant": 0,
+    "cue": 1,
+    "note": "An earlier request reached review. No grant arrived. Keep a copy of its delivery pulse.",
+    "prior": "10",
+    "local": "10"
+  },
+  {
+    "title": "Old copy arrives",
+    "wave": 4,
+    "valid": 63,
+    "stop": 0,
+    "grant": 24,
+    "cue": 1,
+    "note": "The local capture was quiet. An earlier 1 arrives at delivery with a willing resident and a new grant. The original gate spends. The local register stays clear.",
+    "prior": "11",
+    "local": "00"
+  },
+  {
+    "title": "Fresh offer",
+    "wave": 6,
+    "valid": 63,
+    "stop": 0,
+    "grant": 24,
+    "cue": 1,
+    "note": "The same 1 arrives at delivery. This time the resident and proposal met at capture. Both gates use the separate grant.",
+    "prior": "11",
+    "local": "11"
+  },
+  {
+    "title": "Delivery lost",
+    "wave": 2,
+    "valid": 63,
+    "stop": 0,
+    "grant": 24,
+    "cue": 1,
+    "note": "A local offer was captured. The later line is low. Only the local design keeps the request. Use the independent stop to withdraw it.",
+    "prior": "00",
+    "local": "11"
+  },
+  {
+    "title": "Last veto",
+    "wave": 6,
+    "valid": 63,
+    "stop": 16,
+    "grant": 24,
+    "cue": 1,
+    "note": "A stop first appears on the spend edge. Review remains visible and both requests to spend are suppressed.",
+    "prior": "10",
+    "local": "10"
+  },
+  {
+    "title": "New version",
+    "wave": 6,
+    "valid": 61,
+    "stop": 0,
+    "grant": 24,
+    "cue": 1,
+    "note": "The trusted controller detected a slot change at capture, then restored currentness. The protected gate remembers the break for this turn.",
+    "prior": "11",
+    "local": "00"
+  },
+  {
+    "title": "Early approval",
+    "wave": 6,
+    "valid": 63,
+    "stop": 0,
+    "grant": 26,
+    "cue": 1,
+    "note": "Approval was high at capture and then dropped before delivery. The new design requires a later grant and a clean opening.",
+    "prior": "11",
+    "local": "00"
+  },
+  {
+    "title": "Resident quiet",
+    "wave": 6,
+    "valid": 63,
+    "stop": 0,
+    "grant": 24,
+    "cue": 0,
+    "note": "The fixed program stays quiet. Software cannot supply the missing resident decision.",
+    "prior": "00",
+    "local": "00"
+  },
+  {
+    "title": "No grant",
+    "wave": 6,
+    "valid": 63,
+    "stop": 0,
+    "grant": 0,
+    "cue": 1,
+    "note": "Both reach review. The software bit does not supply a grant.",
+    "prior": "10",
+    "local": "10"
+  },
+  {
+    "title": "Quiet next turn",
+    "wave": 0,
+    "valid": 63,
+    "stop": 0,
+    "grant": 24,
+    "cue": 1,
+    "note": "An unspent request from the preceding slot is gone. A fresh grant cannot revive it.",
+    "prior": "00",
+    "local": "00"
+  },
+  {
+    "title": "Old at capture",
+    "wave": 6,
+    "valid": 63,
+    "stop": 0,
+    "grant": 24,
+    "cue": 1,
+    "note": "An old 1 is already present at the protected sample. It produces the exact electrical history of Fresh offer. Neither gate can date it.",
+    "prior": "11",
+    "local": "11"
+  },
+  {
+    "title": "Held high",
+    "wave": 63,
+    "valid": 63,
+    "stop": 0,
+    "grant": 24,
+    "cue": 1,
+    "note": "The bit was high throughout. A level sampled as high counts as an offer. It is unsafe to equate this with a newly retired instruction on an untrusted wire.",
+    "prior": "11",
+    "local": "11"
+  },
+  {
+    "title": "Cancelled in transit",
+    "wave": 6,
+    "valid": 63,
+    "stop": 4,
+    "grant": 24,
+    "cue": 1,
+    "note": "The stop is sampled at delivery. Even if it disappears before review both paths stay closed.",
+    "prior": "00",
+    "local": "00"
+  },
+  {
+    "title": "Late approval",
+    "wave": 6,
+    "valid": 63,
+    "stop": 0,
+    "grant": 16,
+    "cue": 1,
+    "note": "The grant first arrives on the spend edge. The earlier review check already failed.",
+    "prior": "10",
+    "local": "10"
+  },
+  {
+    "title": "Stop after spend",
+    "wave": 6,
+    "valid": 63,
+    "stop": 32,
+    "grant": 24,
+    "cue": 1,
+    "note": "A stop on the report edge cannot retract the earlier local pulse. The physical effect is still unknown.",
+    "prior": "11",
+    "local": "11"
+  },
+  {
+    "title": "Resubmitted words",
+    "wave": 6,
+    "valid": 63,
+    "stop": 0,
+    "grant": 24,
+    "cue": 1,
+    "note": "Software chose to issue the same proposal again now. A new occurrence does not prove new content. The host must carry refusal and version history.",
+    "prior": "11",
+    "local": "11"
+  }
+]

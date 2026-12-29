@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Made This Turn · PECAN</title>
+<style>
+:root{--bg:#f8f4e9;--ink:#152c3d;--green:#006453;--night:#12283a;--mint:#93ecca;--warm:#ffcb80;--sub:#50626b;--rule:#d5d7c9;--paper:#fffef9;--red:#953823;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}main{width:min(1104px,94%);margin:auto;padding:15px 0 30px}
+nav,header,footer,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.row{justify-content:flex-start;gap:7px}
+nav,footer{font-size:14px}nav{padding-bottom:11px;border-bottom:1px solid var(--rule)}footer{margin-top:16px}header{margin:18px 0}header p{font-size:18px;margin-top:7px}a{color:var(--green);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,6vw,67px);line-height:1.06;letter-spacing:-.055em}h2{font-size:23px;letter-spacing:-.035em;line-height:1.2}h3{font-size:17px}p{color:var(--sub)}.tag,nav b{font:700 12px/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase}.tag{color:var(--green)}
+button,select{border:1px solid #c3cabb;background:var(--paper);color:var(--ink);font:600 14px "Segoe UI",system-ui,sans-serif;cursor:pointer;padding:8px 11px;border-radius:8px;max-width:100%}button:hover{box-shadow:0 0 0 2px #318a75}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #268fe4;outline-offset:3px}select{margin-left:auto}
+.dark,.card{border-radius:16px;margin-top:13px;padding:19px 21px}.dark{background:var(--night);color:white;box-shadow:0 5px 13px #142c3b1a}.dark p,.dark .tag{color:#c5d5df}.card{border:1px solid var(--rule);background:var(--paper)}
+.dark .stamp{font:600 14px var(--mono);color:var(--mint);overflow-wrap:anywhere}.dark p{font-size:14px}.dark em{color:var(--mint);font-style:normal}.dark strong{color:var(--warm)}
+#timing{display:grid;grid-template-columns:118px repeat(6,minmax(0,1fr));gap:6px;align-items:center;text-align:center;margin:14px 0}
+#timing div{padding:7px 2px;border-radius:6px;background:#223e51;color:#acbfcc;font:600 16px var(--mono)}
+#timing div.hot{color:#fff;background:#37566b}#timing div.fail{color:#ffb7a3;background:#553845}
+#timing span{text-align:left;font-size:13px;color:#e3ecf0}#timing .cap{background:#183f3d;color:var(--mint);box-shadow:inset 0 0 0 1px #64cdae}
+#timing .del{background:#4d3929;color:var(--warm);box-shadow:inset 0 0 0 1px #dc9756}
+#timing b{font-size:14px;letter-spacing:-.01em}#timing .c{color:var(--mint)}#timing .d{color:var(--warm)}#timing .software{font-size:20px}
+#timing button{padding:7px 2px;line-height:1.1;background:#173045;font:700 18px var(--mono);border:1px solid #456077;color:#cbdeeb}
+#timing button.hot{color:white;background:#34556c}#timing button.cap{color:var(--mint);background:#173b39}#timing button.del{color:var(--warm);background:#453829}
+#timing button.cap.hot{background:var(--mint);color:#173b39}#timing button.del.hot{background:var(--warm);color:#453829}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card h2{margin:6px 0}.card p{font-size:15px}.card .status{display:flex;align-items:center;gap:11px;margin:12px 0 7px}
+.chip{font:700 20px var(--mono);letter-spacing:.06em;background:#e4efe9;color:#125d4c;padding:5px 11px;border-radius:7px}
+#earlier{border-top:4px solid #eaab5a}#inside{border-top:4px solid #409b85}
+.warn{color:var(--red)}.safe{color:var(--green)}#note{font-size:16px}#badge{padding:4px 7px;background:#eaf2eb;color:#23654c;border-radius:6px;font:600 12px var(--mono)}
+#lineage{display:grid;grid-template-columns:1fr 1fr;gap:18px}#lineage article+article{border-left:1px solid var(--rule);padding-left:18px}
+details summary{cursor:pointer;font-weight:650}details p{margin-top:9px}
+@media(max-width:1000px){select{margin-left:0}}
+@media(max-width:790px){#timing{grid-template-columns:88px repeat(6,minmax(0,1fr));gap:4px}#timing b{font-size:12px}.card,.dark{padding:15px}.pair{gap:9px}.card h2{font-size:21px}}
+@media(max-width:635px){nav{font-size:12px}nav b,.tag{font-size:11px}header p{font-size:16px}#timing{grid-template-columns:62px repeat(6,minmax(0,1fr));gap:3px}#timing div,#timing button{font-size:15px}#timing b{font-size:10px}#timing span{font-size:11px}.row button,select{padding:8px 10px;font-size:13px}.pair,#lineage{grid-template-columns:1fr;gap:0}#lineage article+article{border:0;border-top:1px solid var(--rule);margin-top:12px;padding:10px 0 0}.dark,.card{padding:14px 11px}.dark .stamp{font-size:12px}.card .status{margin-top:9px}.dark p,.card p,#note{font-size:14px}}
+@media(max-width:480px){#timing b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;text-align:left;justify-self:center}#timing div,#timing button{padding:8px 1px}.dark p{font-size:13px}select{width:100%}}
+@media(max-width:350px){nav b{order:-1;width:100%}.tag{font-size:10px}#timing{grid-template-columns:51px repeat(6,minmax(0,1fr))}}
+</style></head>
+<body><main><nav><a href="../resident-interlock/Bench.html">← Resident bench</a><b>PECAN · 43</b><a href="../one-bit-in/One-Bit-In.html">One Bit In ↗</a></nav>
+<header><div><h1>Made This Turn</h1><p>An old request arrives just in time. Can one wire tell PECAN when it was made?</p></div></header>
+<div class="row" id="menu"></div>
+<section class="dark">
+<div class="line"><div class="tag">One proposal sample · two designs</div><span class="stamp">Ember · E1 / 31 / 24</span></div>
+<div id="timing"></div>
+<p>Tap the proposal row to change the test signal. The new gate samples only at <em>Capture</em>. The earlier one samples only at <strong>Deliver</strong>. Each design gets one bit.</p>
+</section>
+<div class="pair" aria-live="polite">
+<section class="card" id="earlier"><div class="tag">Earlier · One Bit In</div><div class="status"><span class="chip" id="r0"></span><h2 id="h0"></h2></div><p id="p0"></p></section>
+<section class="card" id="inside"><div class="tag">New · Made This Turn</div><div class="status"><span class="chip" id="r1"></span><h2 id="h1"></h2></div><p id="p1"></p></section>
+</div>
+<section class="card"><div class="line"><span class="tag">Read the history</span><span id="badge"></span></div>
+<h2 id="title"></h2><p id="note"></p></section>
+<section class="card" id="lineage"><article><div class="tag">One grant · two attempts</div><h2>Who used the blink?</h2><p>In a separate host trial, an old copy arrived before a genuine retry. The earlier gate spent the allowance on the old delivery. The new gate kept it for the live offer. Both used the allowance once.</p></article>
+<article><div class="tag">The boundary</div><h2>What if the old bit arrives earlier?</h2><p>Toggle between <b>Fresh offer</b> and <b>Old at capture</b>. The entire electrical history stays the same. The trusted source has to supply a current event. The gate cannot date a bit on its own.</p></article></section>
+<section class="card"><div class="line"><span class="tag">Separate trial · bounded delay</span><b id="duration"></b></div>
+<h2>How long can the last copy survive?</h2>
+<p>Start with one real offer at tick 0. Allow any number of echoes through the selected tick. We assume the link is closed and all copies are gone after that bound.</p>
+<input aria-label="Last possible tick of the earlier copy" id="delay" type="range" min="0" max="36" value="6" style="width:100%;accent-color:#006453;margin:15px 0">
+<div class="line"><strong id="overlap"></strong><button id="less">Try five ticks</button></div><p id="wait"></p>
+</section>
+<details class="card"><summary>What crosses the boundary?</summary>
+<p>00 means no review or spend. 10 means review only. 11 means review and a spend pulse. The circuit has no sensor of the resulting effect. Missing reports stay unresolved.</p>
+<p>Only the proposal is writable by software. The controller supplies the clock and reset, exact slot check, expected tag, resident cue, later owner grant and last veto. The gate returns the same 128-bit tag at boot. The resident’s program is the last byte. The test timeline aligns the two extra phases before the original four.</p></details>
+<footer><a href="README.md">Read the study</a><a href="argument.md">Proof and limits</a><a href="Made-This-Turn-Source.zip">Source kit</a><a href="records/README.md">Bench checks</a></footer></main><script>
+const rows=[{"title":"Earlier offer","wave":6,"valid":63,"stop":0,"grant":0,"cue":1,"note":"An earlier request reached review. No grant arrived. Keep a copy of its delivery pulse.","prior":"10","local":"10"},{"title":"Old copy arrives","wave":4,"valid":63,"stop":0,"grant":24,"cue":1,"note":"The local capture was quiet. An earlier 1 arrives at delivery with a willing resident and a new grant. The original gate spends. The local register stays clear.","prior":"11","local":"00"},{"title":"Fresh offer","wave":6,"valid":63,"stop":0,"grant":24,"cue":1,"note":"The same 1 arrives at delivery. This time the resident and proposal met at capture. Both gates use the separate grant.","prior":"11","local":"11"},{"title":"Delivery lost","wave":2,"valid":63,"stop":0,"grant":24,"cue":1,"note":"A local offer was captured. The later line is low. Only the local design keeps the request. Use the independent stop to withdraw it.","prior":"00","local":"11"},{"title":"Last veto","wave":6,"valid":63,"stop":16,"grant":24,"cue":1,"note":"A stop first appears on the spend edge. Review remains visible and both requests to spend are suppressed.","prior":"10","local":"10"},{"title":"New version","wave":6,"valid":61,"stop":0,"grant":24,"cue":1,"note":"The trusted controller detected a slot change at capture, then restored currentness. The protected gate remembers the break for this turn.","prior":"11","local":"00"},{"title":"Early approval","wave":6,"valid":63,"stop":0,"grant":26,"cue":1,"note":"Approval was high at capture and then dropped before delivery. The new design requires a later grant and a clean opening.","prior":"11","local":"00"},{"title":"Resident quiet","wave":6,"valid":63,"stop":0,"grant":24,"cue":0,"note":"The fixed program stays quiet. Software cannot supply the missing resident decision.","prior":"00","local":"00"},{"title":"No grant","wave":6,"valid":63,"stop":0,"grant":0,"cue":1,"note":"Both reach review. The software bit does not supply a grant.","prior":"10","local":"10"},{"title":"Quiet next turn","wave":0,"valid":63,"stop":0,"grant":24,"cue":1,"note":"An unspent request from the preceding slot is gone. A fresh grant cannot revive it.","prior":"00","local":"00"},{"title":"Old at capture","wave":6,"valid":63,"stop":0,"grant":24,"cue":1,"note":"An old 1 is already present at the protected sample. It produces the exact electrical history of Fresh offer. Neither gate can date it.","prior":"11","local":"11"},{"title":"Held high","wave":63,"valid":63,"stop":0,"grant":24,"cue":1,"note":"The bit was high throughout. A level sampled as high counts as an offer. It is unsafe to equate this with a newly retired instruction on an untrusted wire.","prior":"11","local":"11"},{"title":"Cancelled in transit","wave":6,"valid":63,"stop":4,"grant":24,"cue":1,"note":"The stop is sampled at delivery. Even if it disappears before review both paths stay closed.","prior":"00","local":"00"},{"title":"Late approval","wave":6,"valid":63,"stop":0,"grant":16,"cue":1,"note":"The grant first arrives on the spend edge. The earlier review check already failed.","prior":"10","local":"10"},{"title":"Stop after spend","wave":6,"valid":63,"stop":32,"grant":24,"cue":1,"note":"A stop on the report edge cannot retract the earlier local pulse. The physical effect is still unknown.","prior":"11","local":"11"},{"title":"Resubmitted words","wave":6,"valid":63,"stop":0,"grant":24,"cue":1,"note":"Software chose to issue the same proposal again now. A new occurrence does not prove new content. The host must carry refusal and version history.","prior":"11","local":"11"}],$=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t;
+const select=document.createElement("select"),keys=[1,2,10,3,4,11];
+let view,idx;
+const bit=(v,j)=>(v>>j)&1;
+select.id="select";select.setAttribute("aria-label","All replay histories");
+rows.forEach((r,i)=>select.add(new Option((i+1)+" · "+r.title,i)));
+const tabs=keys.map(i=>{let b=document.createElement("button");b.textContent=rows[i].title;b.onclick=()=>choose(i);$("menu").append(b);return b});
+$("menu").append(select);select.onchange=()=>choose(+select.value);
+const tickNames=["Open","Capture","Deliver","Review","Spend","Report"];
+const board=$("timing");board.innerHTML='<span>Phase</span>'+tickNames.map((s,j)=>'<b class="'+(j===1?"c":j===2?"d":"")+'">'+s+'</b>').join("");
+const channels=[["wave","Proposal"],["valid","Current"],["grant","Approval"],["stop","Stop"]];
+for(const [key,label] of channels){
+ const cap=document.createElement("span");cap.textContent=label;board.append(cap);
+ for(let j=0;j<6;j++){
+  const el=document.createElement(key==="wave"?"button":"div");el.id=key+j;board.append(el);
+  if(key==="wave"){
+    el.setAttribute("aria-label","Proposal at "+tickNames[j]);el.onclick=()=>{view.wave^=1<<j;draw()};
+  }
+ }
+}
+function read(r,local){
+ const first=local?0:2;
+ const ok=j=>bit(r.valid,j)&&!bit(r.stop,j);
+ let open=!!bit(r.wave,local?1:2)&&r.cue===1;
+ for(let i=first;i<=2;i++)open=open&&ok(i)&&!bit(r.grant,i);
+ return !open?"00":(ok(3)&&ok(4)&&bit(r.grant,3)&&bit(r.grant,4)?"11":"10");
+}
+function choose(i){idx=i;view={...rows[i]};select.value=i;draw()}
+function draw(){
+ const changed=view.wave!==rows[idx].wave;
+ tabs.forEach((el,i)=>el.setAttribute("aria-pressed",!changed&&keys[i]===idx));
+ for(const [key] of channels)for(let j=0;j<6;j++){
+  const el=$(key+j),on=bit(view[key],j);el.textContent=on;
+  el.className=(on?"hot ":"")+(key==="wave"?(j===1?"cap":j===2?"del":""):(key==="stop"&&on||key==="valid"&&!on?"fail":""));
+  if(key==="wave")el.setAttribute("aria-pressed",!!on);
+ }
+ for(let n=0;n<2;n++){
+   const v=read(view,n),j=n?1:2,request=bit(view.wave,j);
+   if(!changed&&v!==(n?view.local:view.prior))throw Error("trace discrepancy");
+   put("r"+n,v);put("h"+n,v==="11"?"Spend pulse":v==="10"?"Review only":"Held");
+   $("h"+n).className=v==="11"&&idx===1&&!changed?"warn":v==="11"?"safe":"";
+   let why=!request?"The sampled bit is zero.":view.cue!==1?"The resident stays quiet.":v==="00"?"A local control blocked the offer.":v==="10"?"Review opened. A current grant was missing or withdrawn.":"The resident asked and a separate grant survived the last veto.";
+   if(n&&j===1&&!request&&bit(view.wave,2))why="Nothing was captured. The later 1 cannot open the register.";
+   put("p"+n,tickNames[j]+" sampled "+request+". "+why);
+ }
+ put("badge",changed?"Edited test signal":"Clocked replay · "+(idx+1)+" / "+rows.length);
+ put("title",changed?"Change only the timing":view.title);
+ put("note",changed?"The six buttons represent a test waveform. One sample matters to each circuit. Click the scenario name to restore its original trace.":view.note);
+}
+function showDelay(){
+ const d=Number($("delay").value),idle=Math.floor(d/6),first=6*(idle+1);
+ put("duration","Through tick "+d);
+ put("overlap",d<6?"No echo can reach tick 6.":"An echo can land on tick 6.");
+ $("overlap").className=d<6?"safe":"warn";
+ put("wait","With this bound, the controller skips "+idle+" full "+(idle===1?"slot":"slots")+". The first safe capture is tick "+first+". A stored copy with no expiration defeats every finite wait.");
+}
+$("delay").oninput=showDelay;$("less").onclick=()=>{$("delay").value=5;showDelay()};showDelay();
+choose(location.hash==="#limit"?10:1);
+</script></body></html>

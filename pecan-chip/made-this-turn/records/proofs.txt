@@ -1,0 +1,8 @@
+PASS check 141 steps, discrepancy literal zero
+PASS counterexample check DELIVER: pending<=pending &&
+PASS pair 141 steps, discrepancy literal zero
+PASS counterexample pair DELIVER: pending<=pending &&
+PASS counterexample check name_bit!=owner_manifest_bit
+PASS counterexample check pending && live && !owner_grant && proposal && asks
+PASS counterexample check step==SPEND && pending && live
+PASS counterexample check OPEN:    pending<=live
