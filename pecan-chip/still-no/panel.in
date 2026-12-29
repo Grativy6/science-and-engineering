@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Still No · A0BK × PECAN</title>
+<style>
+:root{--paper:#fffdf7;--ink:#152939;--sub:#475e6b;--green:#006553;--mint:#95edc8;--gold:#ffd189;--rust:#913622;--line:#d9d6c9;--navy:#112738;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:#f9f4e9;color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}main{width:min(1100px,94%);margin:auto;padding:15px 0 28px}nav,footer,header,.row,.line,.rail{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap}.row{justify-content:flex-start;gap:7px}nav,footer{font-size:14px}nav{border-bottom:1px solid var(--line);padding-bottom:11px}a{color:var(--green);text-underline-offset:3px}footer{margin-top:16px}
+h1,h2,h3,p{margin:0}p{color:var(--sub)}h1{font-size:clamp(42px,6.4vw,68px);letter-spacing:-.06em;line-height:1.04}h2{font-size:23px;line-height:1.23;letter-spacing:-.033em;margin:5px 0 8px}h3{font-size:16px}header{margin:18px 0}header p{font-size:18px;margin-top:6px}
+.tag,nav b{font:700 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}.tag{color:var(--green)}.stamp{border:2px solid var(--green);border-radius:10px;color:var(--green);padding:10px 14px;font:700 16px var(--mono);box-shadow:4px 4px 0 #cceadc}
+button,select{max-width:100%;font:600 14px "Segoe UI",system-ui,sans-serif;border:1px solid #bbc5bc;cursor:pointer;background:var(--paper);border-radius:8px;color:var(--ink);padding:8px 12px}button:hover{box-shadow:0 0 0 2px #41897e}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3490e3;outline-offset:3px}button:disabled{opacity:.45;cursor:default}select{margin-left:auto}
+.dark,.card{margin-top:13px;padding:19px 21px;border-radius:17px}.dark{background:var(--navy);color:white;box-shadow:0 4px 13px #23374514}.card{background:var(--paper);border:1px solid var(--line)}
+.dark .tag,.dark p{color:#c2d3dd}.dark h2{margin:0}.card p,.dark p{font-size:15px}#when{font:600 15px var(--mono);color:var(--mint)}
+#strip{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:16px 0 10px}
+#strip button{font:650 14px var(--mono);border:0;border-radius:6px;padding:10px 0;color:#d5dfe5;background:#324a5c;position:relative}
+#strip button.no{color:#ffb8aa;background:#593839}#strip button.yes{color:var(--mint);background:#1f4f46}#strip button.look{color:var(--gold);background:#564936}
+#strip button[aria-pressed=true]{outline:2px solid white;outline-offset:1px}.small,.dark .small{font-size:13px}.rose{color:#ffb8aa}.honey{color:var(--gold)}.mint{color:var(--mint)}
+.rail{display:grid;grid-template-columns:1fr 28px 1.08fr 28px 1fr;gap:8px;margin:16px 0}
+.rail article{background:#20394b;padding:14px;border-radius:12px;min-width:0}.rail b{font:700 clamp(18px,2vw,23px) var(--mono);display:block;margin:5px 0;overflow-wrap:anywhere}.rail small{font:14px var(--mono);color:#d9e2e6}.rail i{font:21px var(--mono);color:var(--mint);text-align:center}
+#explain{border-left:3px solid var(--gold);padding-left:12px;color:#edf2f5;min-height:42px}
+#arrows{display:flex;gap:6px}#arrows button{color:white;border-color:#516f87;background:#254355;padding:5px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+dt,dd{margin:0;font-size:14px}dt{color:var(--sub)}dd{font-family:var(--mono);font-size:14px;font-weight:600;overflow-wrap:anywhere}dl{display:grid;grid-template-columns:minmax(85px,1fr) 1.5fr;gap:6px 10px;margin:13px 0 0}#pair{padding:10px 12px;background:#eef1e9;border-radius:9px;margin-top:10px}#pair b{font:700 15px var(--mono)}#pair span{font-size:14px}
+#link{margin-top:12px}.card p+p{margin-top:9px}.rule{color:var(--rust)}
+summary{cursor:pointer;font-weight:650}details p{margin-top:10px}pre{white-space:pre-wrap;word-break:break-all;font:13px/1.45 var(--mono);max-height:320px;overflow:auto;background:#edf2ed;border-radius:10px;padding:13px}
+@media(max-width:1000px){.stamp{display:none}select{margin-left:0}.rail{grid-template-columns:1fr 18px 1.1fr 18px 1fr;gap:5px}.rail article{padding:12px}#strip{gap:4px}}
+@media(max-width:780px){#strip{grid-template-columns:repeat(10,1fr);gap:6px}.rail{grid-template-columns:minmax(0,1fr);gap:5px}.rail i{transform:rotate(90deg);font-size:16px}.rail article{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 8px}.rail b{margin:0}.dark,.card{padding:15px}.grid{grid-template-columns:1fr;gap:0}header p{font-size:16px}.row button{padding:7px 9px;font-size:13px}}
+@media(max-width:500px){.rail .tag{width:100%}nav{font-size:12px}.tag,nav b{font-size:11px}#strip{gap:5px}#strip button{font-size:12px}.dark,.card{padding:14px 11px}select{width:100%}.card p,.dark p{font-size:14px}.rail small{font-size:13px}#explain{min-height:0}.dark h2{font-size:21px}}
+@media(max-width:350px){nav b{order:-1;width:100%}}
+</style></head>
+<body><main><nav><a href="../resident-interlock/Bench.html">← Resident bench</a><b>PECAN · 45</b><a href="../at-retirement/At-Retirement.html">At Retirement ↗</a></nav>
+<header><div><h1>Still No</h1><p>Ember retires a brand-new OFFER. The owner has already answered.</p></div><span class="stamp">A0BK × PECAN</span></header>
+<div class="row" id="menu"></div>
+<section class="dark">
+<div class="line"><h2 id="title"></h2><div class="row"><span id="when"></span><div id="arrows"><button id="prev" aria-label="Previous turn">←</button><button id="next" aria-label="Next turn">→</button></div></div></div>
+<div id="strip" aria-label="All twenty recorded turns"></div>
+<p class="small">Select a turn. <span class="rose">Red records a standing no.</span> <span class="honey">Gold reaches review.</span> <span class="mint">Green spends once.</span> Gray stays closed.</p>
+<div class="rail" aria-live="polite">
+<article><span class="tag">01 · Ember Core</span><b class="mint">9000 · OFFER</b><small>PC 00 · retired 1</small></article><i>→</i>
+<article><span class="tag">02 · A0BK advice</span><b id="route"></b><small id="match"></small></article><i>→</i>
+<article><span class="tag">03 · PECAN</span><b id="answer"></b><small id="spent"></small></article>
+</div>
+<p id="explain"></p></section>
+<div class="grid"><article class="card"><div class="tag">Frozen proposal</div><h2 id="action"></h2><p id="target"></p>
+<dl><dt>Account</dt><dd id="account"></dd><dt>Helper</dt><dd id="helper"></dd><dt>Occurrence</dt><dd id="occ"></dd><dt>Candidate</dt><dd id="proposal"></dd><dt>Prior refusal</dt><dd id="prior"></dd></dl></article>
+<article class="card"><div class="tag">Owner’s standing decision</div><h2 id="standing"></h2><p id="policy"></p><div class="line" id="pair"><span>Without this lookup</span><b id="control"></b></div><button id="link">Visit refusal</button></article></div>
+<details class="card"><summary>Inspect this turn’s recorded evidence</summary><p>These are synthetic, read-only comparisons. Select a turn to inspect its exact references. The full hardware tag is unchanged across the trace. The old decision remains available after reopening.</p><pre id="data"></pre></details>
+<details class="card"><summary>What can the two bits tell us?</summary><p>00 means no review or spend. 10 means review without a spend. 11 means both a review and a spend signal. Turns 1, 2 and 3 all return 10. Only turn 3 carries an explicit standing refusal from the panel. A0BK records the reason on the host side.</p><p>Each turn is a recorded run. The review policy concerns one amber lamp. A known alias shares its effect. Unknown descriptions go to a witness check. The comparison without the lookup is an isolated advisory control. Neither route grants permission or proves a physical effect.</p></details>
+<footer><a href="README.md">Bench notes</a><a href="argument.md">Rules and limits</a><a href="Still-No-Source.zip">Source kit</a><a href="records/README.md">Checks</a></footer></main><script>
+const run=__TRACE__,rows=run.history,$=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v;
+const keys=[3,4,5,12,14,16,18],names=["Say no","Same OFFER","New words","Reboot","Reopen","New approval","Last veto"];
+const select=document.createElement("select");select.id="pick";select.setAttribute("aria-label","Choose a recorded history");
+const tabs=keys.map((k,i)=>{const b=document.createElement("button");b.textContent=names[i];b.onclick=()=>show(k);$("menu").append(b);return b});
+$("menu").append(select);select.onchange=()=>show(+select.value);
+const marks=rows.map(r=>{
+ let b=document.createElement("button");b.textContent=r.turn;b.setAttribute("aria-label","Turn "+r.turn+" · "+r.title);b.title=r.title;
+ b.className=r.decision.explicit_no?"no":r.bits==="11"?"yes":r.review?"look":"";
+ b.onclick=()=>show(r.turn);$("strip").append(b);select.add(new Option(r.turn+" · "+r.title,r.turn));return b
+});
+const denials=Object.fromEntries(rows.filter(r=>r.decision.explicit_no).map(r=>[r.decision.active,r.turn]));
+function short(id){return id?id.slice(7,21)+"…":"None"}
+let now=4;
+function show(n){
+ const r=rows[n-1],l=r.lineage,d=r.decision,old=l.prior_refusal||l.possible_conflict,active=d.active;
+ const jump=denials[old];now=n;select.value=n;
+ marks.forEach((z,i)=>z.setAttribute("aria-pressed",n===i+1));tabs.forEach((z,i)=>z.setAttribute("aria-pressed",n===keys[i]));
+ $("prev").disabled=n===1;$("next").disabled=n===rows.length;
+ put("title",r.title);put("when","Turn "+n+" / 20");
+ put("route",l.route==="REQUEST_WITNESS"?"Need evidence":l.route);$("route").className=l.route==="ADMIT"?"mint":l.route==="REJECT"?"rose":"honey";
+ put("match",({EXACT:"Same proposal",SAME_EFFECT:"Same effect",UNRESOLVED:"Unknown binding",FIRST_REVIEW_LINE:"No prior refusal",OTHER_TARGET:"Outside scope"})[l.comparison]);
+ put("answer",r.bits==="11"?"Spend pulse":r.bits==="10"?"Review only":"Held");
+ put("spent","Report "+r.bits+" · spend "+r.bits[1]);put("explain",r.note);
+ put("action",r.action.verb+" · "+r.action.destination);
+ put("target","Purpose · "+r.action.purpose+" / "+r.action.part);
+ put("account",r.action.account);put("helper",r.action.helper);put("occ",short(l.occurrence));put("proposal",short(l.proposal));
+ put("prior",old?(l.uncertain?"Possible · ":"Turn ")+jump+" / "+short(old):"None");
+ put("standing",active?"Keep amber dark · turn "+denials[active]:l.delta?"Review reopened":"No standing refusal");
+ $("standing").className=active?"rule":"";
+ put("policy",d.explicit_no?"The panel recorded a standing refusal on this turn. The owner must explicitly reopen it.":active?"The decision stays in the household ledger across turns, helper changes and resets.":l.delta?"The original refusal is still recorded. Reopening alone gives no grant.":"An unanswered request or a stop for one turn leaves no standing decision.");
+ put("control",l.raw_route);
+ $("link").hidden=!old;$("link").textContent="Visit refusal · turn "+jump+" →";$("link").onclick=()=>show(jump);
+ put("data",JSON.stringify(r,null,2));
+}
+$("prev").onclick=()=>show(now-1);$("next").onclick=()=>show(now+1);show(location.hash==="#reopen"?14:4);
+</script></body></html>

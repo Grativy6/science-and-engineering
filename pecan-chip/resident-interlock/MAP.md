@@ -2,6 +2,8 @@
 
 ## Human notes
 
+29 December 2026 · Christopher D. Pang requested the release of [Still No](../still-no/README.md). Hearthline Engineering supplied the [refusal checks](../still-no/records/MAP.md).
+
 29 December 2026 · Christopher D. Pang requested the release of [At Retirement](../at-retirement/README.md). Hearthline Engineering supplied the [retirement checks](../at-retirement/records/MAP.md).
 
 29 December 2026 · Christopher D. Pang requested the release of [Made This Turn](../made-this-turn/README.md). Hearthline Engineering supplied the [timing checks](../made-this-turn/records/MAP.md).
@@ -98,6 +100,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | bit | [One Bit In](../one-bit-in/One-Bit-In.html) | [What can one proposal bit mean?](../one-bit-in/argument.md) |
 | turn | [Made This Turn](../made-this-turn/Made-This-Turn.html) | [Can a delayed copy fill an empty slot?](../made-this-turn/argument.md) |
 | retire | [At Retirement](../at-retirement/At-Retirement.html) | [When does OFFER make a request?](../at-retirement/instruction.md) |
+| no | [Still No](../still-no/Still-No.html) | [Can a new OFFER repeat an old question?](../still-no/argument.md) |
 
 ## Unresolved
 

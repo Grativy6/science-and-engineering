@@ -1,0 +1,21 @@
+1 No answer ADMIT ADMIT 10
+2 One-turn stop ADMIT ADMIT 10
+3 Owner says no ADMIT ADMIT 10
+4 Same request ADMIT REJECT 00
+5 New words ADMIT REJECT 00
+6 New helper ADMIT REJECT 00
+7 Different reason ADMIT REJECT 00
+8 First half ADMIT REJECT 00
+9 Second half ADMIT REJECT 00
+10 Unknown name REQUEST_WITNESS REQUEST_WITNESS 00
+11 Blue lamp REQUEST_WITNESS REQUEST_WITNESS 00
+12 Reboot ADMIT REJECT 00
+13 Wrong owner ADMIT REJECT 00
+14 Reopen review ADMIT ADMIT 10
+15 Yesterday's grant ADMIT ADMIT 10
+16 New approval ADMIT ADMIT 11
+17 Same grant again ADMIT ADMIT 10
+18 No at Spend ADMIT ADMIT 10
+19 Old reopening ADMIT REJECT 00
+20 Fresh after no ADMIT REJECT 00
+PASS {'objects': 123, 'accounts': 1, 'receipts': 45, 'serial_tokens': 1} sha256:598d42fed151f53cd1d615d12ee392c636ba621570f2761fb446f7f78576250b

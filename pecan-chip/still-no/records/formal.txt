@@ -1,0 +1,3 @@
+PASS original 141 samples, no discrepancy
+PASS ignored delivery 141 samples, counterexample
+PASS ignored spend 141 samples, counterexample

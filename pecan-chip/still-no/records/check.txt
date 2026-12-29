@@ -1,0 +1,5 @@
+PASS 20 traces, 20 distinct events, two explicit refusals, one spend
+PASS event binding, strict inputs, duplicate retirement, token, wrong owner and stale head
+PASS 504 canonical groupings, 21 live kernel alias pairs, four unresolved bindings
+PASS material change, review-only reopening, seven slot changes, second refusal and old reopening
+PASS missing ledger, missing middle, missing tail and missing objects fail closed
