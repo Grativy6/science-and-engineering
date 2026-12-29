@@ -160,6 +160,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Gate evidence](../room-for-ember/records/README.md). Four builds agreed on 74,926 cycles. The viewer uses 1,020 measured digital replays. The public resident label can be the same on many copies.
 
+## Two Nametags
+
+[Run records](../two-nametags/records/README.md). Two fixed layouts and a common reader each passed two placement trials. Identical masks share their fixed name. A factory ID on an attached part travels with that part.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

@@ -1,0 +1,2 @@
+PASS any all labels and inputs
+PASS fault high half omitted, error detected

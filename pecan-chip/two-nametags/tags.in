@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Two Nametags · PECAN</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#192f35;--tea:#056a5e;--dim:#53676a;--paper:#fffdf6;--edge:#cfd4c9;--gold:#ffc573;--red:#a53f22}
+*{box-sizing:border-box}body{background:#f6f2e8;margin:0;color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
+main{width:min(1110px,94%);margin:auto;padding:18px 0 36px}
+a{color:var(--tea);text-underline-offset:3px}h1,h2,h3,p,figure{margin:0}
+nav,footer,.line,.row{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px 16px}
+nav,footer{font-size:14px;border-bottom:1px solid var(--edge);padding-bottom:12px}footer{border-bottom:none;margin-top:21px}
+.row{justify-content:flex-start;gap:7px}.heading{margin:17px 0 9px}h1{font-size:clamp(39px,5vw,64px);letter-spacing:-.06em;line-height:1.05}
+h2{font-size:clamp(20px,2.3vw,25px);line-height:1.18;letter-spacing:-.035em}
+p{color:var(--dim);margin:8px 0}.intro{font-size:17px;max-width:88ch;margin:10px 0 16px}
+code,.mono,small{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere}small{font-weight:650;text-transform:uppercase;letter-spacing:.07em;font-size:12px}
+nav small{color:#a94b26}
+button,select{font:640 14px/1.25 system-ui;color:var(--ink);background:var(--paper);border:1px solid #9baea7;border-radius:9px;padding:9px 12px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:#b95727}button[aria-pressed=true]{background:var(--tea);color:white;border-color:var(--tea)}
+input{width:100%;accent-color:var(--tea);cursor:pointer;min-width:0;margin:0}:focus-visible{outline:3px solid #d48324;outline-offset:3px}
+[hidden]{display:none!important}.twins{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:14px}
+.badge{--hot:#ffcb85;background:#11323b;color:white;border-radius:17px;padding:17px 19px;min-width:0;box-shadow:inset 0 0 0 1px #0e2b31;position:relative}
+.badge.blue{--hot:#8cdde6}.badge.fail{--hot:#fdb9a4}
+.badge small,.badge a{color:var(--hot)}.badge a{font-size:13px}.badge .line{gap:4px 12px}
+.badge .matrix{display:grid;grid-template-columns:minmax(145px,1fr) minmax(134px,1fr);gap:16px;align-items:center;margin:13px 0}
+canvas{display:block;width:100%;height:auto;background:#081f29;border-radius:7px}
+.name{font-weight:660;font-size:21px;letter-spacing:-.04em;line-height:1.1;margin-bottom:9px}
+dl{margin:0;font-size:14px}dl div{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #35575e;padding:5px 0}dt{color:#bdceca}dd{font-weight:620;margin:0;font-variant-numeric:tabular-nums}
+.code{font:620 clamp(15px,1.77vw,21px)/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;display:grid;grid-template-columns:repeat(8,1fr);margin:5px 0;letter-spacing:.012em}
+.code mark{border-radius:3px;background:var(--hot);color:#102f33}
+.bits{display:grid;grid-template-columns:repeat(64,1fr);gap:3px 2px;margin:10px 0 12px}
+.bits i{height:9px;border-radius:1px;background:#30535b}.bits .lit{background:var(--hot)}.bits .diff{outline:2px solid white;outline-offset:0}
+.guide{font-size:13px;color:#cee0dd}
+.paper{border:1px solid var(--edge);border-radius:15px;padding:17px 20px;background:var(--paper);margin:14px 0}
+#meaning{border-left:5px solid #138575}#meaning.warn{border-left-color:var(--red)}
+#meaning p{margin-bottom:0}#verdict{font-size:21px;font-weight:700;letter-spacing:-.025em}#where{font-size:14px;font-weight:620;color:var(--tea)}
+#meaning.warn #where{color:var(--red)}#bitPanel{margin:14px 0;display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center}
+#sliderText{font-size:14px;font-weight:600}#adj{width:100%;margin-top:9px}.notes{font-size:14px;margin:14px 0;color:var(--dim)}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:9px}
+td,th{padding:8px 7px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--edge)}
+td:first-child,th:first-child{text-align:left}th{font-size:13px;color:var(--dim)}.cost{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:14px 0}
+.cost div{border-radius:13px;background:#14383e;color:white;padding:15px}.cost b{display:block;font-size:clamp(19px,2.8vw,31px);margin-top:5px;color:var(--gold);letter-spacing:-.035em}
+.cost div:last-child{background:var(--tea)}.cost div:last-child b{color:white}
+.tip{padding:12px;background:#e8f3ec;border-radius:9px;color:#215447;margin-top:11px}
+.digest{display:grid;grid-template-columns:105px minmax(0,1fr);font-size:14px;gap:8px;padding:8px 0;border-top:1px solid var(--edge)}
+.digest code{word-break:break-all}.digest mark{color:#623309;background:#ffe2ab}#examples strong{font-size:17px}
+@media(max-width:890px){.badge{padding:14px}.badge .matrix{grid-template-columns:1fr;gap:9px}.badge dl{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px}.badge dl div{display:block}.badge .code{font-size:14px}.name{font-size:19px}.bits{gap:3px 1px}}
+@media(max-width:670px){.twins{grid-template-columns:1fr;gap:10px}.badge .matrix{grid-template-columns:1fr 1.3fr;gap:12px;margin:9px 0}.badge dl{font-size:12px}.badge .code{font-size:clamp(13px,3.9vw,19px)}.paper{padding:14px 12px}.guide{font-size:12px}.name{font-size:17px;margin-bottom:6px}.intro{font-size:15px}.cost{grid-template-columns:1fr;gap:7px}.cost div{display:flex;gap:5px;justify-content:space-between;align-items:center;padding:11px}.cost b{margin:0}.digest{grid-template-columns:1fr}button,select{font-size:13px;padding:8px}.badge{padding:12px}.badge small{font-size:11px}nav,footer{font-size:13px}#bitPanel{grid-template-columns:1fr auto}#bit{grid-column:1/-1;grid-row:2}}
+@media(max-width:390px){.badge .matrix{grid-template-columns:1fr 1.25fr}.badge dl div:nth-child(n+3){display:none}.badge .code{font-size:12px}}
+</style></head>
+<body><main>
+<nav><a href="../resident-interlock/Bench.html">← Resident bench</a><small>PECAN · 34</small><a href="../room-for-ember/Room-for-Ember.html">Room for Ember</a></nav>
+<div class="line heading"><h1>Two Nametags</h1><div class="row"><button id="twins" aria-pressed="true">Compare chips</button><button id="costs" aria-pressed="false">Count receipts</button></div></div>
+<section id="compare">
+<p class="intro">Both chips run the same Ember circuit. Change the layout or trade the attached ID parts. Which name follows which piece of hardware?</p>
+<div class="row" id="modes"></div>
+<div id="bitPanel" hidden><label for="bit"><b>Change one bit</b></label><input id="bit" type="range" min="0" max="127" dir="rtl" value="127"><span id="sliderText"></span></div>
+<div class="twins" id="cards"></div>
+<div class="paper" id="meaning" aria-live="polite"><div class="line"><div id="verdict"></div><span id="where"></span></div><p id="why"></p></div>
+<div class="paper"><div class="line"><h2>Inside one tile</h2><span class="mono">161 × 111.52 µm</span></div>
+<p>Measured cell footprints under the same placement settings. Each row is a separate design. The companion memory sits outside the tile.</p>
+<div class="scroll"><table><thead><tr><th>Design</th><th>Used</th><th>Added</th><th>To 60%</th><th>Flip-flops</th><th>Setup</th><th>Hold</th></tr></thead><tbody id="area"></tbody></table></div>
+<div class="notes">Timing is a typical-corner 20 ns digital check. Metal thumbnails show routed geometry, with the same colors on every chip. The colored strips below each number show the 128 ID bits, most significant first. Outlines mark differences.</div></div>
+</section>
+<section id="account" hidden>
+<p class="intro">A chip can keep one name across many actions. Give each event a position inside its batch and write the chip’s name once.</p>
+<div class="paper">
+<div class="line"><h2>How often should we print the name?</h2><label>Events per batch <select id="count"><option>1</option><option>6</option><option>64</option><option selected>1024</option><option>4096</option><option>65535</option></select></label></div>
+<div class="cost"><div><small>256 bits each</small><b id="n32"></b></div><div><small>128 bits each</small><b id="n16"></b></div><div><small>128 bits once</small><b>16 B</b></div></div>
+<p>These figures count only the identity field. Keeping one SHA-256 digest for the batch adds 32 bytes. Neither field proves who sent it.</p>
+<div class="tip" id="savings"></div>
+<p>Use a chip name plus a 64-bit event number. At a million events per second, that counter lasts about 584,542 years. A lost position can cause a repeat tomorrow.</p></div>
+<div class="paper" id="examples"><div class="line"><h2>Six turns, two names</h2><select id="record" aria-label="Batch identity"><option value="0">Amber</option><option value="1">Blue</option></select></div>
+<p>These example batches use the same six recorded output traces. Switch tags and watch the header and digest. The 36 bytes of events stay identical.</p>
+<div class="digest"><b>Header</b><code id="header"></code></div><div class="digest"><b>Events</b><code id="body"></code></div><div class="digest"><b>SHA-256</b><code id="hash"></code></div>
+<div class="scroll"><table><thead><tr><th>Number</th><th>Veto tick</th><th>High ticks</th><th>A saved</th><th>B saved</th><th>Pair</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tip">The reader refused the same batch a second time. When its position was reset to zero, it accepted the old batch. Keeping that position is a separate job.</div>
+<p>The header uses four format bytes, a 16-byte ID, an eight-byte start and a two-byte count. Python built this example outside the chip. The reader assumes a trusted digest, an enrolled serial and a reliable saved position.</p></div>
+</section>
+<div class="notes">Offline simulation · Identifiers are public. The local owner and veto still decide whether Ember can act. The readout grants no permission. No physically provisioned PECAN die has been tested.</div>
+<footer><a href="README.md">Design and limits</a><a href="pins.md">Pin guide</a><a href="Two-Nametags-Source.zip">Source kit</a><a href="records/README.md">Evidence</a></footer>
+</main>
+<script>
+"use strict";
+const data=__DATA__,$=id=>document.getElementById(id),num=(n,p=2)=>n.toLocaleString("en-US",{minimumFractionDigits:p,maximumFractionDigits:p});
+const label=['Amber mask','Blue mask','ID reader'],slugs=['amber','blue','companion'];
+const cards=[0,1].map((n)=>{
+ const el=document.createElement('article');el.className='badge';
+ el.innerHTML='<div class="line"><small>Unit '+(n+1)+' · Ember E1</small><a>GDS layout</a></div><div class="matrix"><canvas width="458" height="324" aria-label="Routed metal thumbnail"></canvas><div><div class="name"></div><dl></dl></div></div><small class="origin"></small><div class="code"></div><div class="bits" aria-hidden="true"></div><div class="guide"></div>';
+ $('cards').append(el);return el
+});
+const painted=data.models.map(m=>{
+ const c=document.createElement('canvas');c.width=458;c.height=324;
+ const g=c.getContext("2d");g.setTransform(450/161000,0,0,-450/161000,4,318);
+ g.fillStyle="#113844";g.fillRect(0,0,161000,111520);
+ for(const [k,group] of Object.entries(m.metal)){
+    const p=new Path2D();
+    for(const q of group){
+      if(q.length===4)p.rect(q[0],q[1],q[2]-q[0],q[3]-q[1]);
+      else{p.moveTo(q[0],q[1]);for(let j=2;j<q.length;j+=2)p.lineTo(q[j],q[j+1]);p.closePath()}
+    }
+    g.globalAlpha=.85;g.fillStyle=['#50bfae','#5c97be','#d9985d','#f5d798'][k-1];g.fill(p);
+ }
+ return c
+});
+function bits(serial){return serial?[...serial].map(n=>parseInt(n,16).toString(2).padStart(4,'0')).join(''):''}
+function card(n,j,serial,other,from,style){
+ const e=cards[n],m=data.models[j],get=s=>e.querySelector(s);
+ e.className='badge'+(!serial?' fail':style?' blue':'');
+ get('a').href='matched/'+slugs[j]+'/tt_um_pecan_badge.gds';
+ get('canvas').getContext('2d').drawImage(painted[j],0,0);
+ get('.name').textContent=label[j];
+ get('dl').innerHTML=[['Added',num(m.extra)+' µm²'],['Tile',num(m.util)+'%'],['Flip-flops',m.dff],['Route errors',m.drc.at(-1)]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+ get('.origin').textContent=from;
+ const str=serial?serial.toUpperCase():'--------------------------------';
+ get('.code').innerHTML=str.match(/.{4}/g).map((q,k)=>'<span>'+[...q].map((x,i)=>serial&&other&&x!==other[k*4+i].toUpperCase()?'<mark>'+x+'</mark>':x).join('')+'</span>').join('');
+ const a=bits(serial),b=bits(other);
+ get('.bits').innerHTML=Array.from({length:128},(_,i)=>'<i class="'+(a[i]==='1'?'lit':'')+(a&&b&&a[i]!==b[i]?' diff':'')+'"></i>').join('');
+ get('.guide').textContent=!serial?'Missing first acknowledgement · 44 ticks':j===2?'128 bits · 732 test ticks · fixture ID':'128 bits · 32 four-bit reads · layout ID';
+}
+const modes=['Two masks','Copy one mask','Two ID parts','Swap parts','Missing part','Test one bit'];
+let mode=0;
+for(const [k,s] of modes.entries()){
+ const b=document.createElement('button');b.textContent=s;b.onclick=()=>choose(k);$('modes').append(b)
+}
+function choose(k){
+ mode=k;[...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ const [a,b]=data.ids,t=+$('bit').value;let x=a,y=b;
+ if(k===1)y=a;if(k===3){x=b;y=a}if(k===4)y=null;if(k===5)y=data.bits[t];
+ $('bitPanel').hidden=k!==5;$('sliderText').textContent='Bit '+t+' · '+(t>63?'upper':'lower')+' half';
+ const from=s=>s===a?'Companion A':s===b?'Companion B':s?'Bit change · replay':'No response';
+ card(0,k<2?0:2,x,y,k<2?'Built into the layout':from(x),x===b);
+ card(1,k===0?1:k===1?0:2,y,x,k<2?'Built into the layout':from(y),y!==a);
+ const different=y?[...bits(x)].findIndex((c,i)=>c!==bits(y)[i]):-1;
+ $('meaning').classList.toggle('warn',different<0);
+ $('verdict').textContent=!y?'No ID to enroll':x===y?'Duplicate name · enrollment refused':'Distinct names · bit '+(127-different)+' differs';
+ $('where').textContent=['Two layouts','Same layout twice','Identical readers','Identical readers','Bus stopped','Measured bus sample'][k];
+ $('why').textContent=[
+ 'Both resident circuits are identical. These two layouts encode different serials. The lower 64 bits match, so a short read would miss the difference.',
+ 'Two copies of one layout carry the same constant. The offline registry refuses to enroll both. A reset does not personalize a copy.',
+ 'Identical PECAN readers can display different names when each has its own factory-tagged memory. That name belongs to the attached part.',
+ 'The names trade places while both PECAN readers stay put. The parts need to stay associated with their units for this scheme to identify an assembly.',
+ 'The memory never acknowledged its address. The reader stopped with an error and delivered zero ID bits. An error is not an all-zero name.',
+ 'Select any of 128 recorded changes. Each test flips one bit at the simulated memory and reads it through the same routed controller. Bit 127 is the highest bit.'
+ ][k];
+}
+$('bit').oninput=()=>choose(5);
+$('area').innerHTML=[data.base,...data.models].map((m,i)=>'<tr><td>'+(i?label[i-1]:'Room for Ember')+'</td><td>'+num(m.util)+'%</td><td>'+(i?num(m.extra)+' µm²':'—')+'</td><td>'+num(m.core*.6-m.used)+' µm²</td><td>'+m.dff+'</td><td>+'+m.setup.toFixed(3)+' ns</td><td>+'+m.hold.toFixed(3)+' ns</td></tr>').join('');
+function count(){
+ const n=+$('count').value;
+ $('n32').textContent=num(n*32,0)+' B';$('n16').textContent=num(n*16,0)+' B';
+ $('savings').textContent=num((n-1)*16,0)+' bytes saved per batch compared with repeating the 128-bit ID. With the six-byte example events, the 30-byte header and the separate digest, this batch would total '+num(n*6+62,0)+' bytes.';
+}
+function record(){
+ const r=data.batches.records[data.ids[+$('record').value]];
+ $('header').innerHTML=r.header.slice(0,8)+' <mark>'+r.header.slice(8,40)+'</mark> '+r.header.slice(40);
+ $('body').textContent=r.body;$('hash').textContent=r.digest;
+}
+$('rows').innerHTML=data.batches.rows.map(([t,k,s,a,b,m],i)=>'<tr><td>'+i+'</td><td>'+(t===50?'Held':t)+'</td><td>'+k+'</td><td>'+(s&1?'Yes':'—')+'</td><td>'+(s&2?'Yes':'—')+'</td><td>'+(s&4?'Confirmed':'Incomplete')+'</td></tr>').join('');
+function tab(cost){
+ $('twins').setAttribute('aria-pressed',!cost);$('costs').setAttribute('aria-pressed',cost);
+ $('compare').hidden=cost;$('account').hidden=!cost;
+}
+$('costs').onclick=()=>tab(true);$('twins').onclick=()=>tab(false);
+$('count').onchange=count;$('record').onchange=record;choose(0);count();record();tab(location.hash==='#receipts');
+</script></body></html>

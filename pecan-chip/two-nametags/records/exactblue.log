@@ -1,0 +1,7 @@
+cells 85 bbox (0,0;161000,111520) pins [('prBoundary.boundary (235/4)', 1), ('met4.pin (71/16)', 51), ('met4.label (71/5)', 45), ('met4.drawing (71/20)', 83), ('met1.drawing (68/20)', 3635), ('met3.drawing (70/20)', 487), ('met2.drawing (69/20)', 2470)]
+pin coverage before 43 6450000
+GDS 85 (0,0;161000,111520)
+PASS 1x1 Tiny Tapeout pin_check with GDS, LEF and official DEF
+PASS power, cell names, boundary, top and forbidden layers, GDS layer list
+baseblue {'tile': '1x1', 'die': [161000, 111520], 'rows': 39, 'core': 16493.3184, 'util': 55.538, 'used': 9160.0352, 'cells': 1073, 'counts': Counter({'fill': 1437, 'logic': 581, 'tap': 225, 'dff': 189, 'wire': 78}), 'dff': 189, 'wire': 20113, 'vias': 6538, 'setup': 7.50127, 'hold': 0.18651, 'drc': [910, 525, 486, 215, 15, 0]}
+PASS blue pin positions, route checks, timing readback, placement budget

@@ -1,0 +1,5 @@
+PASS viewer, layout manifests, exact bytes, batch cursor and duplicate controls
+PASS fresh exactread.txt
+PASS fresh exactcompare.txt
+PASS fresh exactread.txt
+PASS fresh exactcompare.txt

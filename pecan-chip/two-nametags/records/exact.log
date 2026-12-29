@@ -1,0 +1,14 @@
+cells 92 bbox (0,0;161000,111520) pins [('prBoundary.boundary (235/4)', 1), ('met4.pin (71/16)', 51), ('met4.label (71/5)', 45), ('met4.drawing (71/20)', 90), ('met1.drawing (68/20)', 3735), ('met3.drawing (70/20)', 486), ('met2.drawing (69/20)', 2463)]
+pin coverage before 43 6450000
+GDS 92 (0,0;161000,111520)
+PASS 1x1 Tiny Tapeout pin_check with GDS, LEF and official DEF
+PASS power, cell names, boundary, top and forbidden layers, GDS layer list
+baseamber {'tile': '1x1', 'die': [161000, 111520], 'rows': 39, 'core': 16493.3184, 'util': 55.72, 'used': 9190.064, 'cells': 1072, 'counts': Counter({'fill': 1446, 'logic': 576, 'tap': 225, 'dff': 189, 'wire': 82}), 'dff': 189, 'wire': 20601, 'vias': 6573, 'setup': 6.50416, 'hold': 0.14306, 'drc': [914, 629, 421, 141, 52, 17, 17, 0]}
+PASS amber pin positions, route checks, timing readback, placement budget
+cells 82 bbox (0,0;161000,111520) pins [('prBoundary.boundary (235/4)', 1), ('met4.pin (71/16)', 51), ('met4.label (71/5)', 45), ('met4.drawing (71/20)', 82), ('met1.drawing (68/20)', 3790), ('met3.drawing (70/20)', 466), ('met2.drawing (69/20)', 2461)]
+pin coverage before 43 6450000
+GDS 82 (0,0;161000,111520)
+PASS 1x1 Tiny Tapeout pin_check with GDS, LEF and official DEF
+PASS power, cell names, boundary, top and forbidden layers, GDS layer list
+basecompanion {'tile': '1x1', 'die': [161000, 111520], 'rows': 39, 'core': 16493.3184, 'util': 57.836, 'used': 9539.1488, 'cells': 1108, 'counts': Counter({'fill': 1444, 'logic': 601, 'tap': 225, 'dff': 203, 'wire': 79}), 'dff': 203, 'wire': 20748, 'vias': 6834, 'setup': 7.39553, 'hold': 0.15274, 'drc': [941, 647, 516, 175, 78, 36, 0]}
+PASS companion pin positions, route checks, timing readback, placement budget
