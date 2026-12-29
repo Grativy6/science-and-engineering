@@ -1,0 +1,2 @@
+PASS boot 550 specimens 170 valid 48b23411443c2f025d347eb0abc93a6fa1b12ab4a7d5d8138819925615da883c
+PASS link 2164 frames, rejected, accepted, reset [1903, 228, 33] c04bbc097f7baaea5643e0409cf6dd45fefd7226d2e174208cce854ed62d896c

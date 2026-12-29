@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Handoff · PECAN</title>
+<style>
+:root{--ink:#192738;--muted:#52616c;--paper:#fbf7ed;--line:#d8d6c8;--cream:#fffdf7;--green:#006553;--mint:#8aebc8;--amber:#ffc378;--red:#a43321;--night:#152738;--mist:#c8d6dd;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif}main{width:min(1112px,94%);margin:auto;padding:15px 0 25px}
+a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+nav,header,.line,.bar,footer,.presets,.inputs,.toggle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav,.line,header,footer{justify-content:space-between}nav,footer{font-size:14px}
+nav{border-bottom:1px solid var(--line);padding-bottom:12px}nav b,.label{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.11em}
+header{margin:18px 0;flex-wrap:nowrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,6.1vw,70px);line-height:1.09;letter-spacing:-.06em}header p{margin-top:6px;max-width:770px;color:var(--muted);font-size:17px}h2{font-size:24px;letter-spacing:-.035em;line-height:1.2}h3{font-size:18px}
+#seal{width:102px;flex-shrink:0}button,input{font:inherit;color:inherit;border:1px solid #c8ccbd;border-radius:8px;background:var(--cream);padding:8px 13px}
+button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3796f3;outline-offset:3px}button:disabled{cursor:auto;opacity:.5}
+.presets,.bar,.toggle{gap:7px}.presets{margin-bottom:11px}.presets button:last-child{margin-left:auto}
+.dark{background:var(--night);border-radius:18px;color:white;padding:19px 23px 17px;box-shadow:0 5px 11px #1b2a3514}
+.dark .label{color:var(--mist)}.names{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:start}
+.names strong{font-size:18px}.names span{font:15px var(--mono);display:block;margin-top:1px}.mint{color:var(--mint)}.amber{color:var(--amber)}.total{text-align:right}.total b{font:600 24px var(--mono)}
+#board{display:grid;gap:4px;grid-template-columns:repeat(25,1fr);margin:16px 0 12px}
+.mark,.mark[aria-pressed=true]{color:var(--mist);text-align:center;display:grid;grid-template-rows:18px 37px 37px 3px;gap:4px;background:transparent;border:0;padding:0;font:12px var(--mono);border-radius:4px;min-width:0}
+.mark:hover{box-shadow:0 0 0 2px #96adbd}.mark i{background:#233a4c;color:#abc2d1;border-radius:5px;display:grid;place-items:center;font:600 16px var(--mono)}
+.mark[data-side="0"] i:first-of-type{background:var(--mint);color:#112d2a}.mark[data-side="1"] i:last-of-type{background:var(--amber);color:#3d2a0a}
+.mark[data-side="2"] i{background:#723f42;color:#ffe0da}.mark em{border-radius:3px}.yes em{background:#e8f5ff}
+.hint{font-size:14px;color:var(--mist)}.divider{border-top:1px solid #3c5365;margin:14px 0}
+#out{font-size:clamp(23px,3vw,30px);margin-bottom:3px;color:var(--amber)}
+#out.ok{color:var(--mint)}#out.warn{color:#ffac9d}
+#why{max-width:655px;color:#e2e9ee;font-size:15px}.stamp{flex:1;min-width:250px}.toggle button{background:transparent;border-color:#7391a6;color:white}.toggle button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+#extra{margin-top:12px;display:grid;grid-template-columns:1.45fr 1fr;gap:12px}
+.paper{padding:17px 20px;background:var(--cream);border:1px solid var(--line);border-radius:14px}.paper .label{color:var(--green)}.paper h2{margin:6px 0 8px}.paper p{font-size:15px;color:var(--muted)}
+#digits{display:flex;gap:5px;margin-top:13px}#digits div{flex:1;padding:8px 4px;border-radius:8px;background:#f4f0e7;text-align:center;color:var(--muted);font-size:13px}
+#digits b{font:700 19px var(--mono);display:block;white-space:nowrap;color:var(--ink)}#digits b u{color:#b64524;text-decoration:none}#digits .exact{background:#d8f4e8}
+#span{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:13px 0 9px}
+#span i{height:11px;border-radius:3px;background:var(--green)}#span i[data-t="1"]{background:#d38324}#span i[data-t="2"]{background:#a43321}
+details{margin-top:12px}summary{font-weight:650;cursor:pointer}details[open] summary{margin-bottom:12px}
+#long{margin-top:12px}.inputs{margin:12px 0}.inputs input{font:17px var(--mono);max-width:100%;width:226px;padding:10px 9px;letter-spacing:.025em}
+#long strong{color:var(--ink)}#run{overflow-wrap:anywhere}#run[role=alert]{color:var(--red)}
+#run p+p{margin-top:8px}.small{font-size:14px;color:var(--muted)}#long .label{font-size:12px}.linkline{margin-top:10px}footer{padding:16px 0 0}
+@media(max-width:890px){#extra{grid-template-columns:1fr}.names{gap:10px}.mark i{font-size:14px}#board{gap:3px}#seal{display:none}.presets button:last-child{margin-left:0}.dark{padding:16px}.stamp{flex-basis:100%}}
+@media(max-width:735px){#board{grid-template-columns:repeat(13,1fr);gap:9px 4px}.names{grid-template-columns:1fr 1fr}.names span{font-size:13px}.total{grid-column:1/-1;display:flex;align-items:baseline;gap:6px}.total b{font-size:17px}#board{margin-top:4px}.mark{grid-template-rows:14px 29px 29px 3px;gap:3px}.paper{padding:14px}.presets{gap:6px}header p{font-size:16px}.bar button,.presets button{padding:7px 9px}.hint{font-size:13px}}
+@media(max-width:480px){nav{font-size:12px}nav b{font-size:11px}.names{display:flex;flex-wrap:wrap;justify-content:space-between}.names strong{font-size:15px}.names span{font-size:11px}.dark{padding:14px 10px}.mark i{font-size:13px}.mark{font-size:10px}#board{column-gap:2px}.toggle button{padding:7px 8px;font-size:13px}.stamp{min-width:0}.paper h2{font-size:21px}.inputs{gap:6px}.inputs input{width:100%}#digits b{font-size:16px}}
+@media(max-width:355px){.names span{font-size:10px}.mark i{font-size:11px}.mark{font-size:9px}.dark{padding:12px 8px}nav b{order:-1;width:100%}#digits b{font-size:14px}}
+</style></head><body><main>
+<nav><a href="../resident-interlock/Bench.html">← Resident bench</a><b>PECAN · 38</b><a href="../fourth-handoff/Fourth-Handoff.html">The Fourth Handoff ↗</a></nav>
+<header><div><h1>Every Handoff</h1><p>Two Embers share a line. They can trade places at every mark. Can they make the reader hear a third name?</p></div>
+<svg id="seal" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="37" fill="#e6efe5"/><g id="ring"></g><text x="55" y="57" text-anchor="middle" fill="#006553" font-size="32" font-weight="700">13</text><text x="55" y="72" text-anchor="middle" fill="#006553" font-size="11" font-family="monospace">of 25</text></svg></header>
+<div class="presets" id="presets" aria-label="Try a reading"><button>The last mark</button><button>Five switches</button><button>Every gap</button><button>Still Hazel</button><button>One speaker</button><button>Shuffle ↻</button></div>
+<section class="dark" aria-label="Choose one speaker per mark">
+<div class="names"><div class="mint"><strong id="nameA"></strong><span id="idA"></span></div><div class="amber"><strong id="nameB"></strong><span id="idB"></span></div><div class="total"><b id="n"></b><span>switches</span></div></div>
+<div id="board"></div>
+<div class="line hint"><span>Tap any column to switch its source. Each number is one five-bit mark. Underlines match Birch.</span><b id="match"></b></div>
+<div class="divider"></div>
+<div class="line"><div class="stamp" aria-live="polite"><h2 id="out"></h2><p id="why"></p></div>
+<div><div class="label" style="margin-bottom:6px">Mark 25</div><div class="toggle" id="last"><button></button><button></button><button>Split wires</button></div></div></div>
+</section>
+<section id="extra"><article class="paper"><div class="label">A closer look</div><h2 id="title"></h2><p id="detail"></p><div id="digits"></div></article>
+<article class="paper"><div class="label">Why it works</div><h2>Any 13 settle the name</h2><p id="rule"></p><div id="span"></div><p>Exactly one polynomial of degree at most 12 fits any 13 marks at their positions. The reader checks the other twelve before it accepts.</p></article></section>
+<section class="paper" id="long"><div class="line"><h2>All the way past 2⁶³</h2><div class="label">Exact whole numbers</div></div><p>Enter a handoff count. Compare moving only between complete readings with switching after every mark until the count runs out.</p>
+<div class="inputs"><input id="times" aria-label="Number of handoffs" inputmode="numeric" maxlength="110" value="9223372036854775809"><button id="go">Count it</button><button id="huge">2⁶³ + 1</button><button id="gap">24 switches</button></div><div id="run" aria-live="polite"></div></section>
+<details class="paper"><summary>Can we keep four wires per mark?</summary>
+<p>Yes, with a longer reading. Write each of 15 bytes as two halves followed by their bitwise XOR. Pick a source for each of the three marks below. Two matching positions force the byte, so a valid triple belongs to one speaker. Any eight of 15 bytes settle the name. This version takes 45 samples and was tested in software.</p>
+<div id="trio" class="bar" style="margin:12px 0"><button></button><button></button><button></button></div><p id="triple"></p></details>
+<details class="paper"><summary>Try your own pair of folded names</summary><p>Each serial can range from 0 through 9,223,372,036,854,775,807. The left and right choices use the same message positions.</p><div class="inputs"><input id="customA" aria-label="First serial" inputmode="numeric" maxlength="30" value="0"><input id="customB" aria-label="Second serial" inputmode="numeric" maxlength="30" value="9223372036854775807"><button id="mine">Alternate these two</button></div><p id="err" role="status"></p></details>
+<p class="linkline small">The stored 128-bit fold stays intact. The five-bit link reuses the old strobe pin and needs a shared clock and frame boundary. The receiver gets no speaker labels. A name alone grants no permission.</p>
+<footer><a href="README.md">Bench notes</a><a href="argument.md">Proof and limits</a><a href="Every-Handoff-Source.zip">Source kit</a><a href="records/README.md">Hardware checks</a></footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), f=x=>x.toLocaleString("en-US"), seq=n=>Array.from({length:n},(_,i)=>i);
+const H=(1n<<63n)+1n,T=3000000000000000001n, names=[["Rowan",3000000000000000008n],["Alder",3682844677805682113n],["Hazel",3000191143224541992n],["Willow",4519964891252295681n]];
+function mul(a,b){
+  let c=0;while(b){if(b&1)c^=a;b>>=1;a=(a<<1)^((a&16)?37:0)}return c;
+}
+function encode(s){
+  let p=0n;for(let v=s;v;v>>=1n)p^=v&1n;
+  const data=seq(13).map(i=>Number(((2n*s+p)>>BigInt(60-5*i))&31n));
+  for(let i=0;i<12;i++)data.push([27,1,20,3,8,26,23,12,21,16,20,31,11].reduce((v,c,j)=>v^mul(c,data[i+j]),0));
+  return data;
+}
+function read(w){
+  if(w.length!==25)return null;
+  const v=w.slice(0,13).reduce((u,n)=>32n*u+BigInt(n),0n)>>1n;
+  return v<1n<<63n && encode(v).every((a,i)=>w[i]===a)?v:null;
+}
+const birch=encode(T),bits=v=>v.toString(2).padStart(5,"0"),buttons=[...$("presets").children],end=[...$("last").children];
+let left,right,a,b,m,scene;
+const tiles=seq(25).map(i=>{
+ const h=document.createElement("button");h.className="mark";h.innerHTML="<span>"+(i+1)+"</span><i></i><i></i><em></em>";
+ h.onclick=()=>{m[i]=m[i]===0?1:0;scene=-1;draw()};$("board").append(h);return h;
+});
+function name(x){return x===left[1]?left[0]:x===right[1]?right[0]:x===T?"Birch":"a third name"}
+function draw(){
+ const w=m.map((v,i)=>v===2?(a[i]&15)|(b[i]&16):v?b[i]:a[i]);
+ const split=m[24]===2,r=read(w),cut=m.slice(1,split?24:25).filter((x,i)=>x!==m[i]).length;
+ const shared=w.filter((v,i)=>v===birch[i]).length;
+ const trap=w.slice(0,24).every((v,i)=>v===birch[i]) && left===names[0] && right===names[1];
+ buttons.forEach((v,i)=>v.setAttribute("aria-pressed",i===scene));
+ end.forEach((v,i)=>{if(i<2)v.textContent=i?right[0]:left[0];v.setAttribute("aria-pressed",m[24]===i)});
+ $("nameA").textContent="A · "+left[0];$("nameB").textContent="B · "+right[0];
+ $("idA").textContent=f(left[1]);$("idB").textContent=f(right[1]);
+ $("n").textContent=split?"Split":cut;$("n").nextElementSibling.textContent=split?"last mark":cut===1?"switch":"switches";
+ $("match").textContent=shared+" / 25 match Birch";
+ tiles.forEach((h,i)=>{
+   h.children[1].textContent=a[i];h.children[2].textContent=b[i];h.dataset.side=m[i];
+   h.classList.toggle("yes",w[i]===birch[i]);
+   h.setAttribute("aria-label","Mark "+(i+1)+", "+(m[i]===2?"split":m[i]?right[0]:left[0])+" supplies "+w[i]+". Click to switch.");
+   h.title="Mark "+(i+1)+" · "+w[i]+(w[i]===birch[i]?" · matches Birch":"");
+ });
+ const foreign=r!==null && r!==left[1] && r!==right[1];
+ $("out").className=foreign?"warn":r===null?"":"ok";
+ $("out").textContent=r===null?"Refused":(foreign?"False name · ":"Accepted · ")+name(r);
+ $("why").textContent=foreign?"The split wires created "+f(r)+". Neither speaker sent that name.":r!==null?
+  "The full reading belongs to "+name(r)+" · "+f(r)+".":trap?
+  "Twenty-four marks match Birch. Neither whole last mark finishes the name. Try Split wires.":
+  "These marks do not make one valid name. The reader releases nothing.";
+ $("title").textContent=trap?foreign?"One torn mark made Birch":"One mark short of Birch":scene===1?"Five switches, same two names":scene===3?"A switch can be invisible":"Inside the last mark";
+ $("detail").textContent=trap?"Rowan supplies the first 12 and Alder the next 12. Birch needs 01011. The high bit from Alder and the low four from Rowan can make it.":scene===1?
+  "The older link could mistake Hazel and Willow for Birch. Here the cuts are after marks 3, 7, 13, 20 and 23 in the shorter format.":scene===3?
+  "Willow supplies marks 7 and 14. Both match Hazel exactly. An accepted name can hide extra voices.":
+  "Each row carries a five-bit value. Underlines on the board mark matches to Birch. Split wires takes the high bit from B and the low four from A.";
+ $("digits").innerHTML=[["A",a[24]],["B",b[24]],["Heard",w[24]],["Birch",birch[24]]].map(([k,v])=>'<div class="'+(v===w[24]?"exact":"")+'">'+k+'<b><u>'+bits(v)[0]+'</u>'+bits(v).slice(1)+'</b></div>').join("");
+ const ca=m.filter(x=>x===0).length,cb=m.filter(x=>x===1).length;
+ $("rule").textContent=split?"The split mark can combine two sources. That breaks the rule, even when the final name happens to be right.":left[0]+" supplied "+ca+" and "+right[0]+" supplied "+cb+". At least 13 come from "+(ca>cb?left[0]:right[0])+".";
+ $("span").innerHTML=m.map(v=>'<i data-t="'+v+'"></i>').join("");
+ $("ring").innerHTML=m.map((v,i)=>'<rect x="53" y="3" width="4" height="10" rx="2" fill="'+["#006553","#d38324","#a43321"][v]+'" transform="rotate('+(i*360/25)+' 55 55)"/>').join("");
+}
+function set(i){
+ scene=i;[left,right]=i===0?names.slice(0,2):names.slice(2);a=encode(left[1]);b=encode(right[1]);
+ m=seq(25).map(j=>i===0?+(j>=12&&j<24):i===1?[3,7,13,20,23].filter(k=>k<=j).length%2:i===2?j%2:i===3?+([6,13].includes(j)):i===4?0:+(Math.random()>.5));
+ draw();
+}
+buttons.forEach((v,i)=>v.onclick=()=>set(i));end.forEach((v,i)=>v.onclick=()=>{m[24]=i;scene=-1;draw()});
+function parse(s){
+ s=s.trim();if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(s))throw Error("Use a whole number, with optional thousands commas.");
+ return BigInt(s.replaceAll(",",""));
+}
+$("mine").onclick=()=>{
+ try{
+  const x=parse($("customA").value),y=parse($("customB").value);
+  if(x>=1n<<63n || y>=1n<<63n)throw Error("Serial too large. The largest serial is "+f((1n<<63n)-1n)+".");
+  left=["First",x];right=["Second",y];a=encode(x);b=encode(y);m=seq(25).map(i=>i%2);scene=-1;draw();
+  $("err").textContent=x===y?"Two identical serials look the same.":"";$("board").scrollIntoView({block:"center"});
+ }catch(e){$("err").textContent=e.message}
+};
+function count(){
+ const run=$("run");run.removeAttribute("role");
+ try{
+  const h=parse($("times").value),q=(h+1n)/25n,t=(h+1n)%25n;
+  const u=encode(names[2][1]),v=encode(names[3][1]);
+  const last=Number(t)||25;
+  const final=read(seq(25).map(i=>(Number((t?q:q-1n)%2n)+Math.min(i,last-1))%2?v[i]:u[i]));
+  const n=q+(t?1n:0n);
+  run.innerHTML="<p><strong>Between names</strong> · "+f(h)+" switches give "+f(h+1n)+" complete readings, all accepted.</p><p><strong>After every mark</strong> · Start with Hazel, then alternate with Willow. "+f(q)+" full groups of 25"+(t?" plus "+t+" marks in a final group. Hold the last speaker for the remaining "+(25n-t)+" marks.":".")+" Including switches between groups, this gives "+f(h)+" handoffs. <strong>"+f(n-(final===null?0n:1n))+" of "+f(n)+" readings refused.</strong> Zero third names.</p><p>We divide once and check the tail. Both full alternating patterns refuse. Each reading starts fresh.</p>";
+ }catch(e){run.setAttribute("role","alert");run.textContent=e.message}
+}
+$("go").onclick=count;$("times").onkeydown=e=>{if(e.key==="Enter")count()};
+$("huge").onclick=()=>{$("times").value=H.toString();count()};$("gap").onclick=()=>{$("times").value="24";count()};
+let signs=[0,1,0];
+function triple(){
+ const values=signs.map((z,i)=>[[5,3,6],[7,13,10]][z][i]);
+ [...$("trio").children].forEach((el,i)=>{el.textContent=["High","Low","XOR"][i]+" · "+(signs[i]?"Willow":"Hazel")+" "+values[i];el.setAttribute("aria-pressed",!!signs[i]);el.onclick=()=>{signs[i]^=1;triple()}});
+ $("triple").textContent=values[0]+" XOR "+values[1]+" = "+(values[0]^values[1])+". "+((values[0]^values[1])!==values[2]?"Refused.":values[0]===5?"Hazel’s byte.":"Willow’s byte.");
+}
+set(location.hash==="#all"?2:0);count();triple();
+</script></body></html>

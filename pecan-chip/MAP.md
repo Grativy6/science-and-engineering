@@ -6,6 +6,8 @@
 
 ## Routes
 
+29 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Every Handoff](every-handoff/README.md) with [checks](every-handoff/records/README.md).
+
 29 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Fourth Handoff](fourth-handoff/README.md) and its [checks](fourth-handoff/records/README.md).
 
 29 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Third Handoff](third-handoff/README.md) and its [checks](third-handoff/records/README.md).

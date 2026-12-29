@@ -176,6 +176,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Run records](../fourth-handoff/records/README.md). All 72,914 ordered schedules through four changes preserve a contributor or cause refusal. Hazel and Willow can produce Birch on the fifth change.
 
+## Every Handoff
+
+[Checks](../every-handoff/records/README.md) cover all 33,554,432 selections on each of two pairs. The polynomial proof covers all names under the whole-mark rule. A split on the last mark can produce Birch.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

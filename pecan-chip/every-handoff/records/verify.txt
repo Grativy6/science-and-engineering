@@ -1,0 +1,4 @@
+PASS all 33554432 orders 3000191143224541992 4519964891252295681 totals [4, 4, 33554424, 0]
+PASS all 33554432 orders 3000000000000000008 3682844677805682113 totals [1, 1, 33554430, 0]
+PASS recurrence, both alphabets, exact prefix, split sample, third speaker
+{'changes': '9223372036854775809', 'full': '368934881474191032', 'partial': 10, 'padded': '368934881474191033', 'clean_reads': '9223372036854775810'} {'inner': 524288, 'outer': 32768, 'outer_accepted': 2, 'orders': 35184372088832}

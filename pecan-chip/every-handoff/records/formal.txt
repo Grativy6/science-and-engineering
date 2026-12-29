@@ -1,0 +1,4 @@
+reader 35 original disagreement UNSATISFIABLE
+reader 35 mutant disagreement SATISFIABLE
+boot 178 original disagreement UNSATISFIABLE
+boot 178 mutant disagreement SATISFIABLE
