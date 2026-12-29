@@ -44,6 +44,7 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/rails-01 | Two-wire decisions, delayed signals, matching inputs, proofs and gate counts |
 | lab/catchup-01 | One extra frame, old versus fresh samples, late stops and timing sweeps |
 | lab/atlamp-01 | Local veto, transitions, interruptions, stopped clocks and mapped drivers |
+| lab/gleam-01 | Optical pickup edges, receipt handoff, filter sweeps, formal checks and mapping |
 
 ## At the Click
 
@@ -122,6 +123,16 @@ Four drivers ran 1,516 schedules each. See `python3 -B replay.py --show lab/atla
 The contact and light rows give the trial, time relative to tick 47 in steps of 1/320 tick and new logic value. Run 5 rises at step 0 and falls at +1, before the +3 sample. These records describe the electrical output. No optical observation was used.
 
 One induction checks the local veto and two one-step checks examine the installed decision. Seven bounded witnesses and two deliberately false assertions exercise the controls. The FAIL labels in `port-1-1` and `port-0-2` are expected. All eight mappings reproduced the driver transitions and 424,484 noninitial samples per mapping.
+
+## The Lamp Writes Back
+
+[Viewer](The-Lamp-Writes-Back.html) · [Design](gleam.md) · [Sender and reader](gleam_receipt.sv) · [Optical fixture](gleam_fixture.svh) · [Trial definitions](gleam_run.py) · [Monitors](gleam_monitor.sv) · [Checks](gleam_proof.py) · [Mapping](gleam_price.py)
+
+Read `python3 -B replay.py --show lab/gleam-01/trials/summary.json`. Of 1,788 runs, 1,516 reproduce the previous experiment with a separate observation path. Ideal pickups caught all 16 one-step starts. A further 204 trials vary the sensor filter and pulse width. The remaining 68 are directed controls for the two recipients.
+
+In `lab/gleam-01/trials/output.txt` the light, face and saw rows give transitions on the driver, emitter and pickup. Each step is 1/320 of a tick relative to tick 47. Compare runs 0 and 2 for the same electrical pulse with different destinations. Runs 1 and 4 produce the same report for a dark emitter and a blocked pickup. Run 7 substitutes a misleading observation. Old exchange tests the response when an entire prior reply reappears. These are explicit limits on interpreting the five bits.
+
+Three inductive checks cover ordered edge marks, reply handling and a fixed observation window with arbitrary pickup patterns. Nine witnesses exercise those checks. Both cell mappings reproduce the full receipt histories and 500,644 packed samples. No physical sensor response time or permanent storage was measured.
 
 ## Unresolved
 

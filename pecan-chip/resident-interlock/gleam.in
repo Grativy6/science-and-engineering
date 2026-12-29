@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lamp Writes Back · PECAN</title>
+__STYLE__
+<style>
+[hidden]{display:none!important}h1{font-size:clamp(33px,5.3vw,53px)}.intro{max-width:94ch}
+#quick{border:0;padding:0;gap:6px}#quick button,#who{min-height:35px;padding:6px 10px}
+#choose{display:grid;grid-template-columns:minmax(196px,1fr) 2.1fr;gap:14px;background:var(--paper);border:1px solid var(--line);padding:10px 14px;border-radius:12px;align-items:center;margin-bottom:12px}
+#choose label{display:grid;gap:4px;min-width:0}#choose select{width:100%;min-height:36px;font-size:14px}
+#explain{font-size:14px;color:var(--muted)}#tune{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+#tune input{accent-color:var(--sea);width:100%;margin:6px 0;cursor:pointer}
+#stage{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(247px,1fr);gap:22px;align-items:stretch}
+#scope{min-width:0}.topline,.buttons,.between{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#where{font:600 14px ui-monospace,monospace;color:var(--peach)}
+#lamps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}
+.bulb{border-radius:11px;display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #40606a;color:#8daeb4;background:#1c414c}
+.bulb b{display:block;color:#d3e5e7;line-height:1.2;font-size:18px}.bulb svg{width:45px;height:61px;flex-shrink:0}
+.bulb .glow{visibility:hidden}.bulb.on{background:#3e4b44;border-color:#d5af64;color:#ffda83}
+.bulb.on .glow{visibility:visible}.bulb.on .glass{fill:#ffe6a0;filter:drop-shadow(0 0 6px #ffc259a1)}
+.bulb.on b{color:#ffe6a0}.bulb span{font:500 13px system-ui}
+#signals{display:grid;grid-template-columns:64px minmax(0,1fr) 90px;gap:6px 9px;align-items:center;font-size:13px}
+.track{position:relative;height:30px;border-radius:4px;background:#214650;overflow:hidden;cursor:crosshair}
+.track .axisline{position:absolute;top:19px;left:0;right:0;height:1px;background:#52747e}
+.mark,.cursor{position:absolute;top:0;bottom:0;width:1px;background:#8ca7ac68}
+.cursor{width:2px;background:white;box-shadow:0 0 2px #15303d}
+.pulse{position:absolute;top:6px;height:15px;min-width:2px;background:#8cc9ea;border-radius:2px}
+.track.face .pulse{background:#ffda83}.track.eye .pulse{background:var(--mint)}
+#signals code{font-size:12px;text-align:right}.axis{height:15px;position:relative;font:12px ui-monospace,monospace;color:#c4dade}
+.axis span{position:absolute;transform:translateX(-50%)}
+#cursor{width:100%;margin:0;accent-color:var(--mint);cursor:pointer}
+.buttons{justify-content:flex-start;margin-top:10px;gap:6px}
+.buttons button{color:white;background:#214653;border-color:#50747f;font-size:13px;min-height:32px;padding:6px 10px}
+.buttons button:hover{border-color:var(--mint)}.buttons button:disabled{cursor:default;opacity:.48}
+#scopeNote{font-size:13px;color:#ccdfe2;margin-top:10px;max-width:65ch}
+#receipt{min-width:0;background:#fff9e9;border-radius:11px;padding:15px 16px;color:var(--ink);border-top:5px solid var(--mint);align-self:stretch}
+#receipt small{color:#52646b}#receipt .between{margin-bottom:10px}#receipt h2{color:var(--sea);font-size:24px;line-height:1.13;margin:6px 0}
+#receipt.warn{border-color:var(--peach)}#receipt.warn h2{color:#924115}
+#receipt .stamp{font-size:13px;color:var(--muted);font-weight:600}
+#receipt .tear{border-top:1px dashed #819c96;position:relative;margin:15px 0 12px}
+#receipt .tear:before,#receipt .tear:after{content:"";position:absolute;top:-8px;width:16px;height:16px;background:var(--ink);border-radius:50%}
+#receipt .tear:before{left:-24px}#receipt .tear:after{right:-24px}
+#receipt dl{display:grid;grid-template-columns:auto 1fr;gap:8px;margin:13px 0;font-size:14px;line-height:1.25}
+#receipt dt{color:#58666a}#receipt dd{margin:0;text-align:right;font-weight:620}
+#digits{display:flex;align-items:center;gap:4px;margin:7px 0}
+#digits b{width:32px;font:650 20px ui-monospace,monospace;background:#b2e7d8;padding:5px 2px;border-radius:5px;text-align:center}
+#digits b:nth-child(2){margin-right:6px}#digits b:nth-child(n+3){background:#ffd5a8}
+#receipt p{font-size:12px;color:#51656b}
+#message{margin:14px 0;max-width:94ch;text-wrap:pretty}
+#comparison{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:14px 16px;margin-bottom:14px}
+#comparison h2{font-size:21px}#comparison p{font-size:14px;color:var(--muted);max-width:91ch}
+#comparison button{min-height:33px;padding:5px 10px}
+#coverRows td,#mail td{font-variant-numeric:tabular-nums}
+#limit{padding:11px 14px;border-left:4px solid #d18539;background:#f8e6cd;font-size:14px;margin:0 0 15px}
+#limit b{color:#884420}
+@media(max-width:800px){#stage{gap:13px;grid-template-columns:minmax(0,1.6fr) minmax(216px,1fr)}#signals{grid-template-columns:47px 1fr 75px;gap:5px 7px}
+#signals code,.axis{font-size:11px}#receipt dl{font-size:13px}#receipt h2{font-size:22px}.bulb{padding:9px;gap:8px}.bulb b{font-size:16px}.bulb svg{width:34px;height:52px}}
+@media(max-width:690px){#stage{grid-template-columns:1fr;gap:14px}#choose{grid-template-columns:1fr;gap:8px}#explain{font-size:14px}#receipt{padding-top:12px}#receipt .between{margin-bottom:7px}
+#receipt dl{margin:9px 0;gap:6px;font-size:14px}#receipt h2{font-size:23px}#receipt .tear{margin:12px 0}
+#quick button{font-size:13px;padding:5px 9px}#choose select{font-size:13px}#comparison{padding:10px}#comparison td,#comparison th{font-size:12px}#comparison h2{font-size:19px}
+#tune small{font-size:10px}#message{font-size:15px}.buttons button{font-size:12px;padding:5px 8px}}
+@media(max-width:405px){.bulb b{font-size:14px}.bulb span{font-size:11px}.bulb svg{width:30px;height:45px}#lamps{gap:5px}
+#signals{grid-template-columns:42px 1fr 60px;gap:5px;font-size:11px}#signals code,.axis{font-size:10px}#signals code{overflow-wrap:anywhere}.buttons{gap:5px}#comparison td,#comparison th{font-size:11px}}
+</style></head>
+<body><main>
+<nav><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="At-the-Lamp.html">At the Lamp</a><strong>Readback</strong></div></nav>
+<header class="title"><h1>The Lamp Writes Back</h1><label><small>Request </small><select id="who"><option value="1">Lamp A</option><option value="2">Lamp B</option></select></label></header>
+<p class="intro">PECAN can request a blink. Did the right lamp flash? Follow a pulse from the output pin to a pair of optical pickups, then read the five bits that made it back to PECAN.</p>
+<div class="row" id="quick"></div>
+<div id="choose">
+<label><small>Experiment</small><select id="scene"></select></label>
+<p id="explain"></p>
+<div id="tune" hidden>
+<label><small>Pulse · <output id="duration"></output></small><input id="width" type="range" min="0" max="16" value="0" step="1"></label>
+<label><small>Filter · <output id="delay"></output></small><input id="limitStep" type="range" min="0" max="5" value="0" step="1"></label>
+</div>
+<label id="history" hidden><small>Earlier trial for this card</small><select id="archive"></select></label>
+</div>
+<section class="panel" id="stage">
+<div id="scope">
+<div class="topline"><small>Simulated light · 320 steps per tick</small><span id="where"></span></div>
+<div id="lamps"></div>
+<div id="signals"></div>
+<div class="buttons"><button id="start">Edge</button><button id="plus">+1 step</button><button id="late">Sample +3</button><button id="detect">Find pickup</button></div>
+<p id="scopeNote">Step 0 is tick 47. Scrub the trace to inspect the lamps. The middle row shows simulated light. The receipt circuit sees the driver and pickup signals.</p>
+</div>
+<div id="receipt" aria-live="polite">
+<div class="between"><small>PECAN · Receipt</small><small id="number"></small></div>
+<h2 id="verdict"></h2><span class="stamp" id="when"></span>
+<dl><dt>Request</dt><dd id="request"></dd><dt>Driver</dt><dd id="output"></dd><dt>Pickup</dt><dd id="optic"></dd><dt>Acknowledged</dt><dd id="ack"></dd></dl>
+<div class="tear"></div>
+<small>Driver · optical report</small>
+<div id="digits"></div>
+<p id="fine"></p>
+</div></section>
+<p id="message"></p>
+<section id="comparison">
+<div class="between"><h2>Same flash. Which lamp?</h2><button id="reveal" aria-pressed="false">Reveal names</button></div>
+<p>Two runs have identical requests and pulse lengths. Hide the pickup names and try to tell which run reached the intended lamp.</p>
+<table><thead><tr><th>Run</th><th>Requested</th><th>Pickup high</th><th>Location</th><th>Result</th></tr></thead><tbody id="coverRows"></tbody></table>
+<p id="lesson"></p>
+</section>
+<p id="limit"><b>What can the lamp prove?</b> The circuit records a threshold crossing and a return to dark at a named pickup. Compare <b>Dead bulb</b> with <b>Blocked view</b>. They give the same receipt. Try <b>False pickup</b> to see how a sensor can fool a working reader.</p>
+<details><summary>How did the receipt travel?</summary>
+<p>Two driver bits name the electrical outputs seen high. Three more bits describe the optical evidence. The lamp adds an odd parity bit and holds the packet. PECAN asks for a flipped copy and commits only if both reads agree after inversion. These checks reject a fixed word. An entire old exchange can still be substituted.</p>
+<div class="scroll"><table><thead><tr><th>Tick</th><th>On return wire</th><th>PECAN</th><th>Flip</th><th>Ack</th></tr></thead><tbody id="mail"></tbody></table></div>
+<p>Rows appear when the recorded signals change. Without an acknowledgment the lamp keeps its report. One outstanding turn per reset. A reset clears the volatile receipt.</p></details>
+<details><summary>How short can the optical pulse be?</summary>
+<p>The ideal pickup passes a full step. The filter requires the light to remain high longer than its setting. A pulse that makes it through is shortened by that setting. Transport then adds eight steps. Try <b>Pulse filter</b> to see which widths survive.</p>
+<table><thead><tr><th>Filter steps</th><th>First width passed</th><th>Passes / 34</th></tr></thead><tbody id="filters"></tbody></table>
+<p>No actual detector bandwidth, switching time or light output has been measured. A step is 1/320 of a reader tick in this model.</p></details>
+<details><summary>Read all eight optical codes</summary>
+<table><thead><tr><th>Bits</th><th>Meaning</th></tr></thead><tbody id="codes"></tbody></table>
+<p>When the snapshots at 49 and 50 disagree, the changing evidence code takes precedence. The receipt only covers its observation window. It never feeds the grant or the lamp.</p></details>
+<footer><a href="gleam.md">Circuit and proofs</a><a href="reports.md#the-lamp-writes-back">Run records</a><a href="At-the-Lamp.html">At the Lamp</a></footer>
+</main><script>
+"use strict";
+const kit=__DATA__, $=id=>document.getElementById(id), value=id=>$(id).value;
+const lamps=["None","A","B","A + B"],codes=["No crossing","A rose and fell","B rose and fell","Both pickups","Still high","Repeated","Earlier activity","Evidence changed"];
+const scenes={
+ one:["One step","The driver and lamp stay high for one step. The next scheduled sample finds both dark. Can the light leave a trace?"],
+ other:["Wrong lamp","Exchange the two lamp connections. The timing and requested name stay fixed."],
+ dark:["Dead bulb","The driver rises and falls. The simulated lamp emits no light."],
+ blind:["Blocked view","The lamp lights normally, but the pickup is covered."],
+ veto:["Local veto","A local contact blocks the command after PECAN requests a blink."],
+ slow:["Slow pickup","The sensor requires more than two steps of light. The driver gives it one."],
+ step:["Pulse filter",""],
+ normal:["Full blink","The lamp stays high for the usual reader period, then turns off."],
+ together:["Both lamps","One driver lights two lamps. The receipt must retain the ambiguity."],
+ swapeyes:["Crossed pickup labels","The right lamp flashes. The sensors have been labeled backward."],
+ lefton:["Still on","The driver falls. The simulated lamp keeps emitting light."],
+ double:["Second flash","A second flash at the same aperture follows the short blink."],
+ early:["Before the request","A previous flash has already left a mark when the new request arrives."],
+ fresh:["A little later","The one-step event reaches the sensor 16 steps after release."],
+ later:["One tick later","The pickup delivers the evidence one tick later than usual, still before the first snapshot."],
+ moving:["Between snapshots","The event reaches the pickup between the observations at 49 and 50."],
+ outside:["After the window","The pickup returns a real pulse after both snapshots have closed."],
+ reflection:["False pickup","The bulb is dark. A separate disturbance produces the expected pulse on the pickup wire."],
+ hold:["Delayed delivery","The return is held back until tick 54. The lamp keeps the same report."],
+ mute:["No delivery","The receipt never reaches PECAN. The lamp keeps waiting for acknowledgment."],
+ lost:["Lost acknowledgment","PECAN accepts the report once. The acknowledgment never reaches the lamp."],
+ bit:["One bit wrong","A changed bit fails the parity check."],
+ torn:["Second read differs","The second copy has two changed bits. Its parity survives, but it no longer matches."],
+ earlyword:["Already waiting","The return line claims a reply before it should be ready."],
+ gap:["Missing second read","The reply disappears after the first sample."],
+ replayed:["Stale word","An old positive word stays on the return link. It cannot produce the required inverse."],
+ whole:["Old exchange","The link supplies a complete old positive pair despite a local veto."],
+ longtrip:["Slow return","The request to invert and the return trip together take longer than one reader period."],
+ power:["Recorder power loss","Power to the recorder drops before the receipt is sealed."],
+ owner:["No request","The owner stops the turn at the original reader."],
+ freeze:["Frozen after release","The lamp turns off through its local contact. The stopped clocks cannot deliver a report."],
+ oldhigh:["No next edge","The clock stops and the output remains high through the observation horizon."],
+ short:["Local stop","The contact cuts the original pulse off after 32 steps."],
+ helper:["Different helper","The helper draft changes, while the intended recipient stays the same."],
+ corrupt:["Late and wrong","The other lamp responds to the command and the evidence arrives one tick later."],
+ prior:["At the Lamp archive",""]
+};
+const presets=["one","other","dark","blind","step","reflection","whole","prior"];
+for(const [k,[label]] of Object.entries(scenes))$("scene").add(new Option(label,k));
+for(const [i,n] of kit.archive.entries())$("archive").add(new Option((i+1)+" · "+n,n));
+for(const n of presets){const b=document.createElement("button");b.textContent=scenes[n][0];b.onclick=()=>choose(n);$("quick").append(b)}
+const bits=(n,w)=>n.toString(2).padStart(w,"0");
+const len=t=>t+(t===1?" step":" steps"),signed=t=>t>0?"+"+t:t<0?"−"+(-t):"0";
+function key(){
+ const w=value("who"),s=value("scene");
+ return s==="prior"?"prior/"+w+"/"+value("archive"):s==="step"?w+"/step/"+kit.widths[+value("width")]+"/"+kit.filters[+value("limitStep")]:w+"/"+s;
+}
+const run=()=>kit.runs[key()],last=r=>r.log[r.log.length-1];
+function choose(name){
+ $("scene").value=name;
+ $("explain").textContent=scenes[name][1];$("explain").hidden=["prior","step"].includes(name);
+ $("history").hidden=name!=="prior";$("tune").hidden=name!=="step";
+ if(name==="step"){$("width").value=0;$("limitStep").value=1}
+ render();
+}
+for(const k of [1,2])$("lamps").innerHTML+='<div id="bulb'+k+'" class="bulb"><svg viewBox="0 0 58 76" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="glass" d="M21 54C21 43 10 43 10 29A19 19 0 0 1 48 29C48 43 37 45 37 54Z"/><path d="M21 61h16m-11 7h6"/><path class="glow" d="M29 1v3M2 30h3m48 0h3M7 8l4 4m36 0 4-4"/></svg><div><b>Lamp '+lamps[k]+'</b><span></span></div></div>';
+let min,max,cursor=0;
+function move(t){
+ cursor=Math.min(max,Math.max(min,Math.round(t)));$("cursor").value=cursor;
+ $("where").textContent="Step "+signed(cursor);
+ const f=run().face.filter(v=>v[0]<=cursor).at(-1),on=f?f[1]:0;
+ for(const j of [1,2]){
+  const lit=(j&on)!==0,el=$("bulb"+j);
+  el.classList.toggle("on",lit);el.querySelector("span").textContent=lit?"Lit":"Dark";
+ }
+ for(let c of document.querySelectorAll(".cursor"))c.style.left="calc("+percent(cursor)+"% - 1px)";
+}
+function percent(t){return 100*(t-min)/(max-min)}
+function draw(r){
+ const events=[...r.face,...r.drive,...r.eye].map(e=>e[0]);
+ min=Math.min(-2,...events.map(t=>t-2));const end=Math.max(0,...events);
+ max=end<=11?12:end<=40?48:end<=125?136:end<=350?360:end+10;
+ const axis=max===12?[0,3,8,11]:[0,Math.round(max*.45),Math.round(max*.9)];
+ let h="";
+ for(const [k,title] of [["drive","Driver"],["face","Light"],["eye","Pickup"]]){
+  const arr=r[k];let path='<span class="axisline"></span>';
+  for(const t of axis)path+='<span class="mark" style="left:'+percent(t)+'%"></span>';
+  for(let i=0;i<arr.length;i+=2){
+   const a=arr[i][0],b=arr[i+1]?.[0]??max;
+   path+='<span class="pulse" style="left:'+percent(a)+'%;width:'+(percent(b)-percent(a))+'%"></span>';
+  }
+  const who=arr.length?(k==="drive"?r.who:arr[0][1]):0;
+  const note=arr.length?(lamps[who]+" · "+(arr.length>2?"twice":arr.length===1?"high":len(arr[1][0]-arr[0][0]))):"None";
+  h+='<span>'+title+'</span><div class="track '+k+'">'+path+'<span class="cursor"></span></div><code>'+note+'</code>';
+ }
+ h+='<span></span><div class="axis">'+axis.map(t=>'<span style="left:'+percent(t)+'%">'+signed(t)+'</span>').join("")+'</div><span></span><span></span><input type="range" id="cursor" min="'+min+'" max="'+max+'" step="1" aria-label="Inspect step relative to tick 47">';
+ $("signals").innerHTML=h;
+ $("cursor").oninput=()=>move(+value("cursor"));
+ for(const el of document.querySelectorAll(".track"))el.onclick=e=>move(min+(max-min)*(e.clientX-el.getBoundingClientRect().left)/el.clientWidth);
+ $("detect").disabled=!r.eye.length;move(0);
+}
+function compare(){
+ const show=$("reveal").getAttribute("aria-pressed")==="true";
+ $("coverRows").innerHTML=["one","other"].map((k,i)=>{
+  const r=kit.runs[value("who")+"/"+k],f=last(r);
+  return "<tr><th>"+(i+1)+"</th><td>"+lamps[r.who]+"</td><td>"+signed(r.eye[0][0])+" to "+signed(r.eye[1][0])+"</td><td>"+(show?lamps[r.eye[0][1]]:"Hidden")+"</td><td>"+(show?(f[10]?"Match":"Wrong lamp"):"?")+"</td></tr>";
+ }).join("");
+ $("reveal").textContent=show?"Cover names":"Reveal names";
+ $("lesson").textContent=show?"The timing is identical. The destination is the only difference the receiver needs here.":"Both pickups report exactly one step. Timing alone leaves both explanations possible.";
+}
+function render(){
+ const r=run(),z=last(r),s=value("scene"),done=z[7],error=z[8],n=z[9],yes=z[10];
+ for(const [i,b] of [...$("quick").children].entries())b.setAttribute("aria-pressed",s===presets[i]);
+ $("duration").textContent=len(kit.widths[+value("width")]);$("delay").textContent=len(kit.filters[+value("limitStep")]);
+ draw(r);compare();
+ $("number").textContent="Run "+r.id;$("request").textContent=r.asked?"Lamp "+lamps[r.who]:"None";
+ $("output").textContent=done?lamps[n>>3]:"Unknown";$("optic").textContent=done?codes[n&7]:"Unknown";
+ $("ack").textContent=z[11]?"Yes":done?"Lost":"—";
+ const tick=r.log.find(row=>row[7]||row[8])?.[0];
+ const falseYes=yes&&["whole","reflection"].includes(s);
+ $("receipt").classList.toggle("warn",!yes||falseYes);
+ $("verdict").textContent=falseYes?"False match":yes?"Blink matched":error?"Reply rejected":!done?(r.asked?"No receipt":"No request"):n===0?"No pulse seen":(n&7)===3?"Both lamps":[1,2].includes(n&7)?"Wrong lamp":(n&7)===0?"No light seen":"Unconfirmed";
+ $("when").textContent=tick?(done?"Recorded at ":"Stopped at ")+(tick/20):"No committed word by tick 59";
+ $("digits").innerHTML=(done?bits(n,5):"·····").split("").map(c=>"<b>"+c+"</b>").join("");
+ $("fine").textContent=done?"Two driver bits and three optical bits.":"No accepted bits. Missing data stays unknown.";
+ let msg;
+ if(falseYes)msg=s==="whole"?"PECAN accepted both halves of an old report. The lamp never started. The cable test cannot establish that this was a fresh exchange.":"PECAN recorded a match while the simulated lamp stayed dark. The pickup saw exactly the same pulse as the genuine case.";
+ else if(error)msg="PECAN rejected the exchange. No receipt was committed. The original grant and lamp history are unchanged.";
+ else if(!done)msg=r.asked?"No report arrived by tick 59. A missing receipt cannot tell us whether the lamp lit.":"There was no release request to report. The receipt circuit cannot make one.";
+ else if(yes)msg=(r.sample?"The electrical sample was high. ":"The sample at +3 missed the electrical pulse. ")+"The pickup saved both edges at lamp "+lamps[r.who]+". "+(z[11]?"PECAN accepted the named result.":"PECAN kept one copy despite the missing acknowledgment.");
+ else if(!n)msg="PECAN requested the blink. The local veto kept the driver dark and the receipt records no detected crossing.";
+ else if(!(n&7))msg="The driver rose. No completed light signal was recorded in the window. A dead lamp, a blind pickup and late evidence can look identical.";
+ else if([1,2].includes(n&7))msg="The reported destination is "+lamps[n&7]+", while the request names "+lamps[r.who]+". An unnamed pulse would have hidden this discrepancy.";
+ else msg="The lamp sent evidence that does not establish one completed flash at the named destination. PECAN leaves the blink unconfirmed.";
+ $("message").textContent=msg;
+ $("mail").innerHTML=r.log.map(a=>"<tr><td>"+a[0]/20+"</td><td><code>"+(a[5]?bits(a[6],6):"—")+"</code></td><td>"+(a[7]?"Recorded":a[8]?"Rejected":a[12]?"First read":a[3]?"Ready":"Waiting")+"</td><td>"+a[12]+"</td><td>"+a[11]+"</td></tr>").join("");
+}
+$("filters").innerHTML=kit.filters.map(d=>{
+ const ok=kit.widths.filter(w=>last(kit.runs["1/step/"+w+"/"+d])[10]),n=ok.length+kit.widths.filter(w=>last(kit.runs["2/step/"+w+"/"+d])[10]).length;
+ return "<tr><td>"+d+"</td><td>"+ok[0]+"</td><td>"+n+"</td></tr>";
+}).join("");
+$("codes").innerHTML=codes.map((c,i)=>"<tr><td><code>"+bits(i,3)+"</code></td><td>"+c+"</td></tr>").join("");
+$("scene").onchange=()=>choose(value("scene"));$("who").onchange=render;$("archive").onchange=render;
+$("width").oninput=render;$("limitStep").oninput=render;
+$("start").onclick=()=>move(0);$("plus").onclick=()=>move(cursor+1);$("late").onclick=()=>move(3);$("detect").onclick=()=>move(run().eye[0][0]);
+$("reveal").onclick=()=>{$("reveal").setAttribute("aria-pressed",$("reveal").getAttribute("aria-pressed")!=="true");compare()};
+choose("one");
+</script></body></html>

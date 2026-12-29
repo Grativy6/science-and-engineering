@@ -6,7 +6,11 @@ A resident circuit proposes an action. A replaceable helper writes a draft. An o
 
 This is a public bench for **digital hardware design and verification**. The examples use SystemVerilog, simulation drivers, small finite models and formal checks. The deliberate omissions are controls for our own gate designs. We model no operating system or application that may later run on a device.
 
-**New experiment** · [At the Lamp](atlamp.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/At-the-Lamp.html)
+**New experiment** · [The Lamp Writes Back](gleam.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/The-Lamp-Writes-Back.html)
+
+Try **One step**. At **Sample +3** the electrical pulse is over. Select **Find pickup** to see the evidence arrive at the sensor. Then try **Wrong lamp** and **Old exchange**.
+
+**Driver veto** · [At the Lamp](atlamp.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/At-the-Lamp.html)
 
 Compare **Last tick** to **Panel only**. Then try **One step late** and move the cursor to **Later sample**. The trace retains a pulse that the sampled reading missed.
 
@@ -55,7 +59,7 @@ From this folder on Linux, run the following with Python 3.12. The verifier open
 
 ~~~sh
 python3 -B replay.py
-python3 -B replay.py --lab atlamp --lab catchup --lab rails --lab pilot --lab gap --lab settle --lab light --lab click --lab press --lab placement
+python3 -B replay.py --lab gleam --lab atlamp --lab catchup --lab rails --lab pilot --lab gap --lab settle --lab light --lab click --lab press --lab placement
 python3 -B replay.py --show lab/press-01/formal/sound.txt
 ~~~
 
@@ -64,6 +68,7 @@ With Icarus Verilog on PATH, the loader check also recompiles the two original t
 For an optional fresh RTL rebuild, specify a lab and a tools directory. Use one lab at a time when comparing costs. The full collection includes long single-threaded diagnostic calculations. A solver timeout is inconclusive.
 
 ~~~sh
+python3 -B replay.py --lab gleam --rtl --tools /path/to/inputs
 python3 -B replay.py --lab atlamp --rtl --tools /path/to/inputs
 python3 -B replay.py --lab catchup --rtl --tools /path/to/inputs
 python3 -B replay.py --lab rails --rtl --tools /path/to/inputs

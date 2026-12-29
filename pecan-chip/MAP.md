@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Lamp Writes Back](resident-interlock/gleam.md). [Readback checks](resident-interlock/reports.md#the-lamp-writes-back).
+
 28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [At the Lamp](resident-interlock/atlamp.md). [Pulse checks](resident-interlock/reports.md#at-the-lamp).
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Wait for Both](resident-interlock/catchup.md). [Timing results](resident-interlock/reports.md#wait-for-both).

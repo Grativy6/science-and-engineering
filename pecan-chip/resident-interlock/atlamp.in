@@ -113,7 +113,7 @@ h1{font-size:clamp(38px,6vw,60px)}[hidden]{display:none!important}
 <p>One step is 1/320 of a reader period here. These are digital events. Gate delay, setup and hold time, minimum pulse width, the lamp driver and light itself need physical measurement. The arrival control skips exact ties. Neither ordering establishes what a real device would do at coincidence.</p>
 <p>If the output clock stops while the lamp is high, the contact can cut the pulse without that clock. With no stop and no next edge the lamp can stay on. Try <b>Clock stopped, no veto</b>. The trace ends at tick 59.</p>
 </details>
-<footer><a href="atlamp.md">Design and proof</a><a href="reports.md#at-the-lamp">Test record</a><a href="Wait-for-Both.html">Earlier experiment</a></footer>
+<footer><a href="atlamp.md">Design and proof</a><a href="reports.md#at-the-lamp">Test record</a><a href="Wait-for-Both.html">Earlier experiment</a><a href="The-Lamp-Writes-Back.html">Follow the receipt</a></footer>
 </main><script>
 "use strict";
 const kit=__DATA__;
