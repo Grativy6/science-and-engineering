@@ -45,6 +45,7 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/catchup-01 | One extra frame, old versus fresh samples, late stops and timing sweeps |
 | lab/atlamp-01 | Local veto, transitions, interruptions, stopped clocks and mapped drivers |
 | lab/gleam-01 | Optical pickup edges, receipt handoff, filter sweeps, formal checks and mapping |
+| lab/lampname-01 | Pinned module keys, signed statements, two equal-input controls, receipt decisions and cell counts |
 
 ## At the Click
 
@@ -133,6 +134,14 @@ Read `python3 -B replay.py --show lab/gleam-01/trials/summary.json`. Of 1,788 ru
 In `lab/gleam-01/trials/output.txt` the light, face and saw rows give transitions on the driver, emitter and pickup. Each step is 1/320 of a tick relative to tick 47. Compare runs 0 and 2 for the same electrical pulse with different destinations. Runs 1 and 4 produce the same report for a dark emitter and a blocked pickup. Run 7 substitutes a misleading observation. Old exchange tests the response when an entire prior reply reappears. These are explicit limits on interpreting the five bits.
 
 Three inductive checks cover ordered edge marks, reply handling and a fixed observation window with arbitrary pickup patterns. Nine witnesses exercise those checks. Both cell mappings reproduce the full receipt histories and 500,644 packed samples. No physical sensor response time or permanent storage was measured.
+
+## Signed at the Lamp
+
+[Viewer](Signed-at-the-Lamp.html) · [Design](lampname.md) · [Observation ports and checker](lampname.sv) · [Signing fixture](lampname_keys.py) · [Delivery controls](lampname_delivery.py) · [Proofs](lampname_proof.py) · [Mapping](lampname_price.py)
+
+The lab reproduces the 1,788 earlier histories, adds two identical-input comparisons and verifies 1,932 module signatures plus two replacement signatures. See `python3 -B replay.py --show lab/lampname-01/delivery/checked.json`. The public enrollment maps two fixed names to separate keys. The signing test generated its private material in memory. Only public records are included.
+
+There are 1,824 receipt scenarios over 8,310 clocked rows. Two inductions and seven witnesses cover the identity ports and consumer under a trusted verified-input assumption. Three digital mappings reproduce the readouts. The full hardware replay also creates temporary new keys and challenges and checks that decisions match. Signing, verification and physical key custody are separate from the synthesized gates. A misleading sensor can still cause a genuine mistaken report.
 
 ## Unresolved
 

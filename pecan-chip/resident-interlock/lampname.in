@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signed at the Lamp · PECAN</title>
+__STYLE__
+<style>
+[hidden]{display:none!important}h1{font-size:clamp(33px,5vw,54px)}.intro{max-width:92ch}#quick{border:0;padding:0;gap:6px}
+#quick button,#who{min-height:35px;padding:6px 10px}
+#choose{display:grid;grid-template-columns:minmax(200px,1fr) 2.2fr;gap:15px;background:var(--paper);border:1px solid var(--line);padding:11px 14px;border-radius:12px;align-items:center;margin-bottom:11px}
+#choose label{min-width:0;display:grid;gap:5px}#choose select{width:100%;min-height:35px;padding:5px 8px}
+#explain,#pairNote,#trust{font-size:14px;color:var(--muted)}
+.lineup{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#nonce{color:#c9dcdf;font-weight:400;overflow-wrap:anywhere}
+#messages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}
+.slip{border-radius:12px;padding:16px;background:#fffaf0;color:var(--ink);border-top:4px solid var(--mint);min-width:0}
+.slip.warn{border-color:var(--peach)}.slip .mini{font:600 12px ui-monospace,monospace;color:var(--muted)}
+.slip .seal{display:flex;align-items:center;gap:11px;margin:13px 0}
+.disk{height:45px;width:45px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;font-weight:700;font-size:22px;background:var(--sea);color:white;outline:1px solid var(--sea);outline-offset:2px;margin:3px}
+.disk.other{background:#315978;outline-color:#315978}.disk.none{background:#96502a;outline-color:#96502a}
+.seal b{display:block;line-height:1.23;font-size:21px;letter-spacing:-.035em}.seal code{color:#466065;word-break:break-word}
+.tear{border-top:1px dashed #97a9a3;position:relative;margin:13px 0 12px}
+.tear:before,.tear:after{content:"";position:absolute;top:-7px;width:14px;height:14px;background:var(--ink);border-radius:50%}
+.tear:before{left:-23px}.tear:after{right:-23px}
+.bits{display:flex;gap:3px}.bits span{display:grid;place-items:center;border-radius:5px;background:#c0e9dd;font:650 16px ui-monospace,monospace;width:24px;height:28px}
+.bits span:nth-child(n+3){background:#ffdbb3}.bits span:nth-child(2){margin-right:3px}
+.slip p{font-size:14px}dl{display:grid;grid-template-columns:auto 1fr;gap:6px;font-size:14px;margin:13px 0 0}dt{color:var(--muted)}dd{text-align:right;margin:0;font-weight:600}
+.good{color:var(--sea)}.off{color:#98451c}
+#pair{border-top:1px solid #466771;padding:13px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#pair b{color:var(--mint);font-size:21px;letter-spacing:-.02em;display:block;margin-top:3px}#pair b.caution{color:var(--peach)}
+#answer{margin:13px 0 17px;max-width:94ch;text-wrap:pretty}
+#trail{padding:13px 16px;background:var(--paper);border-radius:12px;border:1px solid var(--line);margin-bottom:14px}
+#trail h2{font-size:21px}#trail button{min-height:34px;padding:6px 10px}
+#order button{font:600 13px ui-monospace,monospace;min-height:31px;padding:4px 10px;color:white;border-color:#5f818b;background:#214753}
+#order button[aria-pressed=true]{background:var(--peach);color:var(--ink)}
+#order{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#trust{margin:8px 0 0}#trust.ok{color:var(--sea)}#trust.error{color:#98451c}
+#messageView code,details code.hex{margin:4px 0 10px;display:block;white-space:normal;overflow-wrap:anywhere;background:#eaece6;padding:7px 9px;border-radius:6px;font-weight:500}
+#notice{background:#f9e6cd;border-left:4px solid #cb8040;padding:11px 14px;margin:0 0 15px;font-size:14px}
+#notice b{color:#884420}
+@media(max-width:760px){#messages{gap:11px}.seal b{font-size:18px}.disk{height:35px;width:35px;font-size:18px}.slip p{font-size:13px}#choose{grid-template-columns:1fr 1.5fr}#pair b{font-size:19px}}
+@media(max-width:610px){#messages,#choose{grid-template-columns:1fr}#quick button{font-size:13px;padding:6px 8px}#messages{margin:12px 0}#choose{gap:8px;padding:10px 12px}
+.slip{padding:11px 13px}.slip .seal{margin:8px 0}.tear{margin:9px 0}.tear:before{left:-20px}.tear:after{right:-20px}
+dl{margin:9px 0 0;gap:3px;font-size:13px}#pair{gap:9px}#pair b{font-size:17px;line-height:1.2}#trail{padding:11px}#nonce{font-size:11px}
+#ledger th,#ledger td{font-size:12px}#answer{font-size:15px}#order button{min-height:29px}#trail h2{font-size:19px}}
+</style></head>
+<body><main>
+<nav><a href="Bench.html" class="k">PECAN × Ember · Resident bench</a><div><a href="The-Lamp-Writes-Back.html">Optical receipt</a><strong>Identity</strong></div></nav>
+<header class="title"><h1>Signed at the Lamp</h1><label><small>Request </small><select id="who"><option value="1">Lamp A</option><option value="2">Lamp B</option></select></label></header>
+<p class="intro">Give two lamps different keys. Feed them the same one-step flash. Can PECAN tell who signed each receipt when the five bits are identical?</p>
+<div class="row" id="quick"></div>
+<div id="choose"><label><small>Experiment</small><select id="scene"></select></label><p id="explain"></p><label id="archiveRow" hidden><small>Recorded input</small><select id="archive"></select></label></div>
+<section class="panel" aria-label="Signed receipts in delivery order">
+<div class="lineup"><small id="number"></small><code id="nonce"></code></div>
+<div id="messages"></div>
+<div class="lineup" id="picker"><small>Show deliveries</small><div id="order"></div></div>
+<div id="pair"><div><small>Accepted this turn</small><b id="accepted"></b></div><div><small>Requested blink</small><b id="verdict"></b></div></div>
+</section>
+<p id="answer" aria-live="polite"></p>
+<section id="trail">
+<div class="lineup"><h2>Check the signatures</h2><button id="verify">Verify in this browser</button></div>
+<p id="trust" role="status">The cards show the saved results. Use the button to independently check the exact messages against the two enrolled public keys.</p>
+<div class="scroll"><table id="ledger"><thead><tr><th>Arrival</th><th>Signer</th><th>Slot</th><th>A saved</th><th>B saved</th></tr></thead><tbody id="history"></tbody></table></div>
+<p id="pairNote">Each slot accepts one current report. A matched blink requires a flash at the requested lamp and a quiet report from its partner. Missing evidence stays unknown.</p></section>
+<p id="notice"><b>What a signature can say.</b> PECAN checks the key that signed this report. Try <b>False pickup</b>. A genuine module can record a misleading sensor signal. The signer, its socket and the physical light are three separate observations.</p>
+<details><summary>Inspect the enrolled keys and signed bytes</summary>
+<p>These public keys are pinned for this saved demonstration. The short labels above show only their first bytes. A real reader would need a separately trusted enrollment. This page contains no private keys.</p>
+<div id="anchors"></div><div id="messageView"></div>
+<p>Each 42-byte message contains the blink protocol version, reader name, a fresh 16-byte challenge, requested lamp and the module’s fixed name with its local five-bit observation. A 64-byte Ed25519 signature covers the whole message.</p></details>
+<details><summary>How did the old exchange fare?</summary>
+<p>In the previous reader a complete older reply could look current. Choose <b>Old pair</b>. Both old signatures verify, but the challenges differ from the pending turn. Neither receipt fills a slot. A duplicate, cancellation or reset cannot complete an outstanding pair by itself.</p>
+<p>Each lamp uses the same local bit layout. Its own driver rising and its own pickup seeing a completed pulse gives 01001. A quiet lamp sends 00000. The separate signing keys let a receiver distinguish even two identical observations.</p></details>
+<details><summary>What did we simulate?</summary>
+<p>The modules sample their own outputs and pickups. The normal reader, lamp and old five-bit histories were replayed unchanged. The signed return runs separately, in two passes, with real library signatures. The laboratory comparison with identical flashes is an isolated input test. It never commands two real lamps.</p>
+<p id="cost"></p><p>The key slots and protected handoff are assumptions. The measured logic omits storage for private and public keys, secure element internals, signature calculation, link serialization and the random challenge source. The test keys existed only during commissioning. No timing measurement of a physical signing chip is implied.</p></details>
+<footer><a href="lampname.md">Design and proof</a><a href="reports.md#signed-at-the-lamp">Run records</a><a href="The-Lamp-Writes-Back.html">Earlier experiment</a></footer>
+</main><script>
+"use strict";
+const kit=__DATA__,$=id=>document.getElementById(id),v=id=>$(id).value;
+const bits=x=>x.toString(2).padStart(5,"0"),names=["—","A","B","A and B"],brief=s=>s.slice(0,12)+"…";
+const scenes={
+ twins:["Same flash","Isolated calibration. Both modules get the same one-step input. Read the names PECAN finds without relying on arrival order."],
+ one:["One step","A one-step blink at the requested lamp. Its partner reports a quiet interval."],
+ reverse:["Swap cables","The same signed reports arrive in reverse order. The keys and the evidence stay with their modules."],
+ oldpair:["Old pair","The local veto kept the driver dark on this turn. Deliver the genuine positive pair from the earlier one-step run."],
+ swapkey:["Replacement","A spare module has the same printed name and signs the same data. Its new key is outside the enrolled pair."],
+ repeat:["Duplicate","Deliver the requested lamp’s genuine receipt twice. The other lamp never replies."],
+ retry:["Retry and recover","A duplicate arrives before the other lamp. Watch the receiver fill the missing slot only once."],
+ reflection:["False pickup","The requested lamp is dark. Its pickup receives a matching disturbance. Both signatures can be genuine."],
+ other:["Wrong lamp","The correct driver fires. The other lamp lights. Both modules report what happened on their own pins."],
+ dark:["Dead bulb","The correct output rises but there is no optical crossing."],
+ veto:["Local veto","The reader requests a blink that the lamp blocks. Two genuine quiet receipts arrive."],
+ quietreverse:["Reverse two quiet reports","The same two 00000 reports arrive in reverse order."],
+ half:["Two different turns","One lamp gives a fresh answer. Its partner’s report belongs to a different request."],
+ label:["Changed label","The name in a signed message was changed in transit. Check both enrolled keys."],
+ altered:["Changed reading","One of the five optical report bits was changed after signing."],
+ unplug:["Only one reply","One correct receipt arrives. The grant cannot be used to fill in the missing evidence."],
+ cancelled:["Cancel while waiting","The first report arrives. Cancellation closes the observation before its partner arrives."],
+ restart:["Reset while waiting","A reset clears both slots and the pending challenge before the other lamp replies."],
+ renew:["Old pair after reset","The old pair arrives without a new vote or request after a reset."],
+ wrongcontext:["Fresh challenge","The reader has a new challenge for the same lamp. The old reports still name their original turn."],
+ replaced:["Original returns","A replacement tries first. The original pair then arrives and fills both slots."],
+ closed:["No release","The owner vetoed before the release. An earlier signed pair cannot create an open request."],
+ otherturn:["Changed recipient","The old pair belongs to a different target and a different turn."],
+ archive:["Earlier inputs",""]
+};
+const presets=["twins","one","reverse","oldpair","swapkey","repeat","reflection"];
+const archive=Object.keys(kit.runs).filter(k=>k.startsWith("prior/1/")||k.startsWith("1/step/")||k.startsWith("1/")&&kit.runs[k].id<34);
+for(const [id,[label]] of Object.entries(scenes))$("scene").add(new Option(label,id));
+for(const [i,k] of archive.entries())$("archive").add(new Option((i+1)+" · "+k.replace(/^prior\/1\//,"At the Lamp / ").replace(/^1\//,""),k));
+for(const k of presets){let b=document.createElement("button");b.textContent=scenes[k][0];b.onclick=()=>choose(k);$("quick").append(b)}
+function key(){
+ if(v("scene")==="archive")return v("archive").replace(/^(prior\/)?1\//,(_,prefix)=>(prefix||"")+v("who")+"/");
+ return v("who")+"/"+v("scene");
+}
+const row=()=>kit.runs[key()];
+const describe=x=>x===0?"Quiet":x===9?"Flash recorded":x===8?"Drive only":x===1?"Light only":["No crossing","Completed","Completed","Both","Still high","Repeated","Early","Changed"][x&7];
+let count=2,generation=0;
+function choose(k){
+ $("scene").value=k;$("archiveRow").hidden=k!=="archive";$("explain").hidden=k==="archive";
+ $("explain").textContent=scenes[k][1];
+ for(const [i,b] of [...$("quick").children].entries())b.setAttribute("aria-pressed",presets[i]===k);
+ render();
+}
+function card(a,i){
+ if(!a||a.control){
+  const label=!a?"No second delivery":({idle:"No reply",cancel:"Turn closed",reset:"Reader reset"})[a.control];
+  return '<div class="slip warn"><span class="mini">READER</span><div class="seal"><div class="disk none">·</div><b>'+label+'</b></div><div class="tear"></div><p>A missing report cannot identify a lamp.</p></div>';
+ }
+ const ok=a.reason==="accepted",who=names[a.key];
+ const signed=a.key?"Lamp "+who:"Unverified";
+ const current=a.turn===row().nonce;
+ const status=({accepted:"Saved",unverified:"Unverified",closed:"Closed","old turn":"Old turn",duplicate:"Duplicate","wrong request":"Wrong target","wrong ID":"ID mismatch"})[a.reason];
+ return '<div class="slip '+(ok?"":"warn")+'"><div class="lineup"><span class="mini">ARRIVAL '+(i+1)+'</span><b class="'+(ok?"good":"off")+'">'+status+'</b></div>'+
+ '<div class="seal"><div class="disk '+(!a.key?"none":a.key===2?"other":"")+'">'+(a.key?who:"?")+'</div><div><b>'+signed+'</b><code>'+(a.key?brief(kit.pins[a.key-1]):"No pinned key")+'</code></div></div><div class="tear"></div>'+
+ '<div class="lineup"><div class="bits">'+[...bits(a.word)].map(x=>"<span>"+x+"</span>").join("")+'</div><p>'+describe(a.word)+'</p></div>'+
+ '<dl><dt>Printed name</dt><dd>'+names[a.name]+'</dd><dt>Signed by</dt><dd>'+(a.key?"Enrolled "+who:"Unknown")+'</dd><dt>Challenge</dt><dd class="'+(current?"":"off")+'">'+(current?"Matches":"Different")+'</dd></dl></div>';
+}
+function show(n){
+ count=n;
+ const r=row(),k=key().split("/").at(-1),m=r.log[n-1],actions=r.actions.slice(0,n),ok=m[5];
+ const visible=actions.slice(-2);
+ $("messages").innerHTML=[0,1].map((_,i)=>card(visible[i],Math.max(n-2,0)+i)).join("");
+ $("number").textContent="Trial "+r.id+" · Requested "+names[r.w];
+ $("nonce").textContent="Turn "+r.nonce;
+ $("picker").hidden=r.actions.length<3;
+ $("order").innerHTML="";
+ for(let j=1;j<=r.actions.length;j++){
+   const b=document.createElement("button");b.textContent=j;b.setAttribute("aria-pressed",j===n);b.onclick=()=>show(j);$("order").append(b);
+ }
+ $("accepted").textContent=m[1]?names[m[1]]:"None";
+ $("accepted").className=m[4]?"":"caution";
+ $("verdict").textContent=ok?"Reports match":m[4]?"No clean match":m[6]?"Incomplete":"No open turn";
+ $("verdict").className=ok?"":"caution";
+ let msg=ok?"The two current reports agree on one completed blink at the requested lamp.":m[4]?"Both senders are known. Their reports do not establish one clean blink at the requested lamp.":"PECAN needs a current report from each enrolled lamp.";
+ if(k==="twins")msg="Same five bits, two different signers. PECAN knows which is which. Both reported a flash, so it refuses to call this a single-lamp blink.";
+ if(k==="reverse")msg="B arrived before A. The pinned keys still placed both receipts in their own slots.";
+ if(k==="reflection")msg="Both signatures verify and PECAN reports a match. The simulated bulb stayed dark. The signed claim describes a misleading signal at the pickup.";
+ if(k==="oldpair")msg="Both messages really were signed by the original lamps. Neither answers the new challenge. The previous five-bit reader accepted the old exchange.";
+ if(k==="swapkey")msg="The spare can print the right name. It cannot sign with the original enrolled key. Its reply gets no slot.";
+ if(k==="repeat")msg="The sender is genuine both times. It still counts as only one lamp.";
+ if(k==="other")msg="One signer saw its driver rise. The other saw the light. Two genuine reports expose the mismatch.";
+ if(k==="veto"||k==="quietreverse"||k==="whole")msg="Both modules reported a quiet interval. The two signatures distinguish them even though the five-bit reports match.";
+ if(n<r.log.length)msg="Showing the receiver after arrival "+n+". Step to the next delivery to see which slots change.";
+ $("answer").textContent=msg;
+ $("history").innerHTML=actions.map((a,i)=>{
+   const l=r.log[i];
+   return '<tr class="'+(i===n-1?"focus":"")+'"><td>'+(i+1)+'</td><td>'+names[a.key||0]+'</td><td>'+(a.control||a.reason)+'</td><td>'+(l[1]&1?bits(l[2]):"—")+'</td><td>'+(l[1]&2?bits(l[3]):"—")+'</td></tr>';
+ }).join("");
+ $("messageView").innerHTML=actions.map((a,i)=>a.body?'<small>Arrival '+(i+1)+' · Message</small><code class="hex">'+a.body+'</code><small>Signature</small><code class="hex">'+a.sig+'</code>':"").join("");
+ generation++;$("verify").disabled=!actions.some(x=>x.body);$("trust").className="";$("trust").textContent=$("verify").disabled?"No message available to verify.":"The cards show the recorded results. Verify the bytes locally under both pinned public keys.";
+}
+function render(){show(row().actions.length)}
+const unhex=s=>Uint8Array.from(s.match(/../g),h=>parseInt(h,16));
+async function checkOne(a,pins){
+ const msg=unhex(a.body),sig=unhex(a.sig);
+ if(!a.body.startsWith(kit.prefix)||msg.length!==42||sig.length!==64)throw Error("Unexpected message format");
+ const verdict=await Promise.all(pins.map(p=>crypto.subtle.verify({name:"Ed25519"},p,sig,msg)));
+ const mask=Number(verdict[0])+2*Number(verdict[1]);
+ if(mask!==a.key||a.turn!==a.body.slice(-36,-4)||(msg[41]>>5)!==a.name||(msg[41]&31)!==a.word)throw Error("This report differs from the saved verification");
+ return mask;
+}
+async function keys(){return Promise.all(kit.pins.map(p=>crypto.subtle.importKey("raw",unhex(p),{name:"Ed25519"},false,["verify"])))}
+async function verify(){
+ const id=++generation,r=row(),packets=r.actions.slice(0,count).filter(x=>x.body);
+ $("verify").disabled=true;$("trust").textContent="Verifying locally…";
+ try{
+  const pins=await keys(),results=await Promise.all(packets.map(a=>checkOne(a,pins)));
+  const isSpare=["swapkey","replaced"].includes(key().split("/").at(-1));
+  if(isSpare){
+    const spare=await crypto.subtle.importKey("raw",unhex(kit.spares[r.w-1]),{name:"Ed25519"},false,["verify"]);
+    if(!await crypto.subtle.verify({name:"Ed25519"},spare,unhex(packets[0].sig),unhex(packets[0].body)))throw Error("Spare signature differs");
+  }
+  if(id!==generation)return;
+  $("trust").className="ok";
+  $("trust").textContent="Checked locally · "+results.map((m,i)=>(i+1)+" → "+(m?"key "+names[m]:"no enrolled key")+(packets[i].turn===r.nonce?"":" · old turn")).join("   /   ")+(isSpare?" · The spare’s own key verifies its signature. It has no slot here.":"");
+ }catch(e){
+  if(id===generation){$("trust").className="error";$("trust").textContent="Browser verification unavailable or failed. "+e.message+". Use the saved Python verifier for the full checks."}
+ }finally{if(id===generation)$("verify").disabled=false}
+}
+$("anchors").innerHTML=kit.pins.map((p,i)=>'<small>Enrolled key '+names[i+1]+'</small><code class="hex">'+p+'</code>').join("")+kit.spares.map((p,i)=>'<small>Unenrolled replacement '+names[i+1]+'</small><code class="hex">'+p+'</code>').join("");
+$("cost").textContent="The two modules and the checker mapped to "+kit.costs.reduce((a,p)=>a+p.ff,0)+" flip-flops in total. The three saved 128-bit challenges account for 384 of them.";
+$("scene").onchange=()=>choose(v("scene"));$("who").onchange=render;$("archive").onchange=render;$("verify").onclick=verify;
+choose("twins");
+</script></body></html>

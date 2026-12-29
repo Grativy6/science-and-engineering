@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","Signed at the Lamp","Signed-at-the-Lamp.html","Which lamp signed the receipt, and does it belong to this turn?"),
  ("Approval","The Lamp Writes Back","The-Lamp-Writes-Back.html","Can a named pickup capture a single step of light?"),
  ("Approval","At the Lamp","At-the-Lamp.html","How much light can fit between a release and the next reading?"),
  ("Approval","Wait for Both","Wait-for-Both.html","Does waiting help if the reader keeps the old answer?"),

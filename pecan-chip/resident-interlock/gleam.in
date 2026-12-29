@@ -112,7 +112,7 @@ __STYLE__
 <details><summary>Read all eight optical codes</summary>
 <table><thead><tr><th>Bits</th><th>Meaning</th></tr></thead><tbody id="codes"></tbody></table>
 <p>When the snapshots at 49 and 50 disagree, the changing evidence code takes precedence. The receipt only covers its observation window. It never feeds the grant or the lamp.</p></details>
-<footer><a href="gleam.md">Circuit and proofs</a><a href="reports.md#the-lamp-writes-back">Run records</a><a href="At-the-Lamp.html">At the Lamp</a></footer>
+<footer><a href="gleam.md">Circuit and proofs</a><a href="reports.md#the-lamp-writes-back">Run records</a><a href="At-the-Lamp.html">At the Lamp</a><a href="Signed-at-the-Lamp.html">Verify the sender</a></footer>
 </main><script>
 "use strict";
 const kit=__DATA__, $=id=>document.getElementById(id), value=id=>$(id).value;

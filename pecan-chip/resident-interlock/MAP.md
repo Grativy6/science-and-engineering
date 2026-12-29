@@ -22,6 +22,8 @@
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Lamp Writes Back](gleam.md) with [sensor and return checks](reports.md#the-lamp-writes-back).
 
+28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Signed at the Lamp](lampname.md) and the [verification records](reports.md#signed-at-the-lamp).
+
 The selector in the first column works with `python3 -B replay.py --lab NAME`. The index uses `--lab index`.
 
 | Selector | Experiment | Question or hardware boundary |
@@ -55,6 +57,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | catchup | [Wait for Both](Wait-for-Both.html) | [Give the remaining wire time to deliver a stop](catchup.md) |
 | atlamp | [At the Lamp](At-the-Lamp.html) | [Veto an output beside the lamp](atlamp.md) |
 | gleam | [The Lamp Writes Back](The-Lamp-Writes-Back.html) | [Return a named optical receipt](gleam.md) |
+| lampname | [Signed at the Lamp](Signed-at-the-Lamp.html) | [Verify the sender and turn](lampname.md) |
 
 ## Unresolved
 
