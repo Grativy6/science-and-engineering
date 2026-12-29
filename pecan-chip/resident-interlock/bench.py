@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","At Retirement","../at-retirement/At-Retirement.html","Can a CPU instruction create a request at retirement?"),
  ("Approval","Made This Turn","../made-this-turn/Made-This-Turn.html","Can a later copy speak for a quiet turn?"),
  ("Approval","One Bit In","../one-bit-in/One-Bit-In.html","Who supplies the model tag when software can send one bit?"),
  ("Approval","A Little Static","../a-little-static/A-Little-Static.html","When can noise hide a crossing?"),

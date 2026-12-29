@@ -1,0 +1,6 @@
+PASS 141-step control comparison, no discrepancy
+PASS counterexample for altered copy instruction==16'h9000
+PASS counterexample for altered copy held && at_capture && !stall
+PASS counterexample for altered copy request_q<=at_capture && retire_offer
+PASS counterexample for altered copy || trap || fault_probe
+PASS counterexample for altered copy name_bit!=owner_manifest_bit

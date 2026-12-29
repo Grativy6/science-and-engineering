@@ -1,6 +1,8 @@
 # PECAN · What is a machine allowed to do?
 
-[**Resident bench · 43 experiments**](resident-interlock/README.md) · [Experiment map](resident-interlock/MAP.md) · [Open the index](resident-interlock/Bench.html) · [Download When You Press](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/When-You-Press.html)
+[**Resident bench · 44 experiments**](resident-interlock/README.md) · [Experiment map](resident-interlock/MAP.md) · [Open the index](resident-interlock/Bench.html) · [Download When You Press](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/When-You-Press.html)
+
+[**At Retirement**](at-retirement/README.md) · [Viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/at-retirement/At-Retirement.html) · [Source kit](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/at-retirement/At-Retirement-Source.zip)
 
 [**Made This Turn**](made-this-turn/README.md) · [Viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/made-this-turn/Made-This-Turn.html) · [Source kit](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/made-this-turn/Made-This-Turn-Source.zip)
 

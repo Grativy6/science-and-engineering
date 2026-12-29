@@ -1,0 +1,27 @@
+{
+  "top": "offer_stage",
+  "area": 107.6032,
+  "ff": 1,
+  "cells": 15,
+  "ports": {
+    "input": 23,
+    "output": 4
+  },
+  "counts": {
+    "sky130_fd_sc_hd__clkinv_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 4,
+    "sky130_fd_sc_hd__nor4bb_1": 1,
+    "sky130_fd_sc_hd__nand4_1": 1,
+    "sky130_fd_sc_hd__nand2_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 1,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__o211a_1": 1,
+    "sky130_fd_sc_hd__dfrtp_1": 1
+  },
+  "mapped": "d27169616e6fcf7027dea1dc9a35374cb90dc6e5d73e69943d4f8ae77e0834c5",
+  "sources": {
+    "offer.sv": "523ef3a4c1c4a21eb0b403d1389658922498482365d9f1f7a12643acf758f59e"
+  }
+}

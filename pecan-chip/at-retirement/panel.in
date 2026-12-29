@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>At Retirement · Ember Core × PECAN</title>
+<style>
+:root{--bg:#faf5ea;--paper:#fffdf8;--night:#112638;--ink:#172b3b;--dim:#4b6070;--line:#d6d7c9;--green:#006452;--mint:#88e8c0;--honey:#ffca80;--sky:#9ccffa;--mist:#c0d3da;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.46 "Segoe UI",system-ui,sans-serif}main{width:min(1100px,94%);margin:auto;padding:15px 0 28px}
+nav,header,.line,.row,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:space-between}.row{justify-content:flex-start;gap:7px}nav,footer{font-size:14px}nav{border-bottom:1px solid var(--line);padding-bottom:12px}a{color:var(--green);text-underline-offset:3px}footer{margin-top:16px}
+h1,h2,h3,p{margin:0}p{color:var(--dim)}h1{font-size:clamp(42px,6.4vw,68px);line-height:1.05;letter-spacing:-.06em}h2{font-size:23px;letter-spacing:-.035em;line-height:1.25;margin:4px 0 7px}header{margin:17px 0}header p{font-size:18px;margin-top:6px}
+header .op{display:block;font:700 20px var(--mono);padding:13px 20px;border:2px solid var(--green);border-radius:12px;color:var(--green);box-shadow:4px 4px 0 #d1eade;letter-spacing:.025em}
+.tag,nav b{font:700 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}.tag{color:var(--green)}
+button,select{font:600 14px "Segoe UI",system-ui,sans-serif;cursor:pointer;border:1px solid #b9c4b8;background:var(--paper);color:var(--ink);padding:8px 11px;border-radius:8px;max-width:100%}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:hover{box-shadow:0 0 0 2px #388a72}button:disabled{opacity:.45;box-shadow:none;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #3999ff;outline-offset:3px}
+select{margin-left:auto}#menu{margin-bottom:12px}.panel,.card{border-radius:17px;padding:19px 21px}.card{background:var(--paper);border:1px solid var(--line)}.panel{background:var(--night);color:#fff;box-shadow:0 4px 11px #1d344215}.panel .tag,.panel p{color:var(--mist)}.panel p,.card p{font-size:15px}.panel h2{margin:0}
+#phase{font:600 15px var(--mono);color:var(--mint)}#machine{margin:15px 0;display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr) 90px minmax(0,1fr);gap:9px;align-items:center}#machine article{padding:13px;background:#20394c;border:1px solid #354d5c;border-radius:12px}#machine article.glow{border-color:var(--mint);background:#183f3c}
+.read{font:700 clamp(18px,2.4vw,26px) var(--mono);margin:4px 0;display:block;overflow-wrap:anywhere}#machine small{font:14px var(--mono);color:#d8e2e5}.bridge{text-align:center;color:#abc3cf;font:600 12px var(--mono)}
+.bridge b{display:block;font-size:22px;line-height:1.25}.bridge.active,#machine article.glow b{color:var(--mint)}
+#clock{display:grid;grid-template-columns:114px repeat(6,minmax(0,1fr));gap:5px;align-items:center;margin:15px 0}
+#clock>span{font-size:13px;color:#deebef}
+#clock button{background:#21394b;color:#daebf2;border-color:#486174;font-size:13px;padding:7px 2px}
+#clock button[aria-pressed=true]{background:var(--mint);color:#132c2c;border-color:var(--mint)}#clock .cell{background:#1d3548;color:#7895a6;text-align:center;border-radius:5px;font:700 14px/25px var(--mono);height:25px}
+#clock .cell.hit{background:var(--mint);color:#11332a}#clock .cell.hit.owner{background:var(--honey);color:#503015}#clock .cell.hit.block{background:#ffab9e;color:#551f1e}#clock .cell.here{box-shadow:0 0 0 1px white}#clock .cell.end{background:#0e2030;color:#486070}
+#explain{min-height:43px;border-left:3px solid var(--mint);padding:1px 0 0 12px}
+#controls{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:10px;align-items:center;margin-top:15px}
+#controls button{background:#25465c;border-color:#587184;color:white}#controls #play{min-width:76px;color:var(--night);background:var(--mint);border-color:var(--mint)}
+input[type=range]{width:100%;accent-color:var(--mint);cursor:pointer;margin:0}#count{font:14px var(--mono);color:var(--mist)}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:13px}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#chips b{font:600 13px var(--mono);color:var(--green);background:#e1f3e8;border-radius:6px;padding:5px 7px}
+#returns{font:700 22px var(--mono);color:var(--green);margin:3px 0 6px}#report{font-size:15px}details{margin-top:12px}details p{margin-top:9px}summary{cursor:pointer;font-weight:650}
+@media(max-width:980px){header .op{display:none}select{margin-left:0}#machine{grid-template-columns:1fr 60px 1fr 60px 1fr}#machine article{padding:11px}#machine small{font-size:12px}.panel,.card{padding:16px}}
+@media(max-width:750px){header p{font-size:16px}.grid{grid-template-columns:1fr}#machine{grid-template-columns:1fr;gap:6px}#machine article{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px}.bridge{display:flex;align-items:center;justify-content:center;gap:10px}.bridge b{font-size:17px;transform:rotate(90deg)}#clock{grid-template-columns:85px repeat(6,minmax(0,1fr));gap:4px}#clock button{font-size:11px}#clock>span{font-size:12px}#explain{min-height:0}.row button{font-size:13px;padding:8px}}
+@media(max-width:540px){nav{font-size:12px}nav b,.tag{font-size:11px}#clock{grid-template-columns:78px repeat(6,minmax(0,1fr));gap:4px 3px}#clock button{font:600 12px var(--mono)}#clock .cell{line-height:22px;height:22px}.panel,.card{padding:14px 11px}#play{grid-column:1}#controls{gap:5px;grid-template-columns:auto auto 1fr auto}#controls input{grid-column:1/-1;grid-row:1;margin-bottom:7px}#controls button{font-size:13px;padding:6px 10px}#count{text-align:right;grid-column:4}#controls #next{justify-self:start}select{width:100%}#machine article .tag{width:100%}#machine article b{margin:2px 0}.panel p,.card p{font-size:14px}}
+@media(max-width:350px){nav b{order:-1;width:100%}}
+</style></head>
+<body><main>
+<nav><a href="../resident-interlock/Bench.html">← Resident bench</a><b>PECAN · 44</b><a href="../made-this-turn/Made-This-Turn.html">Made This Turn ↗</a></nav>
+<header><div><h1>At Retirement</h1><p>Step through Ember’s first instruction that asks PECAN for a blink.</p></div><span class="op">9000 · OFFER</span></header>
+<div id="menu" class="row"></div>
+<section class="panel">
+<div class="line"><h2 id="name"></h2><b id="phase"></b></div>
+<div id="machine">
+<article id="cpu"><span class="tag">Ember Core</span><b class="read" id="pc"></b><small id="op"></small></article>
+<div id="link" class="bridge">Retire<b>→</b></div>
+<article id="capture"><span class="tag">Inside PECAN</span><b class="read" id="request"></b><small id="seen"></small></article>
+<div id="review" class="bridge">Review<b>→</b></div>
+<article id="control"><span class="tag">Local grant</span><b class="read" id="result"></b><small id="owner"></small></article>
+</div>
+<p id="explain" aria-live="polite"></p><div id="clock"></div>
+<div id="controls"><button id="play">▶ Play</button><button id="prev" aria-label="Previous edge">←</button><input type="range" id="time" min="0" value="1" aria-label="Execution tick"><button id="next" aria-label="Next edge">→</button><span id="count"></span></div>
+</section>
+<div class="grid">
+<article class="card"><span class="tag">Complete program</span><h2 id="headline"></h2><p id="note"></p><div id="chips"></div></article>
+<article class="card"><span class="tag">End of each turn</span><div id="returns"></div><p id="report"></p><p style="margin-top:8px">A spend pulse asks the local executor to use a grant. The physical lamp’s response remains unknown.</p></article></div>
+<details class="card"><summary>What is inside the chip?</summary><p>These are source and gate simulation traces. Ember Core executes the ROM program. OFFER has no operands and cannot choose the owner, target, action, or model tag. The old proposal input now comes from the instruction’s retirement logic. The request register lives for one tick. The separate review and grant checks still apply.</p><p>Each view begins after the 128-bit model tag check. The left box shows the PC before and after the selected edge. The center shows the bit stored just after that edge. The right box shows the grant and spend sampled at the edge. The strip shows a whole six-tick slot. Use the clock buttons to jump within it.</p><p>In the last two programs a two-term calculation branches when its rounded answer differs from zero. Select the fused version to see the arithmetic take the OFFER path.</p></details>
+<footer><a href="README.md">Bench notes</a><a href="instruction.md">Instruction guide</a><a href="At-Retirement-Source.zip">Source kit</a><a href="records/README.md">Hardware checks</a></footer>
+</main><script>
+"use strict";
+const examples=__TRACES__,$=s=>document.getElementById(s),put=(s,v)=>$(s).textContent=v;
+const keys=[0,2,3,5,13,25],names=["Ask once","Last veto","Stall","Loop","Changed bus","Fused sum"],steps=["Open","Capture","Deliver","Review","Spend","Report"];
+let selected=0,t=1,timer=null;
+const pick=document.createElement("select");pick.id="pick";pick.setAttribute("aria-label","Choose one of the 26 test programs");
+examples.forEach((e,i)=>pick.add(new Option((i+1)+" · "+e.title,i)));
+const presets=keys.map((k,j)=>{let b=document.createElement("button");b.textContent=names[j];b.onclick=()=>choose(k);$("menu").append(b);return b});
+pick.onchange=()=>choose(+pick.value);$("menu").append(pick);
+const hx=v=>v.toString(16).toUpperCase().padStart(2,"0");
+function op(s){return s==="9000"?"OFFER":(["HALT","MOVI","LD","ST","ADDI","BNE","MUL","ADD","FMA"][parseInt(s[0],16)]||"ILLEGAL")}
+function event(r){
+ if(!(r.controls&128))return "Reset clears the in-flight instruction and the request. The next edge starts a fresh tag check.";
+ if(!r.running)return "Boot has not released this core. No instruction can retire.";
+ if(r.fault)return r.controls&32?"Kill cancels the instruction before retirement. The PC stays put.":r.controls&64?"Missed the scheduled edge. The reservation expires and the core traps.":"A fault holds the PC and closes the permission gate on this very edge.";
+ if(r.issue)return "Ember decodes OFFER at Open. The instruction reserves the next edge. The PC and the request bit stay put.";
+ if(r.retire)return "OFFER retires now. On this same edge the PC advances and the request becomes 1 inside PECAN."+(r.controls&4?" The stop blocks review.":"");
+ if(r.spend)return "The grant is current and approval is still high. The executor sees a single spend pulse.";
+ if(r.controls&4)return "The local stop is high. It suppresses spending even at the last decision edge.";
+ if(r.review)return "The route is visible for review. "+((r.controls&8)?"Owner approval is present. PECAN checks it again at Spend.":"The owner has supplied no grant.");
+ if(r.k%6===5)return "The report bit is "+r.report+". The slot clears. A new turn needs a separate retired request.";
+ if(r.k%6===2&&r.halt&&!r.trap)return "The CPU has halted. PECAN continues its own turn and checks the pending request.";
+ if(r.trap)return "The CPU remains trapped. A fresh boot is required.";
+ if(r.halt)return "No more CPU instructions will retire. The local gate continues on its own clock schedule.";
+ if(r.store)return "The store writes data memory. Data with the same bits as an instruction cannot issue a request.";
+ return op(r.inst)+" advances the program. It creates no request.";
+}
+function draw(){
+ const rec=examples[selected],a=rec.trace,r=a[t],prev=a[t-1],start=t-t%6;
+ put("name",rec.title);put("phase","Tick "+t+" · "+steps[t%6]);
+ put("pc","PC "+hx(r.pc)+" → "+hx(r.after));
+ let frozen=prev&&prev.halt;
+ put("op",r.retire?"9000 · OFFER":r.fault&&prev&&prev.issue?"OFFER · cancelled":!r.running?"Boot held":frozen?"CPU stopped":r.inst+" · "+op(r.inst));
+ put("request","Request "+r.request);put("seen",r.retire?"Captured now":r.issue?"Issued only":r.trap?"Trap":"Resident E1 · 31 · 24");
+ put("result",r.spend?"Spend pulse":r.review?"Review":r.fault||r.trap||r.controls&4?"Blocked":"No spend");
+ put("owner",r.controls&4?"Stop asserted":r.controls&8?"Approval high":"Approval low");
+ for(const [s,c] of [["cpu",r.issue||r.retire],["capture",r.request],["control",r.spend]])$(s).classList.toggle("glow",!!c);
+ $("link").classList.toggle("active",!!r.retire);$("review").classList.toggle("active",!!r.review);
+ put("explain",event(r));put("count",t+" / "+(a.length-1));$("time").value=t;
+ $("prev").disabled=t===0;$("next").disabled=t===a.length-1;
+ let h='<span>Turn '+(start/6+1)+'</span>';
+ for(let i=0;i<6;i++)h+='<button data-n="'+(start+i)+'" aria-label="'+steps[i]+' tick '+(start+i)+'" title="'+steps[i]+'" aria-pressed="'+(t===start+i)+'" '+(a[start+i]?'':'disabled')+'>'+(innerWidth<=540?start+i:steps[i])+'</button>';
+ for(const [title,fn,style] of [["Issue",v=>v.issue,""],["Retire",v=>v.retire,""],["Request",v=>v.request,""],["Review",v=>v.review,""],["Approval",v=>(v.controls>>3)&1,"owner"],["Stop / fault",v=>!!((v.controls&4)||v.fault||v.trap||!(v.controls&128)),"block"],["Spend",v=>v.spend,"owner"]]){
+  h+='<span>'+title+'</span>';
+  for(let j=0;j<6;j++){const q=a[start+j],on=q&&fn(q);h+='<div class="cell '+style+(q?'':' end')+(start+j===t?' here':'')+(on?' hit':'')+'">'+(q?(on?"1":"·"):"–")+'</div>'}
+ }
+ $("clock").innerHTML=h;
+ $("clock").querySelectorAll("button").forEach(btn=>btn.onclick=()=>jump(+btn.dataset.n));
+}
+function stop(){clearInterval(timer);timer=null;put("play","▶ Play")}
+function jump(k){stop();t=k;draw()}
+function choose(i){
+ stop();selected=i;pick.value=i;const rec=examples[i],a=rec.trace;
+ presets.forEach((b,j)=>b.setAttribute("aria-pressed",keys[j]===i));
+ $("time").max=a.length-1;
+ put("headline",rec.title);put("note",rec.note);
+ $("chips").innerHTML=["retire","request","review","spend"].map(k=>'<b>'+a.filter(r=>r[k]).length+' '+k+'</b>').join("");
+ const group=[];
+ for(let k=0;k<a.length;k+=6)group.push(a[k+5]&&a[k+5].running?String(a[k+3].report)+String(a[k+5].report):"—");
+ put("returns",group.join(" · "));put("report",group.includes("—")?"An incomplete or disabled slot has no valid two-bit report.":"00 held · 10 review only · 11 review and spend.");
+ let focus=i===2||i===20?4:i===5||i===6?7:a.findIndex(r=>r.retire||r.fault||!(r.controls&128));
+ t=focus<0?a.length-1:focus;draw();
+}
+$("prev").onclick=()=>jump(Math.max(0,t-1));$("next").onclick=()=>jump(Math.min(t+1,examples[selected].trace.length-1));
+$("time").oninput=()=>jump(+$("time").value);
+$("play").onclick=()=>{
+ if(timer){stop();return}
+ t=0;draw();put("play","Ⅱ Pause");
+ timer=setInterval(()=>{t++;draw();if(t===examples[selected].trace.length-1)stop()},650)
+};
+window.addEventListener("resize",draw);choose(location.hash==="#loop"?5:0)
+</script></body></html>

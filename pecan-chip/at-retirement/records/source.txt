@@ -1,0 +1,2 @@
+PASS 26 programs 234 execution edges 80954ec152aa44f6e51852db79f1da991f22ce8da5b0fa32ec46de1356720cb3
+PASS 65536 first words, 65535 preserved, 4095 reserved 9xxx traps, one OFFER

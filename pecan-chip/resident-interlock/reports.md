@@ -200,6 +200,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Clocked comparisons](../made-this-turn/records/README.md) distinguish late deliveries from fresh local offers. Identical levels at capture remain indistinguishable.
 
+## At Retirement
+
+[Clocked comparisons](../at-retirement/records/README.md) cover 26 programs, 234 execution edges, a complete first-word comparison and a bounded control proof. A request still needs an independent grant.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.
