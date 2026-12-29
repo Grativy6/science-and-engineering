@@ -1,0 +1,8 @@
+PASS ROM hash, unchanged Ember/PECAN RTL and 35 outcome records
+PASS 35 new Verilator executions with fresh synthetic credentials
+PASS 145-step control comparison no discrepancy
+PASS !record_only && failure detected
+PASS !already_used && failure detected
+PASS current && confirmed failure detected
+PASS review=route && can_review failure detected
+PASS signature_ok && armed failure detected

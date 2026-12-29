@@ -1,6 +1,8 @@
 # PECAN · What is a machine allowed to do?
 
-[**Resident bench · 46 experiments**](resident-interlock/README.md) · [Experiment map](resident-interlock/MAP.md) · [Open the index](resident-interlock/Bench.html) · [Download When You Press](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/When-You-Press.html)
+[**Resident bench · 47 experiments**](resident-interlock/README.md) · [Experiment map](resident-interlock/MAP.md) · [Open the index](resident-interlock/Bench.html) · [Download When You Press](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/When-You-Press.html)
+
+[**On the Die**](on-the-die/README.md) · [Viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/on-the-die/On-the-Die.html) · [Source kit](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/on-the-die/On-the-Die-Source.zip)
 
 [**Your Key**](your-key/README.md) · [Viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/your-key/Your-Key.html) · [Source kit](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/your-key/Your-Key-Source.zip)
 

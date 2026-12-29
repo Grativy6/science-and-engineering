@@ -1,0 +1,6 @@
+PASS 145-step control comparison no discrepancy
+PASS !record_only && failure detected
+PASS !already_used && failure detected
+PASS current && confirmed failure detected
+PASS review=route && can_review failure detected
+PASS signature_ok && armed failure detected

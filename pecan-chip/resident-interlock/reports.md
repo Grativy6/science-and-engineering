@@ -212,6 +212,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Recorded checks](../your-key/records/README.md) cover six synthetic cases. The simulated owner grants one review. The lamp grant stays off throughout.
 
+## On the Die
+
+[Synthetic checks](../on-the-die/records/README.md) run 35 cases through a processor executing the verification ROM. A verified signature can still be refused. The lamp grant remains low.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

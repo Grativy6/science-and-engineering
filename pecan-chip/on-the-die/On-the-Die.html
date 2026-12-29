@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On the Die · PECAN</title>
+<style>
+:root{--paper:#fffdf7;--ink:#142a3a;--dim:#4c5e6c;--green:#006553;--mint:#89eac3;--honey:#ffc67f;--red:#963721;--rule:#d9d7c9;--night:#102639;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:#f9f4e9;color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}main{width:min(1112px,94%);margin:auto;padding:15px 0 27px}nav,header,footer,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav,footer{font-size:14px}nav{border-bottom:1px solid var(--rule);padding-bottom:11px}.row{justify-content:flex-start;gap:7px}footer{margin-top:18px}a{color:var(--green);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,6vw,67px);letter-spacing:-.06em;line-height:1.04}h2{font-size:23px;letter-spacing:-.035em;line-height:1.22;margin:5px 0 7px}h3{font-size:16px}p{color:var(--dim)}header{margin:18px 0}header p{font-size:18px;margin-top:6px}
+nav b,.tag{font:700 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}.tag{color:var(--green)}
+header b{font:700 18px var(--mono);padding:12px 17px;color:var(--green);border:2px solid var(--green);border-radius:10px;box-shadow:4px 4px #d1e8d8}
+button,select{font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);padding:8px 11px;border-radius:8px;border:1px solid #bec7bd;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}button:hover{box-shadow:0 0 0 2px #358777}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #328cee;outline-offset:3px}
+#menu select{margin-left:auto;max-width:min(100%,242px)}
+.dark,.card{border-radius:17px;padding:18px 20px;margin-top:13px}.dark{background:var(--night);color:white;box-shadow:0 5px 13px #13273614}.dark p,.dark .tag{color:#c3d3dd}.card{background:var(--paper);border:1px solid var(--rule)}.dark p,.card p{font-size:15px}.dark .line h2{margin:0}.dark .line>span{font:600 15px var(--mono);color:var(--mint)}
+.path{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);gap:7px;align-items:center;margin:15px 0}.path article{border-radius:12px;background:#1e394c;padding:14px;border:1px solid #365165}
+.path b{display:block;margin:6px 0;font:700 clamp(19px,2.4vw,27px) var(--mono);overflow-wrap:anywhere}.path small{font-size:14px;color:#d6e4e9}.path i{text-align:center;font-size:23px;color:var(--mint);font-style:normal}
+.green{color:var(--mint)}.gold{color:var(--honey)}.warn{color:#ffb2a3}
+#reason{border-left:3px solid var(--honey);padding-left:12px;min-height:44px;color:#f6f8fa}
+.meters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding-top:14px;margin-top:13px;border-top:1px solid #405767}
+.meters b{font:600 20px var(--mono);display:block}.meters small{font-size:13px;color:#c3d3dd}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:13px}
+#label{display:block;margin:12px 0;border-radius:9px;padding:12px 13px;background:#eeefe7;font:600 17px var(--mono);overflow-wrap:anywhere}#label.lie{background:#f7e1d2;color:var(--red)}
+#change{margin:0 0 10px}.stat{font:700 14px var(--mono);color:var(--green)}
+dl{display:grid;grid-template-columns:minmax(110px,1fr) 1.4fr;gap:9px;margin:13px 0}dd,dt{margin:0}dt{color:var(--dim);font-size:14px}dd{font:600 15px var(--mono);overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:650}details p{margin-top:9px}.small{font-size:14px!important}
+@media(max-width:1020px){#menu select{margin-left:0}header b{display:none}.path{gap:4px}.path article{padding:11px}.path small{font-size:13px}}
+@media(max-width:770px){.grid,.path{grid-template-columns:1fr}.grid{gap:0}.path article{display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap}.path i{font-size:16px;transform:rotate(90deg)}.path b{margin:1px}.dark,.card{padding:15px}.row button{padding:7px 9px;font-size:13px}.meters b{font-size:17px}.meters small{font-size:12px}header p{font-size:16px}}
+@media(max-width:500px){nav,nav b,.tag{font-size:11px}.path .tag{width:100%}.dark,.card{padding:13px 11px}.dark p,.card p{font-size:14px}#menu select{max-width:100%;width:100%}.meters{grid-template-columns:1.35fr 1fr 1fr}.meters b{font-size:14px}#reason{min-height:0}.path article{padding:9px}dd{font-size:13px}}
+@media(max-width:350px){nav b{order:-1;width:100%}.meters{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<nav><a href="../resident-interlock/Bench.html">← Resident bench</a><b>PECAN · 47</b><a href="../your-key/Your-Key.html">Your Key ↗</a></nav>
+<header><div><h1>On the Die</h1><p>Can PECAN check the signature when the motherboard tells a different story?</p></div><b>RV32 · ES256</b></header>
+<div class="row" id="menu"></div>
+<section class="dark" aria-live="polite">
+<div class="line"><h2 id="title"></h2><span id="case"></span></div>
+<div class="path">
+<article><div class="tag">01 · Approval bytes</div><b id="context"></b><small id="which"></small></article><i>→</i>
+<article><div class="tag">02 · Signature</div><b id="sig"></b><small id="verifier"></small></article><i>→</i>
+<article><div class="tag">03 · Local gate</div><b id="permit"></b><small id="verdict"></small></article>
+</div>
+<p id="reason"></p>
+<div class="meters"><div><b id="cycles"></b><small>Verifier ticks</small></div><div><b id="stack"></b><small>Stack bytes</small></div><div><b>0</b><small>Lamp spends</small></div></div></section>
+<div class="grid"><article class="card">
+<div class="tag">Separate display experiment</div><h2>A lie can stay on the screen</h2><p>Change only the motherboard’s label for a valid, once-only review. The bytes at the chip stay identical.</p>
+<span id="label">Allow one review</span><button id="change">Change the label</button>
+<p class="small" id="notice">The computer and the trusted scope agree. The chip can only release one review.</p>
+</article>
+<article class="card"><div class="tag">Protected context</div><h2>What PECAN expects</h2>
+<dl><dt>Operation</dt><dd>Review once</dd><dt>Target</dt><dd>Desk · amber</dd><dt>Turn</dt><dd>21</dd><dt>Execution grant</dt><dd>None</dd><dt>Resident</dt><dd>E1 · 31 · 24</dd><dt>ROM</dt><dd>21,472 bytes</dd></dl>
+<p class="small">All cases shown use synthetic credentials. No key, PIN, network access or live permission is needed.</p></article></div>
+<details class="card"><summary>Read the trace</summary><p>Verifier ticks count instructions from the ROM entry through the result store. This teaching processor uses ideal one-cycle memory and a multiply unit. These counts do not establish a hardware clock rate. The later tag scan and two OFFER slots are separate.</p><p>10 means the local review became available and no spend occurred. 00 means the gate held. A valid signature can accompany an expired or already consumed decision. The controller has a separate final veto.</p><p>Without an independent display or a previously fixed, trustworthy confirmation path the chip cannot know what text the person saw. Presence and verification describe the key ceremony.</p></details>
+<footer><a href="README.md">Bench notes</a><a href="design.md">What the chip checks</a><a href="On-the-Die-Source.zip">Source kit</a><a href="records/README.md">Results</a></footer></main><script>
+const cases=[{"title":"Fresh review","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":1,"second":0,"spend":0},{"title":"Foreign credential","code":6,"ticks":17417368,"stack":3440,"ok":0,"first":0,"second":0,"spend":0},{"title":"Grant substituted","code":3,"ticks":75440,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Wrong operation","code":3,"ticks":75440,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Wrong turn","code":3,"ticks":75440,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Newer refusal","code":3,"ticks":75440,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Changed tip","code":3,"ticks":75440,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"New challenge","code":3,"ticks":75440,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Changed resident","code":3,"ticks":75440,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Different owner","code":3,"ticks":75440,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Different endpoint","code":3,"ticks":75440,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Another origin","code":3,"ticks":76024,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Cross origin","code":3,"ticks":75137,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Wrong ceremony","code":3,"ticks":75137,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Wrong RP","code":4,"ticks":81411,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Touch only","code":5,"ticks":81666,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"No presence","code":5,"ticks":81666,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Backup flag","code":5,"ticks":81666,"stack":1536,"ok":0,"first":0,"second":0,"spend":0},{"title":"Short response","code":2,"ticks":39,"stack":976,"ok":0,"first":0,"second":0,"spend":0},{"title":"Wrong key binding","code":6,"ticks":17417381,"stack":3440,"ok":0,"first":0,"second":0,"spend":0},{"title":"Other signature","code":6,"ticks":17417381,"stack":3440,"ok":0,"first":0,"second":0,"spend":0},{"title":"Relay asks to spend","code":1,"ticks":11,"stack":0,"ok":0,"first":0,"second":0,"spend":0},{"title":"Replay","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0},{"title":"Record only","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0},{"title":"UI unsupported","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0},{"title":"Refusal withdrawn","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0},{"title":"Expired","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0},{"title":"Too early","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0},{"title":"Repeated counter","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0},{"title":"Counterless pair","code":42241,"ticks":17417371,"stack":3440,"ok":1,"first":1,"second":0,"spend":0},{"title":"Interrupted","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0},{"title":"Context changed","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0},{"title":"Frozen mail","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":1,"second":0,"spend":0},{"title":"Last veto","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0},{"title":"Late expiry","code":42241,"ticks":17417384,"stack":3440,"ok":1,"first":0,"second":0,"spend":0}],$=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v;
+const menu=$("menu"),selector=document.createElement("select"),keys=[0,21,2,22,24,33],labels=["Fresh review","Spend instead","Signed change","Replay","No local check","Last veto"];
+selector.id="selector";selector.setAttribute("aria-label","All 35 synthetic tests");
+cases.forEach((c,j)=>selector.add(new Option((j+1)+" · "+c.title,j)));
+const buttons=keys.map((k,j)=>{let b=document.createElement("button");b.textContent=labels[j];b.onclick=()=>show(k);menu.append(b);return b});
+menu.append(selector);selector.onchange=()=>show(+selector.value);
+const notes=[
+ "The chip reconstructed the approved action, checked the signature and let the first request through. The second OFFER stayed closed.",
+ "Another credential signed the same statement. The public key enrolled inside PECAN could not verify it.",
+ "The signed statement calls for a blink. PECAN constructed a review-only challenge. They differ, so the firmware stopped early.",
+ "The signed operation was different. The chip has only one admitted action.",
+ "The response belongs to a different turn.",
+ "An old response cannot reopen a different refusal.",
+ "The local ledger moved on. The earlier approval is no longer for the expected record.",
+ "The nonce changed. The previous challenge is no longer current.",
+ "The model named in the statement differs from the fixed resident.",
+ "The owner binding differs from the enrolled context.",
+ "The target in the signed request changed from amber to blue.",
+ "The browser port differs from the expected origin.",
+ "The profile accepts only a same-origin ceremony.",
+ "The firmware expects an authentication response.",
+ "The relying-party hash differs from the one computed in ROM.",
+ "The presence bit is set, but user verification is absent.",
+ "The key has not reported user presence.",
+ "This narrow profile rejects backup flags.",
+ "The firmware requires the fixed 37-byte authenticator data format.",
+ "The preloaded verification key differs from the key that signed this response.",
+ "The supplied signature belongs to a different test key.",
+ "The board requests a spend using a review response. The command is refused before signature verification. No operation can enable a lamp grant.",
+ "The signature still checks out. A previous turn consumed this approval, so both requests remain closed.",
+ "An archival check can confirm a past decision without reviving it.",
+ "No independent local confirmation was available. The verifier recognized the signature and the controller kept the gate closed.",
+ "The frozen local context is no longer current.",
+ "The trusted clock has reached the end of the approval window.",
+ "The trusted clock precedes the start of this approval.",
+ "The previous nonzero signature counter did not advance.",
+ "The simulated key reports zero on both counters. A fresh challenge and a separate use record remain necessary.",
+ "A stop during the long calculation remains in force even when the signal returns.",
+ "Currentness dropped for one tick during verification. Restoring it did not revive the old authorization.",
+ "The simulator attempted to write the mailbox while verification ran. The processor used the frozen copy and its original review-only scope.",
+ "Stop arrives at the final review edge. Verification succeeded but no review reached the outside.",
+ "The local clock crosses the deadline on the last review edge. Both requests are held."
+];
+function show(j){
+ selector.value=j;buttons.forEach((b,i)=>b.setAttribute("aria-pressed",keys[i]===j));
+ const r=cases[j],tested=r.ok||r.code===6;
+ put("title",r.title);put("case","Synthetic case "+(j+1)+" / "+cases.length);
+ put("context",tested?"Matched":["","Command","Format","Changed","Wrong RP","Key flags"][r.code]);
+ put("which",tested?"Review-only statement":"Rejected by firmware");
+ put("sig",r.ok?"Verified":tested?"Invalid":"Skipped");
+ put("verifier",tested?"ES256 · on the core":"Earlier check failed");
+ put("permit",r.first?"One review":"Held");
+ put("verdict",r.first?"10 then 00":"00 then 00");put("reason",notes[j]);
+ $("context").className=tested?"green":"warn";$("sig").className=r.ok?"green":tested?"warn":"gold";
+ $("permit").className=r.first?"green":"gold";
+ put("cycles",r.ticks.toLocaleString("en-US"));put("stack",r.stack.toLocaleString("en-US"));
+}
+$("change").onclick=()=>{
+ const lie=$("label").classList.toggle("lie");
+ put("label",lie?"Turn the lamp on":"Allow one review");put("change",lie?"Restore the label":"Change the label");
+ put("notice",lie?"The label changed. No input to PECAN changed. A trusted display must show the actual scope before confirmation.":"The computer and the trusted scope agree. The chip can only release one review.");
+};
+show(location.hash==="#replay"?22:0);
+</script></body></html>

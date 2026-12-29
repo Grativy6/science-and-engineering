@@ -1,0 +1,352 @@
+[
+  {
+    "title": "Fresh review",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 1,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Foreign credential",
+    "code": 6,
+    "ticks": 17417368,
+    "stack": 3440,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Grant substituted",
+    "code": 3,
+    "ticks": 75440,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Wrong operation",
+    "code": 3,
+    "ticks": 75440,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Wrong turn",
+    "code": 3,
+    "ticks": 75440,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Newer refusal",
+    "code": 3,
+    "ticks": 75440,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Changed tip",
+    "code": 3,
+    "ticks": 75440,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "New challenge",
+    "code": 3,
+    "ticks": 75440,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Changed resident",
+    "code": 3,
+    "ticks": 75440,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Different owner",
+    "code": 3,
+    "ticks": 75440,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Different endpoint",
+    "code": 3,
+    "ticks": 75440,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Another origin",
+    "code": 3,
+    "ticks": 76024,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Cross origin",
+    "code": 3,
+    "ticks": 75137,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Wrong ceremony",
+    "code": 3,
+    "ticks": 75137,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Wrong RP",
+    "code": 4,
+    "ticks": 81411,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Touch only",
+    "code": 5,
+    "ticks": 81666,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "No presence",
+    "code": 5,
+    "ticks": 81666,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Backup flag",
+    "code": 5,
+    "ticks": 81666,
+    "stack": 1536,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Short response",
+    "code": 2,
+    "ticks": 39,
+    "stack": 976,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Wrong key binding",
+    "code": 6,
+    "ticks": 17417381,
+    "stack": 3440,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Other signature",
+    "code": 6,
+    "ticks": 17417381,
+    "stack": 3440,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Relay asks to spend",
+    "code": 1,
+    "ticks": 11,
+    "stack": 0,
+    "ok": 0,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Replay",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Record only",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "UI unsupported",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Refusal withdrawn",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Expired",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Too early",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Repeated counter",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Counterless pair",
+    "code": 42241,
+    "ticks": 17417371,
+    "stack": 3440,
+    "ok": 1,
+    "first": 1,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Interrupted",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Context changed",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Frozen mail",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 1,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Last veto",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  },
+  {
+    "title": "Late expiry",
+    "code": 42241,
+    "ticks": 17417384,
+    "stack": 3440,
+    "ok": 1,
+    "first": 0,
+    "second": 0,
+    "spend": 0
+  }
+]
