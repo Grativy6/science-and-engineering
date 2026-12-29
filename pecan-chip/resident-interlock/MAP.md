@@ -2,6 +2,8 @@
 
 ## Human notes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Anyone Else?](../anyone-else/README.md) and its [evidence](../anyone-else/records/MAP.md).
+
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Two Nametags](../two-nametags/README.md) and the [record guide](../two-nametags/records/MAP.md).
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Room for Ember](../room-for-ember/README.md) and its [gate and layout checks](../room-for-ember/records/README.md).
@@ -70,6 +72,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | tile | [One Tile](../tiny-tapeout/One-Tile.html) | [Which circuits fit a SKY130 tile?](../tiny-tapeout/README.md) |
 | room | [Room for Ember](../room-for-ember/Room-for-Ember.html) | [When does the owner’s veto arrive?](../room-for-ember/README.md) |
 | tags | [Two Nametags](../two-nametags/Two-Nametags.html) | [Which physical part has the name?](../two-nametags/README.md) |
+| voices | [Anyone Else?](../anyone-else/Anyone-Else.html) | [Can two sources print a third name?](../anyone-else/reasoning.md) |
 
 ## Unresolved
 

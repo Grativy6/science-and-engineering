@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anyone Else? · PECAN</title>
+<style>
+:root{--ink:#24263a;--sub:#575864;--line:#dcd5ca;--sea:#00665e;--rust:#9b3d2a;--night:#1c253a;--paper:#fffef8;--gold:#ffbb60;--blue:#8ecbff;--teal:#87f1cd;--rose:#ff928c}
+*{box-sizing:border-box}body{background:#f8f3e8;color:var(--ink);font:16px/1.44 system-ui,"Segoe UI",sans-serif;margin:0}
+main{width:min(1080px,94%);margin:auto;padding:19px 0 28px}nav,footer,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+nav,footer{font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}footer{border:0;margin-top:18px}.row{justify-content:flex-start;gap:7px}
+header{margin:18px 0 9px}h1,h2,p,h3{margin:0}h1{font-size:clamp(44px,6vw,68px);font-weight:710;line-height:1.08;letter-spacing:-.062em}h2{font-size:clamp(21px,2.6vw,27px);line-height:1.2;letter-spacing:-.038em}
+h3{font-size:17px;letter-spacing:-.025em}p{margin:7px 0;color:var(--sub)}a{color:var(--sea);text-underline-offset:3px}.intro{font-size:17px;max-width:93ch;margin:9px 0 17px}
+code,.mono,small{font:600 13px/1.44 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}small{font-size:12px;text-transform:uppercase;letter-spacing:.065em}nav small{color:var(--rust)}
+button,input{font:inherit}button{color:var(--ink);background:var(--paper);font-size:14px;cursor:pointer;min-height:36px;font-weight:635;border-radius:8px;border:1px solid #a9aaa9;padding:7px 11px}button:hover{border-color:var(--rust)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}button:focus-visible,input:focus-visible{outline:3px solid #e78d29;outline-offset:3px}
+[hidden]{display:none!important}.paper,.deep{padding:17px 20px;border-radius:16px;margin:14px 0;border:1px solid var(--line);background:var(--paper)}
+.deep{background:var(--night);border:0;color:#fff;padding:20px 23px}.deep p,.deep small{color:#c3cddf}
+.deep button{background:#283851;color:#d8f0f2;border-color:#657794}
+#casts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.voice{--tone:var(--gold);border:1px solid #495977;border-radius:12px;background:#28354f;padding:12px 15px;display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:13px}
+#right{--tone:var(--blue)}.voice svg{width:100%;color:var(--tone)}.voice .source{font-size:19px;font-weight:675;letter-spacing:-.03em}
+.voice .part{color:var(--tone);font-size:14px;margin-top:2px}.voice.muted{--tone:#99a7bc!important;background:#202d44}.voice.muted svg{opacity:.47}
+#path{display:block;width:100%;height:36px}#path .quiet{stroke:#4d6076;stroke-dasharray:5 7}
+#reply{text-align:center;color:var(--teal);font-weight:700;font-size:clamp(18px,2.5vw,27px);letter-spacing:-.02em;line-height:1.15;margin:1px 0 16px}
+.hex{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px}
+.hex span{border-radius:4px;background:#354664;text-align:center;color:#f2f5ff;font:620 clamp(15px,2vw,21px)/1.85 ui-monospace,Consolas,monospace;position:relative}
+.hex span:nth-child(4n){margin-right:4px}.hex .abs{color:#8598b4;background:#23324e}.hex span.hit{color:#fff;background:#a44847}
+.hex span.pick{box-shadow:inset 0 0 0 2px var(--teal)}
+.lanes{display:grid;grid-template-columns:92px minmax(0,1fr);gap:7px;align-items:center;font-weight:600}
+.lanes .title{font-size:13px;color:#e0e7f4}#rx span{color:var(--teal);background:#133f45}
+#lx span:not(.abs):not(.hit){color:var(--gold)}#ry span:not(.abs):not(.hit){color:var(--blue)}
+#rx span.hit{background:#893f4a;color:white}
+#trail{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin-top:2px}#trail i{height:7px;background:#415372;border-radius:4px}#trail i.warn{background:var(--rose)}#trail i.ok{background:#5ea695}
+#digits{margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#digit{font-size:14px;color:var(--teal)}#hint{font-size:13px;margin:3px 0 0}
+input[type=range]{min-width:0;flex:1;accent-color:var(--sea);cursor:pointer;width:100%;margin:0}.deep input{accent-color:var(--teal)}
+#status{margin:13px 0;font-size:15px;font-weight:650;color:var(--sea)}#status.warn{color:var(--rust)}
+#logic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.box{background:#e3f2ea;color:#0b5b50;padding:11px 13px;border-radius:10px}
+.box.bad{background:#f8e2d5;color:#973622}.box.plain{background:#ecebf2;color:#464967}
+.box strong{display:block;font-size:17px;margin-top:3px;line-height:1.22}.box small{font-size:11px}
+#explain{margin:11px 0 0;font-size:15px}
+#relayBox{padding:14px 17px;margin:14px 0}.control{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:9px 0}
+#strip{display:grid;grid-template-columns:repeat(32,1fr);gap:2px}#strip i{height:8px;border-radius:3px}#strip i:nth-child(16){margin-right:3px}.half{display:flex;min-height:9px;border-radius:5px;overflow:hidden}.half span:first-child{background:#daa245}.half span:last-child{background:#528bc9;flex:1}
+#lights{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;margin:15px 0}
+#lights button{border-radius:8px;color:#b5c5db;background:#273651;border-color:#445670;padding:3px 0;min-height:38px;font:600 13px/1.4 ui-monospace,Consolas,monospace}
+#lights .lit{background:#ffcb80;color:#442c22;border-color:#ffdc98}
+#lights button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--night);outline:2px solid #ff9592;outline-offset:-1px}
+#lights button:focus-visible{outline:2px dashed white;outline-offset:1px}
+#tags{font-size:17px;letter-spacing:.025em;color:var(--teal);overflow-wrap:anywhere}
+#proof{margin-top:13px}#proof p{font-size:15px}.note{border-left:4px solid #b76a3a;color:var(--sub);font-size:14px;padding:5px 12px}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}summary{cursor:pointer;font-weight:650}details p{font-size:14px}#swapreason{margin-top:13px}
+@media(max-width:850px){.voice{grid-template-columns:45px minmax(0,1fr);gap:9px}.voice .source{font-size:17px}.deep{padding:16px}.lanes{grid-template-columns:70px minmax(0,1fr)}.hex{gap:2px}.hex span:nth-child(4n){margin-right:1px}.box{padding:10px}#lights{gap:4px}}
+@media(max-width:710px){.hex{grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}.hex span{line-height:1.66;font-size:14px}.voice{display:block;padding:10px}.voice svg{width:38px}.voice .source{font-size:16px}.voice .part{font-size:13px}.voice small{font-size:10px}#casts{gap:9px}#path{height:25px}#trail{grid-template-columns:repeat(16,minmax(0,1fr))}.paper,.deep{padding:14px 12px}#logic{grid-template-columns:1fr;gap:5px}.box{display:flex;gap:5px 12px;justify-content:space-between;align-items:center;flex-wrap:wrap}.box strong{font-size:15px;margin:0}.intro{font-size:15px}button{font-size:13px;padding:6px 9px}#lights{grid-template-columns:repeat(8,minmax(0,1fr))}#lights button{font-size:12px;min-height:29px}#tags{font-size:14px}.lanes{grid-template-columns:49px minmax(0,1fr);gap:5px}.lanes .title{font-size:11px}#digits input{flex-basis:100%}#reply{margin-bottom:11px}#digit{font-size:13px}nav,footer{font-size:13px}nav small{font-size:10px}}
+#capacity{overflow-wrap:anywhere}#example{word-break:normal} .voice svg{display:block}
+</style></head>
+<body><main>
+<nav><a href="../resident-interlock/Bench.html">← Resident bench</a><small>PECAN · 35</small><a href="../two-nametags/Two-Nametags.html">Two Nametags</a></nav>
+<header class="line"><h1>Anyone Else?</h1><div class="row" id="tabs"><button>Two voices</button><button>Half each</button><button>Fold the name</button><button>Trade two lights</button></div></header>
+<section id="desk">
+<p id="intro" class="intro"></p>
+<div id="presets" class="row"></div>
+<div id="foldPanel" class="paper" hidden><div class="line"><h3>Eight digits at a time</h3><span class="mono" id="turns"></span></div>
+<div class="row" id="patterns" style="margin-top:10px"><button>Maple alone</button><button>One change</button><button>Two changes</button><button>Three changes</button></div>
+<div class="control"><label for="foldpos">Try one cut</label><input id="foldpos" type="range" min="1" max="31" value="16"><span class="mono" id="foldmark"></span></div><div id="strip"></div></div>
+<div class="paper" id="relayBox" hidden>
+<div class="line"><h3>Hand the rest of the name to the other speaker</h3><span class="mono" id="split"></span></div>
+<div class="control"><span>Left</span><input type="range" id="divide" min="0" max="32" value="16" aria-label="Digits supplied by left speaker"><span>Right</span></div>
+<div class="half"><span></span><span></span></div>
+</div>
+<div class="deep">
+<div id="casts"><div id="left" class="voice"></div><div id="right" class="voice"></div></div>
+<svg id="path" viewBox="0 0 900 36" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="2.5"><path d="M221 0V7Q221 16 233 16H450" stroke="#ffbb60"/><path d="M679 0V7Q679 16 667 16H450" stroke="#8ecbff"/><path d="M450 16V34" stroke="#87f1cd"/></g><circle cx="450" cy="16" r="5.5" fill="#87f1cd"/></svg>
+<div id="reply" aria-live="polite"></div>
+<div class="lanes"><div class="title">Left</div><div id="lx" class="hex"></div><div class="title">Right</div><div id="ry" class="hex"></div><div class="title">Heard</div><div id="rx" class="hex"></div><div class="title">Dispute</div><div id="trail"></div></div>
+<div id="digits"><span class="mono" id="digit"></span><input id="look" type="range" min="0" max="31" value="0" aria-label="Inspect one digit"><span id="binary" class="mono"></span></div>
+<p id="hint">Each digit holds four bits. A zero wins in each position. Dots mean silence. Coral marks a disagreement.</p>
+</div>
+<div class="paper"><div class="line"><h2 id="verdict"></h2><span class="mono" id="tally"></span></div><div id="status"></div><div id="logic"></div><p id="explain"></p>
+<details><summary>What can each observer actually see?</summary>
+<p>You see both isolated sources here. The desk gets only the combined stream. The factory rule can check that stream by itself if all chips have new names. A listener at each socket can also hear that stream and compare its own contribution. The last light comes on if any listener has an objection.</p>
+<p>In the stricter version a listener remembers a change between silence and speech, too. Both versions assume a live, trusted listener for the whole frame. Neither counts bodies that say the same name. The readout does not control the real grant path.</p></details></div></section><section id="play" hidden>
+<p class="intro">Pick one gold light and one dark space. Trade them. The number of lights stays the same. What evidence can still tell that something moved?</p>
+<div class="row" id="flips"><button>Original</button><button>Old mistake</button><button>Try another pair</button><button>Four-bit limit</button></div>
+<div class="deep"><div class="line"><small>128 positions · high bit first</small><span id="positions" class="mono"></span></div>
+<div id="lights"></div><div class="mono" id="tags"></div><p>Outlined cells changed. Choose any gold or dark position to replace the selection on that side.</p></div>
+<div class="paper"><div class="line"><h2 id="swaptitle"></h2><span id="check" class="mono"></span></div><p id="swapreason"></p>
+<details id="proof"><summary>Why does the position check work?</summary><p>Write each lit position as a seven-bit address, from 0 to 127. In a new name every address column must have an even number of ones. Trade a lit position for a dark one and at least one column must change parity. Otherwise the two addresses would be identical.</p>
+<p>Two exchanges can cancel. Try the last four lights. The addresses 0, 1, 2 and 3 together have even parity in every column. This check can catch a single exchange and still miss two.</p></details></div>
+<div class="paper"><h2>There’s still room for three quintillion</h2><p>The factory can issue <strong id="capacity"></strong> names with both rules. That gives up some choices inside the same 128-bit field. Here is the name at index 3,000,000,000,000,000,000 in numerical order, starting at zero.</p><code id="example"></code></div>
+</section>
+<div class="note">An isolated digital simulation. Each source is the original One Mask logic. The separate reader combines copies of its outputs. Two physical chips with identical names remain indistinguishable. No hardware was connected.</div>
+<footer><a href="README.md">The experiment</a><a href="reasoning.md">The argument</a><a href="Anyone-Else-Source.zip">Source kit</a><a href="records/README.md">Evidence</a></footer>
+</main>
+<script>
+"use strict";
+const kit=__DATA__,$=x=>document.getElementById(x),raw=kit.tags.map(x=>x.toUpperCase()),hist=kit.history;
+const cap=x=>x.toUpperCase(),lit=(x,i)=>!!(BigInt("0x"+x)&(1n<<BigInt(i))),active=(mask,i)=>!!((parseInt(mask,16)>>>i)&1);
+const binary=x=>x==='·'?'quiet':parseInt(x,16).toString(2).padStart(4,'0');
+let tab=0,key='blue',q=hist.blue;
+const names=['Amber','Blue','Clover','Fern','Iris','Rowan','Exchange','Fern','Maple','Ash','Birch'];
+const modes=[['blue','Blue alone'],['pair','Add Amber'],['fresh','New names'],['d','Fern alone'],['final','Last digit'],['copy','Twins'],['none','Empty desk']];
+const lines={
+ blue:['One voice. Remember the first digit.','Blue begins with 4. Now add Amber without changing anything about Blue.','The original names were assigned before the new factory rule. Blue alone is a proper original example. The listener hears exactly what Blue said.'],
+ pair:['Two voices. The same 32 digits.','The original reader still hears Blue. Only the first bit changed at a socket.','Amber says C (1100) while Blue says 4 (0100). The desk hears 4. Amber’s listener remembers that its first bit disappeared. It can answer the final question even after 31 more digits agree.'],
+ fresh:['Two good names make a bad one.','The desk catches the duet from the word alone.','Clover and Fern are new examples. Each has 64 ones. Their combined reading has only 62. This catches distinct simultaneous names even if nobody can hear the shared result until the end.'],
+ final:['The very last digit matters.','After 31 digits neither listener had objected.','The last digits are 6 and 9. Together they give 0. Checking the remembered disagreement one edge early would miss the entire dispute. The fixture samples the last digit at the same edge that ends startup.'],
+ d:['Fern prints a whole name.','Keep this one in mind when you try Twins or Half each.','This name has 64 ones. Each address column has even parity. Look at the first and last digits.'],
+ copy:['One name. Two chips.','Both listeners hear the exact name they sent.','These distinct simulated chips were deliberately given identical rows. The whole frame looks the same as Fern alone. A count of physical devices needs some other evidence, such as separately observed occupied ports.'],
+ none:['Nobody answered.','The neutral reading is all ones. That name is reserved.','Neither listener objects. The separate presence check is what rules out silence.']
+};
+function chip(id,mask,serial){
+ const e=$(id),n=Array.from({length:32},(_,k)=>+active(mask,k)).reduce((a,b)=>a+b,0);
+ const pins=Array.from({length:5},(_,i)=>'<path d="M'+(18+i*9)+' 5v8m0 44v8M4 '+(17+i*9)+'h9m44 0h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>').join("");
+ e.classList.toggle('muted',!n);
+ e.innerHTML='<svg viewBox="0 0 70 70" aria-hidden="true">'+pins+'<rect x="11" y="11" width="48" height="48" rx="8" fill="#18243a" stroke="currentColor" stroke-width="2"/><path d="M35 50C17 47 26 33 27 30Q30 36 32 33Q38 29 34 18Q44 25 44 34L47 30Q54 46 35 50Z" fill="currentColor"/><path d="M35 50Q27 46 35 36Q44 44 35 50" fill="#1d293f"/></svg><div><small>Ember E1 · '+id+'</small><div class="source">'+names[serial]+'</div><div class="part">'+(!n?'Silent':n===32?'All 32 digits':n+' of 32 digits')+'</div></div>';
+}
+function inspect(n){
+ $('look').value=n;
+ for(const id of ['lx','ry','rx'])Array.from($(id).children).forEach((el,i)=>el.classList.toggle('pick',n===i));
+ $('digit').textContent='Digit '+(n+1)+' of 32';
+ $('binary').textContent=binary($('lx').children[n].textContent)+' AND '+binary($('ry').children[n].textContent)+' → '+binary(q.word[n]);
+}
+function setKey(k){
+ key=k;q=hist[k];const s=q.flag,relay=tab===1;
+ for(const b of $('presets').children)b.setAttribute('aria-pressed',b.dataset.key===k);
+ chip('left',q.lm,q.l);chip('right',q.rm,q.r);
+ $('path').querySelectorAll('path').forEach((el,i)=>el.classList.toggle('quiet',!(i===0?+parseInt(q.lm,16):i===1?+parseInt(q.rm,16):parseInt(q.lm,16)||parseInt(q.rm,16))));
+ const match=raw.indexOf(cap(q.word)),who=match<0?'No listed name':names[match];
+ $('reply').textContent=k==='none'?'Reader hears silence':'Reader hears '+who;
+ for(const id of ['lx','ry','rx']){
+  const row=$(id);row.innerHTML='';
+  const word=id==='lx'?raw[q.l]:id==='ry'?raw[q.r]:cap(q.word),mask=id==='lx'?q.lm:id==='ry'?q.rm:'ffffffff';
+  for(let i=0;i<32;i++){
+    const e=document.createElement('span');e.textContent=active(mask,i)?word[i]:'·';
+    e.className=!active(mask,i)?'abs':q.lost.includes(i)?'hit':'';
+    e.onclick=()=>inspect(i);row.append(e)
+  }
+ }
+ $('trail').innerHTML=Array.from({length:32},(_,i)=>'<i class="'+(q.lost.includes(i)?'warn':active(q.lm,i)||active(q.rm,i)?'ok':'')+'"></i>').join('');
+ let content=lines[k];
+ if(tab===2){
+    const j=+k.slice(4),parts=[...Array(32).keys()].map(i=>active(q.lm,i));
+    const moves=parts.reduce((n,x,i)=>n+Number(i>0&&x!==parts[i-1]),0);
+    $('turns').textContent=moves+' change'+(moves===1?'':'s');
+    $('strip').innerHTML=parts.map(x=>'<i style="background:'+(x?'#d59035':'#508db7')+'"></i>').join('');
+    $('foldmark').textContent=j<31?(j+1)+' + '+(31-j):'';
+    $('foldpos').value=j<31?j+1:16;
+    Array.from($('patterns').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===0?j===31:i===1?j<31:j===i+30));
+    const num=q.number?BigInt(q.number).toLocaleString('en-US'):'';
+    content=j===31?['Maple has number 3 quintillion.','The second half is the first half with every bit reversed in value.','Read across the center. The first digit 5 pairs with A, and the second digit 3 pairs with C. The positions here are the same on both halves.']:
+    moves===3?['The next number answered. Neither chip owns it.','The decoder reads '+num+'.','Maple and Ash alternate in four groups of eight. The second half repeats exactly the same selection as the first. All name checks pass. Only the port observers notice the handoffs.']:
+    ['The folded rule says '+(num?'this was '+who+'.':'hold.'),num?'The decoder reads '+num+'.':'At least one digit disagrees with its opposite half.',
+     'With at most two changes between two speakers, one of them covers a full half of the circle of digits. A matching opposite determines every other digit. A third valid name cannot appear. The rule still permits 9,223,372,036,854,775,808 assignments.'];
+    if(!q.number)$('reply').textContent='Reader finds no folded name';
+ }
+ if(relay){
+    const n=+$('divide').value;
+    $('split').textContent=n+' + '+(32-n)+' digits';$('relayBox').querySelector('.half span').style.width=n*100/32+'%';
+    const other=match===3;
+    content=[other?'Fern never spoke.':'The reader hears '+who+'.',n===0||n===32?'A single chip supplied this whole frame.':'Neither speaker lost a single bit. Both changed their participation.',
+    (other?'At this cut, Iris and Rowan make Fern’s whole name. ':'')+'Every handoff after digits 3 through 31 makes Fern. Both shorter cuts make Rowan. The listeners have to notice who stayed for the entire frame. Their disagreement light alone stays dark.'];
+ }
+ $('verdict').textContent=content[0];$('status').textContent=content[1];$('explain').textContent=content[2];
+ $('status').className=s[3]==='1'||s[4]==='1'||k==='copy'?'warn':'';
+ $('tally').textContent=[...q.word].reduce((z,v)=>z+binary(v).split('1').length-1,0)+' ones / 128';
+ let fresh=k!=='blue'&&k!=='pair';
+ $('logic').innerHTML=[['Factory rule',!fresh?'Earlier name':(tab===2?q.number:s[2]==='1')?'Fits':'Outside set',!fresh?'plain':(tab===2?q.number:s[2]==='1')?'':'bad'],
+ ['Any bit lost?',s[3]==='1'?'Yes':'No',s[3]==='1'?'bad':''],['Full-frame check',s[6]==='1'?'One distinct name':k==='none'?'Empty':'Hold',s[6]==='1'?'':'bad']].map(([title,result,c])=>'<div class="box '+c+'"><small>'+title+'</small><strong>'+result+'</strong></div>').join('');
+ inspect(q.lost[0]??(relay?Math.min(31,+$('divide').value):0));
+}
+for(const [k,label] of modes){
+ const b=document.createElement('button');b.textContent=label;b.dataset.key=k;b.onclick=()=>setKey(k);$('presets').append(b)
+}
+$('look').oninput=e=>inspect(+e.target.value);$('divide').oninput=e=>setKey('move'+e.target.value);
+let pickOne=126,pickZero=127,style=1;
+function change(mode){
+ style=mode;
+ if(mode===1){pickOne=126;pickZero=127}
+ if(mode===2){
+  const next=(i,v)=>{do{i=(i+37)%128}while(lit(raw[3],i)!==v);return i};
+  pickOne=next(pickOne,true);pickZero=next(pickZero,false)
+ }
+ if(mode===4)style=4;
+ repaint();
+}
+function repaint(){
+ const original=raw[3],pair=[pickOne,pickZero].sort((a,b)=>a-b),chosen=style===0?[]:style===3?[0,1,2,3]:pair;
+ let u=BigInt('0x'+original);
+ for(const x of chosen)u^=1n<<BigInt(x);
+ const word=u.toString(16).toUpperCase().padStart(32,'0');
+ let weight=0,syndrome=0;
+ for(let i=0;i<128;i++){
+   const on=lit(word,i),b=$('lights').children[127-i];
+   if(on){weight++;syndrome^=i}
+   b.className=on?'lit':'';b.setAttribute('aria-pressed',chosen.includes(i));b.title='Position '+i+' · '+(on?'lit':'dark');
+   b.setAttribute('aria-label',b.title);
+ }
+ for(const [i,b] of Array.from($('flips').children).entries())b.setAttribute('aria-pressed',i===style);
+ $('positions').textContent=chosen.length?'Changed '+chosen.join(' · '):'Fern · unaltered';
+ $('tags').textContent=word.match(/.{4}/g).join(' ');
+ $('check').textContent=weight+' lights · address check '+syndrome.toString(2).padStart(7,'0');
+ if(chosen.length===2){
+   const [a,b]=pair,k=a*(255-a)/2+b-a-1;
+   if(kit.flags[k]!=='1'||!syndrome||weight!==64)throw Error('fixture disagrees');
+ }
+ $('swaptitle').textContent=style===0?'Both checks pass.':style===3?'Both checks pass again. This is Iris.':'The count stayed right. The positions gave it away.';
+ $('swapreason').textContent=style===0?'Fern has 64 ones. Its address columns are all even. Try trading the two positions that fooled the old gate.':
+ style===3?'The last digit changed from 6 to 9. Two lights went out and two came on. Even the extra check accepts this other name. The reader still needs independent evidence of which name was intended.':
+ 'The two addresses differ in '+(syndrome.toString(2).split('1').length-1)+' address column'+((syndrome&(syndrome-1))?'s':'')+'. The original zero count accepts the change. The new rule rejected all 4,096 single trades of a light for a gap on this example.';
+}
+for(let i=127;i>=0;i--){
+ const b=document.createElement('button');b.textContent=i;
+ b.onclick=()=>{if(lit(raw[3],i))pickOne=i;else pickZero=i;change(4)};
+ $('lights').append(b);
+}
+$('capacity').textContent=BigInt(kit.capacity).toLocaleString('en-US');
+$('example').textContent=kit.example.toUpperCase().match(/.{4}/g).join(' ');
+Array.from($('flips').children).forEach((b,i)=>b.onclick=()=>change(i));
+function choose(i){
+ tab=i;
+ Array.from($('tabs').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ $('play').hidden=i!==3;$('desk').hidden=i===3;$('presets').hidden=i!==0;$('relayBox').hidden=i!==1;$('foldPanel').hidden=i!==2;
+ if(i===3){change(1);return}
+ if(i===2){$('intro').textContent='Give the first half an even number of lights. In the second half turn every light off and every dark spot on. Now try to speak a third name in pieces.';setKey('fold31');return}
+ $('intro').textContent=i?'Two chips can take turns speaking. Choose when Iris stops and Rowan begins. Can the reader hear a name that belongs to neither of them?':
+ 'Can two chips answer together and sound exactly like one? Start with Blue alone. Remember the number the reader hears, then invite Amber.';
+ setKey(i?'move'+$('divide').value:'blue')
+}
+Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>choose(i));
+Array.from($('patterns').children).forEach((b,i)=>b.onclick=()=>setKey('fold'+[31,15,32,33][i]));
+$('foldpos').oninput=()=>setKey('fold'+(+$('foldpos').value-1));
+choose(location.hash==='#relay'?1:location.hash==='#fold'?2:location.hash==='#lights'?3:0);
+</script></body></html>

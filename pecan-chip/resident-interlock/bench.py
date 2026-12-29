@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","Anyone Else?","../anyone-else/Anyone-Else.html","Can two chips say the name of a third? Follow the last light."),
  ("Approval","Two Nametags","../two-nametags/Two-Nametags.html","Trade two 128-bit labels and see where the name lives."),
  ("Approval","Room for Ember","../room-for-ember/Room-for-Ember.html","Fit a fixed resident on one tile and withdraw approval on the last edge."),
  ("Approval","One Tile","../tiny-tapeout/One-Tile.html","What fits on one tile? Inspect the cells and follow one wrong bit."),

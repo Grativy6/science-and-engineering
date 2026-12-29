@@ -1,0 +1,6 @@
+0 {'first': 1, 'second': 1, 'other': 0, 'reject': 0}
+1 {'first': 0, 'second': 0, 'other': 0, 'reject': 62}
+2 {'first': 210, 'second': 210, 'other': 0, 'reject': 510}
+3 {'first': 0, 'second': 0, 'other': 450, 'reject': 8540}
+PASS source 36 new assignments handed over 9980454cce3ed604562c5d37999c173058b2f3821c94a88a5e0e10b1eb016209
+PASS gates 36 new assignments handed over 9980454cce3ed604562c5d37999c173058b2f3821c94a88a5e0e10b1eb016209

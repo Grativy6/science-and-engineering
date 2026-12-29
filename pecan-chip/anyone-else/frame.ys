@@ -1,0 +1,9 @@
+read_verilog -formal -sv reader.sv check_frame.sv
+prep -flatten -top check_frame
+async2sync
+opt_clean
+sat -seq 34 -prove bad 0 -verify -timeout 40
+sat -seq 34 -set-at 34 real_one 1 -show real_one -timeout 15
+sat -seq 34 -set-at 34 relay 1 -show relay -timeout 15
+sat -seq 34 -set-at 33 last_conflict 1 -show last_conflict -timeout 15
+sat -seq 34 -set-at 34 empty 1 -show empty -timeout 15

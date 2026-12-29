@@ -1,0 +1,2 @@
+SAT proof finished - no model found: SUCCESS!
+SAT solving finished - model found:

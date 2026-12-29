@@ -1,0 +1,2 @@
+rtl PASS 128 single, 8128 double, 4096 balanced, four-bit change accepted
+gates PASS 128 single, 8128 double, 4096 balanced, four-bit change accepted

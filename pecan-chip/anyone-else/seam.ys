@@ -1,0 +1,4 @@
+read_verilog -formal -sv seam.sv
+prep -top seam
+sat -verify -prove bad 0 -timeout 45
+sat -set third 1 -show-ports -timeout 20

@@ -164,6 +164,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Run records](../two-nametags/records/README.md). Two fixed layouts and a common reader each passed two placement trials. Identical masks share their fixed name. A factory ID on an attached part travels with that part.
 
+## Anyone Else?
+
+[Reader results](../anyone-else/records/README.md). A two-speaker relay can yield a third name. The opposite-halves rule prevents that through two handoffs. A symbolic check finds a three-handoff counterexample.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

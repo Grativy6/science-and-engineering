@@ -1,0 +1,5 @@
+PASS 80 complete frames
+PASS 36 complete frames
+PASS 128 single, 8128 double, 4096 balanced, four-bit change accepted
+PASS frame.ys 4 witnesses
+PASS seam.ys 1 witnesses
