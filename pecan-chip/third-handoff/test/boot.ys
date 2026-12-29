@@ -1,0 +1,9 @@
+read_verilog -formal -sv instrumented.sv test/boot_proof.sv
+prep -flatten -top boot_check
+async2sync
+techmap
+opt -full
+dffunmap
+aigmap
+opt_clean
+write_aiger -zinit -symbols boot.aig

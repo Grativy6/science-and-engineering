@@ -6,6 +6,8 @@
 
 ## Routes
 
+29 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Third Handoff](third-handoff/README.md) and its [checks](third-handoff/records/README.md).
+
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Anyone Else?](anyone-else/README.md) and [the reader checks](anyone-else/records/README.md).
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Two Nametags](two-nametags/README.md) with [six routes and two receipt batches](two-nametags/records/README.md).

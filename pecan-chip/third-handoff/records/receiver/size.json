@@ -1,0 +1,34 @@
+{
+  "top": "third_reader",
+  "area": 3588.4416,
+  "ff": 71,
+  "cells": 330,
+  "ports": {
+    "input": 7,
+    "output": 65
+  },
+  "counts": {
+    "sky130_fd_sc_hd__mux2_1": 60,
+    "sky130_fd_sc_hd__nor2b_1": 3,
+    "sky130_fd_sc_hd__and2_0": 65,
+    "sky130_fd_sc_hd__nor2_1": 8,
+    "sky130_fd_sc_hd__nor3_1": 3,
+    "sky130_fd_sc_hd__o21bai_1": 2,
+    "sky130_fd_sc_hd__a21oi_1": 9,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 71,
+    "sky130_fd_sc_hd__xor2_1": 27,
+    "sky130_fd_sc_hd__a22o_1": 1,
+    "sky130_fd_sc_hd__xnor3_1": 1,
+    "sky130_fd_sc_hd__a22oi_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 2,
+    "sky130_fd_sc_hd__or4_1": 1,
+    "sky130_fd_sc_hd__mux2i_1": 4,
+    "sky130_fd_sc_hd__dfxtp_1": 71
+  },
+  "mapped": "46221f00444d61c034ab5296f259507a9f5b24960975c90aeffc3f78a917f648",
+  "sources": {
+    "fold_byte.sv": "900d68a24c505f569d107acad2150684a3f5dc0f50900f2c08160d7ee54ad0fc",
+    "receiver.sv": "5bef840ed1c8b24637dd89b5e05348d0163a0f5406cb821ddf7a46a9f7be4d32"
+  }
+}

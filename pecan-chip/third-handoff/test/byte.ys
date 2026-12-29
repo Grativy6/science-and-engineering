@@ -1,0 +1,4 @@
+read_verilog -formal -sv fold_byte.sv test/byte.sv
+prep -flatten -top check_byte
+opt_clean
+sat -verify -prove bad 0 -show-ports -timeout 45

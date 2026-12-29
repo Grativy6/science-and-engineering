@@ -1,0 +1,8 @@
+read_verilog -formal -sv fold_byte.sv receiver.sv test/receiver.sv
+prep -flatten -top rx_check
+techmap
+opt -full
+dffunmap
+aigmap
+opt_clean
+write_aiger -zinit -symbols check.aig
