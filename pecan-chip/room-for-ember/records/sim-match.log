@@ -1,0 +1,3 @@
+1785 cases Counter({'ticks': 74926, 'full': 10096})
+two/project.sv 74926 cycles 10096 full-byte checks 514efb42127e75b50580
+two/final.v 74926 cycles 10096 full-byte checks 514efb42127e75b50580

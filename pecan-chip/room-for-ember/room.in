@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room for Ember · PECAN</title>
+<style>
+:root{--bg:#f7f3e9;--ink:#192e33;--muted:#546367;--card:#fffdf6;--line:#cbd3cc;--deep:#0d3038;--aqua:#84e0ce;--amber:#ffb65f;--fire:#ad4927;--teal:#086558}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.44 system-ui,"Segoe UI",sans-serif}
+main{max-width:1128px;margin:auto;width:94%;padding:19px 0 36px}a{color:var(--teal);text-underline-offset:3px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(38px,5.5vw,63px);line-height:1.1;font-weight:700;letter-spacing:-.06em}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.03em}p{color:var(--muted);margin:8px 0}
+button,select{cursor:pointer;font:620 14px/1.25 system-ui;max-width:100%;border:1px solid #9eafa7;border-radius:9px;color:var(--ink);background:var(--card);padding:9px 12px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}button:hover,select:hover{border-color:var(--fire)}
+:focus-visible{outline:3px solid #df8529;outline-offset:2px}input[type=range]{accent-color:var(--teal);width:100%;margin:0;cursor:pointer;min-width:0}
+nav,footer,.line,.row{display:flex;gap:8px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.row{justify-content:flex-start;gap:7px}nav,footer{font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}footer{border:0;padding-top:14px}.line.top{margin:19px 0 9px}
+small,.mono,.tag{font:600 12px/1.45 ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.04em}small{text-transform:uppercase;color:var(--muted)}
+.tag{color:var(--fire);font-size:13px}.intro{font-size:17px;margin:10px 0 18px;max-width:89ch}
+[hidden]{display:none!important}.panel{background:var(--deep);color:white;border-radius:18px;padding:22px}
+.panel small,.panel p{color:#c1dbdc}.panel a{color:var(--amber)}.panel button{background:#1c4650;color:#e0eeee;border-color:#528089;padding:7px 10px;font-size:13px}.panel button[aria-pressed=true]{background:#315d66;border-color:var(--aqua)}.panel input{accent-color:var(--aqua)}
+#outcome{display:grid;grid-template-columns:172px minmax(0,1.6fr) minmax(235px,1fr);gap:22px;align-items:center;padding:14px 24px;background:radial-gradient(circle at 11% 40%,#1d4447,#0d3038 42%)}
+#bulb{width:100%;display:block}#glass{fill:#173a3d;stroke:#65888b}#halo{opacity:0}#coil{stroke:#70908e}
+#outcome[data-on=yes] #halo{opacity:1}#outcome[data-on=yes] #glass{fill:#e4803c;stroke:#ffc471}#outcome[data-on=yes] #coil{stroke:#fff2b7}
+#headline{font-size:clamp(25px,3vw,35px);letter-spacing:-.04em;margin:8px 0 7px}#explain{font-size:15px;max-width:55ch}
+#readouts{display:grid;grid-template-columns:1fr 1fr;gap:9px}#readouts div{padding:10px 12px;border-radius:10px;background:#204852;border:1px solid #32565e}#readouts b{display:block;color:var(--aqua);font-size:17px;margin-top:3px;white-space:nowrap}#readouts .mute{color:#c9d1d2}#readouts #drive{color:var(--amber)}
+.paper{margin:15px 0;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card)}
+.paper p{font-size:14px}#cuts{margin:14px 0 16px;gap:6px}#cuts button{font-size:13px;padding:8px 10px}
+#cuts button[aria-pressed=true]:not(:first-child){background:#a53d25;border-color:#a53d25}
+.chart{display:grid;grid-template-columns:102px minmax(0,1fr);align-items:center;gap:4px 9px;padding-right:1px;font-size:13px}
+.track,#ticks{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;position:relative}
+.track i{height:19px;border-radius:3px;background:#e9edea;cursor:pointer}
+.track .yes{background:#258a79}.track .light{background:#ffa93b}.track .deny{background:#be4327}.track .applied{background:#7561a5}.track .waiting{background:#c3d6d1}
+.track .edge{box-shadow:inset 0 0 0 1.5px var(--fire)}#ticks{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#ticks span{grid-row:1;text-align:center;white-space:nowrap;overflow:visible;position:relative;left:50%;transform:translateX(-50%)}
+#stop{color:var(--fire);font-size:15px}#window{padding:10px 12px;background:#f6ecdb;border-radius:8px;margin-top:14px;font-size:14px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:14px}
+#options div{min-width:0}select{width:100%;display:block;margin:7px 0 0}
+#details{font-size:13px;overflow-wrap:anywhere}details{border-top:1px solid var(--line);margin-top:14px;padding:12px 0 0}summary{cursor:pointer;font-weight:650}
+#under{display:grid;grid-template-columns:minmax(0,2fr) minmax(235px,1fr);gap:18px;margin-top:16px}
+#layout{width:100%;height:clamp(310px,44vw,513px);touch-action:none;background:#071f29;border-radius:11px;cursor:crosshair;display:block}
+#layers i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--color);vertical-align:-1px}
+#layers [aria-pressed=false] i{opacity:.2}#viewTools{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin-top:12px}
+#inspect{color:var(--aqua);padding:7px 0;overflow-wrap:anywhere;min-height:34px}
+#util{font-size:46px;color:var(--aqua);font-weight:700;letter-spacing:-.045em}#budget{height:12px;border-radius:10px;background:#355961;position:relative;margin-bottom:8px}
+#budget b{display:block;height:100%;background:var(--aqua);border-radius:10px}#budget i{position:absolute;left:60%;border-left:3px solid var(--amber);top:-3px;height:18px}
+dl{display:grid;grid-template-columns:auto 1fr;font-size:14px;gap:7px;border-top:1px solid #406269;padding-top:13px}dt{color:#c1dbdc}dd{text-align:right;margin:0;font-weight:600;font-variant-numeric:tabular-nums}#layoutLinks{font-size:14px}
+#legend{font-size:14px;color:#c6dddd}#choose{margin:0 0 14px}.note{border-left:4px solid #bc6437;padding:5px 12px;margin:17px 0;color:var(--muted);font-size:14px}
+@media(max-width:850px){#outcome{grid-template-columns:106px minmax(0,1fr);gap:6px 16px;padding:14px 17px}#readouts{grid-template-columns:repeat(4,1fr);grid-column:1/-1}#readouts div{padding:7px 10px}.panel{padding:16px}#under{grid-template-columns:minmax(0,1fr) minmax(199px,0.7fr)}}
+@media(max-width:670px){#under,#options{grid-template-columns:minmax(0,1fr)}#options{gap:8px}.track,#ticks{gap:1px}#layers{gap:5px}#layers button{padding:6px 8px}#outcome{grid-template-columns:73px minmax(0,1fr);padding:13px;gap:6px 10px}#readouts{grid-template-columns:repeat(2,1fr)}#readouts b{font-size:15px}#readouts small{font-size:11px}#headline{font-size:22px}#explain{font-size:14px}.paper{padding:14px 12px}.chart{grid-template-columns:65px minmax(0,1fr);font-size:12px;gap:4px}.track i{height:16px;border-radius:1px}#cuts button{font-size:12px;padding:8px}.panel{padding:12px}#ticks{font-size:11px}nav,footer{font-size:13px}.intro{font-size:15px}.line.top{margin-top:10px}h2{font-size:20px}}
+</style></head>
+<body><main>
+<nav><a href="../resident-interlock/Bench.html">← Resident bench</a><span class="tag">PECAN · 33</span><a href="../tiny-tapeout/One-Tile.html">One Tile</a></nav>
+<div class="line top"><h1>Room for Ember</h1><div class="row"><button id="gate" aria-pressed="true">Last chance</button><button id="die" aria-pressed="false">Inside the tile</button></div></div>
+<section id="play">
+<p class="intro">How late can you change your mind? Let Ember ask for one blink, then withdraw permission for a single tick. Watch the lamp and the two receipt slots separately.</p>
+<section class="panel" id="outcome" aria-live="polite">
+<svg id="bulb" viewBox="0 0 180 184" role="img" aria-label="Amber lamp A, indicating whether a pulse occurred">
+<defs><radialGradient id="amber"><stop stop-color="#fbd476" stop-opacity=".55"/><stop offset="1" stop-color="#f8b56e" stop-opacity="0"/></radialGradient></defs>
+<circle id="halo" cx="90" cy="79" r="87" fill="url(#amber)"/>
+<g stroke="#5f8587" fill="none"><circle cx="90" cy="78" r="70" stroke-dasharray="1 6" stroke-width="4"/><path d="M10 160H170M37 168H143" opacity=".75"/></g>
+<path d="M65 124h50v19l-14 14H79L65 143Z" fill="#3e6970" stroke="#91b6b3" stroke-width="2"/>
+<path d="M64 132h52M64 140h52M71 148h39" stroke="#b7cdca" stroke-width="3"/>
+<path id="glass" d="M66 125C64 103 41 101 41 72A49 49 0 0 1 139 72C139 100 116 103 114 125Z" stroke-width="3"/>
+<path id="coil" d="M79 123 73 74l13 13 9-18 10 9-5 45" fill="none" stroke-linejoin="round" stroke-width="4"/>
+<path d="M56 69Q58 48 79 39" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div><small id="status"></small><h2 id="headline"></h2><p id="explain"></p></div>
+<div id="readouts"><div><small>Lamp drive</small><b id="drive"></b></div><div><small>Pair</small><b id="pair"></b></div><div><small>A · blink</small><b id="a"></b></div><div><small>B · quiet</small><b id="b"></b></div></div>
+</section>
+<section class="paper">
+<div class="line"><h2>Place the veto</h2><span class="mono" id="stop"></span></div>
+<div class="row" id="cuts"></div>
+<div class="chart">
+<span></span><div id="ticks"></div>
+<span>Owner</span><div id="owner" class="track"></div>
+<span>Lamp A</span><div id="light" class="track"></div>
+<span>Receipts</span><div id="mail" class="track"></div>
+<label for="scrub">Tick</label><input type="range" min="0" max="49" value="5" id="scrub" aria-label="Withdraw permission at this tick">
+</div>
+<div id="window"></div>
+<div id="options">
+<div><label for="who"><b>Resident and grant</b></label>
+<select id="who"><option value="yes">Ember asks · D9 / E1 / 31</option><option value="quiet">Ember stays quiet</option><option value="wrong">Resident label mismatch · C1</option><option value="revision">Old revision · 30</option><option value="permission">Different action · A5</option></select></div>
+<div><label for="helper"><b>Helper draft</b></label>
+<select id="helper"><option value="42">2A · original draft</option><option value="113">71 · swapped helper</option><option value="1">01 · copies the blink code</option><option value="225">E1 · copies Ember’s label</option></select></div>
+</div>
+<p id="details" class="mono"></p>
+<details><summary>How to read this run</summary><p>The prepared request starts at tick 0. Green shows held permission. Rust marks a one-tick withdrawal. Amber shows a high lamp drive. The pale bars show receipt bytes on the bus. Purple marks an accepted report. The gap between them lets the owner withdraw after the last byte.</p>
+<p>This page selects one of 1,020 recorded pin traces from the routed circuit. Each starts with 23 preparation samples. The last four samples after the timeline read the status, slots and grant marks. The lamp graphic summarizes the recorded drive. It does not measure light.</p></details>
+</section></section>
+<section id="inside" hidden>
+<p class="intro">One 161 × 111.52 µm footprint. The original layout and two placements of the Ember circuit all use the same SKY130 pin positions and 20 ns clock constraint.</p>
+<div id="choose" class="row"><button>Original One Tile</button><button>With Ember</button><button>With Ember · spaced</button></div>
+<section class="panel">
+<div class="line"><div id="layers" class="row"></div><button id="fit">Fit tile</button></div>
+<div id="under"><div style="min-width:0">
+<canvas id="layout" tabindex="0" aria-label="Placed cells and routed metal geometry"></canvas>
+<div id="viewTools"><label for="zoom">Zoom</label><input id="zoom" min="0" max="50" value="0" type="range"><span id="mag" class="mono"></span></div><div id="inspect" class="mono"></div></div>
+<div><small>Occupied rows · by area</small><div id="util"></div><div id="budget"><b></b><i></i></div><div id="legend">Gold tick · 60% placement target</div>
+<dl id="metrics"></dl>
+<div class="row" id="layoutLinks"><a id="gds">GDS layout</a> · <a id="lef">LEF pins</a></div>
+</div></div></section>
+<div class="paper"><h2 id="cost"></h2><p id="why"></p><p>Colors show cell footprints and the four top-level metal layers. Pan with a drag, zoom with the wheel or slider and hover for cell and pin names. Via cuts and transistor detail are omitted. Occupancy includes taps and clock cells, excluding filler. The gold marker is a planning target.</p></div>
+</section>
+<div class="note">Digital simulation · D9, E1 and 31 are public hardware constants. The fixed resident has four entries. Approval, sensor information and verified signer codes come from test pins. No learned weights, permanent grant store or fabrication signoff.</div>
+<footer><a href="README.md">Engineering notes</a><a href="docs/info.md">Pin guide</a><a href="Room-for-Ember-Source.zip">Source and tests</a><a href="records/README.md">Run records</a></footer>
+</main>
+<script>
+"use strict";
+const kit=__DATA__,$=id=>document.getElementById(id),fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const hex=n=>n.toString(16).padStart(2,'0').toUpperCase();
+const options=[[50,'Hold permission'],[5,'First light · 5'],[6,'Second tick · 6'],[28,'Apply A · 28'],[48,'Apply B · 48'],[49,'After both · 49']];
+for(const [k,label] of options){
+ const b=document.createElement('button');b.textContent=label;b.dataset.cut=k;
+ b.onclick=()=>setCut(k);$('cuts').append(b)
+}
+for(let i=0;i<50;i++){
+ for(const id of ['owner','light','mail']){
+  const x=document.createElement('i');x.title='Withdraw at tick '+i;x.onclick=()=>setCut(i);$(id).append(x)
+ }
+ if([0,5,10,20,28,35,40,48].includes(i)){
+    const x=document.createElement('span');x.textContent=i;x.style.gridColumn=i+1;$('ticks').append(x)
+ }
+}
+let cut=50;
+function setCut(t){cut=t;if(t<50)$('scrub').value=t;render()}
+$('scrub').oninput=e=>setCut(+e.target.value);
+$('scrub').onchange=e=>setCut(+e.target.value);
+$('scrub').onclick=e=>setCut(+e.target.value);
+$('who').onchange=$('helper').onchange=()=>render();
+function render(){
+ const w=$('who').value,h=+$('helper').value,r=kit.scenes[[w,h,cut].join('/')];
+ const count=r.filter(n=>n&128).length,got=r[50]&3,ok=!!(r[50]&4);
+ for(const b of $('cuts').children)b.setAttribute('aria-pressed',+b.dataset.cut===cut);
+ $('stop').textContent=cut===50?'No withdrawal':'No at tick '+cut;
+ $('scrub').setAttribute('aria-valuetext',cut===50?'Held throughout':String(cut));
+ $('outcome').dataset.on=count?'yes':'no';
+ $('status').textContent='Routed replay  /  '+(ok?'pair closed':(r[50]&64?'halted':'pending'));
+ const wrong={quiet:'Ember stayed quiet',wrong:'Wrong resident label',revision:'Wrong revision',permission:'Wrong permission'};
+ $('headline').textContent=wrong[w]||(count===0?'The lamp stayed dark':count===1?'One tick of light':got===0?'Light, no receipts':got===1?'Only A made the record':'Both reports confirmed');
+ $('explain').textContent=w!=='yes'?(w==='quiet'?'The owner pressed yes. Ember made no request. A matching helper draft cannot supply it.':'The gate closed during setup. A later owner press cannot reopen this turn.'):
+ cut<5?'The owner withdrew before the output edge. Restoring the level cannot revive this turn.':
+ cut===5?'The owner’s no landed on the first output edge. It still wins.':
+ cut===6?'The first drive sample already happened. The veto suppressed the second and closed both receipt slots.':
+ cut<=28?'The drive ended at tick 6. The veto still prevented A’s report from entering the record.':
+ cut<=48?'A’s report survived. B’s quiet report was blocked, leaving the pair unconfirmed.':
+ cut===49?'The owner withdrew after both reports were recorded. Neither accepted record was erased.':'The lamp output was high at ticks 5 and 6. A reported a blink and B reported quiet.';
+ $('drive').textContent=count+' / 2 ticks';$('pair').textContent=ok?'Confirmed':'Incomplete';
+ $('pair').className=ok?'':'mute';
+ for(const [i,key] of ['a','b'].entries()){
+  const flag=got&(1<<i);$(key).className=flag?'':'mute';
+  $(key).textContent=flag?'Saved · '+hex(r[51+i]&31):'Empty';
+ }
+ for(let i=0;i<50;i++){
+  const edge=i===cut?' edge':'';
+  $('owner').children[i].className=i===cut?'deny':'yes';
+  $('light').children[i].className=(r[i]&128?'light':'')+edge;
+  const writing=i>=10&&i<=25||i>=30&&i<=45,apply=i===28||i===48;
+  $('mail').children[i].className=(apply&&r[i]&1?'applied':writing?'waiting':'')+edge;
+ }
+ const ticks=[5,6].filter(i=>r[i]&128);
+ $('window').textContent='Drive '+(ticks.length?'at '+ticks.join(' and '):'off')+'  ·  A at 28 '+(r[28]&1?'saved':'empty')+'  ·  B at 48 '+(r[48]&1?'saved':'empty');
+ $('scrub').style.accentColor=cut===50?'#94a4a3':'var(--teal)';
+ $('details').textContent='Draft '+hex(h)+' · low 7 bits read '+hex(r[1])+'   /   Status '+hex(r[50])+'   /   Grant marks '+(r[53]&15).toString(2).padStart(4,'0')+'   /   Tick 0 is the request';
+}
+render();
+const palette=["#203846","#5b7581","#86efd0","#7c9db7","#388686"],colors=["#77c6b6","#6a9dc8","#ecad68","#f4dda3"];
+let variant=0,d=kit.models[0],cx,cy,scale,zoom=1,drag=null,ratio=1,inFrame=false;
+const cv=$("layout"),ctx=cv.getContext("2d"),layers=[true,true,true,true,true],paths=[];
+for(const design of kit.models){
+ const pathsHere=[];
+ for(const group of Object.values(design.metal)){
+    const p=new Path2D();
+    for(const q of group){
+      if(q.length===4)p.rect(q[0],q[1],q[2]-q[0],q[3]-q[1]);
+      else{p.moveTo(q[0],q[1]);for(let k=2;k<q.length;k+=2)p.lineTo(q[k],q[k+1]);p.closePath()}
+    }
+    pathsHere.push(p);
+ }
+ paths.push(pathsHere);
+}
+function resetView(){cx=d.die[0]/2;cy=d.die[1]/2;zoom=1;$("zoom").value=0;draw()}
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight;
+ if(!w||!h)return;
+ ratio=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(w*ratio)||cv.height!==Math.round(h*ratio)){cv.width=Math.round(w*ratio);cv.height=Math.round(h*ratio)}
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+ scale=Math.min((w-18)/d.die[0],(h-18)/d.die[1])*zoom;
+ cx=Math.max(0,Math.min(d.die[0],cx));cy=Math.max(0,Math.min(d.die[1],cy));
+ ctx.setTransform(scale*ratio,0,0,-scale*ratio,(w/2-scale*cx)*ratio,(h/2+scale*cy)*ratio);
+ ctx.fillStyle="#102c3b";ctx.fillRect(0,0,...d.die);
+ if(layers[0])for(const [x,y,b,c,k,cls] of d.coords){
+     ctx.fillStyle=palette[cls];ctx.fillRect(x+38,y+58,b-76,c-116);
+ }
+ ctx.globalAlpha=.89;
+ for(let j=0;j<4;j++)if(layers[j+1]){ctx.fillStyle=colors[j];ctx.fill(paths[variant][j],"nonzero")}
+ ctx.globalAlpha=1;ctx.strokeStyle="#608184";ctx.lineWidth=1/scale;ctx.strokeRect(0,0,...d.die);
+ if(layers[4])for(const [k,[l,x1,y1,x2,y2,x,y]] of Object.entries(d.pads)){
+     ctx.fillStyle="#fff2c2";ctx.fillRect(x+x1,y+y1,x2-x1,y2-y1);
+ }
+ $("mag").textContent=zoom.toFixed(1)+"×";
+}
+function paint(){if(inFrame)return;inFrame=true;requestAnimationFrame(()=>{inFrame=false;draw()})}
+function locate(e){const box=cv.getBoundingClientRect();return [(e.clientX-box.left-box.width/2)/scale+cx,cy-(e.clientY-box.top-box.height/2)/scale]}
+function inspect(e){
+ const [x,y]=locate(e);
+ let name="";
+ const c=d.coords.find(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h);
+ if(c)name=d.types[c[4]]+" · "+fmt(c[2]/1000)+" × "+fmt(c[3]/1000)+" µm";
+ for(const [k,[l,x1,y1,x2,y2,u,v]] of Object.entries(d.pads))
+    if(Math.abs(x-u)<Math.max(155,2/scale)&&Math.abs(y-v)<Math.max(505,3/scale))name="Pin · "+k;
+ $("inspect").textContent=name||"Hover over a cell or top pin to inspect it.";
+}
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,cx,cy];cv.setPointerCapture(e.pointerId);inspect(e)};
+cv.onlostpointercapture=()=>drag=null;
+cv.onpointermove=e=>{
+ if(drag){cx=drag[2]-(e.clientX-drag[0])/scale;cy=drag[3]+(e.clientY-drag[1])/scale;paint()}
+ inspect(e);
+};
+cv.onpointerup=()=>drag=null;
+cv.onwheel=e=>{
+ e.preventDefault();const [x,y]=locate(e),before=zoom;
+ $("zoom").value=+$("zoom").value+(e.deltaY>0?-2:2);
+ zoom=2**(+$("zoom").value/10);cx=x-(x-cx)*before/zoom;cy=y-(y-cy)*before/zoom;
+ if(zoom===1)resetView();else paint();
+};
+cv.onkeydown=e=>{
+ if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))return;
+ e.preventDefault();cx+=((e.key==="ArrowRight")-(e.key==="ArrowLeft"))*38/scale;cy+=((e.key==="ArrowUp")-(e.key==="ArrowDown"))*38/scale;paint();
+};
+$("zoom").oninput=()=>{zoom=2**(+$("zoom").value/10);if(zoom===1)resetView();else paint()};
+$("fit").onclick=resetView;
+for(const [i,label] of ["Cells","M1","M2","M3","M4"].entries()){
+ const b=document.createElement("button");b.setAttribute("aria-pressed",true);
+ b.innerHTML='<i style="--color:'+(i?colors[i-1]:palette[2])+'"></i>'+label;
+ b.onclick=()=>{layers[i]=!layers[i];b.setAttribute("aria-pressed",layers[i]);draw()};$("layers").append(b);
+}
+function choose(i){
+ variant=i;d=kit.models[i];
+ Array.from($('choose').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ $('util').textContent=d.util.toFixed(2)+'%';$('budget').firstChild.style.width=d.util+'%';
+ $('metrics').innerHTML=[['Cell area',fmt(d.used)+' µm²'],['Cells',fmt(d.cells)],['Flip-flops',d.dff],['Signal wire',(d.wire/1000).toFixed(3)+' mm'],['Vias',fmt(d.vias)],['Route errors',d.drc.at(-1)],['Setup slack','+'+d.setup.toFixed(3)+' ns'],['Hold slack','+'+d.hold.toFixed(3)+' ns']].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('');
+ const base=['../tiny-tapeout/layouts/1x1/tt_um_pecan','matched/tt_um_pecan_ember','layout/tt_um_pecan_ember'][i];
+ $('gds').href=base+'.gds';$('lef').href=base+'.lef';
+ $('cost').textContent=i===0?'One rotating copy of the challenge':fmt(d.used-kit.models[0].used)+' µm² more than One Tile';
+ $('why').textContent=['The original test offers a manual release marker and a separate grant exercise. It has no local resident.','This layout uses the original placement settings. Ember adds 11 flip-flops. The new controller checks the grant and the resident request. Only the real controller drive inside this simulation starts the receipt window.','This version uses the same logic with additional placement padding and repair margin. It uses more wire and has more hold slack.'][i]+' About '+fmt(d.core*.6-d.used)+' µm² remain to the planning target.';
+ $('inspect').textContent='Hover over a cell or top pin to inspect it.';resetView();
+}
+Array.from($('choose').children).forEach((b,i)=>b.onclick=()=>choose(i));
+function showChip(on){
+ $('play').hidden=on;$('inside').hidden=!on;
+ $('gate').setAttribute('aria-pressed',!on);$('die').setAttribute('aria-pressed',on);
+ if(on)choose(variant);
+}
+$('die').onclick=()=>showChip(true);$('gate').onclick=()=>showChip(false);
+variant=1;window.addEventListener('resize',paint);showChip(location.hash==='#layout');
+</script></body></html>

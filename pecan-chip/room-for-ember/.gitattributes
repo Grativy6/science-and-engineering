@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gds binary
+*.gz binary
+*.zip binary
+# Byte-exact router transcripts have column padding in the tool output.
+records/*/route.log -text -whitespace

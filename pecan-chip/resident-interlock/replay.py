@@ -10,7 +10,7 @@ LABS={
     "names":"job_results.py", "pieces":"writer_results.py", "banks":"bank_results.py",
     "pair":"pair_results.py", "event":"post_results.py", "bell":"bell_results.py",
     "receipt":"ink_results.py", "deadline":"ceiling_results.py", "outlet":"edge_results.py",
-    "placement":"anchor_results.py","press":"press_results.py","click":"click_results.py","light":"light_results.py","settle":"settle_results.py","gap":"gap_results.py","pilot":"pilot_results.py","rails":"rails_results.py","catchup":"catchup_results.py","atlamp":"atlamp_results.py","gleam":"gleam_results.py","lampname":"lampname_results.py","socket":"socketlab_results.py","tile":"../tiny-tapeout/replay.py","index":"bench.py",
+    "placement":"anchor_results.py","press":"press_results.py","click":"click_results.py","light":"light_results.py","settle":"settle_results.py","gap":"gap_results.py","pilot":"pilot_results.py","rails":"rails_results.py","catchup":"catchup_results.py","atlamp":"atlamp_results.py","gleam":"gleam_results.py","lampname":"lampname_results.py","socket":"socketlab_results.py","tile":"../tiny-tapeout/replay.py","room":"../room-for-ember/replay.py","index":"bench.py",
 }
 def require(ok,msg):
     if not ok:raise ValueError(msg)
@@ -50,7 +50,7 @@ def main():
     args=ap.parse_args()
     if args.tools:os.environ["PECAN_TOOLS"]=str(args.tools.resolve())
     chosen=list(dict.fromkeys(args.lab or LABS))
-    if args.rtl and set(chosen)-{"loader","index","tile"}:
+    if args.rtl and set(chosen)-{"loader","index","tile","room"}:
         t=Path(os.environ.get("PECAN_TOOLS",".")).resolve()
         os.environ["PECAN_TOOLS"]=str(t)
         require(all((t/k).is_file() for k in ("cells.lib","logic.deb")),"Use --tools as described in README.md.")

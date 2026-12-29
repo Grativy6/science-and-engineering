@@ -1,0 +1,5 @@
+read_verilog -formal -sv monitor.sv
+prep -flatten -top tt_um_pecan_ember
+async2sync
+opt_clean
+sat -verify -seq 2 -prove-asserts -show-ports -timeout 45

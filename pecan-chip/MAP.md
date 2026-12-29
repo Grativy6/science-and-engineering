@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Room for Ember](room-for-ember/README.md). [Two layouts and the veto check](room-for-ember/records/README.md).
+
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [One Tile](tiny-tapeout/README.md) with [three layouts and digital replays](tiny-tapeout/MAP.md).
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Same Socket](resident-interlock/socketlab.md). [History and handoff checks](resident-interlock/reports.md#same-socket).

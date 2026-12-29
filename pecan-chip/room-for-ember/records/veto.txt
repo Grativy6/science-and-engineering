@@ -1,0 +1,1 @@
+PASS unrestricted state and input two-step veto, sticky HALT, admission and receipt conditions

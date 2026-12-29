@@ -156,6 +156,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Three layouts](../tiny-tapeout/README.md) and [saved builds](../tiny-tapeout/records/README.md). Five versions match over 36,666 output cycles each. Three larger station builds agree at 504 readbacks. Static timing uses different clocks for the two exercises. All three require further physical checks before any tapeout.
 
+## Room for Ember
+
+[Gate evidence](../room-for-ember/records/README.md). Four builds agreed on 74,926 cycles. The viewer uses 1,020 measured digital replays. The public resident label can be the same on many copies.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

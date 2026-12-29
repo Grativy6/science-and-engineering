@@ -1,0 +1,1 @@
+PASS identical mapped instances and assignment sets, four equivalent pin traces on the recorded suite

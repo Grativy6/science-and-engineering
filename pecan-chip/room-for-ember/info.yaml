@@ -1,0 +1,37 @@
+# Local feasibility example. No submission.
+project:
+  title: "Room for Ember"
+  author: "Christopher D. Pang and Hearthline Engineering"
+  description: "Fixed resident and owner veto with two checked lamp reports."
+  language: "SystemVerilog"
+  clock_hz: 50000000
+  tiles: "1x1"
+  top_module: "tt_um_pecan_ember"
+  source_files:
+    - "project.sv"
+pinout:
+  ui[0]: "op 0 / restore A on reset"
+  ui[1]: "op 1"
+  ui[2]: "op 2"
+  ui[3]: "local cue low"
+  ui[4]: "local cue high"
+  ui[5]: "hold owner approval"
+  ui[6]: "stop"
+  ui[7]: "replace A"
+  uo[0]: "slot A"
+  uo[1]: "slot B"
+  uo[2]: "confirmed"
+  uo[3]: "complete"
+  uo[4]: "open"
+  uo[5]: "enrollment"
+  uo[6]: "halted"
+  uo[7]: "lamp drive"
+  uio[0]: "payload 0"
+  uio[1]: "payload 1"
+  uio[2]: "payload 2"
+  uio[3]: "payload 3"
+  uio[4]: "payload 4"
+  uio[5]: "payload 5"
+  uio[6]: "payload 6"
+  uio[7]: "payload 7"
+yaml_version: 6

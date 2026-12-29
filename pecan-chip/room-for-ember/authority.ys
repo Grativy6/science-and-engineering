@@ -1,0 +1,8 @@
+read_verilog -formal -sv src/project.sv authority.sv
+prep -flatten -top authority_test
+async2sync
+opt_clean
+sat -seq 31 -prove bad 0 -verify -timeout 90 -show n -show bad -show holds -show choice -show fields
+sat -seq 30 -set-at 30 yes 1 -show yes -show fields -show holds -show choice -timeout 60
+sat -seq 30 -set-at 30 no 1 -show no -show fields -show holds -show choice -timeout 60
+sat -seq 30 -set-at 30 late 1 -show late -show fields -show holds -show choice -timeout 60

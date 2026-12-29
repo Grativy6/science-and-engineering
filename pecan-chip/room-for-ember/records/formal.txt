@@ -1,0 +1,7 @@
+good 0
+SAT proof finished - no model found: SUCCESS!
+SAT solving finished - model found:
+SAT solving finished - model found:
+SAT solving finished - model found:
+negative 1
+SAT proof finished - model found: FAIL!

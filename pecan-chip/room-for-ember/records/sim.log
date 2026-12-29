@@ -1,0 +1,4 @@
+1785 cases Counter({'ticks': 74926, 'full': 10096})
+spread/project.sv 74926 cycles 10096 full-byte checks 514efb42127e75b50580
+spread/mapped.v 74926 cycles 10096 full-byte checks 514efb42127e75b50580
+spread/final.v 74926 cycles 10096 full-byte checks 514efb42127e75b50580
