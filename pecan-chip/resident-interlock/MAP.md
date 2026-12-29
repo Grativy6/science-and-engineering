@@ -2,6 +2,8 @@
 
 ## Human notes
 
+29 December 2026 · Christopher D. Pang requested the release of [The Fourth Handoff](../fourth-handoff/README.md). Hearthline Engineering supplied the [rank and hardware tests](../fourth-handoff/records/MAP.md).
+
 29 December 2026 · Christopher D. Pang requested the release of [The Third Handoff](../third-handoff/README.md). Hearthline Engineering supplied the [rank and hardware tests](../third-handoff/records/MAP.md).
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Anyone Else?](../anyone-else/README.md) and its [evidence](../anyone-else/records/MAP.md).
@@ -76,6 +78,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | tags | [Two Nametags](../two-nametags/Two-Nametags.html) | [Which physical part has the name?](../two-nametags/README.md) |
 | voices | [Anyone Else?](../anyone-else/Anyone-Else.html) | [Can two sources print a third name?](../anyone-else/reasoning.md) |
 | third | [The Third Handoff](../third-handoff/Third-Handoff.html) | [Can a different fold survive three changes?](../third-handoff/argument.md) |
+| fourth | [The Fourth Handoff](../fourth-handoff/Fourth-Handoff.html) | [Can we protect every name through four changes?](../fourth-handoff/argument.md) |
 
 ## Unresolved
 

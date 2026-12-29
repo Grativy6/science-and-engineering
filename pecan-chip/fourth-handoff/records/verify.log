@@ -1,0 +1,6 @@
+0 changes, new [0, 1, 0] previous [0, 1, 0]
+1 changes, new [0, 30, 1] previous [0, 30, 1]
+2 changes, new [0, 452, 13] previous [0, 458, 7]
+3 changes, new [0, 4294, 201] previous [0, 4306, 189]
+4 changes, new [0, 30030, 1435] previous [163, 30118, 1184]
+5 changes, new [194, 160178, 9539] {'cuts': [3, 7, 13, 20, 26], 'ids': ['3000191143224541992', '4519964891252295681', '3000000000000000001'], 'words': ['5345A3E5EC580650DF5E196C2FF01276', '7D74483DD8A91003B34FE8F31233B3EA', '53444835EC580003B34F196C2F33B3EA']}

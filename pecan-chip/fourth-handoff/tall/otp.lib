@@ -1,0 +1,77 @@
+library (placeholder) {
+    delay_model : table_lookup;
+    time_unit : "1ns";
+    voltage_unit : "1V";
+    current_unit : "1mA";
+    capacitive_load_unit (1,pf);
+    input_threshold_pct_fall : 50;
+    input_threshold_pct_rise : 50;
+    output_threshold_pct_fall : 50;
+    output_threshold_pct_rise : 50;
+    slew_lower_threshold_pct_fall : 20;
+    slew_upper_threshold_pct_fall : 80;
+    slew_lower_threshold_pct_rise : 20;
+    slew_upper_threshold_pct_rise : 80;
+    cell (otp144) {
+        area : 9188.812800;
+        is_macro_cell : true;
+        pin (a0) {direction : input; capacitance : 0.004;}
+        pin (a1) {direction : input; capacitance : 0.004;}
+        pin (a2) {direction : input; capacitance : 0.004;}
+        pin (a3) {direction : input; capacitance : 0.004;}
+        pin (a4) {direction : input; capacitance : 0.004;}
+        pin (a5) {direction : input; capacitance : 0.004;}
+        pin (a6) {direction : input; capacitance : 0.004;}
+        pin (a7) {direction : input; capacitance : 0.004;}
+        pin (q) {direction : output; max_capacitance : 0.060;
+          timing () { related_pin : "a0"; timing_sense : non_unate; timing_type : combinational;
+            cell_rise (scalar) { values ("5"); }
+            cell_fall (scalar) { values ("5"); }
+            rise_transition (scalar) { values ("0.15"); }
+            fall_transition (scalar) { values ("0.15"); }
+          }
+          timing () { related_pin : "a1"; timing_sense : non_unate; timing_type : combinational;
+            cell_rise (scalar) { values ("5"); }
+            cell_fall (scalar) { values ("5"); }
+            rise_transition (scalar) { values ("0.15"); }
+            fall_transition (scalar) { values ("0.15"); }
+          }
+          timing () { related_pin : "a2"; timing_sense : non_unate; timing_type : combinational;
+            cell_rise (scalar) { values ("5"); }
+            cell_fall (scalar) { values ("5"); }
+            rise_transition (scalar) { values ("0.15"); }
+            fall_transition (scalar) { values ("0.15"); }
+          }
+          timing () { related_pin : "a3"; timing_sense : non_unate; timing_type : combinational;
+            cell_rise (scalar) { values ("5"); }
+            cell_fall (scalar) { values ("5"); }
+            rise_transition (scalar) { values ("0.15"); }
+            fall_transition (scalar) { values ("0.15"); }
+          }
+          timing () { related_pin : "a4"; timing_sense : non_unate; timing_type : combinational;
+            cell_rise (scalar) { values ("5"); }
+            cell_fall (scalar) { values ("5"); }
+            rise_transition (scalar) { values ("0.15"); }
+            fall_transition (scalar) { values ("0.15"); }
+          }
+          timing () { related_pin : "a5"; timing_sense : non_unate; timing_type : combinational;
+            cell_rise (scalar) { values ("5"); }
+            cell_fall (scalar) { values ("5"); }
+            rise_transition (scalar) { values ("0.15"); }
+            fall_transition (scalar) { values ("0.15"); }
+          }
+          timing () { related_pin : "a6"; timing_sense : non_unate; timing_type : combinational;
+            cell_rise (scalar) { values ("5"); }
+            cell_fall (scalar) { values ("5"); }
+            rise_transition (scalar) { values ("0.15"); }
+            fall_transition (scalar) { values ("0.15"); }
+          }
+          timing () { related_pin : "a7"; timing_sense : non_unate; timing_type : combinational;
+            cell_rise (scalar) { values ("5"); }
+            cell_fall (scalar) { values ("5"); }
+            rise_transition (scalar) { values ("0.15"); }
+            fall_transition (scalar) { values ("0.15"); }
+          }
+        }
+    }
+}

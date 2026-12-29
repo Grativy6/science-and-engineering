@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Handoff · PECAN</title>
+<style>
+:root{--ink:#222b3e;--dim:#555f6a;--bg:#f8f3e9;--paper:#fffdf8;--line:#d5d6c9;--teal:#006658;--dark:#18293a;--mint:#8deaca;--gold:#ffc578;--blue:#98d3ff;--coral:#ffaaa2;--rust:#a94325}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
+main{width:min(1100px,94%);margin:auto;padding:17px 0 30px}a{color:var(--teal);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(37px,5.2vw,59px);letter-spacing:-.052em;line-height:1.08}h2{font-size:22px;line-height:1.24;letter-spacing:-.03em}h3{font-size:16px;line-height:1.3}
+nav,footer,.line,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;justify-content:space-between}
+nav{border-bottom:1px solid var(--line);padding-bottom:12px}nav,footer{font-size:14px}header{margin:18px 0 10px}footer{margin:16px 0}.row{justify-content:flex-start;gap:7px}
+button{font:650 14px/1.25 system-ui;padding:9px 12px;border-radius:9px;border:1px solid #a8ada8;color:var(--ink);background:var(--paper);cursor:pointer;max-width:100%}
+button:hover{border-color:var(--rust)}button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #d77732;outline-offset:3px}
+small,code,.mono{font:600 13px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+small{font-size:12px;text-transform:uppercase;letter-spacing:.055em}nav small{color:var(--rust)}
+p{color:var(--dim);margin:8px 0}.intro{font-size:17px;max-width:94ch;margin:10px 0 15px}
+[hidden]{display:none!important}.paper,.night{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:15px 19px;margin:13px 0}
+.night{background:var(--dark);color:#fff;border:0;padding:18px 20px}.night p,.night small{color:#c2d2dd}
+#controls{display:grid;grid-template-columns:154px minmax(0,1fr);gap:24px;align-items:center;padding:12px 20px}
+#ring{width:100%;max-width:152px;display:block}#inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin:13px 0}
+#inputs label{display:grid;grid-template-columns:auto 1fr 22px;align-items:center;gap:10px;font-size:14px}
+input{width:100%;margin:0;min-width:0;accent-color:var(--teal);cursor:pointer}output{font-weight:700;color:var(--teal)}
+#segments{color:var(--teal);font-size:15px;font-weight:630}#people{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
+#people>div{background:#293e51;border-radius:9px;padding:9px 12px;min-width:0}
+#people strong{color:var(--gold);font-size:17px}#people>div+div strong{color:var(--blue)}
+#people code{font-size:14px}#people .mono{color:#bfd3de;font-size:12px}
+.signal{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px;margin:7px 0 10px}
+.signal span{border-radius:4px;font:680 clamp(15px,1.9vw,21px)/1.65 ui-monospace,Consolas,monospace;text-align:center;position:relative;color:var(--dark);background:var(--blue)}
+.signal .first{background:var(--gold)}.signal .both{background:#d6b6ed}.signal .end{margin-right:3px}
+.signal .miss::after{content:"";position:absolute;left:1px;right:1px;bottom:-5px;height:3px;background:var(--coral);border-radius:3px}
+.sigtitle{font-size:14px;color:#c8d7e3}.sigtitle b{font-size:17px;color:var(--mint)}.sigtitle .wrong{color:var(--coral)}
+#signals article+article{margin-top:17px}.bars{display:grid;grid-template-columns:1fr 1fr;gap:17px;font-size:13px;color:#cee0ec}
+.bar{background:#45596b;border-radius:5px;margin-top:4px;height:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}.bars div+div .bar i{background:var(--blue)}
+#legend{margin-top:16px;font-size:13px;color:#d2e5f2}.dash{color:var(--coral);font-weight:800}
+#story{border-left:5px solid var(--teal)}#story.warn{border-left-color:var(--rust)}#story p{font-size:15px;margin-bottom:0}
+#catalogue{font-size:clamp(26px,5vw,55px);color:var(--mint);font-weight:700;letter-spacing:-.04em;overflow-wrap:anywhere}
+.note{border-left:4px solid #bd6237;padding:5px 12px;margin:15px 0;color:var(--dim);font-size:14px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;margin:12px 0}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:8px 7px;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--dim)}td:last-child{color:var(--teal);font-weight:700}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:11px}summary{font-weight:620;cursor:pointer}
+#taps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:15px 0}.tap{background:#d8ece5;color:var(--teal);text-align:center;padding:8px 0;border-radius:5px;font-weight:700}.zero{background:#eeede6;color:#656661}
+@media(max-width:850px){#controls{grid-template-columns:124px minmax(0,1fr);gap:14px}.signal{gap:2px}.signal .end{margin-right:1px}#people code{font-size:13px}}
+@media(max-width:680px){#controls{grid-template-columns:86px minmax(0,1fr);padding:12px;gap:10px}#inputs{grid-template-columns:1fr;gap:7px;font-size:13px}#inputs label{gap:4px;font-size:13px}
+.signal{grid-template-columns:repeat(16,minmax(0,1fr));row-gap:8px}#people{grid-template-columns:1fr;gap:7px}.paper,.night{padding:13px}
+#people code{font-size:12px}#segments{font-size:13px}h3{font-size:15px}button{padding:8px 10px;font-size:13px}.intro{font-size:15px}.sigtitle b{font-size:15px}.bars{font-size:12px;gap:9px}
+nav,footer{font-size:13px}nav small{font-size:11px}#taps{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style></head>
+<body><main>
+<nav><a href="../resident-interlock/Bench.html">← Resident bench</a><small>PECAN · 37</small><a href="../third-handoff/Third-Handoff.html">The Third Handoff</a></nav>
+<header class="line"><h1>The Fourth Handoff</h1><div class="row"><button id="demo">Try the relay</button><button id="learn">Why it works</button></div></header>
+<section id="lab">
+<p class="intro">Cedar and Pine used to make the reader say Maple. Keep their stored names, move the handoffs, and compare what the two readers hear.</p>
+<div class="row" id="scenes"></div>
+<section class="paper" id="controls">
+<svg viewBox="0 0 154 154" id="ring" role="img" aria-label="Order of speakers clockwise from the top"></svg>
+<div><div class="line"><h3 id="prompt">Change speakers after these digits</h3><button id="reverse">Reverse</button></div>
+<div id="inputs"></div><div id="segments"></div></div>
+</section>
+<section class="night">
+<div id="people"></div>
+<div id="signals"></div>
+<div id="legend"></div><p id="hint" style="font-size:14px">A full bar means these positions alone fix the entire serial.</p></section>
+<section class="paper" id="story" aria-live="polite"><h2 id="answer"></h2><p id="reason"></p>
+<details><summary>How to read the bars</summary><p>Each bar shows how many independent serial bits the positions of that color fix. A full bar means those positions alone can belong to only one complete name. The bars use the schedule you chose. The receiver itself sees only the digits.</p><p>An accepted name has to reproduce every one of those digits. If one color fixes its source entirely, either the whole answer belongs to that source or the reader must refuse.</p></details>
+</section></section>
+<section id="proof" hidden>
+<div class="night"><small>Folded names · unchanged</small><div id="catalogue">9,223,372,036,854,775,808</div><p>Each serial uses 63 bits plus a parity bit. Its opposite half still lives on the die. The new circuit changes only the check digits sent on the link.</p></div>
+<div class="paper"><h2>Count the handoffs</h2><p>Every schedule below counts both starting orders. A schedule is vulnerable if some pair can make a third valid name. Which pair works may change with the schedule.</p>
+<div class="scroll"><table><thead><tr><th>Changes</th><th>Schedules</th><th>Previous · vulnerable</th><th>New · vulnerable</th></tr></thead><tbody id="table"></tbody></table></div>
+<p id="totals"></p><p>The particular pair Cedar and Pine produced four wrong names on the old four-change schedules and zero on the new ones. Six of their new four-change schedules still returned a speaker’s own name.</p>
+<button id="try5">Try a fifth change</button></div>
+<div class="paper"><h2>One row, sixteen turns</h2><p>Start at the first digit and use the highlighted positions to make a check digit. Move one place around the circle and use the same recipe again. Every position gets a turn at the front.</p>
+<div id="taps" class="mono"></div>
+<p>The numbers are hexadecimal mixing coefficients. A zero skips that position. Each color’s information was checked twice, with binary equations and separately with four-bit digits. At least one color fixes the whole name in every one of the 72,914 schedules.</p></div>
+<div class="paper"><h2>What stayed inside PECAN?</h2><p>Both circuits use 213 flip-flops in the sender and finish at tick 176. The external reader is counted separately. The two-tile placement includes a memory reservation. The actual storage still needs a physical design.</p><p>Two simultaneous replies are outside this model. The separate disagreement listener still matters there.</p></div></section>
+<div class="note">Digital simulation · Two speakers, one synchronized source per whole digit, agreed format. A valid answer does not prove who was physically present or grant permission.</div>
+<footer><a href="README.md">Design notes</a><a href="argument.md">Proof and limits</a><a href="Fourth-Handoff-Source.zip">Source kit</a><a href="records/README.md">Evidence</a></footer>
+</main>
+<script>
+"use strict";
+const kit=__DATA__,$=id=>document.getElementById(id),number=x=>BigInt(x).toLocaleString("en-US");
+const presets=[['Cedar + Pine',[1,2,3,18]],['Even spacing',[6,13,19,26]],['Valid handoff',[12,13,21,22]],['Three changes',[8,16,24]],['Five changes',kit.ex.cuts],['Talk together',[]]];
+const cedar='3216499925585494825',pine='4155173304420532224',maple='3000000000000000000',birch='3000000000000000001';
+let mode=0,cuts=[],flip=false;
+const times2=a=>((a<<1)&15)^(a&8?3:0),half=a=>(a>>1)^(a&1?9:0);
+function factor(x,k){return k===1?x:k===2?times2(x):k===4?times2(times2(x)):k===9?half(x):k===13?half(half(x)):0}
+function code(upper,taps){
+ const x=[...upper].map(d=>parseInt(d,16));
+ return upper+x.map((_,i)=>taps.reduce((v,k,j)=>v^factor(x[(i+j)%16],k),15).toString(16)).join('').toUpperCase()
+}
+function turns(cs,rev){
+ let speaker=rev?1:0;
+ return Array.from({length:32},(_,j)=>{if(cs.includes(j))speaker=1-speaker;return speaker});
+}
+function check(gs,a,b,v,together=false){
+ const word=gs.map((r,j)=>together?(parseInt(a[j],16)&parseInt(b[j],16)).toString(16).toUpperCase():r?b[j]:a[j]).join('');
+ const top=word.slice(0,16),x=BigInt('0x'+top);
+ const expected=code(top,v===1?kit.prev:kit.taps);
+ const ok=word===expected && x.toString(2).split('1').length%2===1;
+ const who=ok?(word===a?1:word===b?2:3):0;
+ return {word,expected,ok,who,id:(x>>1n).toString()}
+}
+function ring(gs,overlap){
+ const pt=(a,r)=>[77+r*Math.sin(a),77-r*Math.cos(a)];
+ const arcs=gs.map((v,i)=>{
+   const a=i*Math.PI/16+.016,b=(i+1)*Math.PI/16-.016;
+   return '<path d="M'+pt(a,70)+' A70,70 0 0,1 '+pt(b,70)+' L'+pt(b,50)+' A50,50 0 0,0 '+pt(a,50)+' Z" fill="'+(overlap?'#a689d1':v?'#5c96d1':'#eb9c34')+'"><title>Digit '+(i+1)+'</title></path>';
+ }).join('');
+ $('ring').innerHTML=arcs+'<path d="M73 0h8l-4 7z" fill="#273e4a"/><g fill="#242d40" text-anchor="middle"><text x="77" y="80" font-size="32" font-weight="680">'+(overlap?'2':cuts.length)+'</text><text x="77" y="100" font-size="13">'+(overlap?'at once':'handoffs')+'</text></g>';
+}
+function controls(){
+ $('inputs').replaceChildren();
+ if(mode>=4)return;
+ cuts.forEach((n,i)=>{
+   const lab=document.createElement('label');lab.textContent='Cut '+(i+1);
+   const r=document.createElement('input');r.type='range';r.min=i+1;r.max=32-cuts.length+i;r.value=n;r.setAttribute('aria-label','Cut '+(i+1)+' after digit');
+   r.oninput=()=>{
+     cuts[i]=+r.value;
+     for(let k=i-1;k>=0;k--)cuts[k]=Math.min(cuts[k],cuts[k+1]-1);
+     for(let k=i+1;k<cuts.length;k++)cuts[k]=Math.max(cuts[k],cuts[k-1]+1);
+     render()
+   };
+   lab.append(r,document.createElement('output'));$('inputs').append(lab);
+ })
+}
+function choose(i){mode=i;flip=false;cuts=presets[i][1].slice();controls();render()}
+function render(){
+ const five=mode===4,overlap=mode===5;
+ const people=five?['Hazel','Willow']:overlap?['First','Second']:['Cedar','Pine'];
+ const ids=five?kit.ex.ids.slice(0,2):overlap?['3074457345618258602','2459565876494606882']:[cedar,pine];
+ const tags=ids.map(k=>kit.words[k]),ranks=kit.cases[cuts.join(',')];
+ const seq=turns(cuts,flip);
+ ring(seq,overlap);
+ Array.from($('scenes').children).forEach((b,i)=>b.setAttribute('aria-pressed',mode===i && cuts.join()===presets[i][1].join()));
+ $('prompt').textContent=five?'The first limit beyond four':overlap?'Two replies on the same sample':'Change speakers after these digits';
+ $('reverse').hidden=five||overlap;$('reverse').textContent='Start with '+people[flip?0:1];
+ $('inputs').hidden=five||overlap;
+ Array.from($('inputs').children).forEach((lab,j)=>{lab.querySelector('input').value=cuts[j];lab.querySelector('output').textContent=cuts[j]});
+ $('segments').textContent=overlap?'Neither speaker waits. Each zero wins.':five?'Changes after digits '+cuts.join(', ')+'.':cuts.concat(32).map((t,i)=>people[(i+Number(flip))%2]+' '+(t-(cuts[i-1]||0))).join(' → ');
+ $('people').innerHTML=people.map((p,i)=>'<div><div class="line"><strong>'+p+'</strong><span class="mono">Stored serial</span></div><code>'+number(ids[i])+'</code></div>').join('');
+ const ans=[];
+ $('signals').innerHTML=[1,2].map((v,j)=>{
+   const r=check(seq,tags[0][v],tags[1][v],v,overlap);ans.push(r);
+   const label=r.who===3?'Third name · '+(r.id===maple?'Maple':r.id===birch?'Birch':'Other'):r.who===0?'Rejected':people[r.who-1]+' survives';
+   const cells=[...r.word].map((c,i)=>'<span class="'+[overlap?'both':seq[i]?'':'first',(i+1)%4?'':'end',c===r.expected[i]?'':'miss'].join(' ')+'" title="Digit '+(i+1)+' · '+(overlap?'Overlap':people[seq[i]])+(i<16?'':' · expected '+r.expected[i])+'">'+c+'</span>').join('');
+   const bars=overlap?'':'<div class="bars">'+people.map((p,i)=>{
+      const value=ranks[2*j+(i^Number(flip))];return '<div><b>'+p+' · '+value+'/63 bits fixed</b><div class="bar"><i style="width:'+value*100/63+'%"></i></div></div>'
+   }).join('')+'</div>';
+   return '<article><div class="line sigtitle">'+(v===1?'Previous fold · 9 positions':'New fold · 11 positions')+'<b class="'+(r.who===3?'wrong':'')+'">'+label+'</b></div><div class="signal">'+cells+'</div>'+bars+'</article>'
+ }).join('');
+ $('legend').innerHTML=overlap?'Purple · simultaneous contributions':'<span style="color:var(--gold)">● '+people[0]+'</span>　<span style="color:var(--blue)">● '+people[1]+'</span>　<span class="dash">━</span> Check digit differs';
+ $('hint').hidden=overlap;
+ const [old,latest]=ans;
+ $('story').classList.toggle('warn',mode>=4);
+ $('answer').textContent=five?'Birch never spoke.':overlap?'The listener still matters.':old.who===3?'Maple disappears from the new answer.':latest.ok?'A real name survived the relay.':'The new reader rejects this mix.';
+ $('reason').textContent=five?'The new reader accepts '+number(latest.id)+'. Each color leaves three independent bits open. This example needs five changes.':
+ overlap?'In this isolated AND simulation the new signal looks exactly like the second speaker. The independent first-port listener objects. This is outside the one-speaker-per-digit rule.':
+ old.who===3?'The previous reader accepts '+number(old.id)+', a third serial. The new one checks the same handoffs and refuses that combination.':
+ latest.ok?'The new answer is '+number(latest.id)+'. Another chip contributed, but the printed name belongs to a speaker. The rule permits that outcome.':
+ 'At least one color fixes its entire serial. The combined answer fails the new check. Try Valid handoff for a case that passes.';
+}
+for(const [i,[name]] of presets.entries()){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>choose(i);$('scenes').append(b)
+}
+$('reverse').onclick=()=>{flip=!flip;render()};
+$('table').innerHTML=kit.totals.slice(0,5).map((r,i)=>'<tr><td>'+i+'</td><td>'+number(r[0])+'</td><td>'+(i===4?'326':'0')+'</td><td>0</td></tr>').join('');
+$('totals').textContent='All 72,914 schedules pass the new test. Of the 62,930 exactly-four-change schedules, 326 could give a third name in the previous format.';
+$('taps').innerHTML=kit.taps.map(x=>'<span class="tap '+(x?'':'zero')+'">'+x.toString(16).toUpperCase()+'</span>').join('');
+function swap(proof){
+ $('lab').hidden=proof;$('proof').hidden=!proof;
+ $('demo').setAttribute('aria-pressed',!proof);$('learn').setAttribute('aria-pressed',proof)
+}
+$('demo').onclick=()=>swap(false);$('learn').onclick=()=>swap(true);
+$('try5').onclick=()=>{swap(false);choose(4);window.scrollTo(0,0)};
+choose(location.hash==='#five'?4:0);swap(location.hash==='#proof');
+</script></body></html>

@@ -1,0 +1,6 @@
+byte SAT proof finished - no model found: SUCCESS!
+receiver all 32 digits disagreement in 34 frames: UNSATISFIABLE
+byte SAT proof finished - model found: FAIL!
+receiver ignore last digit disagreement in 34 frames: SATISFIABLE
+boot correct release disagreement in 178 frames: UNSATISFIABLE
+boot early release disagreement in 178 frames: SATISFIABLE

@@ -172,6 +172,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Run records](../third-handoff/records/README.md). All 9,984 ordered schedules through three changes preserve a contributor or cause refusal. Cedar and Pine exhibit the four-change limit.
 
+## The Fourth Handoff
+
+[Run records](../fourth-handoff/records/README.md). All 72,914 ordered schedules through four changes preserve a contributor or cause refusal. Hazel and Willow can produce Birch on the fifth change.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

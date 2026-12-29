@@ -1,0 +1,5 @@
+third_reader 3643.4944 338 71 {'input': 7, 'output': 65}
+Testing tall
+PASS boot 550 specimens 170 valid c4c2fc93e413544469494f5f7528492cb561d9565bf6f8639d48d1be95ab08f7
+PASS link 72915 frames eab88e46806cbb9c5d30e5ccaf3fda4531b8ae07bf0dc57fd8ca27fa7fbe969c
+PASS simultaneous 5555555555555555dddddddddddddddd 44444444444444448888888888888888 => 44444444444444448888888888888888 receiver 1 disagreement 1

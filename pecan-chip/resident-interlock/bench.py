@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","The Fourth Handoff","../fourth-handoff/Fourth-Handoff.html","What changes at the fifth switch?"),
  ("Approval","The Third Handoff","../third-handoff/Third-Handoff.html","Can three handoffs create a third valid name?"),
  ("Approval","Anyone Else?","../anyone-else/Anyone-Else.html","Can two chips say the name of a third? Follow the last light."),
  ("Approval","Two Nametags","../two-nametags/Two-Nametags.html","Trade two 128-bit labels and see where the name lives."),

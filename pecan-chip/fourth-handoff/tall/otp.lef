@@ -1,0 +1,94 @@
+VERSION 5.7 ;
+UNITS
+  DATABASE MICRONS 1000 ;
+END UNITS
+MACRO otp144
+  CLASS BLOCK ;
+  FOREIGN otp144 ;
+  ORIGIN 0 0 ;
+  SIZE 93.840 BY 97.920 ;
+  SYMMETRY X Y ;
+  PIN a0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 9.290 96.420 9.570 97.920 ;
+    END
+  END a0
+  PIN a1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 18.490 96.420 18.770 97.920 ;
+    END
+  END a1
+  PIN a2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 28.150 96.420 28.430 97.920 ;
+    END
+  END a2
+  PIN a3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 37.350 96.420 37.630 97.920 ;
+    END
+  END a3
+  PIN a4
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 47.010 96.420 47.290 97.920 ;
+    END
+  END a4
+  PIN a5
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 56.210 96.420 56.490 97.920 ;
+    END
+  END a5
+  PIN a6
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 65.410 96.420 65.690 97.920 ;
+    END
+  END a6
+  PIN a7
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 75.070 96.420 75.350 97.920 ;
+    END
+  END a7
+  PIN q
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 84.270 96.420 84.550 97.920 ;
+    END
+  END q
+  OBS
+    LAYER li1 ;
+      RECT 0.000 0.000 93.840 97.920 ;
+    LAYER met1 ;
+      RECT 0.000 0.000 93.840 97.920 ;
+    LAYER met2 ;
+      RECT 0.000 0.000 93.840 95.720 ;
+    LAYER met3 ;
+      RECT 0.000 0.000 93.840 97.920 ;
+  END
+END otp144
+END LIBRARY
