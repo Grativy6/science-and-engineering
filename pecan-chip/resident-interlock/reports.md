@@ -152,6 +152,10 @@ Verify the original 1,932 signed reports and a fresh nine-turn example. Turn fou
 
 Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 529 schedules, 2,151 clocked rows, one inductive check and six witnesses. All eight selector input combinations agree at the switch, logic and mapped cell levels. The full replay uses fresh keys and compares the resulting decisions.
 
+## One Tile
+
+[Three layouts](../tiny-tapeout/README.md) and [saved builds](../tiny-tapeout/records/README.md). Five versions match over 36,666 output cycles each. Three larger station builds agree at 504 readbacks. Static timing uses different clocks for the two exercises. All three require further physical checks before any tapeout.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

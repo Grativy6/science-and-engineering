@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [One Tile](tiny-tapeout/README.md) with [three layouts and digital replays](tiny-tapeout/MAP.md).
+
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Same Socket](resident-interlock/socketlab.md). [History and handoff checks](resident-interlock/reports.md#same-socket).
 
 28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Signed at the Lamp](resident-interlock/lampname.md). [Enrollment and verification](resident-interlock/reports.md#signed-at-the-lamp).

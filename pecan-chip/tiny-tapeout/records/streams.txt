@@ -1,0 +1,15 @@
+cells 83 bbox (0,0;161000,111520) pins [('prBoundary.boundary (235/4)', 1), ('met4.pin (71/16)', 51), ('met4.label (71/5)', 45), ('met4.drawing (71/20)', 75), ('met1.drawing (68/20)', 2701), ('met3.drawing (70/20)', 370), ('met2.drawing (69/20)', 1805)]
+pin coverage before 43 6450000
+GDS 83 (0,0;161000,111520)
+PASS 1x1 Tiny Tapeout pin_check with GDS, LEF and official DEF
+PASS power, cell names, boundary, top and forbidden layers, GDS layer list
+cells 87 bbox (0,0;161000,225760) pins [('prBoundary.boundary (235/4)', 1), ('met4.pin (71/16)', 51), ('met4.label (71/5)', 45), ('met4.drawing (71/20)', 73), ('met1.drawing (68/20)', 4970), ('met3.drawing (70/20)', 489), ('met2.drawing (69/20)', 3057)]
+pin coverage before 43 6450000
+GDS 87 (0,0;161000,225760)
+PASS 1x2 Tiny Tapeout pin_check with GDS, LEF and official DEF
+PASS power, cell names, boundary, top and forbidden layers, GDS layer list
+cells 121 bbox (0,0;508760,225760) pins [('prBoundary.boundary (235/4)', 1), ('met4.pin (71/16)', 69), ('met4.label (71/5)', 45), ('met4.drawing (71/20)', 367), ('met1.drawing (68/20)', 25930), ('met3.drawing (70/20)', 3230), ('met2.drawing (69/20)', 17863)]
+pin coverage before 43 6450000
+GDS 121 (0,0;508760,225760)
+PASS 3x2 Tiny Tapeout pin_check with GDS, LEF and official DEF
+PASS power, cell names, boundary, top and forbidden layers, GDS layer list

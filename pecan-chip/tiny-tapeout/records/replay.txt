@@ -1,0 +1,9 @@
+PASS three layout manifests, SKY130 area, serial comparison, 128 changes, 36,666 pin cycles and 13,701 station cycles
+PASS first/project.sv 36666 pins records
+PASS second/project.sv 36666 pins records
+PASS replay/serial.v 36666 pins records
+PASS first/final.v 36666 pins records
+PASS second/final.v 36666 pins records
+PASS eco3/project.sv 504 response records
+PASS stationcheck/mapped.v 504 response records
+PASS eco3/final.v 504 response records

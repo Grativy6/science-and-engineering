@@ -1,0 +1,74 @@
+[
+  {
+    "key": "1/one",
+    "cycles": 1147,
+    "bits": 304,
+    "matched": 1
+  },
+  {
+    "key": "2/one",
+    "cycles": 1147,
+    "bits": 304,
+    "matched": 1
+  },
+  {
+    "key": "1/normal",
+    "cycles": 1146,
+    "bits": 304,
+    "matched": 1
+  },
+  {
+    "key": "2/normal",
+    "cycles": 1146,
+    "bits": 304,
+    "matched": 1
+  },
+  {
+    "key": "1/other",
+    "cycles": 1147,
+    "bits": 304,
+    "matched": 0
+  },
+  {
+    "key": "1/together",
+    "cycles": 1147,
+    "bits": 304,
+    "matched": 0
+  },
+  {
+    "key": "2/dark",
+    "cycles": 1145,
+    "bits": 304,
+    "matched": 0
+  },
+  {
+    "key": "1/lefton",
+    "cycles": 1146,
+    "bits": 304,
+    "matched": 0
+  },
+  {
+    "key": "1/veto",
+    "cycles": 1120,
+    "bits": 304,
+    "matched": 0
+  },
+  {
+    "key": "2/helper",
+    "cycles": 1145,
+    "bits": 304,
+    "matched": 1
+  },
+  {
+    "key": "2/slow",
+    "cycles": 1145,
+    "bits": 304,
+    "matched": 0
+  },
+  {
+    "key": "1/whole",
+    "cycles": 1120,
+    "bits": 304,
+    "matched": 0
+  }
+]

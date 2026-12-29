@@ -1,0 +1,56 @@
+CONNECTED 1
+Found 51 unannotated drivers.
+ _7123__2/LO
+ _7870__1/LO
+ _7872__5/LO
+ _8015__3/LO
+ _8017__4/LO
+ clkload0/Y
+ clkload1/Y
+ clkload10/Y
+ clkload11/Y
+ clkload12/Y
+ clkload13/Y
+ clkload14/Y
+ clkload15/X
+ clkload16/Y
+ clkload17/Y
+ clkload18/Y
+ clkload19/Y
+ clkload2/Y
+ clkload20/Y
+ clkload21/Y
+ clkload22/X
+ clkload23/Y
+ clkload24/Y
+ clkload25/Y
+ clkload26/Y
+ clkload27/Y
+ clkload28/X
+ clkload29/X
+ clkload3/Y
+ clkload4/Y
+ clkload5/Y
+ clkload6/Y
+ clkload7/Y
+ clkload8/Y
+ clkload9/Y
+ uio_oe[0]_6/HI
+ uio_oe[1]_7/HI
+ uio_oe[2]_8/HI
+ uio_oe[3]_9/HI
+ uio_oe[4]_10/HI
+ uio_oe[5]_11/HI
+ uio_oe[6]_12/HI
+ uio_oe[7]_13/HI
+ uio_out[0]_14/HI
+ uio_out[1]_15/HI
+ uio_out[2]_16/HI
+ uio_out[3]_17/HI
+ uio_out[4]_18/HI
+ uio_out[5]_19/HI
+ uio_out[6]_20/HI
+ uio_out[7]_21/HI
+Found 0 partially unannotated drivers.
+worst slack max 84.91830
+worst slack min 0.19517

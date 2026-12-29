@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","One Tile","../tiny-tapeout/One-Tile.html","What fits on one tile? Inspect the cells and follow one wrong bit."),
  ("Approval","Same Socket","Same-Socket.html","Can a replacement finish an earlier lamp’s turn?"),
  ("Approval","Signed at the Lamp","Signed-at-the-Lamp.html","Which lamp signed the receipt, and does it belong to this turn?"),
  ("Approval","The Lamp Writes Back","The-Lamp-Writes-Back.html","Can a named pickup capture a single step of light?"),

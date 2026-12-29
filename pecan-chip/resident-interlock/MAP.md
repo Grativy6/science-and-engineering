@@ -2,6 +2,8 @@
 
 ## Human notes
 
+28 December 2026 · Christopher D. Pang requested publication of [One Tile](../tiny-tapeout/README.md). Hearthline Engineering checked the [layout and test records](../tiny-tapeout/records/README.md).
+
 28 December 2026 · Christopher D. Pang requested public release of these hardware experiments. Hearthline Engineering prepared the executable comparisons and public fixtures. [Start here](README.md) · [Open the offline index](Bench.html) · [Evidence guide](reports.md).
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering added [At the Click](click.md) and the corresponding [proof and event records](reports.md#at-the-click).
@@ -61,6 +63,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | gleam | [The Lamp Writes Back](The-Lamp-Writes-Back.html) | [Return a named optical receipt](gleam.md) |
 | lampname | [Signed at the Lamp](Signed-at-the-Lamp.html) | [Verify the sender and turn](lampname.md) |
 | socket | [Same Socket](Same-Socket.html) | [Replace a lamp while preserving historical attribution](socketlab.md) |
+| tile | [One Tile](../tiny-tapeout/One-Tile.html) | [Which circuits fit a SKY130 tile?](../tiny-tapeout/README.md) |
 
 ## Unresolved
 

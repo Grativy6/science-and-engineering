@@ -123,7 +123,7 @@ __STYLE__
 <details><summary>What must PECAN trust?</summary>
 <p>The saved household key, reader key and last journal entry are trust anchors for this demonstration. Independent storage of that checkpoint is necessary to notice a full rollback. The signatures establish what the enrolled modules reported. A misleading pickup can still report a flash incorrectly.</p>
 <p>The tests use real Ed25519 signatures, temporary software keys and simulated circuits. Owner approval, durable commit, recovery, signing time and key protection are modeled assumptions. No hardware was operated.</p></details>
-<footer><a href="socketlab.md">Design and checks</a><a href="reports.md#same-socket">Run records</a><a href="Signed-at-the-Lamp.html">Earlier experiment</a></footer>
+<footer><a href="socketlab.md">Design and checks</a><a href="reports.md#same-socket">Run records</a><a href="Signed-at-the-Lamp.html">Earlier experiment</a><a href="../tiny-tapeout/One-Tile.html">Try one tile</a></footer>
 </main><script>
 "use strict";
 const data=__DATA__;

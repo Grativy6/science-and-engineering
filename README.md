@@ -56,7 +56,9 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 03 · [PECAN](pecan-chip/README.md)
 
-[**Who asked for the blink?**](pecan-chip/resident-interlock/README.md) · Try 31 hardware simulations in the [resident bench](pecan-chip/resident-interlock/Bench.html). A helper can change the draft. Can the owner still recognize the exact request?
+[**One Tile**](pecan-chip/tiny-tapeout/README.md) · [Download the viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/tiny-tapeout/One-Tile.html) and peel back the metal on three SKY130 layouts.
+
+[**Who asked for the blink?**](pecan-chip/resident-interlock/README.md) · Try 32 hardware experiments in the [resident bench](pecan-chip/resident-interlock/Bench.html). A helper can change the draft. Can the owner still recognize the exact request?
 
 [**May I Ask?**](ember-core/may-i-ask/README.md) · Connect a model to the reader. Can rounding change what appears after you withdraw permission?
 

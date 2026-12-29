@@ -1,0 +1,37 @@
+# Local design study. No submission has been made.
+project:
+  title: "PECAN receipt checker"
+  author: "Christopher D. Pang and Hearthline Engineering"
+  description: "Byte-stream 128-bit receipt comparison, one lamp replacement and a volatile two-grant exercise."
+  language: "SystemVerilog"
+  clock_hz: 50000000
+  tiles: "1x1"
+  top_module: "tt_um_pecan"
+  source_files:
+    - "project.sv"
+pinout:
+  ui[0]: "op0 / restore on reset"
+  ui[1]: "op1"
+  ui[2]: "op2"
+  ui[3]: "arm"
+  ui[4]: "manual release report"
+  ui[5]: "offer"
+  ui[6]: "cancel"
+  ui[7]: "owner change"
+  uo[0]: "slot A"
+  uo[1]: "slot B"
+  uo[2]: "blink confirmed"
+  uo[3]: "complete"
+  uo[4]: "open"
+  uo[5]: "new enrollment"
+  uo[6]: "frame error"
+  uo[7]: "lamp"
+  uio[0]: "data bit 0 input"
+  uio[1]: "data bit 1 input"
+  uio[2]: "data bit 2 input"
+  uio[3]: "data bit 3 input"
+  uio[4]: "data bit 4 input"
+  uio[5]: "data bit 5 input"
+  uio[6]: "data bit 6 input"
+  uio[7]: "data bit 7 input"
+yaml_version: 6

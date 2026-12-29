@@ -1,0 +1,17 @@
+{
+  "rtl": {
+    "net": "6231bcc59f5418e9561b5322f5bbcc00873e5148646dcb1749d55071bd6367e3",
+    "responses": 504,
+    "digest": "167ab123cf9db6d7e18f7a57876246fb56711145a86c8b78d5ec0560a0576cf1"
+  },
+  "cells": {
+    "net": "14c646a5532c13430c1455da9d9fe5793e6ed49077d350352631afb08521e1ae",
+    "responses": 504,
+    "digest": "167ab123cf9db6d7e18f7a57876246fb56711145a86c8b78d5ec0560a0576cf1"
+  },
+  "eco3": {
+    "net": "89dac9e7d7178df5f29cad6796bee035872dfa18718b4ea55505e168a97cb487",
+    "responses": 504,
+    "digest": "167ab123cf9db6d7e18f7a57876246fb56711145a86c8b78d5ec0560a0576cf1"
+  }
+}

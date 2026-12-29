@@ -1,0 +1,618 @@
+{
+  "input": {
+    "clk": [
+      0,
+      1
+    ],
+    "tx_beat": [
+      1,
+      1
+    ],
+    "rx_beat": [
+      2,
+      1
+    ],
+    "button": [
+      3,
+      1
+    ],
+    "eyes": [
+      4,
+      2
+    ],
+    "main_ok": [
+      6,
+      1
+    ],
+    "present": [
+      7,
+      1
+    ],
+    "turn_code": [
+      8,
+      128
+    ],
+    "return_code": [
+      136,
+      128
+    ],
+    "local_ok": [
+      264,
+      1
+    ],
+    "optic_l": [
+      265,
+      6
+    ],
+    "optic_r": [
+      271,
+      6
+    ],
+    "optic_valid": [
+      277,
+      2
+    ],
+    "groups": [
+      279,
+      2
+    ],
+    "reader_step": [
+      281,
+      1
+    ],
+    "ref_ok": [
+      282,
+      1
+    ],
+    "drive_tap": [
+      283,
+      6
+    ],
+    "pickup": [
+      289,
+      6
+    ],
+    "wire_in": [
+      295,
+      2
+    ],
+    "panel_supply": [
+      297,
+      1
+    ],
+    "reference_b": [
+      298,
+      1
+    ],
+    "part_valid": [
+      299,
+      1
+    ],
+    "finish": [
+      300,
+      1
+    ],
+    "replace": [
+      301,
+      1
+    ],
+    "arm_key": [
+      302,
+      1
+    ],
+    "turn": [
+      303,
+      1
+    ],
+    "part": [
+      304,
+      2
+    ],
+    "part_data": [
+      306,
+      2
+    ],
+    "recipient": [
+      308,
+      2
+    ],
+    "source": [
+      310,
+      2
+    ],
+    "target": [
+      312,
+      2
+    ],
+    "deny": [
+      314,
+      2
+    ],
+    "contact": [
+      316,
+      1
+    ],
+    "sensor_ok": [
+      317,
+      1
+    ],
+    "relay": [
+      318,
+      1
+    ],
+    "u": [
+      319,
+      3
+    ],
+    "v": [
+      322,
+      3
+    ],
+    "owner_live": [
+      325,
+      1
+    ],
+    "panel_ok": [
+      326,
+      1
+    ],
+    "sample_ok": [
+      327,
+      1
+    ],
+    "policy": [
+      328,
+      6
+    ],
+    "withdraw": [
+      334,
+      6
+    ],
+    "seen": [
+      340,
+      6
+    ],
+    "enrolled": [
+      346,
+      8
+    ],
+    "approved_load": [
+      354,
+      8
+    ],
+    "tag": [
+      362,
+      13
+    ],
+    "helper": [
+      375,
+      1
+    ],
+    "draft_a": [
+      376,
+      8
+    ],
+    "draft_b": [
+      384,
+      8
+    ],
+    "set_map": [
+      392,
+      1
+    ],
+    "back": [
+      393,
+      1
+    ],
+    "work": [
+      394,
+      2
+    ],
+    "meal": [
+      396,
+      2
+    ],
+    "cancel_name": [
+      398,
+      2
+    ],
+    "suggestion": [
+      400,
+      2
+    ],
+    "reading": [
+      402,
+      7
+    ],
+    "readable": [
+      409,
+      1
+    ],
+    "occupied": [
+      410,
+      1
+    ],
+    "cmd_ready": [
+      411,
+      1
+    ],
+    "ack": [
+      412,
+      1
+    ],
+    "verified_id": [
+      413,
+      2
+    ],
+    "claim": [
+      415,
+      2
+    ],
+    "which": [
+      417,
+      2
+    ],
+    "sample_word": [
+      419,
+      5
+    ],
+    "boot_bit": [
+      424,
+      1
+    ],
+    "enroll_now": [
+      425,
+      1
+    ],
+    "abort_mail": [
+      426,
+      1
+    ],
+    "mail_valid": [
+      427,
+      1
+    ],
+    "archived": [
+      428,
+      1
+    ],
+    "issued_by": [
+      429,
+      1
+    ]
+  },
+  "output": {
+    "gate_ok": [
+      0,
+      1
+    ],
+    "lamp_request": [
+      1,
+      1
+    ],
+    "reports": [
+      2,
+      18
+    ],
+    "quality": [
+      20,
+      3
+    ],
+    "separate": [
+      23,
+      1
+    ],
+    "recorded": [
+      24,
+      1
+    ],
+    "known": [
+      25,
+      1
+    ],
+    "unanimous": [
+      26,
+      1
+    ],
+    "matched": [
+      27,
+      1
+    ],
+    "duplicate": [
+      28,
+      1
+    ],
+    "card": [
+      29,
+      6
+    ],
+    "settled": [
+      35,
+      1
+    ],
+    "at_press": [
+      36,
+      1
+    ],
+    "pending": [
+      37,
+      1
+    ],
+    "deliver": [
+      38,
+      1
+    ],
+    "agree": [
+      39,
+      1
+    ],
+    "may_program": [
+      40,
+      1
+    ],
+    "lamp": [
+      41,
+      6
+    ],
+    "remaining": [
+      47,
+      5
+    ],
+    "vote": [
+      52,
+      1
+    ],
+    "expiry": [
+      53,
+      1
+    ],
+    "credit": [
+      54,
+      3
+    ],
+    "cost": [
+      57,
+      2
+    ],
+    "wire_out": [
+      59,
+      2
+    ],
+    "scan_phase": [
+      61,
+      2
+    ],
+    "alarm": [
+      63,
+      3
+    ],
+    "frame_ok": [
+      66,
+      1
+    ],
+    "returned": [
+      67,
+      1
+    ],
+    "advance": [
+      68,
+      1
+    ],
+    "qualified": [
+      69,
+      1
+    ],
+    "waiting": [
+      70,
+      1
+    ],
+    "kept": [
+      71,
+      1
+    ],
+    "fresh": [
+      72,
+      1
+    ],
+    "send": [
+      73,
+      1
+    ],
+    "commission": [
+      74,
+      1
+    ],
+    "program_bit": [
+      75,
+      7
+    ],
+    "assigned": [
+      82,
+      2
+    ],
+    "ticket": [
+      84,
+      2
+    ],
+    "can_assign": [
+      86,
+      1
+    ],
+    "draft": [
+      87,
+      8
+    ],
+    "resident": [
+      95,
+      8
+    ],
+    "ready": [
+      103,
+      1
+    ],
+    "wr": [
+      104,
+      1
+    ],
+    "closed": [
+      105,
+      1
+    ],
+    "load_write": [
+      106,
+      1
+    ],
+    "bound": [
+      107,
+      1
+    ],
+    "confirm": [
+      108,
+      1
+    ],
+    "update": [
+      109,
+      19
+    ],
+    "journal": [
+      128,
+      19
+    ],
+    "effects": [
+      147,
+      6
+    ],
+    "proposal": [
+      153,
+      6
+    ],
+    "show": [
+      159,
+      6
+    ],
+    "event_out": [
+      165,
+      3
+    ],
+    "stage": [
+      168,
+      3
+    ],
+    "phase": [
+      171,
+      3
+    ],
+    "situation": [
+      174,
+      3
+    ],
+    "flow": [
+      177,
+      3
+    ],
+    "listening": [
+      180,
+      1
+    ],
+    "notice": [
+      181,
+      1
+    ],
+    "launch": [
+      182,
+      1
+    ],
+    "wants": [
+      183,
+      1
+    ],
+    "send_cue": [
+      184,
+      1
+    ],
+    "seal_done": [
+      185,
+      1
+    ],
+    "durable": [
+      186,
+      1
+    ],
+    "open_seen": [
+      187,
+      1
+    ],
+    "target_b": [
+      188,
+      1
+    ],
+    "storage_stage": [
+      189,
+      4
+    ],
+    "step": [
+      193,
+      2
+    ],
+    "valid_a": [
+      195,
+      1
+    ],
+    "valid_b": [
+      196,
+      1
+    ],
+    "packet_a": [
+      197,
+      137
+    ],
+    "packet_b": [
+      334,
+      137
+    ],
+    "old": [
+      471,
+      1
+    ],
+    "active": [
+      472,
+      1
+    ],
+    "changing": [
+      473,
+      1
+    ],
+    "admit": [
+      474,
+      1
+    ],
+    "complete": [
+      475,
+      1
+    ],
+    "matched_pair": [
+      476,
+      1
+    ],
+    "receiving": [
+      477,
+      1
+    ],
+    "newer": [
+      478,
+      1
+    ],
+    "filled": [
+      479,
+      2
+    ],
+    "word_a": [
+      481,
+      5
+    ],
+    "word_b": [
+      486,
+      5
+    ]
+  }
+}

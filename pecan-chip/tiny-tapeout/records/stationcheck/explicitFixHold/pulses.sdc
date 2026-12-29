@@ -1,0 +1,8 @@
+create_clock -name pulse0 -period 200 [get_pins _7115_/Q]
+create_clock -name pulse1 -period 200 [get_pins _7116_/Q]
+create_clock -name pulse2 -period 200 [get_pins _7574_/Q]
+create_clock -name pulse3 -period 200 [get_pins _7575_/Q]
+create_clock -name pulse4 -period 200 [get_pins _7576_/Q]
+create_clock -name pulse5 -period 200 [get_pins _7577_/Q]
+create_clock -name pulse6 -period 200 [get_pins _7578_/Q]
+create_clock -name pulse7 -period 200 [get_pins _7579_/Q]

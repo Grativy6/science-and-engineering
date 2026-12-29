@@ -1,0 +1,7 @@
+read_verilog -formal -sv src/project.sv compare.sv
+prep -flatten -top byte_miter
+async2sync
+opt_clean
+sat -seq 39 -prove bad 0 -verify -timeout 95
+sat -seq 39 -set-at 39 yes 1 -show yes
+sat -seq 39 -set-at 39 no 1 -show no

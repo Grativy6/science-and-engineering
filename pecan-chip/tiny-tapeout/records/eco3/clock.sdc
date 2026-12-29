@@ -1,0 +1,18 @@
+create_clock -name core -period 100 [get_ports clk]
+set in [get_ports {ui_in* uio_in* ena rst_n}]
+set_input_delay -clock core -max 4.00 $in
+set_input_delay -clock core -min 0.50 $in
+set_output_delay -clock core -max 4.00 [all_outputs]
+set_output_delay -clock core -min -0.1 [all_outputs]
+set_input_transition 0.12 [all_inputs]
+set_load 0.02 [all_outputs]
+set_clock_uncertainty -setup 0.25 [get_clocks core]
+set_clock_uncertainty -hold 0.05 [get_clocks core]
+create_clock -name pulse0 -period 200 [get_pins _7115_/Q]
+create_clock -name pulse1 -period 200 [get_pins _7116_/Q]
+create_clock -name pulse2 -period 200 [get_pins _7574_/Q]
+create_clock -name pulse3 -period 200 [get_pins _7575_/Q]
+create_clock -name pulse4 -period 200 [get_pins _7576_/Q]
+create_clock -name pulse5 -period 200 [get_pins _7577_/Q]
+create_clock -name pulse6 -period 200 [get_pins _7578_/Q]
+create_clock -name pulse7 -period 200 [get_pins _7579_/Q]
