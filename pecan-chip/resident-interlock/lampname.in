@@ -72,7 +72,7 @@ dl{margin:9px 0 0;gap:3px;font-size:13px}#pair{gap:9px}#pair b{font-size:17px;li
 <details><summary>What did we simulate?</summary>
 <p>The modules sample their own outputs and pickups. The normal reader, lamp and old five-bit histories were replayed unchanged. The signed return runs separately, in two passes, with real library signatures. The laboratory comparison with identical flashes is an isolated input test. It never commands two real lamps.</p>
 <p id="cost"></p><p>The key slots and protected handoff are assumptions. The measured logic omits storage for private and public keys, secure element internals, signature calculation, link serialization and the random challenge source. The test keys existed only during commissioning. No timing measurement of a physical signing chip is implied.</p></details>
-<footer><a href="lampname.md">Design and proof</a><a href="reports.md#signed-at-the-lamp">Run records</a><a href="The-Lamp-Writes-Back.html">Earlier experiment</a></footer>
+<footer><a href="lampname.md">Design and proof</a><a href="reports.md#signed-at-the-lamp">Run records</a><a href="The-Lamp-Writes-Back.html">Earlier experiment</a><a href="Same-Socket.html">Replace a lamp</a></footer>
 </main><script>
 "use strict";
 const kit=__DATA__,$=id=>document.getElementById(id),v=id=>$(id).value;

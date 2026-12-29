@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same Socket · PECAN</title>
+__STYLE__
+<style>
+[hidden]{display:none!important}h1{font-size:clamp(38px,5.7vw,60px)}
+.intro{max-width:89ch}.navrow,.switches,.split,.ribbon{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.navrow{margin-bottom:13px}.navrow button{flex:1;min-width:124px}
+.split,.ribbon{justify-content:space-between}.ribbon{padding-bottom:14px;border-bottom:1px solid #45707a}
+.switches button,button.tight,select{min-height:34px;padding:6px 10px}
+.panel button{background:#264d58;border:1px solid #5b818a;color:white}
+.panel button[aria-pressed=true]{background:var(--peach);border-color:var(--peach);color:var(--ink)}
+.panel button:hover{border-color:var(--mint)}
+.lead{font-size:clamp(20px,3vw,27px);line-height:1.23;letter-spacing:-.03em;margin:15px 0 5px}
+.sub{color:#cde2e6;font-size:14px;max-width:90ch}
+.receipts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:17px}
+.ticket{background:#fffbf1;border-radius:10px;border-top:5px solid #b1c8cb;color:var(--ink);padding:14px 17px;min-width:0}
+.ticket.ok{border-color:var(--mint)}.ticket.bad{border-color:#ffaf6b}.ticket small{color:var(--muted)}
+.ticket .label{font:600 12px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em}
+.ticket .top{display:flex;gap:12px;align-items:center;margin:12px 0}
+.ticket .id{font-weight:690;font-size:22px;line-height:1.2;letter-spacing:-.03em}
+.ticket code{color:#476269;word-break:break-all}
+.lamp{flex:0 0 auto;width:48px;height:58px;color:#246657}.lamp.new{color:#376087}
+.dash{border-top:1px dashed #8ba7a0;position:relative;margin:14px 0}
+.dash:before,.dash:after{content:"";position:absolute;top:-8px;width:15px;height:15px;background:var(--ink);border-radius:50%}
+.dash:before{left:-25px}.dash:after{right:-25px}
+.good{color:var(--sea)}.fail{color:#954516}.five{display:flex;gap:3px}.five i{font:600 17px ui-monospace,monospace;padding:4px 7px;background:#c0eadf;border-radius:4px}
+.five i:nth-child(n+3){background:#ffd6aa}.five i:nth-child(2){margin-right:4px}
+.ticket .kv{font-size:14px;margin-top:7px}.result{margin-top:15px;font-size:16px}.result b{color:var(--mint)}
+.result.warn b,.warm{color:var(--peach)}.paper{padding:14px 17px;border:1px solid var(--line);border-radius:13px;background:var(--paper);margin:14px 0}
+.paper p,.note{font-size:14px;color:var(--muted);margin-top:7px;max-width:95ch}
+#exposure,#cut{padding:11px 14px;border-left:4px solid #cd8748;background:#f8e6cf;font-size:15px;margin:14px 0}
+#exposure b,#cut b{color:#87411b}details code.hex{display:block;margin:7px 0 9px;white-space:normal;background:#e6ebe4;padding:7px 10px;border-radius:6px;overflow-wrap:anywhere;font-weight:500}
+#roster{display:grid;grid-template-columns:1fr .28fr 1fr;gap:10px;margin:15px 0;align-items:center}
+.module{background:#224957;border-radius:10px;padding:14px;border:1px solid #3f636c}
+.module b{display:block;font-size:20px;margin:4px 0}.module code{color:var(--mint);overflow-wrap:anywhere}
+#trace{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:14px}
+#trace button{padding:6px 1px;min-height:42px;font:600 14px ui-monospace,monospace}
+#trace button:nth-child(4){border-style:dashed}
+#trace button:nth-child(5){margin-left:4px}
+#liveTable button{min-height:27px;font-size:13px;padding:4px 8px}
+#lookup{width:min(100%,470px)}#history .panel{margin:12px 0}
+#backup{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#kvalues{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}#kvalues button{font-size:15px}
+#net{max-width:100%;width:100%;height:auto;display:block;margin:12px auto 5px}
+#net text,#cell text{font-family:ui-monospace,Consolas,monospace}
+#parts{display:flex;gap:6px;flex-wrap:wrap}#parts button{min-height:30px;padding:5px 10px}
+#inside{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:center}
+#cell{width:100%;max-width:352px;display:block;margin:auto}
+#truth{font-size:14px}#truth th,#truth td{text-align:center}
+#testAll{font-size:15px;max-width:100%}
+#verifyNote{font-size:14px;margin-top:8px}
+#verifyNote.good{color:var(--sea)}#verifyNote.fail{color:#954516}
+@media(max-width:750px){.navrow button{flex:1 1 40%}.ticket .id{font-size:19px}.ticket{padding:12px}
+.dash:before{left:-20px}.dash:after{right:-20px}#inside{grid-template-columns:1fr}#kvalues button{font-size:13px;padding:7px}
+#roster{grid-template-columns:1fr auto 1fr;gap:6px}.module{padding:10px}.module b{font-size:17px}.module code{font-size:12px}#liveTable{font-size:13px}}
+@media(max-width:570px){.receipts{grid-template-columns:1fr;gap:10px}.ticket .top{margin:7px 0}.ticket .label{font-size:11px}.dash{margin:9px 0}
+.ticket .kv{font-size:13px}.lamp{height:44px;width:39px}.paper{padding:13px 11px}.five i{font-size:15px}#roster{grid-template-columns:1fr;gap:4px}
+.module b{display:inline-block;margin-right:7px}#arrow{font-size:13px}#trace button{min-height:35px}#trace{gap:3px}
+#truth td,#truth th{font-size:12px}#liveTable td,#liveTable th{font-size:12px}.ribbon button{font-size:13px}
+#kvalues{gap:4px}#kvalues button{font-size:12px}#parts button{font-size:12px}.navrow button{font-size:13px}}
+</style></head>
+<body><main>
+<nav><a class="k" href="Bench.html">PECAN × Ember · Resident bench</a><div><a href="Signed-at-the-Lamp.html">Signed at the Lamp</a><strong>Replacement</strong></div></nav>
+<header class="title"><h1>Same Socket</h1><small>PECAN · Receipt history</small></header>
+<p class="intro">Lamp A breaks. Its replacement inherits the job. Who gets credit for yesterday’s blink? Test two genuine signatures on the very same message.</p>
+<div class="navrow" id="tabs"><button data-tab="credit">Whose blink?</button><button data-tab="change">Live handoff</button><button data-tab="history">All old receipts</button><button data-tab="hardware">Inside the gate</button></div>
+<section id="credit">
+<div class="panel">
+<div class="ribbon"><small>Original archive · one-step pulse</small>
+<div class="switches"><button id="atTime">Key at issue</button><button id="currentKey">Today’s key only</button></div></div>
+<h2 class="lead" id="headline"></h2><p class="sub" id="sameMessage"></p>
+<div id="pair" class="receipts"></div><p class="result" id="creditResult" aria-live="polite"></p>
+</div>
+<div class="paper">
+<div class="split"><label><small>Simulate replacing </small><select id="role"><option value="1">Lamp A</option><option value="2">Lamp B</option></select></label><button id="verifyPair">Verify both signatures</button></div>
+<p id="matrixResult" role="status"></p>
+<div class="scroll"><table><thead><tr><th>Verification key</th><th>Original report</th><th>Spare’s report</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<p>These are the saved signatures from the preceding experiment. Each module really signed the same 42 bytes. Only the original held this role when the turn opened.</p>
+</div>
+<p id="exposure"><b>Try today’s key only.</b> The old report fails and the spare’s report passes. PECAN would credit a replacement for a blink that predates its appointment.</p>
+<details><summary>Inspect the original message, signatures and keys</summary><div id="raw"></div></details>
+</section>
+<section id="change" hidden>
+<div class="panel"><div class="ribbon"><small>Independent live simulation</small><div class="switches"><button id="prev">← Back</button><button id="next">Next →</button></div></div>
+<div id="trace"></div><div id="roster"></div>
+<h2 class="lead" id="liveTitle"></h2><p class="sub" id="liveNote"></p>
+<div id="livePair" class="receipts"></div><p id="outcome" class="result" aria-live="polite"></p></div>
+<div id="cut"></div>
+<div class="paper"><h2>One household, nine turns</h2><p>The first three use the original pair. Lamp A fails on turn four. The owner closes that turn and appoints its replacement. B keeps its key throughout.</p>
+<div class="scroll"><table id="liveTable"><thead><tr><th>Turn</th><th>Target</th><th>A report</th><th>B report</th><th>Decision</th></tr></thead><tbody></tbody></table></div>
+<p>This household was commissioned separately with fresh temporary keys. The original private keys were never saved. The previous archive is preserved independently.</p></div>
+</section>
+<section id="history" hidden>
+<div class="paper"><h2>The original 1,932 reports</h2><p>Browse the 966 signed pairs and 824 other input histories, including those without a completed return. These are recorded experiments, not a chronological household log.</p>
+<div id="backup"><select aria-label="Choose a previous history" id="lookup"></select><button id="checkOld">Verify selected pair</button></div><p id="oldResult" role="status"></p></div>
+<div class="panel"><div class="ribbon"><small id="oldTarget"></small><code id="oldTurn"></code></div><div class="receipts" id="oldPair"></div><p id="oldOutcome" class="result"></p></div>
+<details><summary>What stays with the old module?</summary>
+<p>The archive keeps the enrollment, issue context, original statement bytes and original signatures. Verification uses the saved key for that turn. The current socket holder has no way to revise the archive through this circuit.</p></details>
+</section>
+<section id="hardware" hidden>
+<div class="panel">
+<div class="ribbon"><small>A single membership check</small><span id="physical"></span></div>
+<h2 class="lead">Which key owns this turn?</h2>
+<p class="sub">Pick the saved enrollment, then change the two inputs from the signature verifier. A high line is mint. A low line is amber.</p>
+<div id="kvalues"><button id="selectBit"></button><button id="firstBit"></button><button id="lastBit"></button></div>
+<svg viewBox="0 0 720 232" id="net" role="img" aria-label="A selector made from four NAND gates"></svg>
+<div id="parts"><small>Open a cell</small></div>
+<p class="result" id="netResult"></p></div>
+<div class="paper" id="inside"><svg id="cell" viewBox="0 0 300 278" role="img" aria-label="CMOS NAND with parallel upper branches and series lower branches"></svg><div>
+<h2 id="cellName"></h2><p id="cellNote"></p>
+<p>The upper pair conducts in parallel. Either conducting branch connects the output to the high rail. The lower pair needs both switches conducting to pull the output low.</p>
+<p>The four-gate drawing uses 16 ideal switches. The real library mapping of the same selection function is one multiplexer cell. The drawing is a teaching model. Its switch count says nothing about the library cell’s physical implementation.</p>
+</div></div>
+<details><summary>Compare all eight measured combinations</summary><table id="truth"><thead><tr><th>New</th><th>Old OK</th><th>New OK</th><th>G1</th><th>G2</th><th>G3</th><th>Out</th></tr></thead><tbody></tbody></table>
+<p>Both high is included for the isolated logic test. The identity verifier must classify a signature as belonging to exactly one enrolled key before passing it to the installed reader.</p></details>
+<details><summary>What else sits around this selector?</summary><p id="price"></p>
+<p>The complete checker also requires a pending request, its 128-bit challenge, the right target, two distinct replies and no cancellation. The historical lookup cannot issue a live receipt.</p></details>
+</section>
+<div class="paper"><div class="split"><h2>Check the history</h2><button id="testAll">Verify all locally</button></div>
+<p id="verifyNote" role="status">Recheck the earlier archive and both signed histories in this browser. No private keys or network are needed.</p></div>
+<details><summary>What must PECAN trust?</summary>
+<p>The saved household key, reader key and last journal entry are trust anchors for this demonstration. Independent storage of that checkpoint is necessary to notice a full rollback. The signatures establish what the enrolled modules reported. A misleading pickup can still report a flash incorrectly.</p>
+<p>The tests use real Ed25519 signatures, temporary software keys and simulated circuits. Owner approval, durable commit, recovery, signing time and key protection are modeled assumptions. No hardware was operated.</p></details>
+<footer><a href="socketlab.md">Design and checks</a><a href="reports.md#same-socket">Run records</a><a href="Signed-at-the-Lamp.html">Earlier experiment</a></footer>
+</main><script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id),short=p=>p.slice(0,12)+"…",nameOf=x=>x===1?"A":"B";
+const bits=x=>x.toString(2).padStart(5,"0");
+const blob=(title,v)=>'<small>'+title+'</small><code class="hex">'+v+'</code>';
+const old=data.prior,hex=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16)),enc=s=>new TextEncoder().encode(s);
+let current=false,turn=3,chosen=1,inputs=2;
+function select(id){
+ for(const b of $("tabs").children){
+  $(b.dataset.tab).hidden=b.dataset.tab!==id;b.setAttribute("aria-pressed",b.dataset.tab===id);
+ }
+}
+for(const b of $("tabs").children)b.onclick=()=>select(b.dataset.tab);
+function ticket(label,title,pin,code,stamp,status,fresh=false){
+ const on=code===9,mark=status==="ok"?"good":status==="bad"?"fail":"";
+ const bulb='<svg viewBox="0 0 54 64" class="lamp '+(fresh?'new':'')+'" aria-hidden="true" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"><path d="M20 46c-1-11-11-11-11-24a18 18 0 0 1 36 0c0 13-10 13-11 24Z" fill="'+(on?"#ffd68c":"none")+'"/><path d="M19 52h16m-12 6h8M22 25l5 6 5-6m-5 6v14"/></svg>';
+ return '<div class="ticket '+status+'"><div class="split"><small>'+label+'</small><span class="label '+mark+'">'+stamp+'</span></div><div class="top">'+bulb+'<div><div class="id">'+title+'</div><code>'+short(pin)+'</code></div></div><div class="dash"></div><div class="split"><span class="five">'+(code===null?"—":[...bits(code)].map(x=>"<i>"+x+"</i>").join(""))+'</span><b>'+(code===null?"No report":code===9?"Flash":code===0?"Quiet":code===8?"Driver only":code===1?"Light only":"Other")+'</b></div></div>';
+}
+const cache=new Map();
+async function check(key,bytes,sig){
+ if(!cache.has(key))cache.set(key,crypto.subtle.importKey("raw",hex(key),{name:"Ed25519"},false,["verify"]));
+ return crypto.subtle.verify({name:"Ed25519"},await cache.get(key),hex(sig),bytes);
+}
+function assert(b){if(!b)throw Error("Verification differs from the saved record")}
+const choice=()=>old.controls[+$("role").value-1];
+function credit(){
+ const c=choice(),w=nameOf(c.w);
+ $("atTime").setAttribute("aria-pressed",!current);$("currentKey").setAttribute("aria-pressed",current);
+ $("headline").textContent=current?"The shortcut credits the spare.":"The original keeps the blink.";
+ $("sameMessage").textContent="Socket "+w+" · Identical 42-byte message · Two genuine signatures";
+ $("pair").innerHTML=ticket("Original",w+" · first module",c.prior,9,current?"Rejected":"Credited",current?"":"ok")+
+   ticket("Replacement",w+" · spare",c.spare,9,current?"Credited":"Not enrolled yet",current?"bad":"",true);
+ $("creditResult").className="result"+(current?" warn":"");
+ $("creditResult").innerHTML=current?"<b>Wrong owner.</b> Today’s key validates the spare’s signature over yesterday’s bytes.":"<b>Historical lookup.</b> The spare can sign those bytes. It cannot change which key was enrolled when the request opened.";
+ $("raw").innerHTML=blob("Message",c.body)+blob("Original public key",c.prior)+blob("Original signature",c.old)+blob("Spare public key",c.spare)+blob("Spare signature",c.new);
+ $("matrix").innerHTML=c.checks.map((a,i)=>'<tr class="'+(i===+current?'focus':'')+'"><th>'+(i?'Spare':'Original')+'</th>'+a.map(v=>'<td class="'+(v?'good':'')+'">'+(v?'Verifies':'No match')+'</td>').join("")+'</tr>').join("");
+ $("matrixResult").textContent="Saved checks shown. The shaded row is the key used by the selected rule.";
+}
+async function matrix(c){
+ const result=[];
+ for(const p of [c.prior,c.spare])result.push(await Promise.all([c.old,c.new].map(s=>check(p,hex(c.body),s))));
+ assert(JSON.stringify(result)===JSON.stringify([[true,false],[false,true]]));
+}
+$("verifyPair").onclick=async()=>{
+ const c=choice();try{await matrix(c);if(c===choice())$("matrixResult").textContent="Verified locally. Each signature matches only its own key."}
+ catch(e){$("matrixResult").textContent=e.message}
+};
+$("role").onchange=credit;$("atTime").onclick=()=>{current=false;credit()};$("currentKey").onclick=()=>{current=true;credit()};
+const names=["One step at A","One step at B","A goes dark","The lamp breaks","A returns with a new key","B still answers","The new A blinks","Light on the wrong side","A local veto"];
+const notes=[
+ "A’s first module sees the flash. B reports quiet. This receipt will stay with the first module.",
+ "The partners trade jobs for this turn. The same two enrolled keys sign.",
+ "The driver started but its pickup saw no crossing. Both reports remain in history.",
+ "B’s quiet receipt arrived first. A failed. The owner cancelled this turn before appointing the replacement.",
+ "The next vote opened a fresh challenge. The replacement signed for itself. B kept its original key.",
+ "No one had to re-enroll B. Its key appears on both sides of the appointment.",
+ "Both generations now have a positive A report. Each credit stays with its own recorded key.",
+ "The requested driver rose on A while B saw the light. The two signatures establish the disagreement.",
+ "No output rose. Two valid quiet reports preserve that observation."
+];
+function live(n){
+ turn=n;const r=data.turns[n],a=r.packets[1],b=r.packets[2],first=data.turns[0].pins[0],last=data.turns.at(-1).pins[0];
+ $("trace").innerHTML="";
+ data.turns.forEach((x,i)=>{const btn=document.createElement("button");btn.textContent=i+1;btn.setAttribute("aria-pressed",i===n);btn.title=names[i];btn.onclick=()=>live(i);$("trace").append(btn)});
+ $("prev").disabled=n===0;$("next").disabled=n===8;
+ $("liveTitle").textContent=(n+1)+" / "+names[n];$("liveNote").textContent=notes[n];
+ $("roster").innerHTML='<div class="module"><small>A · first key</small><br><b>'+(n<3?"Active":n===3?"Failed":"Retired")+'</b><code>'+short(first)+'</code></div><span id="arrow">→</span><div class="module"><small>A · replacement</small><br><b>'+(n<3?"Unassigned":n===3?"Next turn":"Active")+'</b><code>'+short(last)+'</code></div>';
+ $("livePair").innerHTML=ticket("Socket A","Module A · "+(r.epoch+1),r.pins[0],a?.code??null,a?"Signed":"Missing",a?"ok":"bad",!!r.epoch)+ticket("Socket B","Module B · 1",r.pins[1],b?.code??null,"Signed","ok");
+ $("outcome").innerHTML="<b>"+r.status.toUpperCase()+"</b> · Target "+nameOf(r.target)+" · Turn "+short(r.nonce);
+ $("cut").innerHTML="<b>At the handoff</b> the replacement can sign the missing A message for turn four. Its signature is valid under the new key. The saved roster refuses it, keeping B’s partial report without declaring a blink.";
+ $("liveTable").querySelector("tbody").innerHTML=data.turns.map((q,i)=>'<tr class="'+(i===n?'focus':'')+'"><td><button data-pos="'+i+'">'+(i+1)+'</button></td><td>'+nameOf(q.target)+'</td><td>'+(q.packets[1]?bits(q.packets[1].code):"—")+'</td><td>'+bits(q.packets[2].code)+'</td><td>'+q.status+'</td></tr>').join("");
+ for(const el of $("liveTable").querySelectorAll("button"))el.onclick=()=>live(+el.dataset.pos);
+}
+$("prev").onclick=()=>live(Math.max(0,turn-1));$("next").onclick=()=>live(Math.min(8,turn+1));
+for(const x of old.records)$("lookup").add(new Option(x.id+" · "+x.name+(x.packets.length?"":" · no pair"),x.id));
+function archive(){
+ const q=old.records[+$("lookup").value];
+ $("oldTarget").textContent="Original trial "+q.id+" · Requested "+nameOf(q.target);
+ $("oldTurn").textContent=short(q.nonce);
+ $("oldPair").innerHTML=old.pins.map((pin,i)=>ticket("Original key","Module "+nameOf(i+1),pin,q.packets.length?parseInt(q.packets[i][0].slice(-2),16)&31:null,q.packets.length?"Signed":"No record",q.packets.length?"ok":"")).join("");
+ $("oldOutcome").textContent=q.packets.length?"Original signed bytes, checked under the original pairing.":"No pair was sealed in this trial. An absent receipt never becomes a later lamp’s history.";
+ $("checkOld").disabled=!q.packets.length;$("oldResult").textContent="";
+}
+async function verifyOld(q){
+ assert(q.packets.length===0||q.packets.length===2);
+ for(const [j,[body,sig]] of q.packets.entries()){
+   const bytes=hex(body);
+   assert(body.slice(-36,-4)===q.nonce && bytes[40]===q.target && (bytes[41]>>5)===j+1 && await check(old.pins[j],bytes,sig));
+ }
+}
+$("lookup").onchange=archive;
+$("checkOld").onclick=async()=>{const q=old.records[+$("lookup").value];try{await verifyOld(q);if(q.id===+$("lookup").value)$("oldResult").textContent="Both original signatures verified locally."}catch(e){$("oldResult").textContent=e.message}};
+function circuit(){
+ const [s,a,b]=[inputs>>2,(inputs>>1)&1,inputs&1];
+ const [n,l,r,out]=[...data.levels[inputs]].map(Number);
+ const legs=[[s,s],[a,n],[s,b],[l,r]],outputs=[n,l,r,out];
+ const color=q=>q?"#8ff0d9":"#ffc185";
+ for(const [i,id] of ["selectBit","firstBit","lastBit"].entries()){
+  const btn=$(id);btn.setAttribute("aria-pressed",!![s,a,b][i]);btn.textContent=[s?"Spare selected":"Original selected","Old key · "+a,"New key · "+b][i];
+ }
+ const wire=(d,q)=>'<path d="'+d+'" fill="none" stroke="'+color(q)+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+ const label=(x,y,str,c="#ecf7f6")=>'<text x="'+x+'" y="'+y+'" font-size="18" fill="'+c+'" font-weight="600">'+str+'</text>';
+ function nand(x,y,i){
+   return '<g transform="translate('+x+' '+y+')"><path d="M0 -27 H35 A27 27 0 0 1 35 27 H0Z" fill="'+(chosen===i?"#416876":"#214955")+'" stroke="'+(chosen===i?"#fff":"#84a9b0")+'" stroke-width="2"/><circle cx="69" cy="0" r="6" fill="#122e37" stroke="'+color(outputs[i])+'" stroke-width="3"/>'+label(15,6,"G"+(i+1))+'</g>';
+ }
+ $("net").innerHTML=label(8,33,"OLD "+a,color(a))+wire("M75 28H305V39H336",a)
+    +label(8,121,"SEL "+s,color(s))+wire("M75 116H144V104H173M144 116V128H173M112 116V160H336",s)
+    +label(8,202,"NEW "+b,color(b))+wire("M75 197H298V184H336",b)
+    +nand(173,116,0)+wire("M248 116H275V63H336",n)+label(258,97,String(n),color(n))
+    +nand(336,51,1)+wire("M411 51H477V104H512",l)+label(433,42,String(l),color(l))
+    +nand(336,172,2)+wire("M411 172H477V128H512",r)+label(433,195,String(r),color(r))
+    +nand(512,116,3)+wire("M587 116H625",out)+label(632,122,"OUT "+out,color(out));
+ $("physical").textContent="Mapped cell · "+Object.keys(data.cost.socket_pick.cells)[0];
+ $("netResult").innerHTML="Selector output <b>"+out+"</b> · The "+(s?"new":"old")+" key result reaches the output. This is one condition in the full receipt check.";
+ const [x,y]=legs[chosen],o=outputs[chosen],stroke=(q)=>q?"#006957":"#a2b2b3";
+ function line(d,q){return '<path d="'+d+'" fill="none" stroke="'+stroke(q)+'" stroke-width="'+(q?4:2)+'" stroke-linecap="round"/>'}
+ function tag(x,y,s,c="#16353e"){return '<text x="'+x+'" y="'+y+'" font-size="13" font-weight="600" fill="'+c+'">'+s+'</text>'}
+ function sw(x,y,on,title){
+  return line('M'+x+' '+(y-13)+'l'+(on?0:-14)+' 26',on)+
+  '<circle cx="'+x+'" cy="'+(y-13)+'" r="3" fill="'+stroke(on)+'"/><circle cx="'+x+'" cy="'+(y+13)+'" r="3" fill="'+stroke(on)+'"/>'+tag(x+10,y+4,title,on?"#006957":"#617477");
+ }
+ $("cell").innerHTML=line("M24 24H272",1)+tag(26,16,"VDD · high")+
+    line("M69 24V55M69 81V114H150",!x)+line("M211 24V55M211 81V114H150",!y)+
+    sw(69,68,!x,"P · "+x)+sw(211,68,!y,"P · "+y)+line("M150 114H272",1)+tag(226,105,"OUT "+o)+
+    line("M150 114V141",x)+sw(150,154,x,"N · "+x)+line("M150 167V191",x&&y)+
+    sw(150,204,y,"N · "+y)+line("M150 217V244",y)+line("M24 244H272",1)+tag(26,266,"GND · low");
+ $("cellName").textContent="G"+(chosen+1)+" · NAND ("+x+", "+y+") = "+o;
+ $("cellNote").textContent=o?"At least one upper switch conducts. There is a route to the high rail.":"Both lower switches conduct. There is a route to the low rail.";
+ for(const [j,el] of [...$("parts").querySelectorAll("button")].entries())el.setAttribute("aria-pressed",chosen===j);
+ $("truth").querySelector("tbody").innerHTML=data.levels.map((q,j)=>'<tr class="'+(j===inputs?"focus":"")+'">'+[...j.toString(2).padStart(3,"0")+q].map(b=>"<td>"+b+"</td>").join("")+'</tr>').join("");
+}
+for(const [id,mask] of [["selectBit",4],["firstBit",2],["lastBit",1]])$(id).onclick=()=>{inputs^=mask;circuit()};
+for(let i=0;i<4;i++){const b=document.createElement("button");b.textContent="G"+(i+1);b.onclick=()=>{chosen=i;circuit()};$("parts").append(b)}
+const full=data.cost.socket_reader,prev=data.cost.lampname_check;
+$("price").textContent="The previous checker mapped to "+prev.total+" cells and "+prev.ff+" flip-flops. The new checker mapped to "+full.total+" cells and "+full.ff+" flip-flops, including the enrollment bit. That excludes the key stores, signature engines and durable history.";
+const canonical=v=>Array.isArray(v)?"["+v.map(canonical).join(",")+"]":v&&typeof v==="object"?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canonical(v[k])).join(",")+"}":JSON.stringify(v);
+async function fingerprint(obj){return [...new Uint8Array(await crypto.subtle.digest("SHA-256",enc(canonical(obj))))].map(v=>v.toString(16).padStart(2,"0")).join("")}
+async function verifyAll(){
+ const anchor=data.anchor;
+ let prev=await fingerprint(old),count=0,signed=0,idx=0,roster=[],active=null,live=0;
+ assert(prev===anchor.legacy&&old.records.length===1790);
+ for(const q of old.records){await verifyOld(q);count+=q.packets.length}
+ assert(count===1932);
+ for(const p of old.controls)await matrix(p);
+ for(const event of data.events){
+    const b=event.body,k=b.kind;
+    assert(b.previous===prev&&b.seq===idx++ && await check(k==="pair"||k==="replace"?anchor.owner:anchor.reader,enc("PECAN/seat-history/v1\x00"+canonical(b)),event.signature));
+    if(k==="pair")roster=[...b.pins];
+    if(k==="open"){
+       assert(!active);
+       active=data.turns[live++];
+       assert(active.nonce===b.nonce&&active.target===b.target&&active.case===b.case&&JSON.stringify(active.pins)===JSON.stringify(roster));
+    }
+    if(k==="receive"){
+       const bytes=hex(b.packet),slot=bytes[41]>>5,p=active.packets[slot];
+       assert(p.body===b.packet&&p.sig===b.sig&&p.code===(bytes[41]&31)&&b.packet.slice(-36,-4)===active.nonce&&bytes[40]===active.target&&await check(roster[slot-1],bytes,b.sig));
+       signed++;
+       if(Object.values(active.packets).length===2&&Math.max(...Object.values(active.packets).map(x=>x.seq))===b.seq)active=null;
+    }
+    if(k==="replace"){
+       assert(active.nonce===b.aborted&&active.status==="cancelled"&&roster[0]===b.was&&b.slot===1);
+       active=null;roster[0]=b.now;
+    }
+    prev=await fingerprint(event);
+ }
+ assert(!active&&idx===anchor.count&&prev===anchor.head&&signed===17&&live===9);
+ for(const [label,p] of Object.entries(data.controls)){
+    const r=data.turns.find(t=>t.case===label);
+    assert(p.packet.slice(-36,-4)===r.nonce&&await check(roster[0],hex(p.packet),p.sig)&&!(await check(r.pins[0],hex(p.packet),p.sig)));
+ }
+ return count+" previous reports · "+signed+" new reports · "+idx+" journal events · final checkpoint matched.";
+}
+$("testAll").onclick=async()=>{
+ $("testAll").disabled=true;$("verifyNote").textContent="Verifying signatures and the saved checkpoint…";
+ try{$("verifyNote").textContent=await verifyAll();$("verifyNote").className="good"}
+ catch(e){$("verifyNote").textContent="Browser verification failed or unavailable. "+e.message;$("verifyNote").className="fail"}
+ finally{$("testAll").disabled=false}
+};
+select("credit");credit();live(3);archive();circuit();
+</script></body></html>

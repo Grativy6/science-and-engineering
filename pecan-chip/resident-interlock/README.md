@@ -6,7 +6,11 @@ A resident circuit proposes an action. A replaceable helper writes a draft. An o
 
 This is a public bench for **digital hardware design and verification**. The examples use SystemVerilog, simulation drivers, small finite models and formal checks. The deliberate omissions are controls for our own gate designs. We model no operating system or application that may later run on a device.
 
-**New experiment** · [Signed at the Lamp](lampname.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/Signed-at-the-Lamp.html)
+**New experiment** · [Same Socket](socketlab.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/Same-Socket.html)
+
+Compare **Key at issue** with **Today’s key only** on identical message bytes. Step through **Live handoff** and verify the saved history. Open **Inside the gate** to follow the selection bit through four NAND gates.
+
+**Two identities** · [Signed at the Lamp](lampname.md) · [Download the offline viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/Signed-at-the-Lamp.html)
 
 Open **Same flash** and use **Verify in this browser** to check the two signatures. In **Old pair** both signatures still verify, yet neither fits the pending turn. The page includes the public test keys. Browser verification uses Web Crypto with Ed25519.
 
@@ -59,11 +63,11 @@ The button-edge reader uses 71 volatile flip-flops included in 817 or 886 mapped
 
 ## Replay
 
-From this folder on Linux, run the following with Python 3.12. The full replay and the lampname selector also need Python’s [cryptography package](https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/) with Ed25519 support. The included viewer needs no Python installation. The verifier opens the checked evidence in a temporary directory and validates each selected page against its data. It never downloads tools or uses a model service.
+From this folder on Linux, run the following with Python 3.12. The full replay and the lampname and socket selectors also need Python’s [cryptography package](https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/) with Ed25519 support. The included viewer needs no Python installation. The verifier opens the checked evidence in a temporary directory and validates each selected page against its data. It never downloads tools or uses a model service.
 
 ~~~sh
 python3 -B replay.py
-python3 -B replay.py --lab lampname --lab gleam --lab atlamp --lab catchup --lab rails --lab pilot --lab gap --lab settle --lab light --lab click --lab press --lab placement
+python3 -B replay.py --lab socket --lab lampname --lab gleam --lab atlamp --lab catchup --lab rails --lab pilot --lab gap --lab settle --lab light --lab click --lab press --lab placement
 python3 -B replay.py --show lab/press-01/formal/sound.txt
 ~~~
 
@@ -72,6 +76,7 @@ With Icarus Verilog on PATH, the loader check also recompiles the two original t
 For an optional fresh RTL rebuild, specify a lab and a tools directory. Use one lab at a time when comparing costs. The full collection includes long single-threaded diagnostic calculations. A solver timeout is inconclusive.
 
 ~~~sh
+python3 -B replay.py --lab socket --rtl --tools /path/to/inputs
 python3 -B replay.py --lab lampname --rtl --tools /path/to/inputs
 python3 -B replay.py --lab gleam --rtl --tools /path/to/inputs
 python3 -B replay.py --lab atlamp --rtl --tools /path/to/inputs

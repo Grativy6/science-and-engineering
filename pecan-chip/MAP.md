@@ -6,6 +6,8 @@
 
 ## Routes
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Same Socket](resident-interlock/socketlab.md). [History and handoff checks](resident-interlock/reports.md#same-socket).
+
 28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Signed at the Lamp](resident-interlock/lampname.md). [Enrollment and verification](resident-interlock/reports.md#signed-at-the-lamp).
 
 28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [The Lamp Writes Back](resident-interlock/gleam.md). [Readback checks](resident-interlock/reports.md#the-lamp-writes-back).

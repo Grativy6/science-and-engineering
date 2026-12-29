@@ -24,6 +24,8 @@
 
 28 December 2026 · Christopher D. Pang asked Hearthline Engineering to publish [Signed at the Lamp](lampname.md) and the [verification records](reports.md#signed-at-the-lamp).
 
+28 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Same Socket](socketlab.md) with [checkpoints and cell comparisons](reports.md#same-socket).
+
 The selector in the first column works with `python3 -B replay.py --lab NAME`. The index uses `--lab index`.
 
 | Selector | Experiment | Question or hardware boundary |
@@ -58,6 +60,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | atlamp | [At the Lamp](At-the-Lamp.html) | [Veto an output beside the lamp](atlamp.md) |
 | gleam | [The Lamp Writes Back](The-Lamp-Writes-Back.html) | [Return a named optical receipt](gleam.md) |
 | lampname | [Signed at the Lamp](Signed-at-the-Lamp.html) | [Verify the sender and turn](lampname.md) |
+| socket | [Same Socket](Same-Socket.html) | [Replace a lamp while preserving historical attribution](socketlab.md) |
 
 ## Unresolved
 

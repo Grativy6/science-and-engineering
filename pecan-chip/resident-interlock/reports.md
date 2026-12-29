@@ -46,6 +46,7 @@ Use the exact relative name after a hash in the [record index](evidence.sha256) 
 | lab/atlamp-01 | Local veto, transitions, interruptions, stopped clocks and mapped drivers |
 | lab/gleam-01 | Optical pickup edges, receipt handoff, filter sweeps, formal checks and mapping |
 | lab/lampname-01 | Pinned module keys, signed statements, two equal-input controls, receipt decisions and cell counts |
+| lab/socket-01 | Owner appointments, old and new turn records, checker, cell maps and MOS switch levels |
 
 ## At the Click
 
@@ -142,6 +143,14 @@ Three inductive checks cover ordered edge marks, reply handling and a fixed obse
 The lab reproduces the 1,788 earlier histories, adds two identical-input comparisons and verifies 1,932 module signatures plus two replacement signatures. See `python3 -B replay.py --show lab/lampname-01/delivery/checked.json`. The public enrollment maps two fixed names to separate keys. The signing test generated its private material in memory. Only public records are included.
 
 There are 1,824 receipt scenarios over 8,310 clocked rows. Two inductions and seven witnesses cover the identity ports and consumer under a trusted verified-input assumption. Three digital mappings reproduce the readouts. The full hardware replay also creates temporary new keys and challenges and checks that decisions match. Signing, verification and physical key custody are separate from the synthesized gates. A misleading sensor can still cause a genuine mistaken report.
+
+## Same Socket
+
+[View](Same-Socket.html) · [Design](socketlab.md) · [History](socketlab_history.py) · [Handoff](socketlab.sv) · [Checks](socketlab_run.py) · [Monitor](socketlab_monitor.sv) · [Cells](socketlab_hardware.py) · [Switches](socketlab_cmos.sv)
+
+Verify the original 1,932 signed reports and a fresh nine-turn example. Turn four retains a partial observation from B. One owner instruction closes that turn and enrolls a replacement for A. The new lamp can sign the same message bytes, but its signature does not fit the old enrollment. The saved checkpoint is a trust assumption. The record contains no private keys.
+
+Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 529 schedules, 2,151 clocked rows, one inductive check and six witnesses. All eight selector input combinations agree at the switch, logic and mapped cell levels. The full replay uses fresh keys and compares the resulting decisions.
 
 ## Unresolved
 
