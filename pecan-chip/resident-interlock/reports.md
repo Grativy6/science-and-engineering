@@ -216,6 +216,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Synthetic checks](../on-the-die/records/README.md) run 35 cases through a processor executing the verification ROM. A verified signature can still be refused. The lamp grant remains low.
 
+## Before the Tap
+
+[Panel trials](../before-the-tap/records/README.md) cover 32 cases. A mismatch on the last pixel kept the challenge closed. A veto on the review edge could still withhold a verified request.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

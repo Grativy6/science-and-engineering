@@ -1,0 +1,7 @@
+PASS 20 control samples release ordering
+PASS if(seen==3 && !button) counterexample
+PASS if(last_pixel)state counterexample
+PASS || missing || counterexample
+PASS seen==3 && counterexample
+PASS if(button)state counterexample
+PASS cancel || unhealthy || counterexample

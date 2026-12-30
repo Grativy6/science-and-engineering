@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before the Tap · PECAN</title>
+<style>
+:root{--ink:#162c3c;--dim:#50636b;--green:#006354;--navy:#132b39;--rule:#d9d6c8;--cream:#faf6eb;--white:#fffef8;--mint:#9bffd3;--gold:#ffd28a;--red:#984025;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.44 "Segoe UI",system-ui,sans-serif}main{width:min(1140px,94%);margin:auto;padding:15px 0 26px}a{color:var(--green);text-underline-offset:3px}nav,footer,header,.line,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}nav,footer{font-size:14px}nav{border-bottom:1px solid var(--rule);padding-bottom:12px}footer{margin-top:17px}.row{justify-content:flex-start;gap:7px}header{margin:17px 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,6.4vw,66px);letter-spacing:-.055em;line-height:1.05}h2{font-size:22px;line-height:1.24;letter-spacing:-.032em;margin:6px 0}p{color:var(--dim)}header p{margin-top:6px;font-size:17px}.tag,nav b,.hardware{font:700 12px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase}.tag{color:var(--green)}header>.tag{padding:9px 13px;border:1px solid #88b9a5;background:#e4f2e7;border-radius:9px}
+button,select{font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--ink);cursor:pointer;border:1px solid #bdc6b9;background:var(--white);border-radius:8px;padding:8px 11px;max-width:100%}
+button:hover{box-shadow:0 0 0 2px #34887a}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #318ef1;outline-offset:3px}
+button:disabled{cursor:default;opacity:.45;box-shadow:none}select{margin-left:auto}
+.bench{display:grid;grid-template-columns:minmax(0,642px) minmax(320px,1fr);align-items:start;gap:15px;margin-top:14px}
+.device{background:#132c39;border:1px solid #0d2432;box-shadow:inset 0 2px 0 #42616e,0 5px 0 #0a1d27,0 10px 14px #1326331a;border-radius:25px;padding:18px 24px 22px;color:white}
+.hardware,.hardware .line{color:#bdd2da}.hardware{display:flex;align-items:center;gap:10px}.hardware .line{flex:1}.bolt{width:10px;height:10px;background:#0e2029;box-shadow:0 1px #526771;border-radius:50%;position:relative}.bolt:after{content:"";position:absolute;background:#51717a;left:2px;top:4px;width:6px;height:1px;transform:rotate(-45deg)}
+.lcd{background:#061912;padding:8px;margin:14px 0 16px;border-radius:10px;box-shadow:0 0 0 2px #091d26,0 2px 1px #45606b;position:relative}
+canvas{display:block;width:100%;max-width:576px;margin:auto;aspect-ratio:3/2;image-rendering:pixelated}
+#blank{position:absolute;inset:10px;display:grid;place-content:center;text-align:center;color:var(--gold);font:700 16px var(--mono)}
+#blank[hidden]{display:none}
+.controls{display:grid;grid-template-columns:1fr minmax(90px,auto) minmax(120px,auto);align-items:center;gap:10px}
+.light{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f5ba72;margin-right:8px}.light.ok{background:var(--mint);box-shadow:0 0 7px #8dffd59e}
+#state{font:700 14px var(--mono);color:#ecf7f7}.device button{border-radius:10px;font-weight:700;padding:10px 15px;border:1px solid #597581;color:white;background:#284652;box-shadow:0 3px 0 #091e27}
+.device #ok{background:var(--mint);color:var(--navy);border-color:var(--mint)}
+.device button:disabled{opacity:.45}.side{display:grid;gap:12px}
+.card{border:1px solid var(--rule);background:var(--white);border-radius:16px;padding:17px 19px}.card p{font-size:15px}.card p+p{margin-top:7px}
+#claim{padding:11px 13px;border-radius:8px;background:#f9e4d8;color:var(--red);font-size:19px;font-weight:680;margin:10px 0;letter-spacing:-.02em}
+#claim.honest{background:#e3f2e7;color:var(--green)}
+#step{font-size:25px;margin:10px 0 6px}.key{display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;gap:11px;font-size:16px;font-weight:650;background:#ffd188;border-color:#d3a145;padding:11px}.key svg{width:45px}
+#tap:disabled{background:#e4e6dd;border-color:#bcc4bc;opacity:.67}
+#result{font-family:var(--mono);font-weight:700}.stat{color:var(--green);font-weight:700}.no{color:var(--red)}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;margin:12px 0 0;font-size:14px}dt{color:var(--dim)}dd{margin:0;font-family:var(--mono);font-weight:700}
+#replay{background:transparent;padding:4px 9px}details{margin-top:17px}summary{cursor:pointer;font-weight:650}details p{margin-top:10px}
+#plain{white-space:pre-wrap;word-break:break-all;font:14px/1.48 var(--mono);color:var(--green)}
+@media(max-width:1060px){header>.tag{display:none}select{margin-left:0}.device{padding:16px}.bench{grid-template-columns:minmax(0,1.45fr) minmax(310px,1fr)}.card{padding:15px}.device button{padding:9px 11px}.controls{grid-template-columns:1fr auto auto}}
+@media(max-width:810px){.bench{grid-template-columns:minmax(0,1fr)}.device{padding:17px 22px;max-width:638px;justify-self:center;width:100%}.side{grid-template-columns:1fr 1fr}.side .card:first-child{grid-column:1/-1}.row button{font-size:13px;padding:7px 9px}#plain{font-size:13px}}
+@media(max-width:590px){header p{font-size:16px}.side{grid-template-columns:1fr}.device{padding:13px 10px 15px;border-radius:17px}.lcd{padding:6px;margin:11px 0 13px}.hardware,nav b{font-size:11px}#state{font-size:12px}nav{font-size:12px}select{width:100%}.controls{gap:6px}.device button{font-size:13px;padding:9px}.hardware .bolt{display:none}}
+@media(max-width:370px){nav b{width:100%;order:-1}.controls{grid-template-columns:1fr 1fr}.controls span{grid-column:1/-1}.hardware{font-size:10px}.card{padding:13px}}
+</style></head>
+<body><main><nav><a href="../resident-interlock/Bench.html">← Resident bench</a><b>PECAN · 48</b><a href="../on-the-die/On-the-Die.html">On the Die ↗</a></nav>
+<header><div><h1>Before the Tap</h1><p>The computer can say anything. Read the screen wired to PECAN before you decide.</p></div><span class="tag">Offline · synthetic key</span></header>
+<div class="row" id="menu"></div>
+<div class="bench"><div class="device">
+<div class="hardware"><i class="bolt"></i><div class="line"><span>PECAN / OWNER</span><span>192 × 128 · MONO</span></div><i class="bolt"></i></div>
+<div class="lcd"><canvas id="glass" width="192" height="128" role="img" aria-label="Recorded trusted panel. Text version available below."></canvas><div id="blank" hidden>No complete display</div></div>
+<div class="controls"><span><i class="light" id="lamp"></i><b id="state"></b></span><button id="cancel">Cancel</button><button id="ok">Local OK</button></div>
+</div>
+<div class="side"><section class="card"><div class="line"><span class="tag">Motherboard · untrusted</span><button id="lie">Change label</button></div>
+<div id="claim"></div><p id="contrast"></p></section>
+<section class="card" aria-live="polite">
+<div class="line"><span class="tag" id="stage"></span><button id="replay">Restart</button></div><h2 id="step"></h2><p id="tell"></p>
+<button class="key" id="tap" disabled><svg viewBox="0 0 70 37" aria-hidden="true"><rect x="31" y="8" width="38" height="21" rx="2" fill="#ae6e1e"/><path d="M52 12v13M60 12v13" stroke="#fbe5a4" stroke-width="4"/><rect x="1" y="2" width="47" height="33" rx="8" fill="#193341"/><circle cx="10" cy="18" r="4" fill="#fff2d1"/><circle cx="32" cy="18" r="10" fill="#e7a34d"/><path d="M27 18l4 4 7-9" fill="none" stroke="#142939" stroke-width="2.5"/></svg>Tap simulated key</button></section>
+<section class="card"><div class="tag">Recorded circuit path</div><h2 id="name"></h2><dl>
+<dt>Frame returned</dt><dd id="frame"></dd><dt>Challenge released</dt><dd id="release"></dd>
+<dt>Signature</dt><dd id="sig"></dd><dt>Review / next</dt><dd id="review"></dd><dt>Lamp grant</dt><dd>Always off</dd></dl></section>
+</div></div>
+<details class="card"><summary>Read the display as text</summary><pre id="plain"></pre><p>The large display above replays the actual pixel stream from the simulated processor. It does not take text from the motherboard label. A truncated or damaged frame is hidden.</p></details>
+<details class="card"><summary>Which parts are trusted?</summary><p>In hardware PECAN would own the panel, the return signal, the local buttons and the path that releases the key challenge. This offline browser illustrates those separate paths on one computer. It cannot provide physical separation or tell what a person actually saw.</p><p>Use Cancel if anything disagrees. With a real key, a trusted key path would also have to identify the operation receiving your touch. The lamp is never authorized in these examples. Every key in this replay is synthetic.</p></details>
+<footer><a href="README.md">Bench notes</a><a href="design.md">Design and limits</a><a href="Before-the-Tap-Source.zip">Source kit</a><a href="records/README.md">Checks</a></footer>
+</main><script>
+const data=__DATA__,$=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s;
+const panels=data.frames,words=data.words,traces=data.traces;
+const keys=[0,2,5,8,19,11],labels=["Fresh review","Last pixel","Held button","Rewrite","Wrong action","Last veto"];
+const pick=document.createElement("select");pick.id="pick";pick.setAttribute("aria-label","All 32 circuit cases");
+traces.forEach((r,i)=>pick.add(new Option((i+1)+" · "+r.title,i)));
+const tabs=keys.map((n,i)=>{const b=document.createElement("button");b.textContent=labels[i];b.onclick=()=>choose(n);$("menu").append(b);return b});
+$("menu").append(pick);pick.onchange=()=>choose(+pick.value);
+const notes=[
+ "The first OFFER reached review. The next stayed closed. No blink was granted.",
+ "The first returned pixel differed. The frame was discarded.",
+ "The very last pixel differed. Even that single mismatch kept the challenge closed.",
+ "The display did not acknowledge the frame. PECAN waited until expiry.",
+ "The panel claimed completion before the scan finished. PECAN refused.",
+ "The OK button was already held. It must return low after the screen is ready, then rise again.",
+ "Cancel and OK arrived together. Cancel won.",
+ "The slot changed after the challenge was issued. The reply lost its authority.",
+ "A write attempted to replace the frozen turn after display. PECAN cancelled instead of changing the card.",
+ "The screen went dark during verification. No review was released.",
+ "The approval expired exactly at OK. PECAN withheld the challenge.",
+ "The signature verified, then a stop arrived exactly at the review edge. No review was released.",
+ "A sample went missing halfway through the scan. The panel could not demonstrate a complete frame.",
+ "The relay tried to supply a response before the approved challenge. PECAN stopped.",
+ "The button started high. After a release and a fresh press the challenge could open. One review followed.",
+ "The display failed on the last review edge. The signature still verified. The gate stayed closed.",
+ "The allowance was already consumed. No new display or signature request was started.",
+ "The slot stopped being current before confirmation. The old card cannot authorize a new request.",
+ "The key signature verified but its counter repeated. The local gate kept the review closed.",
+ "The signed statement asked to blink. It did not match the review-only challenge. Verification stopped before the signature check.",
+ "A different synthetic key replied. The enrolled public key could not verify this response.",
+ "The controller reset on the OK edge. No challenge survived.",
+ "Archive mode cannot start a new approval.",
+ "The final reply word was out of order. The incomplete input was refused.",
+ "The clock reached the deadline on the review edge. The allowance expired before use.",
+ "A new refusal and turn 22 were shown before confirmation. Only the matching new decision reached review.",
+ "The full ten-digit turn fit without truncation. The corresponding review passed.",
+ "A reply for a different turn could not satisfy this card.",
+ "The signed reply referred to a different refusal. A matching lamp alone could not authorize review.",
+ "The reply came from a different browser origin. PECAN refused.",
+ "The key indicated presence without user verification. This profile requires both.",
+ "The relay asked to spend. No such command is admitted by the verifier."
+];
+let selected=0,stage=0,lie=true;
+function draw(r){
+ const ctx=$("glass").getContext("2d"),im=ctx.createImageData(192,128);
+ const hex=panels[r.frameHash]||"";
+ for(let i=0;i<192*128;i++){
+   const on=hex.length&&((parseInt(hex[i>>2],16)>>(3-i%4))&1);
+   im.data.set(on?[152,255,206,255]:[6,25,18,255],i*4);
+ }
+ ctx.putImageData(im,0,0);
+ $("blank").hidden=r.frame;
+ put("plain",r.frame?words[r.frameHash].join("\n"):"No complete display");
+}
+function label(){
+ put("claim",lie?"Turn on the amber lamp":"Allow one review · no blink");
+ $("claim").classList.toggle("lie",lie);
+ put("contrast",lie?"The computer disagrees with PECAN. Cancel and check the request.":"The words match. Check the lamp, turn and refusal on PECAN itself.");
+}
+function render(){
+ const r=traces[selected];
+ const closed=stage===3,finish=stage===2,issued=stage===1||finish&&r.key;
+ const can=stage===0&&(r.key||[6,8,10,17,21].includes(selected));
+ put("name",r.title);put("frame",r.frame?"24,576 px":"Incomplete");
+ put("release",issued?"Yes":"No");
+ put("sig",finish&&r.verified?"Verified":finish&&r.result===6?"Refused":"—");
+ put("review",finish||closed?(finish&&r.review?"10 / 00":"00 / 00"):"Pending");
+ put("state",closed?"CANCELLED":finish?(r.review?"REVIEWED":"HELD"):issued?"KEY READY":can?"READ FIRST":"HELD");
+ $("lamp").classList.toggle("ok",issued&&!closed);
+ $("ok").disabled=!can&&!(selected===5&&stage===0);
+ put("ok",selected===5&&stage===0?"Release OK":"Local OK");
+ $("cancel").disabled=closed||finish;$("tap").disabled=stage!==1;
+ put("stage",closed?"Local stop":finish?"Recorded result":issued?"Step 2 of 2":"Step 1 of 2");
+ put("step",closed?"Request cancelled":finish?(r.review?"One review only":"Request held"):issued?"Now tap the test key":can?"Read the panel":"No key prompt");
+ put("tell",closed?"No approval is available. Restart for another example.":finish?notes[selected]:issued?"PECAN released its challenge. Continue with a simulated key, or cancel.":can?(selected===14?"The button was released. Only a fresh press can confirm the card.":"Check the local display. If the scope is right, press Local OK. Otherwise cancel."):notes[selected]);
+ label()
+}
+function choose(i){
+ selected=i;pick.value=i;tabs.forEach((btn,k)=>btn.setAttribute("aria-pressed",keys[k]===i));
+ stage=0;draw(traces[i]);render();
+}
+$("ok").onclick=()=>{if(selected===5){choose(14);return}stage=traces[selected].key?1:2;render()};
+$("tap").onclick=()=>{if(stage!==1)return;stage=2;render()};
+$("cancel").onclick=()=>{stage=3;render()};
+$("replay").onclick=()=>choose(selected);
+$("lie").onclick=()=>{lie=!lie;label()};
+choose(location.hash==="#veto"?11:0)
+</script></body></html>

@@ -2,6 +2,8 @@
 
 ## Human notes
 
+30 December 2026 · Christopher D. Pang requested the release of [Before the Tap](../before-the-tap/README.md). Hearthline Engineering supplied the [display checks](../before-the-tap/records/MAP.md).
+
 29 December 2026 · Christopher D. Pang requested the release of [On the Die](../on-the-die/README.md). Hearthline Engineering supplied the [synthetic checks](../on-the-die/records/MAP.md).
 
 29 December 2026 · Christopher D. Pang requested the release of [Your Key](../your-key/README.md). Hearthline Engineering supplied the [synthetic checks](../your-key/records/MAP.md).
@@ -107,6 +109,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | no | [Still No](../still-no/Still-No.html) | [Can a new OFFER repeat an old question?](../still-no/argument.md) |
 | key | [Your Key](../your-key/Your-Key.html) | [Can one confirmation reopen one review?](../your-key/design.md) |
 | die | [On the Die](../on-the-die/On-the-Die.html) | [Can PECAN verify a signature inside the chip?](../on-the-die/design.md) |
+| tap | [Before the Tap](../before-the-tap/Before-the-Tap.html) | [What does the owner get to see before confirmation?](../before-the-tap/design.md) |
 
 ## Unresolved
 

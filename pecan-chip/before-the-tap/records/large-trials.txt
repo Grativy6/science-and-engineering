@@ -1,0 +1,33 @@
+0 Fresh review 1 1 1 1
+1 First pixel wrong 0 0 0 0
+2 Last pixel wrong 0 0 0 0
+3 No frame receipt 1 0 0 0
+4 Premature receipt 0 0 0 0
+5 Held button 1 0 0 0
+6 Cancel on OK 1 0 0 0
+7 Stale during reply 1 1 0 0
+8 Rewrite after display 1 0 0 0
+9 Screen lost in verification 1 1 0 0
+10 Expired at OK 1 0 0 0
+11 Stop at review 1 1 1 0
+12 Missing pixel 0 0 0 0
+13 Reply before OK 0 0 0 0
+14 Release and press 1 1 1 1
+15 Screen lost at review 1 1 1 0
+16 Already used 0 0 0 0
+17 Slot changed 1 0 0 0
+18 Repeated counter 1 1 1 0
+19 Different action 1 1 0 0
+20 Different key 1 1 0 0
+21 Reset at OK 1 0 0 0
+22 History only 0 0 0 0
+23 Incomplete reply 1 1 0 0
+24 Expired at review 1 1 1 0
+25 New decision 1 1 1 1
+26 Largest turn 1 1 1 1
+27 Wrong turn 1 1 0 0
+28 Wrong refusal 1 1 0 0
+29 Wrong origin 1 1 0 0
+30 No user verification 1 1 0 0
+31 Spend command 1 1 0 0
+PASS 32 scenarios, three exact displays, one review maximum, zero spends

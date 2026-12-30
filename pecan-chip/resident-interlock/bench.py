@@ -5,6 +5,7 @@ from bell_cases import programs
 from bell_run import score
 from bell_root import ROOT,HERE,need,text
 LABS=[
+ ("Approval","Before the Tap","../before-the-tap/Before-the-Tap.html","What does PECAN show before the key is tapped?"),
  ("Approval","On the Die","../on-the-die/On-the-Die.html","Can PECAN check the signature without trusting the relay?"),
  ("Approval","Your Key","../your-key/Your-Key.html","Can an owner confirm one more review without granting a blink?"),
  ("Approval","Still No","../still-no/Still-No.html","Can a new OFFER repeat a refused request?"),
