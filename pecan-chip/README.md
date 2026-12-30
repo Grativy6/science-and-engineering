@@ -1,6 +1,8 @@
 # PECAN · What is a machine allowed to do?
 
-[**Resident bench · 48 experiments**](resident-interlock/README.md) · [Experiment map](resident-interlock/MAP.md) · [Open the index](resident-interlock/Bench.html) · [Download When You Press](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/When-You-Press.html)
+[**Resident bench · 49 experiments**](resident-interlock/README.md) · [Experiment map](resident-interlock/MAP.md) · [Open the index](resident-interlock/Bench.html) · [Download When You Press](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/resident-interlock/When-You-Press.html)
+
+[**The Telltale Pixel**](telltale-pixel/README.md) · [Viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/telltale-pixel/The-Telltale-Pixel.html) · [Source kit](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/telltale-pixel/The-Telltale-Pixel-Source.zip)
 
 [**Before the Tap**](before-the-tap/README.md) · [Viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/before-the-tap/Before-the-Tap.html) · [Source kit](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/before-the-tap/Before-the-Tap-Source.zip)
 

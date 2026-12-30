@@ -1,0 +1,11 @@
+row 0 safe between-read splits 0 first / last completed reads None
+row 49 safe between-read splits 2877 first / last completed reads (4417, 7293)
+row 55 safe between-read splits 0 first / last completed reads None
+row 78 safe between-read splits 1155 first / last completed reads (18854, 20008)
+PASS 1116 target/history pairs, 38 exact reads, zero wrong press identities
+PASS 44 observed strings, 46 decidable histories, 140 ambiguous, 8 extra recoverable
+PASS removing each of the six reads admits a one-change counterexample
+PASS preceding and following gaps can both misidentify the pressed card
+PASS two changes can hide an intervening 22A press
+PASS compiled observer, 1116 histories and targets, 20 veto, missing or misplaced inputs and 2 expected limits
+PASS 38/186 true press matches reported. 148 withheld. Zero of the other 930 reported.

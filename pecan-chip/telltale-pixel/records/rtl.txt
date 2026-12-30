@@ -1,0 +1,2 @@
+PASS 32768 pin settings, 5832 distinct observations including invalid labels
+PASS comparison against literal frame samples, missing lights ignored

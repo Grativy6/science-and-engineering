@@ -2,6 +2,8 @@
 
 ## Human notes
 
+30 December 2026 · Christopher D. Pang requested the release of [The Telltale Pixel](../telltale-pixel/README.md). Hearthline Engineering supplied the [scan checks](../telltale-pixel/records/MAP.md).
+
 30 December 2026 · Christopher D. Pang requested the release of [Before the Tap](../before-the-tap/README.md). Hearthline Engineering supplied the [display checks](../before-the-tap/records/MAP.md).
 
 29 December 2026 · Christopher D. Pang requested the release of [On the Die](../on-the-die/README.md). Hearthline Engineering supplied the [synthetic checks](../on-the-die/records/MAP.md).
@@ -110,6 +112,7 @@ The selector in the first column works with `python3 -B replay.py --lab NAME`. T
 | key | [Your Key](../your-key/Your-Key.html) | [Can one confirmation reopen one review?](../your-key/design.md) |
 | die | [On the Die](../on-the-die/On-the-Die.html) | [Can PECAN verify a signature inside the chip?](../on-the-die/design.md) |
 | tap | [Before the Tap](../before-the-tap/Before-the-Tap.html) | [What does the owner get to see before confirmation?](../before-the-tap/design.md) |
+| pixel | [The Telltale Pixel](../telltale-pixel/The-Telltale-Pixel.html) | [Can a scanner read a card that never appeared?](../telltale-pixel/design.md) |
 
 ## Unresolved
 

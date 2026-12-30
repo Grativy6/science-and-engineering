@@ -220,6 +220,10 @@ Inspect `python3 -B replay.py --show lab/socket-01/rtl/counts.json`. There are 5
 
 [Panel trials](../before-the-tap/records/README.md) cover 32 cases. A mismatch on the last pixel kept the challenge closed. A veto on the review edge could still withhold a verified request.
 
+## The Telltale Pixel
+
+[Scan trials](../telltale-pixel/records/README.md) used six cards. With one change, 20 starting rows prevented a scan from matching a third card. Two changes can defeat that result. The six-read button observer withheld all 930 wrong press cases and 148 of the 186 correct ones under the one-change assumption.
+
 ## Unresolved
 
 A grant receipt can say what the gate accepted under its assumed wiring. It cannot establish what a person saw, what a model intended, or what physical action occurred after the signal left the chip.

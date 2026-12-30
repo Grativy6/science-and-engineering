@@ -1,0 +1,4 @@
+PASS 24576 starts × 120 triples × 24575 cuts via exact intervals
+PASS 4032 successful starts, 20 whole rows [49, 50, 51, 52, 53, 54, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86]
+PASS direct counts for rows 0, 55 and 78: 40616 205488 0
+PASS identical wrong pair at two changes and late departure control

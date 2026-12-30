@@ -1,0 +1,7 @@
+PASS original fixed / expected-specific (2, [1, 1, 1]) expanded (3, [2, 2, 3, 3, 2, 2])
+PASS all 24576 coordinates partitioned {'000000': 23671, '000011': 140, '001111': 14, '010101': 751}
+PASS probe indices [9253, 10408, 9247, 10455, 13824, 16701]
+PASS 23422 linear gaps of length 1155 first destructive gap [9253,10409)
+PASS stale 21B agrees with original isolated 22B pixel
+PASS two-frame splice 22A then 21B equals the whole 22B scan
+PASS changed port differs in five unobserved pixels [21630, 21634, 22398, 22590, 22782]

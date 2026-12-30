@@ -6,6 +6,8 @@
 
 ## Routes
 
+30 December 2026 · At Christopher D. Pang’s request Hearthline Engineering prepared [The Telltale Pixel](telltale-pixel/README.md) with [checks](telltale-pixel/records/README.md).
+
 30 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [Before the Tap](before-the-tap/README.md) with [checks](before-the-tap/records/README.md).
 
 29 December 2026 · At Christopher D. Pang’s request Hearthline Engineering published [On the Die](on-the-die/README.md) with [checks](on-the-die/records/README.md).

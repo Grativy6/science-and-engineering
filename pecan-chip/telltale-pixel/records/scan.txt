@@ -1,0 +1,2 @@
+PASS 2450 scans, 60099750 addresses checked
+PASS ordinary splice, rotated rejection, two changes, late departure: [1, 0, 1, 1]

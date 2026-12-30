@@ -56,6 +56,8 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 ## 03 · [PECAN](pecan-chip/README.md)
 
+[**The Telltale Pixel**](pecan-chip/telltale-pixel/README.md) · [Viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/telltale-pixel/The-Telltale-Pixel.html) · [Source kit](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/telltale-pixel/The-Telltale-Pixel-Source.zip)
+
 [**Before the Tap**](pecan-chip/before-the-tap/README.md) · [Viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/before-the-tap/Before-the-Tap.html) · [Source kit](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/before-the-tap/Before-the-Tap-Source.zip)
 
 [**On the Die**](pecan-chip/on-the-die/README.md) · [Viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/on-the-die/On-the-Die.html) · [Source kit](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/on-the-die/On-the-Die-Source.zip)
@@ -90,7 +92,7 @@ The collector calculation tracks relative heat and dose. It makes no prediction 
 
 [**One Tile**](pecan-chip/tiny-tapeout/README.md) · [Download the viewer](https://github.com/Grativy6/science-and-engineering/raw/refs/heads/main/pecan-chip/tiny-tapeout/One-Tile.html) and peel back the metal on three SKY130 layouts.
 
-[**Who asked for the blink?**](pecan-chip/resident-interlock/README.md) · Try 48 hardware experiments in the [resident bench](pecan-chip/resident-interlock/Bench.html). A helper can change the draft. Can the owner still recognize the exact request?
+[**Who asked for the blink?**](pecan-chip/resident-interlock/README.md) · Try 49 hardware experiments in the [resident bench](pecan-chip/resident-interlock/Bench.html). A helper can change the draft. Can the owner still recognize the exact request?
 
 [**May I Ask?**](ember-core/may-i-ask/README.md) · Connect a model to the reader. Can rounding change what appears after you withdraw permission?
 
